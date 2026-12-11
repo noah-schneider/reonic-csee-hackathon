@@ -4,12 +4,12 @@ Java 21 / Spring Boot 3.5 backend implementing the swappable 5-stage multimodal 
 
 ## Coolify production
 
-Use the Dockerfile build pack on branch `deploy/reonic-api` with repository root
+Use the Dockerfile build pack on branch `main` with repository root
 as the build context and `/backend/Dockerfile.coolify` as the Dockerfile.
 Cyclone builds `registry.pitpath.net/prod/reonic-api`. Tempest serves port 8080
 at `https://reonic-api.pitpath.net` and checks `/actuator/health` internally.
-Coolify's proxy handles HTTP Basic auth. Use username `reonic` and the password
-stored as `API_PASSWORD`. When rotating it, update the proxy setting too.
+The API is public. Anyone can read, modify or delete visits and start paid
+pipeline runs. Use only data suitable for public access.
 
 Use the private PostgreSQL and Redis connections for `DB_URL` (JDBC),
 `DB_USERNAME`, `DB_PASSWORD` and `REDIS_URL`. Set `APP_DATASETS_DIR=/datasets`,
