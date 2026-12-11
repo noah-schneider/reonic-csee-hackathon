@@ -14,8 +14,8 @@
       "input": "cases/case-01/input",
       "expected": "cases/case-01/expected.json",
       "meta": "cases/case-01/meta.json",
-      "segments": 71,
-      "photos": 9,
+      "segments": 113,
+      "photos": 11,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 46,
@@ -39,8 +39,8 @@
       "input": "cases/case-02/input",
       "expected": "cases/case-02/expected.json",
       "meta": "cases/case-02/meta.json",
-      "segments": 66,
-      "photos": 7,
+      "segments": 115,
+      "photos": 9,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 29,
@@ -65,8 +65,8 @@
       "input": "cases/case-03/input",
       "expected": "cases/case-03/expected.json",
       "meta": "cases/case-03/meta.json",
-      "segments": 66,
-      "photos": 7,
+      "segments": 109,
+      "photos": 8,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 21,
@@ -93,7 +93,7 @@
       "input": "cases/case-04/input",
       "expected": "cases/case-04/expected.json",
       "meta": "cases/case-04/meta.json",
-      "segments": 61,
+      "segments": 75,
       "photos": 4,
       "extra_sources": [],
       "expected_status_counts": {
@@ -118,7 +118,7 @@
       "input": "cases/case-05/input",
       "expected": "cases/case-05/expected.json",
       "meta": "cases/case-05/meta.json",
-      "segments": 63,
+      "segments": 112,
       "photos": 5,
       "extra_sources": [],
       "expected_status_counts": {
@@ -143,8 +143,8 @@
       "input": "cases/case-06/input",
       "expected": "cases/case-06/expected.json",
       "meta": "cases/case-06/meta.json",
-      "segments": 68,
-      "photos": 6,
+      "segments": 115,
+      "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 26,
@@ -170,8 +170,8 @@
       "input": "cases/case-07/input",
       "expected": "cases/case-07/expected.json",
       "meta": "cases/case-07/meta.json",
-      "segments": 68,
-      "photos": 6,
+      "segments": 110,
+      "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 24,
@@ -196,7 +196,7 @@
       "input": "cases/case-08/input",
       "expected": "cases/case-08/expected.json",
       "meta": "cases/case-08/meta.json",
-      "segments": 71,
+      "segments": 110,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -222,7 +222,7 @@
       "input": "cases/case-09/input",
       "expected": "cases/case-09/expected.json",
       "meta": "cases/case-09/meta.json",
-      "segments": 69,
+      "segments": 98,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -248,7 +248,7 @@
       "input": "cases/case-10/input",
       "expected": "cases/case-10/expected.json",
       "meta": "cases/case-10/meta.json",
-      "segments": 64,
+      "segments": 108,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -273,7 +273,7 @@
       "input": "cases/case-11/input",
       "expected": "cases/case-11/expected.json",
       "meta": "cases/case-11/meta.json",
-      "segments": 66,
+      "segments": 118,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -300,7 +300,7 @@
       "input": "cases/case-12/input",
       "expected": "cases/case-12/expected.json",
       "meta": "cases/case-12/meta.json",
-      "segments": 74,
+      "segments": 116,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -326,7 +326,7 @@
       "input": "cases/case-13/input",
       "expected": "cases/case-13/expected.json",
       "meta": "cases/case-13/meta.json",
-      "segments": 65,
+      "segments": 109,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -353,7 +353,7 @@
       "input": "cases/case-14/input",
       "expected": "cases/case-14/expected.json",
       "meta": "cases/case-14/meta.json",
-      "segments": 67,
+      "segments": 114,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -380,7 +380,7 @@
       "input": "cases/case-15/input",
       "expected": "cases/case-15/expected.json",
       "meta": "cases/case-15/meta.json",
-      "segments": 73,
+      "segments": 114,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -408,7 +408,7 @@
       "input": "cases/case-16/input",
       "expected": "cases/case-16/expected.json",
       "meta": "cases/case-16/meta.json",
-      "segments": 67,
+      "segments": 87,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -434,7 +434,7 @@
       "input": "cases/case-17/input",
       "expected": "cases/case-17/expected.json",
       "meta": "cases/case-17/meta.json",
-      "segments": 71,
+      "segments": 114,
       "photos": 12,
       "extra_sources": [],
       "expected_status_counts": {
@@ -460,7 +460,7 @@
       "input": "cases/case-18/input",
       "expected": "cases/case-18/expected.json",
       "meta": "cases/case-18/meta.json",
-      "segments": 64,
+      "segments": 107,
       "photos": 5,
       "extra_sources": [],
       "expected_status_counts": {
@@ -488,8 +488,8 @@
       "input": "cases/case-19/input",
       "expected": "cases/case-19/expected.json",
       "meta": "cases/case-19/meta.json",
-      "segments": 70,
-      "photos": 6,
+      "segments": 112,
+      "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 25,
@@ -515,7 +515,7 @@
       "input": "cases/case-20/input",
       "expected": "cases/case-20/expected.json",
       "meta": "cases/case-20/meta.json",
-      "segments": 65,
+      "segments": 109,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -542,8 +542,8 @@
       "input": "cases/case-21/input",
       "expected": "cases/case-21/expected.json",
       "meta": "cases/case-21/meta.json",
-      "segments": 78,
-      "photos": 5,
+      "segments": 115,
+      "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 26,
@@ -568,8 +568,8 @@
       "input": "cases/case-22/input",
       "expected": "cases/case-22/expected.json",
       "meta": "cases/case-22/meta.json",
-      "segments": 70,
-      "photos": 5,
+      "segments": 110,
+      "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 23,
@@ -595,8 +595,8 @@
       "input": "cases/case-23/input",
       "expected": "cases/case-23/expected.json",
       "meta": "cases/case-23/meta.json",
-      "segments": 64,
-      "photos": 5,
+      "segments": 111,
+      "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
         "filled": 39,
@@ -621,7 +621,7 @@
       "input": "cases/case-24/input",
       "expected": "cases/case-24/expected.json",
       "meta": "cases/case-24/meta.json",
-      "segments": 66,
+      "segments": 108,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -648,7 +648,7 @@
       "input": "cases/case-25/input",
       "expected": "cases/case-25/expected.json",
       "meta": "cases/case-25/meta.json",
-      "segments": 69,
+      "segments": 110,
       "photos": 5,
       "extra_sources": [
         "extra/email_followup.txt"
@@ -662,11 +662,153 @@
       },
       "flags": 2,
       "open_issues": []
+    },
+    {
+      "id": "case-26",
+      "title": "Ambiguous homeowner wording resolved by photos, plus the consultant's voice note",
+      "category": "novel",
+      "scope": "both",
+      "edge_cases": [
+        "'Speicher' / 'the storage' is a hot water tank, not a battery",
+        "'solar panels on the roof' are solar thermal collectors, no PV exists",
+        "'fuse box' in the hallway is a sub-distribution board, the meter is in the cellar",
+        "roof pitch, passage and wall penetration only in a voice note",
+        "extra source"
+      ],
+      "input": "cases/case-26/input",
+      "expected": "cases/case-26/expected.json",
+      "meta": "cases/case-26/meta.json",
+      "segments": 112,
+      "photos": 11,
+      "extra_sources": [
+        "extra/voice_note.txt"
+      ],
+      "expected_status_counts": {
+        "filled": 47,
+        "missing": 5,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 3
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-27",
+      "title": "Aging flat roof with ponding water, plus a forwarded competitor quote",
+      "category": "hazard",
+      "scope": "pv",
+      "edge_cases": [
+        "flat roof: tile type Other",
+        "weathered bitumen membrane and ponding water",
+        "parapet, ballasted mounting, roofer inspection before PV",
+        "system size and timeline only in a forwarded email",
+        "extra source"
+      ],
+      "input": "cases/case-27/input",
+      "expected": "cases/case-27/expected.json",
+      "meta": "cases/case-27/meta.json",
+      "segments": 102,
+      "photos": 7,
+      "extra_sources": [
+        "extra/competitor_quote_email.txt"
+      ],
+      "expected_status_counts": {
+        "filled": 27,
+        "missing": 3,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-28",
+      "title": "1970s cast-iron radiators on a single-pipe loop, tight utility niche",
+      "category": "hazard",
+      "scope": "hp",
+      "edge_cases": [
+        "single-pipe heating loop (Einrohrsystem)",
+        "old ribbed cast-iron radiators",
+        "flow temperature around 75 degrees",
+        "tight installation niche",
+        "feasibility risk nobody spells out"
+      ],
+      "input": "cases/case-28/input",
+      "expected": "cases/case-28/expected.json",
+      "meta": "cases/case-28/meta.json",
+      "segments": 111,
+      "photos": 8,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 19,
+        "missing": 2,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 34
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-29",
+      "title": "Meter number read from an old bill differs from the meter photo; wall penetration spot obstructed",
+      "category": "conflict",
+      "scope": "both",
+      "edge_cases": [
+        "photo vs transcript conflict",
+        "transposed digits in a spoken meter number",
+        "meter number OCR from a sharp photo",
+        "conduit and water pipe in the drilling path of the inside wall penetration"
+      ],
+      "input": "cases/case-29/input",
+      "expected": "cases/case-29/expected.json",
+      "meta": "cases/case-29/meta.json",
+      "segments": 110,
+      "photos": 11,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 45,
+        "missing": 4,
+        "conflict": 2,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-30",
+      "title": "Semi-detached house: party-wall fire clearance and shading from the neighbour's chimney",
+      "category": "novel",
+      "scope": "pv",
+      "edge_cases": [
+        "semi-detached house with a shared roof",
+        "own half to cover, neighbour's half and north slope not to cover",
+        "fire clearance to the party wall (Brandschutzabstand), glass-glass modules",
+        "neighbour's chimney shades the roof, seen only on photos"
+      ],
+      "input": "cases/case-30/input",
+      "expected": "cases/case-30/expected.json",
+      "meta": "cases/case-30/meta.json",
+      "segments": 100,
+      "photos": 9,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 27,
+        "missing": 3,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 3,
+      "open_issues": []
     }
   ],
   "totals": {
-    "cases": 25,
-    "photos": 157,
-    "segments": 1696
+    "cases": 30,
+    "photos": 216,
+    "segments": 3254
   }
 }

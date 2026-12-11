@@ -6,8 +6,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 73,
-          "quote": "Yeah, let's do about twelve kWp. We're both happy with that."
+          "segment": 110,
+          "quote": "Yeah, I'm with Katrin on that. Let's go with about twelve kWp."
         }
       ]
     },
@@ -17,8 +17,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 65,
-          "quote": "Yeah, I'm with you. We do want the energy manager for surplus charging after all."
+          "segment": 103,
+          "quote": "Yeah, let's get the energy manager for surplus charging."
         }
       ]
     },
@@ -28,8 +28,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 70,
-          "quote": "we both agree on about five months from now, after the bathroom's finished."
+          "segment": 100,
+          "quote": "let's aim for about five months from now, once the bathroom's finished."
         }
       ]
     },
@@ -39,8 +39,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 57,
-          "quote": "we did get a written offer from the Stadtwerke last month."
+          "segment": 92,
+          "quote": "But yes, we did get a written offer from the Stadtwerke last month."
         }
       ]
     },
@@ -50,8 +50,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 18,
-          "quote": "The electric car arrives next year. We want a wallbox for it, and I'd like to charge it from surplus solar."
+          "segment": 83,
+          "quote": "we want a wallbox for the electric car that's coming next year, and we want to charge it with surplus solar."
         }
       ]
     },
@@ -61,8 +61,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 28,
-          "quote": "No, the house isn't listed."
+          "segment": 30,
+          "quote": "No, the house isn't listed. No heritage protection."
         }
       ]
     },
@@ -72,7 +72,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 25,
+          "segment": 27,
           "quote": "we own it and it's our primary residence."
         }
       ]
@@ -83,8 +83,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 34,
-          "quote": "Yes, scaffolding can go up here."
+          "segment": 77,
+          "quote": "you can put scaffolding up here, that's fine."
         },
         {
           "type": "photo",
@@ -113,7 +113,8 @@
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "value": {
         "842e9534-7f80-452a-b4af-4f8159b44e9a": [
-          "DJI_0427.jpg"
+          "DJI_0427.jpg",
+          "IMG_8500.jpg"
         ]
       },
       "status": "filled",
@@ -121,6 +122,10 @@
         {
           "type": "photo",
           "file": "DJI_0427.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_8500.jpg"
         }
       ],
       "note": "No photo for: Roof surfaces not to cover."
@@ -131,8 +136,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 36,
-          "quote": "The roof pitch is 35 degrees."
+          "segment": 72,
+          "quote": "the roof pitch is 35 degrees."
         }
       ]
     },
@@ -142,8 +147,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 36,
-          "quote": "Yes, it's a flat tile."
+          "segment": 74,
+          "quote": "They're the flat tiles, that's what they're called."
         },
         {
           "type": "photo",
@@ -168,7 +173,8 @@
     "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
       "value": {
         "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5": [
-          "IMG_8497.jpg"
+          "IMG_8497.jpg",
+          "IMG_8501.jpg"
         ]
       },
       "status": "filled",
@@ -176,6 +182,10 @@
         {
           "type": "photo",
           "file": "IMG_8497.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_8501.jpg"
         }
       ]
     },
@@ -185,12 +195,16 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 48,
-          "quote": "the meter cabinet doesn't need replacing."
+          "segment": 52,
+          "quote": "The meter cabinet doesn't need replacing."
         },
         {
           "type": "photo",
           "file": "IMG_8497.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_8501.jpg"
         }
       ]
     },
@@ -256,7 +270,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 59,
+          "segment": 97,
           "quote": "My date of birth is 23.11.1975."
         }
       ]
@@ -267,8 +281,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 52,
-          "quote": "Yes, under § 14a EnWG. We'd go with Module 1 for the reduced grid fees."
+          "segment": 106,
+          "quote": "let's go with Module 1 for the reduced grid fees."
         }
       ]
     },
@@ -278,8 +292,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 52,
-          "quote": "For the control box connection we'd use EEBUS, so that's digital."
+          "segment": 107,
+          "quote": "we'll connect to the control box digitally via EEBUS."
         }
       ]
     },
@@ -289,8 +303,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 41,
-          "quote": "No, no PV at all, not even balcony solar."
+          "segment": 64,
+          "quote": "we don't have any solar at all, not even balcony solar."
         }
       ]
     },
@@ -305,7 +319,7 @@
         {
           "type": "transcript",
           "segment": 46,
-          "quote": "the meter number is 1ESY1163317745."
+          "quote": "I've got the meter number as 1ESY1163317745"
         },
         {
           "type": "photo",
@@ -319,7 +333,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 43,
+          "segment": 42,
           "quote": "The meter's in the utility room next to the garage."
         }
       ]
@@ -334,8 +348,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 26,
-          "quote": "It's a single-family house, just so we're clear on that."
+          "segment": 28,
+          "quote": "Just a single-family house."
         }
       ]
     },
@@ -345,8 +359,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 50,
-          "quote": "No, there's no need to merge meters."
+          "segment": 51,
+          "quote": "There's just the one meter down here, always has been, so there's nothing to merge."
         }
       ]
     },
@@ -356,8 +370,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 48,
-          "quote": "And we don't need to change the meter either."
+          "segment": 54,
+          "quote": "the meter itself doesn't need changing either."
         }
       ]
     },

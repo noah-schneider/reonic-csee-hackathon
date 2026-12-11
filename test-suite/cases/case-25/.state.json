@@ -22,10 +22,11 @@
    }
   },
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The close-up shows overlapping rows of weathered, flat reddish-brown beaver-tail roof tiles with rounded lower edges, with a brick chimney and a metal vent pipe near the ridge."
+    "observed": "The close-up shows overlapping rows of weathered, flat reddish-brown beaver-tail roof tiles with rounded lower edges and patches of lichen."
    }
   },
   "side": {
@@ -37,69 +38,73 @@
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 33,
-    "quote": "I was thinking 5-7 kWp."
+    "segment": 25,
+    "quote": "I was thinking 5-7 kWp, somewhere in there."
    },
    "ems": {
-    "segment": 37,
-    "quote": "No, I don't want smart energy management."
+    "segment": 29,
+    "quote": "No, I don't want the smart energy management."
    },
    "timeline": {
-    "segment": 43,
-    "quote": "I'd like the work done in 4-6 months."
+    "segment": 95,
+    "quote": "I'd like it done in 4-6 months."
    },
    "competitor": {
-    "segment": 41,
-    "quote": "No, I haven't had an offer from anyone else."
+    "segment": 21,
+    "quote": "No, I haven't had a quote from anyone else."
    },
    "wishes": {
-    "segment": 25,
-    "quote": "Only on the south side of the main roof. The garage roof stays free because I'm planning a green roof there."
+    "segment": 73,
+    "quote": "I only want modules on the south side of the main roof, and the garage roof stays free for my green roof."
    },
    "listed": {
-    "segment": 19,
+    "segment": 65,
     "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 11,
-    "quote": "I own it and it's my primary residence."
+    "segment": 9,
+    "quote": "I own it and it's my main home."
    },
    "scaffold": {
-    "segment": 29,
-    "quote": "Yeah, you can put up scaffolding here."
+    "segment": 79,
+    "quote": "Yeah, you can put scaffolding up here."
    },
    "building_info": {
-    "segment": 17,
-    "quote": "The house is from 1936, with a steep main roof and an attached garage with a flat bitumen roof from the 1990s."
+    "segment": 59,
+    "quote": "It's a 1936 house with that steep main roof and an attached garage with a flat bitumen roof from the 1990s."
    },
    "pitch": {
-    "segment": 21,
-    "quote": "it's 50 degrees on the main roof and the garage roof is flat."
+    "segment": 67,
+    "quote": "It's 50 degrees on the main roof, and the garage roof is flat."
    },
    "tile": {
-    "segment": 23,
-    "quote": "the tiles are beaver tail."
+    "segment": 69,
+    "quote": "And those are beaver tail tiles up there."
    },
    "existing_pv": {
-    "segment": 35,
-    "quote": "No, there's no solar here, not even balcony solar."
+    "segment": 77,
+    "quote": "No, we haven't got any solar panels at all, not even a balcony one."
    },
    "meter_loc": {
-    "segment": 49,
-    "quote": "The meter cabinet is down here in the cellar, in the tenant's cellar compartment."
+    "segment": 39,
+    "quote": "The meter cabinet's down here in the cellar, in the tenant's compartment."
    },
    "property": {
-    "segment": 13,
+    "segment": 15,
     "quote": "Yes, it's a single-family house."
    },
    "merge": {
-    "segment": 55,
-    "quote": "No, the meters don't need merging."
+    "segment": 47,
+    "quote": "There's just the one meter down there, always has been. Nothing to join together."
    }
   },
   "speakers": [

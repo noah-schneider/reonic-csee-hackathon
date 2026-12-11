@@ -1,10 +1,11 @@
 {
  "photos": {
   "plate": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A scratched metal nameplate on a blue Viessmann Vitola-biferral oil boiler lists DIN 4702, a manufacture year of 1994, a rated output of 27 kW, and boiler number 724631."
+    "observed": "A scratched metal nameplate on a blue Viessmann Vitola-biferral oil boiler lists type VB 27, rated output 27 kW, year of manufacture 1994, serial number 7164372, and the address D-35107 Allendorf (Eder); the control dial above shows 0, 60, 70, 80, and 90."
    }
   },
   "tank": {
@@ -43,83 +44,84 @@
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an EasyMeter digital electricity meter in an open cabinet, with serial number 1ESY1158830267 legible above the barcode and register 1.8.0 displaying 041207.1 kWh."
+    "observed": "The photo shows an EasyMeter digital electricity meter in a metal cabinet, with serial number 1ESY1158830267 legible beneath the barcode and an LCD reading of 041207.1 kWh."
    }
   }
  },
  "transcript": {
-  "attempts": 2,
-  "rejected_drafts": [
-   [
-    "evidence quote for \"boiler_notes\" is missing or not a verbatim part of a segment"
-   ]
+  "target": [
+   100,
+   140
   ],
+  "attempts": 1,
+  "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "hotwater": {
-    "segment": 20,
-    "quote": "We've got a hot water storage tank."
+    "segment": 37,
+    "quote": "the hot water comes from a storage tank here."
    },
    "solarthermal": {
-    "segment": 24,
-    "quote": "No, there's no solar thermal system."
+    "segment": 17,
+    "quote": "No, we haven't got solar thermal."
    },
    "hw_info": {
-    "segment": 22,
-    "quote": "the tank's integrated under the oil boiler, roughly 150 l, and there's two of us in the household."
+    "segment": 39,
+    "quote": "It's built in under the oil boiler, roughly 150 l, and there's just the two of us living here."
    },
    "passage": {
-    "segment": 14,
-    "quote": "the cellar door is 84 cm wide, the lowest ceiling height is 2.00 m, and the stairs are straight."
+    "segment": 28,
+    "quote": "The cellar door is 84 cm wide, the ceiling height is 2.00 m, and the stairs are straight."
    },
    "boiler_notes": {
-    "segment": 28,
-    "quote": "The oil boiler is from 1994, and that welded 4,000 litre steel oil tank in the next room is from 1967."
+    "segment": 46,
+    "quote": "The oil boiler's from 1994. This is the welded 4,000 litre steel oil tank from 1967, still about a third full."
    },
    "distance": {
-    "segment": 44,
-    "quote": "from that spot it's 10-20 m to the neighbouring buildings."
+    "segment": 89,
+    "quote": "I'd say 10-20 m from here to the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 41,
-    "quote": "having the outdoor unit beside the cellar entrance on the west side."
+    "segment": 85,
+    "quote": "we'll plan the outdoor unit beside the cellar entrance on the west side, right here."
    },
    "dob": {
-    "segment": 57,
+    "segment": 100,
     "quote": "My date of birth is 21.10.1949."
    },
    "p14a": {
-    "segment": 51,
-    "quote": "Let's go with Module 1 for the reduced grid fees."
+    "segment": 69,
+    "quote": "Let's go with Module 1 for the reduced grid fees, then."
    },
    "ctrl": {
-    "segment": 52,
-    "quote": "the connection to the control box will be by relay contact."
+    "segment": 71,
+    "quote": "we'll connect to the control box using a relay contact."
    },
    "meter_no": {
-    "segment": 36,
-    "quote": "the meter number is 1ESY1158830267."
+    "segment": 62,
+    "quote": "I've got 1ESY1158830267 as the meter number here."
    },
    "meter_loc": {
-    "segment": 34,
-    "quote": "The meter's in the cellar corridor opposite the boiler room."
+    "segment": 60,
+    "quote": "The meter's in the cellar corridor, opposite the boiler room."
    },
    "apply_meter": {
-    "segment": 54,
+    "segment": 73,
     "quote": "No, we won't apply for a meter."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "Verena Kraft, consultant from Rhönwärme"
+    "person": "Gerhard Baumann, homeowner"
    },
    {
     "speaker": "Speaker 2",
-    "person": "Gerhard Baumann, homeowner"
+    "person": "Verena Kraft, consultant from Rhönwärme"
    }
   ]
  }

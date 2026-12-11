@@ -8,10 +8,11 @@
    }
   },
   "plate": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The Vaillant boiler’s type plate reads “ecoTEC plus VC 206/3-5” and shows the year 2008 and serial number 210806002431, while the display reads 1.5 bar."
+    "observed": "The Vaillant boiler’s open flap reveals a type plate reading “ecoTEC plus VC 206/3-5,” with manufacture year 2008 and serial number 210874001541, and the control panel displays 50 °C."
    }
   },
   "indoor": {
@@ -29,17 +30,19 @@
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photograph shows an EBZ ISKRA MT631 digital electricity meter labeled 1EBZ0100457391, with register 1.8.0 displaying 038615.2 kWh."
+    "observed": "The photo shows an EBZ EHZ363 digital electricity meter in an open cabinet, with serial number 1EBZ0100457391 legible beneath the barcode and a display reading 038615.2 kWh."
    }
   },
   "poa": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a paper form titled “Vollmacht” on a wooden table, filled in by hand for Markus Schneider at Buchenweg 12, 69121 Heidelberg, with IBAN DE89 6725 0020 0004 5678 90, BIC SOLADES1HDB, the date 14.01.2025, and the signature “M. Schneider.”"
+    "observed": "A signed paper form titled “Vollmacht” lies on a wooden kitchen table beside a pen and glasses, with handwritten entries for Eichenweg 14, 49492 Osnabrück, IBAN DE89 2655 0105 0003 4127 65, BIC NÖLADE22xxx, and the date 21.01.2025."
    }
   },
   "outdoor": {
@@ -48,64 +51,76 @@
     "ok": true,
     "observed": "A paved strip runs along the red brick rear wall beneath a kitchen window, and a neighbouring flat-roofed garage stands several metres away beyond the lawn and wooden fence."
    }
+  },
+  "outdoor2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A paved strip runs along the rear wall of a red-brick house, and a wooden fence separates the lawn from a neighbouring flat-roofed garage a few metres away."
+   }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "hotwater": {
-    "segment": 34,
-    "quote": "Hot water comes from a hot water storage tank"
+    "segment": 64,
+    "quote": "the hot water comes from that storage tank there."
    },
    "solarthermal": {
-    "segment": 37,
-    "quote": "No, there's no solar thermal system."
+    "segment": 69,
+    "quote": "No, no solar thermal here."
    },
    "hw_info": {
-    "segment": 35,
-    "quote": "120 l Vaillant tank under the wall-hung boiler. It's only me in the household, but I do use the bathtub regularly."
+    "segment": 65,
+    "quote": "It's the 120 l Vaillant tank under the wall-hung boiler. Just me here, and I use the bath a couple of times a week."
    },
    "passage": {
-    "segment": 28,
-    "quote": "boiler room door at 80 cm. And the lowest point is 1.95 m under the heating pipes in the cellar corridor."
+    "segment": 55,
+    "quote": "The boiler room door is narrowest at 80 cm, and it's lowest under the heating pipes in the cellar corridor at 1.95 m."
    },
    "boiler_notes": {
-    "segment": 32,
-    "quote": "it's radiators throughout, no underfloor heating? The room's dry, by the way."
+    "segment": 60,
+    "quote": "Vaillant ecoTEC plus gas boiler from 2008. It's dry in here, and it's radiators throughout, no underfloor heating."
    },
    "distance": {
-    "segment": 48,
-    "quote": "It's 5-10 m from the proposed spot to the closest neighbouring building."
+    "segment": 87,
+    "quote": "it's in the 5-10 m range from here to the garage."
    },
    "outdoor_info": {
-    "segment": 46,
-    "quote": "outdoor unit behind the house on the garden side under the kitchen window. The neighbour's garage is the closest building."
+    "segment": 84,
+    "quote": "the outside unit goes behind the house, garden side, under the kitchen window. The neighbour's garage is the closest building."
    },
    "dob": {
-    "segment": 55,
-    "quote": "My date of birth is 03.11.1954."
+    "segment": 25,
+    "quote": "It's 03.11.1954. Go on, look at the date today."
    },
    "p14a": {
-    "segment": 18,
-    "quote": "we'll go with Module 2 for the reduced grid fees under § 14a EnWG."
+    "segment": 30,
+    "quote": "let's go with Module 2 for the reduced grid fees under section 14a EnWG."
    },
    "ctrl": {
-    "segment": 20,
-    "quote": "we'll use a relay contact for the connection to the control box."
+    "segment": 42,
+    "quote": "For the connection to the control box we'll use a relay contact."
    },
    "meter_no": {
-    "segment": 14,
-    "quote": "The meter number is 1EBZ0100457391."
+    "segment": 38,
+    "quote": "The meter number here is 1EBZ0100457391."
    },
    "meter_loc": {
-    "segment": 13,
+    "segment": 36,
     "quote": "The meter's in the cellar, at the bottom of the stairs on the right."
    },
    "apply_meter": {
-    "segment": 16,
-    "quote": "we'll apply for a separate heat pump meter."
+    "segment": 46,
+    "quote": "Yes, please apply for the separate meter for me."
    }
   },
   "speakers": [

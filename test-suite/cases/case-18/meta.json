@@ -31,6 +31,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a steep tiled house roof seen from the garden",
       "qa": {
         "ok": true,
@@ -43,16 +44,18 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "flat roof tiles with rounded lower edges (beaver tail) in close-up",
       "qa": {
         "ok": true,
-        "observed": "The close-up shows overlapping rows of frost-dusted, reddish-brown flat roof tiles with rounded beaver-tail lower edges."
+        "observed": "The photo shows a close-up of overlapping, frost-dusted red roof tiles, each flat with a rounded beaver-tail lower edge, beside an open roof window."
       }
     },
     "PXL_20261204_094748719.jpg": {
       "key": "door",
       "role": "site",
       "slots": [],
+      "quality": "medium",
       "shows": "a completely closed cabinet door with nothing of the interior visible",
       "qa": {
         "ok": true,
@@ -65,6 +68,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "a house side with a path and lawn",
       "qa": {
         "ok": true,
@@ -77,10 +81,11 @@
       "slots": [
         "hak_ph"
       ],
+      "quality": "high",
       "shows": "a closed, sealed house connection box on a wall",
       "qa": {
         "ok": true,
-        "observed": "A closed gray house connection box is mounted on the wall beside a gas meter, with a wire seal through its latch and a black conduit running from its base to the floor."
+        "observed": "A closed gray house connection box with a wire seal on its latch is mounted on a wall beside a gas meter, with a black conduit entering the box from below."
       }
     }
   },
@@ -135,10 +140,14 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 2,
     "rejected_drafts": [
       [
-        "building_info: The homeowner states that the house was built in 1995, providing usable additional information about the building."
+        "building_info: The homeowner confirms that the house was built in 1995, providing usable additional building information."
       ]
     ],
     "open_issues": []

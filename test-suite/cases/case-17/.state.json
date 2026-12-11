@@ -15,10 +15,11 @@
    }
   },
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A close-up shows overlapping rows of flat, smooth, dark gray roof tiles, with a chimney near the ridge and part of a metal ladder in the foreground."
+    "observed": "The close-up shows overlapping rows of flat, smooth, dark gray roof tiles, with a metal gutter along the eave and a metal bracket in the foreground."
    }
   },
   "dog": {
@@ -40,17 +41,19 @@
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The open cabinet contains a digital electricity meter reading 0007848.2 kWh on the left and three rows of circuit breakers on the right."
+    "observed": "The open electrical cabinet contains a digital meter reading 003927.7 on the left and three rows of circuit breakers on the right."
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a Logarex eHZ digital electricity meter with meter number 1LOG0068852013 clearly printed below the display, which reads 052318.4 kWh for register 1.8.0."
+    "observed": "The photo shows a Logarex LXR3eD digital electricity meter displaying 052318.4 kWh, with serial number 1LOG0068852013 clearly legible beneath the barcode."
    }
   },
   "boiler": {
@@ -69,135 +72,135 @@
   }
  },
  "transcript": {
-  "attempts": 2,
-  "rejected_drafts": [
-   [
-    "building_info: The transcript states that the house was built in 2003, providing usable additional information about the building."
-   ]
+  "target": [
+   100,
+   140
   ],
+  "attempts": 1,
+  "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 18,
-    "quote": "I was thinking 10-15 kWp for the PV."
+    "segment": 21,
+    "quote": "somewhere around 10-15 kWp, that's what I'd like."
    },
    "ems": {
-    "segment": 24,
-    "quote": "Yeah, I do want smart energy management."
+    "segment": 25,
+    "quote": "I'd like the smart energy management."
    },
    "timeline": {
-    "segment": 16,
-    "quote": "I'd like it done in 2-3 months."
+    "segment": 31,
+    "quote": "I'd like the work done in 2-3 months."
    },
    "competitor": {
-    "segment": 14,
-    "quote": "I haven't received any other offers."
+    "segment": 29,
+    "quote": "No, we haven't had another quote."
    },
    "wishes": {
-    "segment": 22,
-    "quote": "I'd like battery storage. And emergency power for the freezer would be nice."
+    "segment": 23,
+    "quote": "I'd like battery storage. If the freezer could stay on in a power cut, that'd be nice."
    },
    "listed": {
-    "segment": 12,
-    "quote": "No, the house isn't listed."
+    "segment": 19,
+    "quote": "No, the house isn't listed or anything."
    },
    "ownership": {
-    "segment": 10,
-    "quote": "I own it and it's my primary residence."
+    "segment": 15,
+    "quote": "we own it and it's our main home."
    },
    "scaffold": {
-    "segment": 32,
-    "quote": "Yeah, scaffolding can go up here, no problem."
+    "segment": 87,
+    "quote": "Yeah, you can put scaffolding up."
    },
    "pitch": {
-    "segment": 30,
-    "quote": "It's 28 degrees, and the tiles are flat tiles."
+    "segment": 83,
+    "quote": "the roof pitch is 28 degrees."
    },
    "tile": {
-    "segment": 30,
-    "quote": "the tiles are flat tiles."
+    "segment": 85,
+    "quote": "Yeah, they're the flat tiles."
    },
    "cab_replace": {
-    "segment": 46,
-    "quote": "The meter cabinet doesn't need replacing for this."
+    "segment": 56,
+    "quote": "we can keep the meter cabinet as it is. We don't need to replace it."
    },
    "hotwater": {
-    "segment": 57,
-    "quote": "We get our hot water from a hot water storage tank."
+    "segment": 45,
+    "quote": "Our hot water comes from that storage tank."
    },
    "solarthermal": {
-    "segment": 60,
-    "quote": "No, we don't have a solar thermal system."
+    "segment": 49,
+    "quote": "No, we don't have solar thermal."
    },
    "hw_info": {
-    "segment": 58,
-    "quote": "It's a 200 l tank beside the oil condensing boiler. There are five people in the household."
+    "segment": 45,
+    "quote": "That's the 200 l tank right beside the oil condensing boiler. There's five of us in the house"
    },
    "passage": {
-    "segment": 41,
-    "quote": "Cellar stairs 95 cm wide, door 88 cm, height 2.15 m."
+    "segment": 39,
+    "quote": "The cellar stairs are 95 cm wide, the door's 88 cm, and the lowest height is 2.15 m."
    },
    "boiler_notes": {
-    "segment": 55,
-    "quote": "It's an oil condensing boiler from 2003 with three plastic oil tanks in the next room."
+    "segment": 43,
+    "quote": "that's the oil condensing boiler from 2003, with three plastic oil tanks in the next room."
    },
    "distance": {
-    "segment": 37,
-    "quote": "The neighbouring buildings are 20-50 m from that spot."
+    "segment": 95,
+    "quote": "it's 20-50 m to the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 35,
-    "quote": "The outdoor unit is planned behind the garage, out of sight from the terrace."
+    "segment": 93,
+    "quote": "We want the outdoor unit behind the garage, where you can't see it from the terrace."
    },
    "dob": {
-    "segment": 26,
+    "segment": 105,
     "quote": "my date of birth is 17.07.1978."
    },
    "p14a": {
-    "segment": 50,
-    "quote": "The option for the reduced grid fees here is Module 1."
+    "segment": 65,
+    "quote": "Let's go with Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 52,
-    "quote": "the connection to the control box will be EEBUS, digital."
+    "segment": 66,
+    "quote": "for the connection to the control box we'll use EEBUS, the digital connection."
    },
    "existing_pv": {
-    "segment": 20,
-    "quote": "No, we don't have any PV, not even balcony solar."
+    "segment": 81,
+    "quote": "we've got no PV at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 44,
+    "segment": 54,
     "quote": "The meter number is 1LOG0068852013."
    },
    "meter_loc": {
-    "segment": 43,
-    "quote": "The meter's in the cellar, in the technical room."
+    "segment": 51,
+    "quote": "The electricity meter's down here in the cellar, in this technical room."
    },
    "property": {
-    "segment": 10,
+    "segment": 17,
     "quote": "Yeah, it's a single-family house."
    },
    "merge": {
-    "segment": 48,
-    "quote": "No, there's no meter merging needed."
+    "segment": 54,
+    "quote": "Okay, nothing to combine then."
    },
    "meter_change": {
-    "segment": 48,
-    "quote": "We don't need to change the meter or apply for one either."
+    "segment": 58,
+    "quote": "there's no need to change the meter itself either."
    },
    "apply_meter": {
-    "segment": 48,
-    "quote": "We don't need to change the meter or apply for one either."
+    "segment": 60,
+    "quote": "we don't need to apply for a meter."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "Andreas Maier, homeowner"
+    "person": "Leonie Fuchs, consultant from Allgäu Energiehaus"
    },
    {
     "speaker": "Speaker 2",
-    "person": "Leonie Fuchs, consultant from Allgäu Energiehaus"
+    "person": "Andreas Maier, homeowner"
    }
   ]
  }

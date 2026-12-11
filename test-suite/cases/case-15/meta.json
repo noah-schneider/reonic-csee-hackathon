@@ -32,6 +32,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a tiled roof with a lightning conductor wire along the ridge and a large tree close to the roof",
       "qa": {
         "ok": true,
@@ -42,6 +43,7 @@
       "key": "conductor",
       "role": "site",
       "slots": [],
+      "quality": "medium",
       "shows": "a lightning protection down conductor running down a house wall",
       "qa": {
         "ok": true,
@@ -54,10 +56,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "old curved clay roof tiles with heavy moss and visible cracks",
       "qa": {
         "ok": true,
-        "observed": "Thick green moss and pale lichen cover old, curved red clay roof tiles, and a long jagged crack splits the tile near the center."
+        "observed": "Thick green moss covers the old curved clay roof tiles, and several foreground tiles have prominent cracks and broken edges."
       }
     },
     "IMG_4158.jpg": {
@@ -66,6 +69,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a large tree casting a shadow over a substantial part of a house roof",
       "qa": {
         "ok": true,
@@ -78,10 +82,11 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "an open meter cabinet with a digital meter and breakers",
       "qa": {
         "ok": true,
-        "observed": "The open metal cabinet contains a digital electricity meter on the left and a row of circuit breakers at the upper right; the meter reading and model name are not clearly legible."
+        "observed": "The open wall-mounted cabinet contains a digital meter displaying 00078436 on the left and a row of black circuit breakers above a blue switch on the right."
       }
     },
     "IMG_4161.jpg": {
@@ -90,10 +95,11 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1EBZ0103364570 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows an EBZ ED300L digital electricity meter with serial number 1EBZ0103364570 legible beneath the barcode and a display reading 033691.5 kWh for register 1.8.0."
+        "observed": "The eBZ DD3 BZ06 ET digital electricity meter shows serial number 1EBZ0103364570 above the barcode and a reading of 033691.5 kWh on its display."
       }
     },
     "IMG_4163.jpg": {
@@ -102,6 +108,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "a house facade with free lawn in front",
       "qa": {
         "ok": true,
@@ -165,6 +172,10 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 1,
     "rejected_drafts": [],
     "open_issues": []

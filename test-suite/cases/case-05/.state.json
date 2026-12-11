@@ -1,10 +1,11 @@
 {
  "photos": {
   "tank": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A large blue Buderus Logalux SU200 hot water storage tank has insulated pipes attached at the top and a 0–120 °C gauge reading about 40 °C, beside a white wall-mounted Buderus unit."
+    "observed": "A large blue Buderus Logalux SU200 hot water storage tank has insulated pipes and a copper pipe attached at the top, with a front temperature gauge marked 0, 20, 40, 60, 80 and 120 °C."
    }
   },
   "boiler": {
@@ -15,10 +16,11 @@
    }
   },
   "plate": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The boiler type plate reads “Buderus” and “Logamax plus GB162-25” and lists 2006 as the year of manufacture and 7 738 400 035 / 5178 as the serial number."
+    "observed": "The type plate on the white gas boiler reads “Buderus Heiztechnik” and “Logamax plus GB162-25” and lists 2006 as the year of manufacture and 7746900104 000887 as the serial number."
    }
   },
   "outdoor": {
@@ -29,79 +31,80 @@
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A Logarex E360 digital electricity meter displays 021944.8 kWh for register 1.8.0, with the serial number 1LOG0065118842 clearly legible beneath the barcode."
+    "observed": "The photo shows a Logarex E360 digital electricity meter beneath four circuit breakers, with serial number 1LOG0065118842 legible above the barcode and a display reading of 021944.8 kWh."
    }
   }
  },
  "transcript": {
-  "attempts": 2,
-  "rejected_drafts": [
-   [
-    "hw_info: Line 23 gives usable hot-water details: all hot water comes from a small electric instantaneous heater under the kitchen sink, and there is no tank in the house."
-   ]
+  "target": [
+   100,
+   140
   ],
+  "attempts": 1,
+  "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "hotwater": {
-    "segment": 13,
-    "quote": "All the hot water comes from the small electric instantaneous heater under the kitchen sink. There's no tank anywhere in the house."
+    "segment": 16,
+    "quote": "All the hot water comes from that little electric instantaneous heater under the kitchen sink. There isn't a tank anywhere in the house."
    },
    "solarthermal": {
-    "segment": 15,
-    "quote": "No, there's no solar thermal system here."
+    "segment": 82,
+    "quote": "No, we don't have a solar thermal system."
    },
    "passage": {
-    "segment": 21,
-    "quote": "the cellar stairs are 85 cm wide, the boiler room door is 78 cm, and ceiling height is 2.05 m throughout."
+    "segment": 33,
+    "quote": "The cellar stairs are 85 cm wide, the boiler room door is 78 cm, and the ceiling height is 2.05 m throughout."
    },
    "boiler_notes": {
-    "segment": 24,
-    "quote": "It's a Buderus gas condensing boiler from 2006. The boiler room doubles as our laundry room."
+    "segment": 38,
+    "quote": "It's a Buderus gas condensing boiler from 2006, and this room doubles as our laundry room."
    },
    "distance": {
-    "segment": 43,
-    "quote": "From the outdoor unit location, it's 10-20 m to the neighbouring buildings."
+    "segment": 96,
+    "quote": "It's about 10-20 m from that spot to the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 39,
-    "quote": "I want the outdoor unit at the back next to the terrace, hidden behind a hedge."
+    "segment": 92,
+    "quote": "I want the outdoor unit at the back next to the terrace, hidden behind the hedge."
    },
    "dob": {
-    "segment": 56,
-    "quote": "My date of birth is 27.06.1959."
+    "segment": 105,
+    "quote": "my date of birth is 27.06.1959."
    },
    "p14a": {
-    "segment": 49,
-    "quote": "For the reduced grid fee under section 14a, we'll go with Module 1."
+    "segment": 66,
+    "quote": "Let's go with Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 51,
-    "quote": "The connection to the control box will be EEBUS (digital)."
+    "segment": 71,
+    "quote": "For the connection to the control box we'll use EEBUS, the digital connection."
    },
    "meter_no": {
-    "segment": 31,
-    "quote": "I've got 1LOG0065118842 as the meter number."
+    "segment": 55,
+    "quote": "The meter number is 1LOG0065118842."
    },
    "meter_loc": {
-    "segment": 29,
-    "quote": "The meter's here in the cellar, in the room under the stairs."
+    "segment": 49,
+    "quote": "The meter's down here in the cellar, in the room under the stairs."
    },
    "apply_meter": {
-    "segment": 53,
-    "quote": "No, we won't apply for a meter."
+    "segment": 59,
+    "quote": "Don't apply for a meter for me."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "Thomas Wagner, homeowner"
+    "person": "Annika Busch, consultant from Fuldatal Wärmetechnik"
    },
    {
     "speaker": "Speaker 2",
-    "person": "Annika Busch, consultant from Fuldatal Wärmetechnik"
+    "person": "Thomas Wagner, homeowner"
    }
   ]
  }

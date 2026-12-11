@@ -15,24 +15,27 @@
    }
   },
   "inv_plate": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The wall-mounted SMA solar inverter has a clearly readable type label showing “SUNNY BOY 5000TL-21,” model “SB 5000TL-21,” and serial number 1900532147."
+    "observed": "The red-and-black wall-mounted SMA inverter has a clearly readable label stating “SUNNY BOY 5000TL-21,” type “SB 5000TL-21,” and serial number 2001798456."
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The open cabinet contains a digital electricity meter on the left and three rows of circuit breakers on the right; the meter reading and model labels are not clearly legible."
+    "observed": "The open Hager cabinet contains a digital electricity meter on the left and two rows of breakers on the right, with circuit positions numbered 1–12 and a yellow “PV” label beneath the lower row."
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an EMH eHZ-ZW8E2A5L0EK2P digital electricity meter in an open cabinet, with meter number 1EMH0052207918 beneath the barcode and an LCD showing register 1.8.0 with a reading of 078442.6 kWh."
+    "observed": "The photo shows a 2022 EMH digital electricity meter, model eHZ-IW8E2A5L0EK2, with serial number 1EMH0052207918 beneath the barcode and an LCD showing register 1.8.0 with a reading of 018442.6 kWh."
    }
   },
   "roof_e": {
@@ -44,93 +47,97 @@
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The transcript gives the building’s construction year as 1985, answering a field that should remain open."
+    "building_info: The homeowner says the house was built in 1985, providing additional building information for a check that was meant to remain open."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 15,
-    "quote": "I was thinking 5-7 kWp for the new part."
+    "segment": 18,
+    "quote": "I was thinking 5-7 kWp for the new bit."
    },
    "ems": {
-    "segment": 47,
-    "quote": "Yes, I'd like smart energy management with the battery."
+    "segment": 24,
+    "quote": "Yes, I do want the smart energy management."
    },
    "timeline": {
-    "segment": 27,
-    "quote": "I'd like it done in 2-3 months."
+    "segment": 30,
+    "quote": "I'd like it done in 2-3 months"
    },
    "competitor": {
-    "segment": 19,
-    "quote": "I've already had an offer from another installer."
+    "segment": 28,
+    "quote": "I've already had an offer from another company."
    },
    "wishes": {
-    "segment": 11,
-    "quote": "I want additional modules on the east roof and a battery, but the old system has to keep its feed-in tariff."
+    "segment": 16,
+    "quote": "I want more modules on the east roof and a battery, but the old system has to keep its feed-in tariff."
    },
    "listed": {
-    "segment": 23,
-    "quote": "No, the house isn't listed. There's no heritage protection."
+    "segment": 82,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 7,
-    "quote": "I own it and it's my primary residence."
+    "segment": 86,
+    "quote": "I own it, yeah, and it's where I live full time."
    },
    "scaffold": {
-    "segment": 25,
-    "quote": "you can put scaffolding up here."
+    "segment": 78,
+    "quote": "you can put scaffolding up, that's fine."
    },
    "pitch": {
-    "segment": 17,
-    "quote": "32 degrees. I remember that one"
+    "segment": 72,
+    "quote": "The roof pitch is 32 degrees."
    },
    "tile": {
-    "segment": 21,
-    "quote": "Frankfurt pan tile. I always forget"
+    "segment": 74,
+    "quote": "It's the Frankfurt pan tile."
    },
    "cab_replace": {
-    "segment": 42,
-    "quote": "The meter cabinet doesn't need replacing either."
+    "segment": 48,
+    "quote": "we don't need to replace the meter cabinet."
    },
    "dob": {
-    "segment": 55,
+    "segment": 93,
     "quote": "my date of birth is 31.08.1960."
    },
    "p14a": {
-    "segment": 49,
-    "quote": "let's go with Module 1 for the reduced grid fees."
+    "segment": 60,
+    "quote": "for the reduced grid fees we'd go with Module 1."
    },
    "ctrl": {
-    "segment": 50,
-    "quote": "The connection to the control box will be by relay contact."
+    "segment": 62,
+    "quote": "we'll connect to the control box with a relay contact."
    },
    "existing_pv": {
-    "segment": 9,
-    "quote": "that's the existing PV system on the south roof."
+    "segment": 10,
+    "quote": "This little folder's for the solar that's already up there."
    },
    "existing_details": {
-    "segment": 31,
-    "quote": "The old system is 5.4 kWp with 24 modules, went in in 2012, and it still gets the feed-in tariff."
+    "segment": 13,
+    "quote": "It's 5.4 kWp with 24 modules, went in in 2012 and still gets the feed-in tariff."
    },
    "meter_loc": {
-    "segment": 33,
-    "quote": "The meter's in the cellar, right next to the inverter."
+    "segment": 43,
+    "quote": "The meter's down here in the cellar, right next to the inverter."
    },
    "property": {
-    "segment": 7,
-    "quote": "It's a single-family house, just the one household."
+    "segment": 84,
+    "quote": "Yeah, it's a single-family house."
    },
    "merge": {
-    "segment": 40,
-    "quote": "No, there's no need to merge any meters."
+    "segment": 51,
+    "quote": "there's just the one meter. Nothing to merge."
    },
    "meter_change": {
-    "segment": 38,
-    "quote": "No, we don't need to change the meter for this."
+    "segment": 53,
+    "quote": "the meter itself doesn't need changing either."
    }
   },
   "speakers": [

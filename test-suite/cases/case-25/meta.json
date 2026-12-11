@@ -32,6 +32,7 @@
       "key": "over",
       "role": "site",
       "slots": [],
+      "quality": "medium",
       "shows": "a house with a steep tiled main roof and an attached flat-roofed garage from above",
       "qa": {
         "ok": true,
@@ -44,6 +45,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a steep tiled roof side with mostly free surface",
       "qa": {
         "ok": true,
@@ -56,6 +58,7 @@
       "slots": [
         "roof_nocover"
       ],
+      "quality": "medium",
       "shows": "a flat garage roof with bitumen covering from above",
       "qa": {
         "ok": true,
@@ -68,10 +71,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "flat roof tiles with rounded lower edges (beaver tail) in close-up",
       "qa": {
         "ok": true,
-        "observed": "The close-up shows overlapping rows of weathered, flat reddish-brown beaver-tail roof tiles with rounded lower edges, with a brick chimney and a metal vent pipe near the ridge."
+        "observed": "The close-up shows overlapping rows of weathered, flat reddish-brown beaver-tail roof tiles with rounded lower edges and patches of lichen."
       }
     },
     "IMG_8511.jpg": {
@@ -80,6 +84,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "a house facade with a path along the wall",
       "qa": {
         "ok": true,
@@ -150,6 +155,10 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 1,
     "rejected_drafts": [],
     "open_issues": []

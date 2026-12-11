@@ -8,10 +8,11 @@
    }
   },
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "Thick green moss and pale lichen cover old, curved red clay roof tiles, and a long jagged crack splits the tile near the center."
+    "observed": "Thick green moss covers the old curved clay roof tiles, and several foreground tiles have prominent cracks and broken edges."
    }
   },
   "oak": {
@@ -22,17 +23,19 @@
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The open metal cabinet contains a digital electricity meter on the left and a row of circuit breakers at the upper right; the meter reading and model name are not clearly legible."
+    "observed": "The open wall-mounted cabinet contains a digital meter displaying 00078436 on the left and a row of black circuit breakers above a blue switch on the right."
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an EBZ ED300L digital electricity meter with serial number 1EBZ0103364570 legible beneath the barcode and a display reading 033691.5 kWh for register 1.8.0."
+    "observed": "The eBZ DD3 BZ06 ET digital electricity meter shows serial number 1EBZ0103364570 above the barcode and a reading of 033691.5 kWh on its display."
    }
   },
   "side": {
@@ -51,85 +54,89 @@
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 39,
-    "quote": "I was thinking 7-10 kWp for the system."
+    "segment": 25,
+    "quote": "I was thinking 7-10 kWp."
    },
    "ems": {
-    "segment": 43,
+    "segment": 31,
     "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 47,
-    "quote": "I'd like it done in 4-6 months."
+    "segment": 33,
+    "quote": "I'd like it done in 4-6 months"
    },
    "competitor": {
-    "segment": 45,
-    "quote": "No, I haven't received any other offers."
+    "segment": 27,
+    "quote": "I haven't had an offer from anyone else."
    },
    "wishes": {
-    "segment": 11,
-    "quote": "I'd like to charge the e-bike at home off it, and later maybe a car. But, uh, see that big oak? That stays."
+    "segment": 81,
+    "quote": "the tree stays, and I'd like to charge the e-bike and maybe a car later."
    },
    "listed": {
-    "segment": 51,
-    "quote": "No, the house isn't listed."
+    "segment": 83,
+    "quote": "No, the house isn't listed or anything like that."
    },
    "ownership": {
-    "segment": 49,
-    "quote": "Yes, I own it and it's my primary residence."
+    "segment": 11,
+    "quote": "It's mine and I live here full time."
    },
    "scaffold": {
-    "segment": 25,
-    "quote": "Yes, you can put scaffolding up here."
+    "segment": 89,
+    "quote": "Yeah, you can put scaffolding up."
    },
    "building_info": {
-    "segment": 15,
-    "quote": "1961 and the roof's never been redone. My father had that lightning rod thing put on the roof. And that big old oak's"
+    "segment": 73,
+    "quote": "House is from 1961, roof's never been redone."
    },
    "pitch": {
-    "segment": 20,
-    "quote": "That's about 42 degrees for the roof pitch."
+    "segment": 84,
+    "quote": "It's about 42 degrees for the roof pitch."
    },
    "tile": {
-    "segment": 22,
-    "quote": "And Pantile for the tile type."
+    "segment": 86,
+    "quote": "And the tile type is Pantile."
    },
    "cab_replace": {
-    "segment": 60,
-    "quote": "The meter cabinet doesn't need replacing."
+    "segment": 54,
+    "quote": "No, the meter cabinet can stay where it is."
    },
    "dob": {
-    "segment": 67,
+    "segment": 65,
     "quote": "my date of birth is 06.06.1957."
    },
    "existing_pv": {
-    "segment": 41,
-    "quote": "No, no PV at all, not even balcony solar."
+    "segment": 103,
+    "quote": "we've never had any solar here, not even one of those balcony things."
    },
    "meter_no": {
-    "segment": 58,
+    "segment": 50,
     "quote": "I've got the meter number as 1EBZ0103364570."
    },
    "meter_loc": {
-    "segment": 53,
-    "quote": "The meter's in the cellar, next to the stairs."
+    "segment": 37,
+    "quote": "The meter's in the cellar, right next to the stairs."
    },
    "property": {
-    "segment": 49,
-    "quote": "It's a single-family house, just so we're clear."
+    "segment": 13,
+    "quote": "It's just a single-family house."
    },
    "merge": {
-    "segment": 62,
-    "quote": "no meters need merging either."
+    "segment": 46,
+    "quote": "Right, so there's nothing to merge there."
    },
    "meter_change": {
-    "segment": 62,
-    "quote": "No, there's no meter change needed"
+    "segment": 56,
+    "quote": "You won't need to change the meter either."
    }
   },
   "speakers": [

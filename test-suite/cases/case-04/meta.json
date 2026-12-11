@@ -18,11 +18,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "Dragan Kovačević, property owner"
+      "person": "Nils Ackermann, consultant from Ruhrstrom Energie"
     },
     {
       "speaker": "Speaker 2",
-      "person": "Nils Ackermann, consultant from Ruhrstrom Energie"
+      "person": "Dragan Kovačević, owner"
     }
   ],
   "extra_sources": [],
@@ -34,6 +34,7 @@
         "roof_cover",
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "a multi-storey apartment house standing directly at the pavement with a tiled gable roof",
       "qa": {
         "ok": true,
@@ -46,10 +47,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "S-shaped curved clay pantiles (single wave profile)",
       "qa": {
         "ok": true,
-        "observed": "Rows of weathered reddish-brown clay pantiles, each with a single S-shaped wave profile, cover a pitched roof around a dormer and a slate-clad chimney."
+        "observed": "The sloping roof has overlapping rows of weathered red clay pantiles with a single S-shaped wave profile, a dark capped chimney near the ridge, and a metal gutter along the eaves."
       }
     },
     "WhatsApp_Image_2026-11-19_at_16.39.38.jpg": {
@@ -58,10 +60,11 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "an open meter cabinet with three electricity meters",
       "qa": {
         "ok": true,
-        "observed": "An open metal cabinet contains three electricity meters labeled “Wohnung 1,” “Wohnung 2,” and “Wohnung 3,” with circuit breakers beneath them."
+        "observed": "An open metal cabinet holds three electricity meters labeled “EG,” “1.OG,” and “2.OG,” with whole-kWh readings of 044275, 031842, and 028563 from left to right."
       }
     },
     "WhatsApp_Image_2026-11-19_at_16.42.50.jpg": {
@@ -70,6 +73,7 @@
       "slots": [
         "outdoor_ph"
       ],
+      "quality": "medium",
       "shows": "a narrow rear courtyard with a neighbouring building wall only a few metres away",
       "qa": {
         "ok": true,
@@ -201,6 +205,10 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      65,
+      85
+    ],
     "transcript_attempts": 1,
     "rejected_drafts": [],
     "open_issues": []

@@ -8,10 +8,11 @@
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The open wall-mounted cabinet contains a digital electricity meter displaying 0007536, two full rows of circuit breakers, spare breaker slots, and a router with unused mounting space below it."
+    "observed": "The open modern meter cabinet has a digital electricity meter on the left, rows of circuit breakers in the center, and unused mounting rails in the lower right; no meter reading or model name is clearly legible."
    }
   },
   "boiler": {
@@ -22,10 +23,11 @@
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a Logarex E320 LZ10 digital electricity meter with the number 1LOG0073390158 clearly printed above the barcode and a display reading 019604.7 kWh."
+    "observed": "The photo shows a Logarex LZQJ-XC04 digital electricity meter with the number 1LOG0073390158 clearly printed above the barcode and a display reading 019604.7 kWh."
    }
   },
   "outdoor": {
@@ -34,132 +36,152 @@
     "ok": true,
     "observed": "The side of a white house faces a wooden carport sheltering a car, with a neighbouring house several metres away beyond the lawn and fence."
    }
+  },
+  "roof2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Seen from the street at dusk, a modern white house has a low-pitched dark tiled roof and a wooden carport sheltering a black Volkswagen."
+   }
+  },
+  "outdoor2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A grey gravel strip runs along a white house wall with an outdoor tap and downpipe, and a neighbouring house stands several metres away beyond a black metal fence."
+   }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The homeowner states that the house was built in 2016, providing a usable answer to the open question."
+    "building_info: The homeowner gives the building's construction year (2016), so this field has a usable answer."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 5,
-    "quote": "I was looking at 10-15 kWp for the PV"
+    "segment": 21,
+    "quote": "I'd like to land somewhere around 10-15 kWp."
    },
    "ems": {
-    "segment": 47,
-    "quote": "Smart home energy management too, definitely, not something I'll decide on halfway through."
+    "segment": 13,
+    "quote": "I definitely want smart energy management at home."
    },
    "timeline": {
-    "segment": 23,
-    "quote": "I'd like it done in 2-3 months."
+    "segment": 27,
+    "quote": "We'd like the work done in 2-3 months."
    },
    "competitor": {
-    "segment": 7,
-    "quote": "I did get an offer from another installer, though."
+    "segment": 9,
+    "quote": "we've got an offer from another installer already."
    },
    "wishes": {
-    "segment": 49,
-    "quote": "I want a dynamic electricity tariff, home energy management with open interfaces, and a wallbox with surplus charging."
+    "segment": 15,
+    "quote": "I want a dynamic electricity tariff, home energy management with open interfaces, and a wallbox that charges off the solar surplus."
    },
    "listed": {
-    "segment": 15,
+    "segment": 91,
     "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 25,
-    "quote": "I'm the owner and this is my primary residence."
+    "segment": 31,
+    "quote": "we own it and it's our main home."
    },
    "scaffold": {
-    "segment": 11,
-    "quote": "Yeah, you can put up scaffolding."
+    "segment": 83,
+    "quote": "Yeah, you can put scaffolding up here."
    },
    "pitch": {
-    "segment": 13,
-    "quote": "The roof pitch is 25 degrees."
+    "segment": 85,
+    "quote": "the roof pitch is 25 degrees."
    },
    "tile": {
-    "segment": 13,
-    "quote": "flat tile, if that's what you were going to ask next."
+    "segment": 87,
+    "quote": "It's a flat tile."
    },
    "cab_replace": {
-    "segment": 40,
-    "quote": "No, the meter cabinet doesn't need replacing."
+    "segment": 56,
+    "quote": "the cabinet can stay, we don't need to replace it."
    },
    "cab_no": {
-    "segment": 38,
-    "quote": "the label on the cabinet door says ZS-0417."
+    "segment": 52,
+    "quote": "That label on the cabinet door says ZS-0417."
    },
    "hotwater": {
-    "segment": 31,
-    "quote": "It's a hot water storage tank."
+    "segment": 43,
+    "quote": "We've got a hot water storage tank."
    },
    "solarthermal": {
-    "segment": 33,
-    "quote": "No, there's no solar thermal."
+    "segment": 47,
+    "quote": "we don't have any solar thermal."
    },
    "hw_info": {
-    "segment": 31,
-    "quote": "There's a 180 l tank integrated in the gas condensing unit, and there's four of us in the household."
+    "segment": 45,
+    "quote": "it's a 180 l tank integrated in the gas condensing unit, and there's four of us in the house."
    },
    "passage": {
-    "segment": 27,
-    "quote": "No stairs on the way to the ground-floor utility room, and its door is 88 cm wide, height 2.40 m."
+    "segment": 37,
+    "quote": "narrowest and lowest is this ground-floor utility room door, 88 cm wide and 2.40 m high, no stairs."
    },
    "boiler_notes": {
-    "segment": 29,
-    "quote": "The gas condensing unit's from 2016, here in the ground-floor utility room, and it's underfloor heating throughout."
+    "segment": 41,
+    "quote": "It's a gas condensing unit from 2016 in the ground-floor utility room, and we've got underfloor heating throughout."
    },
    "distance": {
-    "segment": 19,
-    "quote": "It's 5-10 m to the neighbouring buildings from there."
+    "segment": 77,
+    "quote": "From here to the neighbouring buildings it's 5-10 m."
    },
    "outdoor_info": {
-    "segment": 17,
-    "quote": "Next to the carport on the north side, that's where I'd put the outdoor unit."
+    "segment": 75,
+    "quote": "I'd put the outdoor unit next to the carport on the north side."
    },
    "dob": {
-    "segment": 59,
+    "segment": 95,
     "quote": "my date of birth is 05.05.1985."
    },
    "p14a": {
-    "segment": 55,
+    "segment": 101,
     "quote": "I need to run the numbers and talk to my wife before I decide between Module 1 and Module 2."
    },
    "ctrl": {
-    "segment": 52,
-    "quote": "EEBUS if the heat pump supports it, relay otherwise. I'll check with the manufacturer and leave the connection open for now."
+    "segment": 68,
+    "quote": "EEBUS if the model supports it, relay if it doesn't. I'll check with the manufacturer before we decide how to connect it."
    },
    "existing_pv": {
-    "segment": 7,
+    "segment": 23,
     "quote": "No, no PV at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 36,
-    "quote": "I've got the meter number as 1LOG0073390158."
+    "segment": 54,
+    "quote": "the meter number itself is 1LOG0073390158"
    },
    "meter_loc": {
-    "segment": 35,
-    "quote": "The meter's here in the utility room on the ground floor too"
+    "segment": 49,
+    "quote": "the meter's in the ground-floor utility room as well."
    },
    "property": {
-    "segment": 25,
-    "quote": "It's a single-family house."
+    "segment": 89,
+    "quote": "it's a single-family house, just us."
    },
    "merge": {
-    "segment": 40,
-    "quote": "No meters need merging"
+    "segment": 56,
+    "quote": "there's nothing that needs merging."
    },
    "meter_change": {
-    "segment": 40,
-    "quote": "there's no need to change the existing meter either."
+    "segment": 58,
+    "quote": "No, your existing meter doesn't need changing."
    },
    "apply_meter": {
-    "segment": 56,
-    "quote": "Whether we apply for a second meter depends on which module you choose, so we'll leave that open too."
+    "segment": 102,
+    "quote": "We won't know whether to apply for a second meter until you've decided on the module."
    }
   },
   "speakers": [

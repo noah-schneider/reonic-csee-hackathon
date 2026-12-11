@@ -29,76 +29,82 @@
    }
   },
   "plate": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The metal type plate on the Buderus Logano G124 boiler lists type G124-20, year 2001, rated output 20 kW, fuel Erdgas H (G20), standard DIN 4702-1, and serial number 2412001873."
+    "observed": "The front type plate identifies a Buderus Logano G124 gas boiler built in 2001 and lists 20 kW, 3 bar, 110 °C, Erdgas H, DIN 4702 T2, CE 0085, and boiler number 4124 001 483."
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an EMH eHZ digital electricity meter beneath Hager circuit breakers, with the number 1EMH0059946603 legible above the barcode and a display reading 036129.3 kWh."
+    "observed": "The photo shows an EMH digital electricity meter, model eHZ-EW8E2A5L0EK2P, with serial number 1EMH0059946603 legible beneath the barcode and a display reading of 036129.3 kWh."
    }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "hotwater": {
-    "segment": 35,
-    "quote": "We use a hot water storage tank."
+    "segment": 28,
+    "quote": "The hot water comes from the storage tank here."
    },
    "solarthermal": {
-    "segment": 41,
-    "quote": "No, we don't have solar thermal."
+    "segment": 33,
+    "quote": "No, we don't have solar thermal at all."
    },
    "hw_info": {
-    "segment": 37,
-    "quote": "It's a 160 l tank beside the gas boiler, and there are four of us in the household."
+    "segment": 29,
+    "quote": "It's a 160 l tank beside the gas boiler, and there's four of us in the house."
    },
    "passage": {
-    "segment": 26,
-    "quote": "the door at the outside cellar stairs, 90 cm wide, height 2.00 m."
+    "segment": 67,
+    "quote": "the door at the outside cellar stairs, then. It's 90 cm wide and the height is 2.00 m."
    },
    "boiler_notes": {
-    "segment": 33,
-    "quote": "The gas boiler's from 2001. We've got radiators, some of those were replaced in 2015. Not all of them."
+    "segment": 24,
+    "quote": "The gas boiler's from 2001, and we've got radiators. We replaced some of the radiators in 2015, not all of them."
    },
    "distance": {
-    "segment": 16,
-    "quote": "the neighbouring building is under 5 m away from the spot you've picked."
+    "segment": 77,
+    "quote": "About three metres across to the neighbours' house, so under five metres from here?"
    },
    "outdoor_info": {
-    "segment": 13,
-    "quote": "We picked this narrow side passage, right there beside the light shaft of the cellar window."
+    "segment": 76,
+    "quote": "We want the propane (R290) unit in this narrow side passage, right beside the light shaft of the cellar window."
    },
    "dob": {
-    "segment": 61,
-    "quote": "My date of birth is 20.02.1977."
+    "segment": 98,
+    "quote": "my date of birth is 20.02.1977."
    },
    "p14a": {
-    "segment": 55,
-    "quote": "for the reduced grid fees we're going with Module 1."
+    "segment": 54,
+    "quote": "Yes, let's go with Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 56,
-    "quote": "the connection to the control box will be EEBUS (digital)."
+    "segment": 57,
+    "quote": "We'll connect to the control box digitally, using EEBUS."
    },
    "meter_no": {
-    "segment": 48,
+    "segment": 45,
     "quote": "the meter number is 1EMH0059946603."
    },
    "meter_loc": {
-    "segment": 45,
-    "quote": "The meter's in the cellar, in the hobby room."
+    "segment": 41,
+    "quote": "The electricity meter's down here in the cellar, in the hobby room."
    },
    "apply_meter": {
-    "segment": 57,
-    "quote": "I don't want you to apply for a meter."
+    "segment": 61,
+    "quote": "No, don't apply for a meter for us."
    }
   },
   "speakers": [

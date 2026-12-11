@@ -48,6 +48,9 @@ RELATED = {'tile': 'tile_ph', 'cab_replace': 'cab_ph', 'scaffold': 'scaffold_ph'
            'solarthermal': 'st_ph', 'distance': 'outdoor_ph', 'meter_no': 'm180'}
 # Image slots that do not apply when the thing to photograph does not exist.
 NA_IF_NO = {'st_ph': 'solarthermal', 'm280': 'existing_pv'}
+# Slots whose photos must be read (numbers, nameplates, forms, fuses, tile profile): generated at high quality.
+HIGH_SLOTS = {'m180', 'm280', 'nameplate_ph', 'poa', 'hak_ph', 'cab_ph', 'tile_ph'}
+SEGMENTS = [100, 140]  # transcript length; a spec overrides it with "segments": [lo, hi]
 
 ITEM_KEY = {it['id']: k for k, v in KEYS.items() for p in v.split() for _, it in ITEMS if it['id'].startswith(p)}
 PART_SLOT = {pt['id']: k for k, v in SLOTS.items() for p in v.split() for _, it in ITEMS for pt in it.get('parts', []) if pt['id'].startswith(p)}
@@ -171,9 +174,10 @@ def save_state(spec, state):
 WRITER = """You write verbatim speech-to-text transcripts of on-site customer appointments of German installers of photovoltaic systems and heat pumps. The appointment takes place in Germany; the conversation is in English. German place names, product names and the odd German technical term may appear naturally.
 
 The result must read exactly like an automatic transcript of a real, unscripted recording:
-- 55 to 95 segments. Lengths vary a lot: one-word backchannels, half sentences, and a few longer turns of three or four sentences.
-- Small talk, filler words, false starts, self-corrections, interruptions, people talking past each other, tangents (weather, family, parking, coffee, the garden). People move through the property (outside for the roof, cellar, meter cabinet, boiler room, garden) as fits the visit.
-- Nobody reads out a form. Information comes up the way it does in real conversations, spread over the whole visit, sometimes prompted by a question, sometimes volunteered.
+- {lo} to {hi} segments. Lengths vary a lot: many one-word backchannels and half sentences, and a few longer turns of three or four sentences.
+- Small talk, filler words, false starts, self-corrections, interruptions, people talking past each other. The visit has the pacing of a real walkthrough as far as "brief" allows: arriving and talking in the kitchen or hallway, then down to the cellar or boiler room, the meter cabinet, then outside for the roof and garden, and a wrap-up at the door. Moving between rooms produces its own talk (mind your head, the light switch is on the left, sorry about the mess).
+- Several short digressions that have nothing to do with the form: electricity and gas prices and tariffs, what was renovated in the house over the years and by whom, the weather, how long craftsmen and the grid operator take these days, family, parking, coffee, the garden. Digressions must not settle or hint at any "leave_open" topic.
+- Nobody reads out a form and nobody sums up like a form. Information comes up the way it does in real conversations, spread over the whole visit, sometimes prompted by a question, sometimes volunteered. Homeowners talk like laypeople in everyday, colloquial wording ("there's just the one meter down there, always has been") and the consultant reacts like a person, never with tidy record lines such as "No merging of meters noted" or "So that is a no on the competing offer".
 - Speaker labels are "Speaker 1", "Speaker 2", ... numbered in the order in which people first speak.
 - Plain spoken text only: no stage directions, no brackets, no markdown, no speaker names inside the label.
 - Write meter numbers, model names, dates of birth and measurements exactly as given.
@@ -183,7 +187,7 @@ Content rules:
 - Every entry in "establish" must come out clearly in the conversation, with that content and nothing contradicting it. If an entry describes a change of mind, the earlier position comes first and the final decision clearly later.
 - Topics in "leave_open" must stay open: nobody answers them, guesses at them, or implies an answer. It is fine if they are simply never raised.
 - The consultant mentions taking photos now and then but never describes or assesses what the photos show, unless an "establish" entry says so.
-- Do not introduce further facts about the building, the electrical installation or the heating beyond "brief" and "establish".
+- Do not introduce further technical facts about the roof, the electrical installation, the meters or the heating beyond "brief" and "establish"; digressions stay on harmless ground.
 
 Return the segments, who each speaker is, and for every "establish" key one piece of evidence: the 0-based index of the segment that settles it and a quote of 4 to 25 words copied character for character from that segment's text (for a change of mind: the final decision)."""
 
@@ -202,8 +206,9 @@ def check_transcript(spec, out):
     """Deterministic checks; fixes evidence that points at the wrong segment. Returns (evidence, problems)."""
     segs, need, problems, ev = out['segments'], spoken(spec), [], {}
     speakers = {f'Speaker {i + 1}' for i in range(len(spec['speakers']))}
-    if not 45 <= len(segs) <= 110:
-        problems.append(f'{len(segs)} segments, need 55 to 95')
+    lo, hi = spec.get('segments', SEGMENTS)
+    if not lo - 5 <= len(segs) <= hi + 15:
+        problems.append(f'{len(segs)} segments, need {lo} to {hi}')
     if {s['speaker'] for s in segs} != speakers or any(not s['text'].strip() for s in segs):
         problems.append(f'speaker labels must be exactly {sorted(speakers)} and every segment needs text')
     hits = banned_hits(' '.join(s['text'] for s in segs))
@@ -223,8 +228,12 @@ def check_transcript(spec, out):
 def make_transcript(spec, redo):
     d = case_dir(spec)
     state = load_state(spec)
-    if (d / 'input/transcript.json').exists() and 'transcript' in state and not redo:
+    lo, hi = spec.get('segments', SEGMENTS)
+    done = state.get('transcript', {})
+    # resumable: a transcript written for another length target or left with open issues is rewritten
+    if (d / 'input/transcript.json').exists() and done.get('target', [55, 95]) == [lo, hi] and not done.get('open_issues') and not redo:
         return
+    writer = WRITER.replace('{lo}', str(lo)).replace('{hi}', str(hi))
     need, keep_open = spoken(spec), left_open(spec)
     task = json.dumps({
         'meeting': spec['meeting'], 'date': spec['date'], 'time': spec['start'],
@@ -235,7 +244,7 @@ def make_transcript(spec, redo):
                         + [{'key': k, 'kind': 'open', 'question': TITLE[k]} for k in keep_open], ensure_ascii=False)
     feedback, history = '', []
     for attempt in range(1, 5):
-        out = chat_json(TEXT_MODEL, [{'role': 'system', 'content': WRITER}, {'role': 'user', 'content': task + feedback}], TR_SCHEMA, 'medium')
+        out = chat_json(TEXT_MODEL, [{'role': 'system', 'content': writer}, {'role': 'user', 'content': task + feedback}], TR_SCHEMA, 'medium')
         ev, problems = check_transcript(spec, out)
         if not problems:
             numbered = '\n'.join(f'[{i}] {s["speaker"]}: {s["text"]}' for i, s in enumerate(out['segments']))
@@ -253,7 +262,7 @@ def make_transcript(spec, redo):
     (d / 'input/transcript.json').write_text(json.dumps({'meetingName': spec['meeting'], 'segments': segments}, indent=2, ensure_ascii=False) + '\n')
     with LOCK:
         state = load_state(spec)
-        state['transcript'] = {'attempts': attempt, 'rejected_drafts': history[:-1], 'open_issues': problems,
+        state['transcript'] = {'target': [lo, hi], 'attempts': attempt, 'rejected_drafts': history[:-1], 'open_issues': problems,
                                'evidence': ev, 'speakers': out['speakers']}
         save_state(spec, state)
     print(f'  transcript {spec["id"]}: {len(segments)} segments, {attempt} attempt(s)' + (f' OPEN ISSUES {problems}' if problems else ''), flush=True)
@@ -284,12 +293,18 @@ def post_process(im, how):
     return im
 
 
+def photo_quality(p):
+    return p.get('quality') or ('high' if HIGH_SLOTS & set(p['slots']) and p.get('post') not in ('blur', 'dark') else 'medium')
+
+
 def make_photo(spec, p, name, redo=False):
     out = case_dir(spec) / 'input/photos' / name
-    if not redo and out.exists() and p['k'] in load_state(spec)['photos']:
+    quality = photo_quality(p)
+    # resumable: a photo generated at another quality than the spec now asks for is regenerated
+    if not redo and out.exists() and load_state(spec)['photos'].get(p['k'], {'quality': None}).get('quality', 'medium') == quality:
         return
     cam = 'DJI' if p.get('cam') == 'DJI' else 'phone'
-    body = {'model': IMAGE_MODEL, 'prompt': STYLE[cam] + p['prompt'] + STYLE_END, 'quality': 'medium', 'output_format': 'jpeg',
+    body = {'model': IMAGE_MODEL, 'prompt': STYLE[cam] + p['prompt'] + STYLE_END, 'quality': quality, 'output_format': 'jpeg',
             'size': '1536x1024' if p.get('aspect') == 'l' else '1024x1536'}
     qa = None
     for attempt in range(1, 4):
@@ -306,9 +321,9 @@ def make_photo(spec, p, name, redo=False):
     post_process(Image.open(io.BytesIO(raw)).convert('RGB'), p.get('post')).save(out, 'JPEG', quality=88)
     with LOCK:
         state = load_state(spec)
-        state['photos'][p['k']] = {'attempts': attempt, 'qa': qa}
+        state['photos'][p['k']] = {'quality': quality, 'attempts': attempt, 'qa': qa}
         save_state(spec, state)
-    print(f'  photo {spec["id"]}/{name} ({p["k"]}): {attempt} attempt(s)' + ('' if not qa or qa['ok'] else f' QA FAILED: {qa["observed"]}'), flush=True)
+    print(f'  photo {spec["id"]}/{name} ({p["k"]}, {quality}): {attempt} attempt(s)' + ('' if not qa or qa['ok'] else f' QA FAILED: {qa["observed"]}'), flush=True)
 
 
 def make_duplicate(spec, p, names):
@@ -350,7 +365,7 @@ def build_expected(spec, names, tr_ev):
             value = {pid: by_slot(s) for pid, s in slots.items() if by_slot(s)}
             ov = next((facts[s] for s in slots.values() if s in facts), {})
             empty = [pt['title'] for pt in it['parts'] if pt['id'] not in value]
-            na = next((s for s in slots.values() if s in NA_IF_NO and facts.get(NA_IF_NO[s]) == 'No'), None)
+            na = next((s for s in slots.values() if s in NA_IF_NO and norm(facts.get(NA_IF_NO[s])).get('v') == 'No'), None)
             out = {'value': value, 'status': ov.get('s') or ('filled' if value else 'not_applicable' if na else 'missing')}
             ev = [{'type': 'photo', 'file': f} for fs in value.values() for f in fs] + photo_ev(ov.get('ph', []))
             note = ov.get('note') or ('Nothing to photograph: not present.' if out['status'] == 'not_applicable' else 'No photo for: ' + '; '.join(empty) + '.' if empty else None)
@@ -414,7 +429,7 @@ def finish_case(spec):
         'people': spec['speakers'], 'speakers': tr.get('speakers', []),
         'extra_sources': sorted('extra/' + f for f in spec.get('extra', {})),
         'photos': {names[p['k']]: {
-            'key': p['k'], 'role': p.get('role', 'site'), 'slots': p['slots'],
+            'key': p['k'], 'role': p.get('role', 'site'), 'slots': p['slots'], 'quality': photo_quality(p),
             'shows': p.get('show') or p.get('prompt') or f'second shot of {names[p["post"][4:]]}',
             **({'degraded': p['post']} if p.get('post') in ('blur', 'dark') else {}),
             **({'duplicate_of': names[p['post'][4:]]} if p.get('post', '').startswith('dup:') else {}),
@@ -426,6 +441,7 @@ def finish_case(spec):
             'optional_duplicates': [names[p['k']] for p in spec['photos'] if p.get('role') == 'duplicate'],
             'expected_flags': spec['flags']},
         'generation': {'models': {'transcript': TEXT_MODEL, 'photos': IMAGE_MODEL, 'photo_check': VISION_MODEL},
+                       'transcript_target_segments': spec.get('segments', SEGMENTS),
                        'transcript_attempts': tr.get('attempts'), 'rejected_drafts': tr.get('rejected_drafts', []),
                        'open_issues': tr.get('open_issues', ['transcript not generated']) + [f'photo check failed: {f}' for f in qa_failed]
                        + [f'photo not generated: {n}' for n in names.values() if not (d / 'input/photos' / n).exists()]},

@@ -16,11 +16,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "Verena Kraft, consultant from Rhönwärme"
+      "person": "Gerhard Baumann, homeowner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "Gerhard Baumann, homeowner"
+      "person": "Verena Kraft, consultant from Rhönwärme"
     }
   ],
   "extra_sources": [],
@@ -31,6 +31,7 @@
       "slots": [
         "heating_ph"
       ],
+      "quality": "medium",
       "shows": "an old floor-standing oil boiler with an oil burner",
       "qa": {
         "ok": true,
@@ -43,16 +44,18 @@
       "slots": [
         "nameplate_ph"
       ],
+      "quality": "high",
       "shows": "a worn boiler nameplate",
       "qa": {
         "ok": true,
-        "observed": "A scratched metal nameplate on a blue Viessmann Vitola-biferral oil boiler lists DIN 4702, a manufacture year of 1994, a rated output of 27 kW, and boiler number 724631."
+        "observed": "A scratched metal nameplate on a blue Viessmann Vitola-biferral oil boiler lists type VB 27, rated output 27 kW, year of manufacture 1994, serial number 7164372, and the address D-35107 Allendorf (Eder); the control dial above shows 0, 60, 70, 80, and 90."
       }
     },
     "IMG_6016.jpg": {
       "key": "tank",
       "role": "site",
       "slots": [],
+      "quality": "medium",
       "shows": "a large old steel heating oil tank filling a cellar room",
       "qa": {
         "ok": true,
@@ -63,6 +66,7 @@
       "key": "pipes",
       "role": "site",
       "slots": [],
+      "quality": "medium",
       "shows": "old pipes with crumbling white fibrous insulation wrapped in cloth",
       "qa": {
         "ok": true,
@@ -76,6 +80,7 @@
         "indoor_ph",
         "wall_in_ph"
       ],
+      "quality": "medium",
       "shows": "a free corner in a cellar room by an exterior wall",
       "qa": {
         "ok": true,
@@ -89,6 +94,7 @@
         "outdoor_ph",
         "wall_out_ph"
       ],
+      "quality": "medium",
       "shows": "a house side with an outside cellar entrance and a neighbouring house in the distance",
       "qa": {
         "ok": true,
@@ -101,10 +107,11 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1ESY1158830267 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows an EasyMeter digital electricity meter in an open cabinet, with serial number 1ESY1158830267 legible above the barcode and register 1.8.0 displaying 041207.1 kWh."
+        "observed": "The photo shows an EasyMeter digital electricity meter in a metal cabinet, with serial number 1ESY1158830267 legible beneath the barcode and an LCD reading of 041207.1 kWh."
       }
     }
   },
@@ -161,12 +168,12 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
-    "transcript_attempts": 2,
-    "rejected_drafts": [
-      [
-        "evidence quote for \"boiler_notes\" is missing or not a verbatim part of a segment"
-      ]
+    "transcript_target_segments": [
+      100,
+      140
     ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
     "open_issues": []
   }
 }

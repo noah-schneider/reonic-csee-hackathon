@@ -1,0 +1,225 @@
+{
+ "photos": {
+  "roof": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An elevated view shows a brick house with a steep red clay tile roof, a rectangular skylight, and a capped chimney near the ridge."
+   }
+  },
+  "roof2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a brick house viewed from the garden, with a steep red-tiled roof, a brick chimney and a skylight above a furnished patio."
+   }
+  },
+  "side": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A red brick house facade faces a level paved patio and open lawn, with a table and chairs at the left and a green rain barrel beneath the downspout at the right."
+   }
+  },
+  "boiler": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A wall-hung gas boiler with a white flue sits directly above a cylindrical hot water tank, with copper pipes connecting the two; no model names or numbers are legible."
+   }
+  },
+  "outdoor": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A narrow lawn runs alongside a red brick house wall, with a green rain barrel beneath the downspout and a neighbouring house visible beyond the hedge."
+   }
+  },
+  "wall_out": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white folding rule leans against the lower red brick wall beside a white-framed cellar window with a metal grate over its window well."
+   }
+  },
+  "wall_in": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "On a white-painted cellar wall beside a boiler, blue tape sits above a circled cross, with a gray electrical conduit running across the marked area and a vertical copper water pipe immediately to its right."
+   }
+  },
+  "tile": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open roof window frames a close-up of weathered red clay pantiles whose exposed edges show a single S-shaped wave, with a capped chimney in the background."
+   }
+  },
+  "cab": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open cabinet has a digital meter reading 003615.7 kWh on the left, four rows of circuit breakers on the right, and a blank covered field below the meter."
+   }
+  },
+  "meter": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows an eBZ DD3 BZ06 digital electricity meter numbered 1EBZ0101786432, with register 1.8.0 and a reading of 046190.5 kWh visible on the LCD."
+   }
+  },
+  "plate": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The nameplate sticker on the Junkers boiler’s open flap clearly reads “Cerapur ZSB 22-3 C” and lists build year 2008, serial number 8290-511-000436, and product number 7 719 003 081; the control panel displays 50 °C."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   100,
+   140
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 29,
+    "quote": "I was thinking somewhere around 10-15 kWp."
+   },
+   "ems": {
+    "segment": 37,
+    "quote": "Yes, I'd like the smart energy management."
+   },
+   "timeline": {
+    "segment": 43,
+    "quote": "We'd like the work done in 2-3 months, if we can."
+   },
+   "competitor": {
+    "segment": 31,
+    "quote": "We've already got a quote from another company."
+   },
+   "wishes": {
+    "segment": 33,
+    "quote": "We want a battery, a wallbox for the company car from summer, and the heat pump and PV from the same company."
+   },
+   "listed": {
+    "segment": 17,
+    "quote": "No, it's not a listed building."
+   },
+   "ownership": {
+    "segment": 14,
+    "quote": "Yes, we own it and it's our main home."
+   },
+   "scaffold": {
+    "segment": 90,
+    "quote": "Yeah, you can put scaffolding up, that's fine."
+   },
+   "building_info": {
+    "segment": 82,
+    "quote": "It's a detached house from 1994, red clinker facade, one and a half storeys. The carport's on the north side."
+   },
+   "pitch": {
+    "segment": 84,
+    "quote": "The roof pitch is 45 degrees."
+   },
+   "tile": {
+    "segment": 86,
+    "quote": "The tile type is pantile."
+   },
+   "cab_replace": {
+    "segment": 61,
+    "quote": "No, we won't need to replace the meter cabinet."
+   },
+   "hotwater": {
+    "segment": 69,
+    "quote": "The hot water comes from a storage tank"
+   },
+   "solarthermal": {
+    "segment": 73,
+    "quote": "No, there's no solar thermal here."
+   },
+   "hw_info": {
+    "segment": 70,
+    "quote": "It's a 150 l tank under the gas boiler. There's four of us and the teenagers take really long showers."
+   },
+   "passage": {
+    "segment": 52,
+    "quote": "The cellar stairs are 90 cm wide, the boiler room door is 80 cm, and the ceiling height is 2.10 m."
+   },
+   "distance": {
+    "segment": 97,
+    "quote": "It's about 10-20 m from there to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 94,
+    "quote": "The outdoor unit would go on the east side behind the boiler room wall, on the lawn strip next to the rain barrel."
+   },
+   "dob": {
+    "segment": 19,
+    "quote": "My date of birth is 17.02.1979."
+   },
+   "p14a": {
+    "segment": 39,
+    "quote": "Yes, we'd like Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 41,
+    "quote": "Yes, let's use EEBUS, the digital connection to the control box."
+   },
+   "existing_pv": {
+    "segment": 27,
+    "quote": "No, we haven't got any solar panels, not even a balcony one."
+   },
+   "meter_no": {
+    "segment": 23,
+    "quote": "From the 2021 electricity bill, it's 1EBZ0101768432."
+   },
+   "meter_loc": {
+    "segment": 47,
+    "quote": "It's in the cellar, in the utility room next to the stairs."
+   },
+   "property": {
+    "segment": 15,
+    "quote": "It's just a single-family house"
+   },
+   "merge": {
+    "segment": 59,
+    "quote": "Right, so there's no need to merge any meters."
+   },
+   "meter_change": {
+    "segment": 63,
+    "quote": "No, we don't need to change the meter either."
+   },
+   "apply_meter": {
+    "segment": 65,
+    "quote": "Right, there's no need to apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Agnieszka Kowalski, homeowner"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Jan Petersen, consultant from Nordlicht Energiesysteme"
+   }
+  ]
+ }
+}

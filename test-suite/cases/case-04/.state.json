@@ -1,10 +1,11 @@
 {
  "photos": {
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "Rows of weathered reddish-brown clay pantiles, each with a single S-shaped wave profile, cover a pitched roof around a dormer and a slate-clad chimney."
+    "observed": "The sloping roof has overlapping rows of weathered red clay pantiles with a single S-shaped wave profile, a dark capped chimney near the ridge, and a metal gutter along the eaves."
    }
   },
   "front": {
@@ -22,99 +23,104 @@
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open metal cabinet contains three electricity meters labeled “Wohnung 1,” “Wohnung 2,” and “Wohnung 3,” with circuit breakers beneath them."
+    "observed": "An open metal cabinet holds three electricity meters labeled “EG,” “1.OG,” and “2.OG,” with whole-kWh readings of 044275, 031842, and 028563 from left to right."
    }
   }
  },
  "transcript": {
+  "target": [
+   65,
+   85
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 24,
+    "segment": 23,
     "quote": "As much as possible, really."
    },
    "timeline": {
-    "segment": 28,
-    "quote": "I'd say in 6-12 months."
+    "segment": 25,
+    "quote": "I'd like it done in 6-12 months."
    },
    "wishes": {
-    "segment": 30,
-    "quote": "I'm interested in a tenant electricity model. The thing for me is keeping costs low for the tenants."
+    "segment": 21,
+    "quote": "I'm interested in Mieterstrom, the tenant electricity thing. I want to keep the costs low for the tenants, that's really the point."
    },
    "listed": {
-    "segment": 16,
-    "quote": "No, the house isn't listed."
+    "segment": 17,
+    "quote": "No, it's not listed. No heritage protection."
    },
    "ownership": {
-    "segment": 14,
-    "quote": "No, I'm the sole owner. It's just me."
+    "segment": 11,
+    "quote": "No, I'm the only owner."
    },
    "scaffold": {
-    "segment": 10,
+    "segment": 55,
     "quote": "Yeah, we can put scaffolding up."
    },
    "building_info": {
-    "segment": 8,
-    "quote": "a three-flat house from 1962. The front facade is right on the public pavement, so we'd need a permit from the city for scaffolding"
+    "segment": 57,
+    "quote": "The front wall's directly on the public pavement, so we'd need a permit from the city for scaffolding out here."
    },
    "cab_replace": {
-    "segment": 45,
-    "quote": "The cabinet with the three meters looks dated. An electrician has to look at whether it can stay."
+    "segment": 42,
+    "quote": "The cabinet with the three meters looks dated. An electrician will have to look at whether it can stay."
    },
    "hotwater": {
-    "segment": 38,
-    "quote": "I'm not sure. I think the flats have electric instantaneous heaters, but the ground floor might have a tank. I'd have to ask the tenants"
+    "segment": 35,
+    "quote": "I think they've got electric instantaneous heaters in the flats, but the ground floor might have a tank. I'd have to ask the tenants."
    },
    "solarthermal": {
-    "segment": 22,
-    "quote": "No, there's no solar thermal system."
+    "segment": 53,
+    "quote": "No, there isn't any solar thermal here."
    },
    "boiler_notes": {
-    "segment": 36,
+    "segment": 33,
     "quote": "we can't get into the boiler room today. The caretaker has the key and he's not here."
    },
    "distance": {
-    "segment": 55,
-    "quote": "that's < 5 m from the heat pump spot to the neighbouring building."
+    "segment": 64,
+    "quote": "less than 5 m to the neighbouring building from here."
    },
    "outdoor_info": {
-    "segment": 54,
-    "quote": "The rear courtyard is the only possible spot for the heat pump. That wall of the neighbouring building is about 3 m away."
+    "segment": 63,
+    "quote": "The only place it could go is here in the rear courtyard. That wall of the neighbouring building's about 3 m away."
    },
    "existing_pv": {
-    "segment": 20,
-    "quote": "No, there's no PV and no balcony solar."
+    "segment": 51,
+    "quote": "No, no PV on the house or on any of the balconies."
    },
    "meter_no": {
-    "segment": 44,
-    "quote": "There are three meters here in the cellar hallway and I don't know which one is the landlord meter."
+    "segment": 39,
+    "quote": "Three meters, and I don't know which one is for the common supply."
    },
    "meter_loc": {
-    "segment": 42,
-    "quote": "the meters are here in the cellar hallway, in the shared meter cabinet."
+    "segment": 39,
+    "quote": "They're all in that shared meter cabinet here in the cellar hallway."
    },
    "property": {
-    "segment": 6,
-    "quote": "it's a multi-family house, three flats."
+    "segment": 9,
+    "quote": "It's a multi-family house, three flats."
    },
    "merge": {
-    "segment": 49,
-    "quote": "No, the meters don't need merging."
+    "segment": 45,
+    "quote": "No, no need to merge any of the meters."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "Dragan Kovačević, property owner"
+    "person": "Nils Ackermann, consultant from Ruhrstrom Energie"
    },
    {
     "speaker": "Speaker 2",
-    "person": "Nils Ackermann, consultant from Ruhrstrom Energie"
+    "person": "Dragan Kovačević, owner"
    }
   ]
  }

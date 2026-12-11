@@ -1,10 +1,11 @@
 {
  "photos": {
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The close-up shows overlapping rows of frost-dusted, reddish-brown flat roof tiles with rounded beaver-tail lower edges."
+    "observed": "The photo shows a close-up of overlapping, frost-dusted red roof tiles, each flat with a rounded beaver-tail lower edge, beside an open roof window."
    }
   },
   "roof": {
@@ -29,85 +30,90 @@
    }
   },
   "hak": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A closed gray house connection box is mounted on the wall beside a gas meter, with a wire seal through its latch and a black conduit running from its base to the floor."
+    "observed": "A closed gray house connection box with a wire seal on its latch is mounted on a wall beside a gas meter, with a black conduit entering the box from below."
    }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The homeowner states that the house was built in 1995, providing usable additional information about the building."
+    "building_info: The homeowner confirms that the house was built in 1995, providing usable additional building information."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 29,
-    "quote": "We're looking for something in the 7-10 kWp range."
+    "segment": 24,
+    "quote": "We'd like something in the 7-10 kWp range."
    },
    "ems": {
-    "segment": 35,
-    "quote": "Yes, we'd like smart energy management as well."
+    "segment": 28,
+    "quote": "Yeah, we'd like the smart energy management as well."
    },
    "timeline": {
-    "segment": 39,
-    "quote": "We'd like to have it done in 2-3 months."
+    "segment": 36,
+    "quote": "We'd like to have it done in 2-3 months, if that works on your side."
    },
    "competitor": {
-    "segment": 41,
-    "quote": "No, we haven't received any other offers."
+    "segment": 16,
+    "quote": "We haven't had an offer from anyone else, no."
    },
    "wishes": {
-    "segment": 31,
-    "quote": "we'd like battery storage and we'd like it prepared for a wallbox later."
+    "segment": 32,
+    "quote": "We want battery storage and we'd like it prepared for a wallbox later, not the actual wallbox now."
    },
    "listed": {
-    "segment": 14,
-    "quote": "No, the house isn't listed or anything like that."
+    "segment": 86,
+    "quote": "No, the house isn't listed. There's no heritage protection on it."
    },
    "ownership": {
-    "segment": 12,
-    "quote": "Yes, we own the house and it's our primary residence."
+    "segment": 8,
+    "quote": "We own the place and it's where we live full time, my husband and me."
    },
    "scaffold": {
-    "segment": 22,
-    "quote": "Yes, you can put scaffolding up."
+    "segment": 84,
+    "quote": "Yes, you can put scaffolding up here."
    },
    "pitch": {
-    "segment": 16,
-    "quote": "the roof pitch is 45 degrees."
+    "segment": 78,
+    "quote": "Yeah, the roof pitch is 45 degrees."
    },
    "tile": {
-    "segment": 18,
-    "quote": "They're Beaver tail tiles, yes."
+    "segment": 80,
+    "quote": "Yeah, they're beaver tail tiles."
    },
    "cab_replace": {
-    "segment": 52,
-    "quote": "I'll send you a photo of the inside once I've got the key."
+    "segment": 60,
+    "quote": "I can't find the key so we can't look inside today. I'll send you a photo of the inside once it turns up."
    },
    "dob": {
-    "segment": 57,
-    "quote": "my date of birth is 13.03.1973."
+    "segment": 40,
+    "quote": "My date of birth is 13.03.1973."
    },
    "existing_pv": {
-    "segment": 27,
-    "quote": "No, we don't have any solar, not even balcony solar."
+    "segment": 20,
+    "quote": "No, we haven't got any solar at all, not even one of those balcony things."
    },
    "meter_loc": {
-    "segment": 44,
-    "quote": "The meter's in the ground floor hallway, in the built-in cabinet beside the cellar door."
+    "segment": 46,
+    "quote": "the meter's in the ground floor hallway, in the built-in cabinet beside the cellar door."
    },
    "property": {
     "segment": 10,
-    "quote": "It's a single-family house, by the way."
+    "quote": "Yeah, it's a single-family house, just us living here."
    },
    "merge": {
-    "segment": 55,
-    "quote": "No, we don't need any meters merged."
+    "segment": 66,
+    "quote": "No, there's nothing we need to combine with the meters."
    }
   },
   "speakers": [

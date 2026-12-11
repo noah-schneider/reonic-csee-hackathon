@@ -76,8 +76,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 34,
-          "quote": "Hot water comes from a hot water storage tank"
+          "segment": 64,
+          "quote": "the hot water comes from that storage tank there."
         },
         {
           "type": "photo",
@@ -91,8 +91,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 37,
-          "quote": "No, there's no solar thermal system."
+          "segment": 69,
+          "quote": "No, no solar thermal here."
         }
       ]
     },
@@ -107,8 +107,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 35,
-          "quote": "120 l Vaillant tank under the wall-hung boiler. It's only me in the household, but I do use the bathtub regularly."
+          "segment": 65,
+          "quote": "It's the 120 l Vaillant tank under the wall-hung boiler. Just me here, and I use the bath a couple of times a week."
         }
       ]
     },
@@ -139,8 +139,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 28,
-          "quote": "boiler room door at 80 cm. And the lowest point is 1.95 m under the heating pipes in the cellar corridor."
+          "segment": 55,
+          "quote": "The boiler room door is narrowest at 80 cm, and it's lowest under the heating pipes in the cellar corridor at 1.95 m."
         }
       ]
     },
@@ -178,15 +178,16 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 32,
-          "quote": "it's radiators throughout, no underfloor heating? The room's dry, by the way."
+          "segment": 60,
+          "quote": "Vaillant ecoTEC plus gas boiler from 2008. It's dry in here, and it's radiators throughout, no underfloor heating."
         }
       ]
     },
     "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
       "value": {
         "1d850399-40ad-4972-ac1e-cdada9ff973c": [
-          "20261103_093936.jpg"
+          "20261103_093936.jpg",
+          "20261103_094755.jpg"
         ]
       },
       "status": "filled",
@@ -194,6 +195,10 @@
         {
           "type": "photo",
           "file": "20261103_093936.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "20261103_094755.jpg"
         }
       ]
     },
@@ -217,12 +222,16 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 48,
-          "quote": "It's 5-10 m from the proposed spot to the closest neighbouring building."
+          "segment": 87,
+          "quote": "it's in the 5-10 m range from here to the garage."
         },
         {
           "type": "photo",
           "file": "20261103_093936.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "20261103_094755.jpg"
         }
       ]
     },
@@ -232,8 +241,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 46,
-          "quote": "outdoor unit behind the house on the garden side under the kitchen window. The neighbour's garage is the closest building."
+          "segment": 84,
+          "quote": "the outside unit goes behind the house, garden side, under the kitchen window. The neighbour's garage is the closest building."
         }
       ]
     },
@@ -307,8 +316,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 55,
-          "quote": "My date of birth is 03.11.1954."
+          "segment": 25,
+          "quote": "It's 03.11.1954. Go on, look at the date today."
         }
       ]
     },
@@ -318,8 +327,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 18,
-          "quote": "we'll go with Module 2 for the reduced grid fees under § 14a EnWG."
+          "segment": 30,
+          "quote": "let's go with Module 2 for the reduced grid fees under section 14a EnWG."
         }
       ]
     },
@@ -329,8 +338,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 20,
-          "quote": "we'll use a relay contact for the connection to the control box."
+          "segment": 42,
+          "quote": "For the connection to the control box we'll use a relay contact."
         }
       ]
     },
@@ -340,8 +349,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 14,
-          "quote": "The meter number is 1EBZ0100457391."
+          "segment": 38,
+          "quote": "The meter number here is 1EBZ0100457391."
         },
         {
           "type": "photo",
@@ -355,7 +364,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 13,
+          "segment": 36,
           "quote": "The meter's in the cellar, at the bottom of the stairs on the right."
         }
       ]
@@ -366,8 +375,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 16,
-          "quote": "we'll apply for a separate heat pump meter."
+          "segment": 46,
+          "quote": "Yes, please apply for the separate meter for me."
         }
       ]
     },

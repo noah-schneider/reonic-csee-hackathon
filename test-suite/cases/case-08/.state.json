@@ -15,10 +15,11 @@
    }
   },
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The close-up shows weathered red roof tiles with a double-roll wave profile above a leaf-filled gutter, with a chimney farther up the slope."
+    "observed": "A close-up shows weathered red roof tiles with a double-roll wave profile and patches of moss above a metal gutter filled with autumn leaves."
    }
   },
   "boiler": {
@@ -29,157 +30,164 @@
    }
   },
   "plate": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The type plate sticker on the side of the wall-mounted gas condensing boiler identifies it as a WOLF CGB-20, built in 2008, serial number 8262199, with rated outputs of 4.8–19.6 kW at 80/60 °C and 5.2–20.6 kW at 50/30 °C."
+    "observed": "The type plate sticker above the boiler controls identifies a WOLF CGB-20 gas condensing boiler built in 2008, serial number CGB20-08123456, rated at 4.8–20.0 kW for heating and 4.8–24.0 kW for hot water."
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The open wall-mounted cabinet contains a digital electricity meter on the left and three rows of circuit breakers on the right; the meter reading is too faint to confirm."
+    "observed": "The open metal cabinet contains a digital electricity meter with a lit green indicator on the left and three rows of circuit breakers on the right; the meter reading and model labels are too faint to read reliably."
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an EMH eHZ-ED300L digital electricity meter with serial number 1EMH0061730452 printed above the barcode and a display reading of 030218.6 kWh for register 1.8.0."
+    "observed": "The photo shows an EMH eHZ-ED300L digital electricity meter with the number 1EMH0061730452 clearly printed above the barcode and a display reading of 030218.6 kWh."
    }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The homeowner states that the house was built in 1996, providing a usable answer to this open question."
+    "building_info: The transcript confirms that the house in Cottbus was built in 1996, which gives a usable answer to the open building-information question."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 18,
-    "quote": "I was thinking 7-10 kWp for the PV"
+    "segment": 29,
+    "quote": "I was thinking somewhere around 7-10 kWp for the PV."
    },
    "ems": {
-    "segment": 20,
-    "quote": "I do want smart energy management."
+    "segment": 34,
+    "quote": "Yes, I'd like the smart energy management."
    },
    "timeline": {
-    "segment": 22,
-    "quote": "I'd like to do it in 4-6 months."
+    "segment": 20,
+    "quote": "I'd like it done in 4-6 months, if that works."
    },
    "competitor": {
-    "segment": 24,
-    "quote": "I haven't had any other offers."
+    "segment": 18,
+    "quote": "No, I haven't had an offer from anyone else."
    },
    "wishes": {
-    "segment": 16,
-    "quote": "I'd like to keep the solar thermal collectors if possible. And I do want battery storage with the PV."
+    "segment": 31,
+    "quote": "I'd like to keep the solar thermal collectors if possible, and I do want a battery."
    },
    "listed": {
-    "segment": 8,
-    "quote": "No, the house isn't listed."
+    "segment": 14,
+    "quote": "No, it's not a listed building."
    },
    "ownership": {
-    "segment": 6,
-    "quote": "I own it and it's my main home."
+    "segment": 11,
+    "quote": "I own it and it's my main home, yeah."
    },
    "scaffold": {
-    "segment": 32,
+    "segment": 86,
     "quote": "Yes, you can put scaffolding up here."
    },
    "pitch": {
-    "segment": 30,
-    "quote": "The roof pitch is 35 degrees."
+    "segment": 81,
+    "quote": "Yeah, it's 35 degrees, the roof pitch."
    },
    "tile": {
-    "segment": 30,
-    "quote": "It's a Frankfurt pan tile."
+    "segment": 83,
+    "quote": "It's the Frankfurt pan tile."
    },
    "cab_replace": {
-    "segment": 51,
+    "segment": 62,
     "quote": "We don't need to replace the meter cabinet."
    },
    "hotwater": {
-    "segment": 42,
-    "quote": "The hot water comes from the hot water storage tank."
+    "segment": 50,
+    "quote": "The hot water comes out of the storage tank."
    },
    "solarthermal": {
-    "segment": 12,
-    "quote": "We do have solar thermal, though."
+    "segment": 26,
+    "quote": "We do have solar thermal collectors, though."
    },
    "hw_info": {
-    "segment": 44,
-    "quote": "It's a 300 l bivalent solar tank, fed by two flat-plate collectors on the south roof that went in in 2008."
+    "segment": 51,
+    "quote": "It's a 300 l bivalent solar tank, fed by two flat-plate collectors on the south roof. The collectors went on in 2008."
    },
    "passage": {
-    "segment": 40,
-    "quote": "The narrowest bit is the cellar door at 82 cm wide, and the lowest ceiling height is 2.10 m."
+    "segment": 42,
+    "quote": "the cellar door is 82 cm wide, and that's the tightest bit, with a ceiling height of 2.10 m."
    },
    "boiler_notes": {
-    "segment": 46,
-    "quote": "a Wolf gas boiler from 2008 with the solar station on the wall"
+    "segment": 47,
+    "quote": "That's the Wolf gas boiler from 2008, with the solar station on the wall there."
    },
    "distance": {
-    "segment": 36,
-    "quote": "It's 10-20 m from there to the neighbouring buildings."
+    "segment": 92,
+    "quote": "From that spot it's 10-20 m to the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 34,
-    "quote": "The plan is to put the outdoor unit on the north side by the cellar stairs."
+    "segment": 90,
+    "quote": "We've got the outdoor unit planned on the north side by the cellar stairs, right here."
    },
    "dob": {
-    "segment": 66,
+    "segment": 103,
     "quote": "my date of birth is 30.05.1971."
    },
    "p14a": {
-    "segment": 59,
-    "quote": "For the reduced grid fees we're going with Module 1."
+    "segment": 66,
+    "quote": "let's go with Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 61,
-    "quote": "The connection to the control box will be digital, over EEBUS."
+    "segment": 67,
+    "quote": "we'll use EEBUS for the digital connection to the control box."
    },
    "existing_pv": {
-    "segment": 10,
+    "segment": 25,
     "quote": "No, we have never had PV, nothing that makes electricity."
    },
    "meter_no": {
-    "segment": 49,
-    "quote": "the meter number is 1EMH0061730452."
+    "segment": 59,
+    "quote": "The meter number there is 1EMH0061730452."
    },
    "meter_loc": {
-    "segment": 48,
-    "quote": "It's down here in the cellar, on the boiler room wall."
+    "segment": 56,
+    "quote": "The meter's down here in the cellar, on the boiler room wall"
    },
    "property": {
-    "segment": 6,
-    "quote": "Yeah, it's my single-family house."
+    "segment": 10,
+    "quote": "It's just a single-family house"
    },
    "merge": {
-    "segment": 53,
-    "quote": "there's no need to merge any meters."
+    "segment": 61,
+    "quote": "There's just the one meter down here, always has been, so there's nothing to merge."
    },
    "meter_change": {
-    "segment": 55,
-    "quote": "No, the meter itself doesn't need changing."
+    "segment": 63,
+    "quote": "The meter itself can stay as it is"
    },
    "apply_meter": {
-    "segment": 57,
-    "quote": "No, we don't need to apply for a meter."
+    "segment": 63,
+    "quote": "we won't be applying for a meter either."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "Piotr Nowak, homeowner"
+    "person": "Franziska Lehmann, consultant from Spreewald Energie"
    },
    {
     "speaker": "Speaker 2",
-    "person": "Franziska Lehmann, consultant from Spreewald Energie"
+    "person": "Piotr Nowak, homeowner"
    }
   ]
  }

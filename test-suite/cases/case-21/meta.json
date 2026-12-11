@@ -37,6 +37,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a house roof with flat dark tiles from above",
       "qa": {
         "ok": true,
@@ -49,10 +50,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "flat smooth roof tiles in close-up",
       "qa": {
         "ok": true,
-        "observed": "The close-up shows overlapping rows of flat, smooth dark gray roof tiles around a chimney and a small vent pipe, viewed through an open roof window."
+        "observed": "An open skylight frames a close-up of overlapping rows of flat, smooth dark gray roof tiles, with a chimney and vent pipe farther up the slope."
       }
     },
     "IMG_8495.jpg": {
@@ -61,6 +63,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "a house facade with terrace and lawn",
       "qa": {
         "ok": true,
@@ -73,10 +76,11 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "an open modern meter cabinet with a digital meter",
       "qa": {
         "ok": true,
-        "observed": "An open wall-mounted meter cabinet contains a digital electricity meter displaying 000376 on the left, an empty mounting bay in the center, and rows of circuit breakers on the right."
+        "observed": "The open wall-mounted cabinet contains a digital electricity meter displaying 0024637 kWh on the left and rows of circuit breakers on the right."
       }
     },
     "IMG_8499.jpg": {
@@ -85,10 +89,37 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1ESY1163317745 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows an EasyMeter Q3D digital electricity meter with serial number 1ESY1163317745 legible beneath the barcode and a display reading 024051.9 kWh on register 1.8.0."
+        "observed": "The photo shows an EasyMeter Q3A digital electricity meter beneath a row of circuit breakers, with serial number 1ESY1163317745 legible below the barcode and a display reading 024051.9 kWh."
+      }
+    },
+    "IMG_8500.jpg": {
+      "key": "roof2",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "a large tiled south roof with skylights seen from the garden",
+      "qa": {
+        "ok": true,
+        "observed": "The view from the garden shows a white house with a large dark-tiled roof, two skylights and a chimney above a furnished patio; the roof’s compass orientation is not apparent."
+      }
+    },
+    "IMG_8501.jpg": {
+      "key": "cab2",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "quality": "high",
+      "shows": "an open modern meter cabinet with circuit breakers, a digital meter and an empty reserve field",
+      "qa": {
+        "ok": true,
+        "observed": "The open meter cabinet contains a digital meter reading 0025317 kWh, an empty reserve field with mounting rails to its right, and ABB breakers and switches below labeled Q1, F1–F16, FI1 and FI2, with 40 A and 0.03 A markings on the blue-switch units."
       }
     }
   },
@@ -139,10 +170,14 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 2,
     "rejected_drafts": [
       [
-        "building_info: Bernd says the house is from 2001, providing additional building information that should have been left open."
+        "building_info: The transcript gives a usable answer: Bernd says the house was built in 2001."
       ]
     ],
     "open_issues": []

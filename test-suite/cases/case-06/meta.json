@@ -30,6 +30,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "the pitched roof of a semi-detached house from above",
       "qa": {
         "ok": true,
@@ -42,10 +43,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "close-up of roof tiles with a pronounced double-roll wave profile made of concrete, clearly not flat tiles",
       "qa": {
         "ok": true,
-        "observed": "An open roof window frames a close-up of weathered reddish-brown concrete tiles with a pronounced double-roll wave profile and patches of moss in the troughs."
+        "observed": "An open skylight frames a close-up of weathered reddish-brown concrete roof tiles with a pronounced double-roll wave profile and patches of moss along their overlapping edges."
       }
     },
     "PXL_20261106_160040493.jpg": {
@@ -54,10 +56,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "a roof tile with a double-roll wave profile held in a hand",
       "qa": {
         "ok": true,
-        "observed": "A hand holds a weathered reddish-brown roof tile with a double-roll wave profile above a roof covered in matching tiles."
+        "observed": "A hand holds a reddish-brown roof tile with its double-roll wave profile visible against a tiled roof with a brick chimney and a black vent."
       }
     },
     "PXL_20261106_160115645.jpg": {
@@ -66,6 +69,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "the garden facade of a house with free ground",
       "qa": {
         "ok": true,
@@ -78,10 +82,11 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "an open meter cabinet with a digital meter and DIN-rail breakers",
       "qa": {
         "ok": true,
-        "observed": "The open cabinet contains a digital meter reading 002117.3 on the left and four rows of DIN-rail breakers on the right, with a wiring diagram taped inside the door."
+        "observed": "The open cabinet has a digital electricity meter on the left whose display appears to read 0014825, three rows of labeled DIN-rail breakers on the right, and a wiring diagram taped inside the door."
       }
     },
     "PXL_20261106_160436522.jpg": {
@@ -90,10 +95,24 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1ESY1160294415 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows an EasyMeter Q3DA1004 V10.06 digital electricity meter displaying 017332.5 kWh, with serial number 1ESY1160294415 legible both above the display and below the barcode."
+        "observed": "The photo shows an EasyMeter digital electricity meter with serial number 1ESY1160294415 legible above the barcode and a reading of 017332.5 kWh on register 1.8.0."
+      }
+    },
+    "PXL_20261106_160657974.jpg": {
+      "key": "roof2",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "the tiled roof of one half of a semi-detached house seen from the garden",
+      "qa": {
+        "ok": true,
+        "observed": "The view from the garden shows the reddish-brown tiled roof of one half of a semi-detached house, with a skylight and chimney above the patio and part of the adjoining roof visible on the right."
       }
     }
   },
@@ -141,6 +160,10 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 1,
     "rejected_drafts": [],
     "open_issues": []

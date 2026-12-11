@@ -15,11 +15,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "Miriam Scholz, consultant from Frankenlicht Solartechnik"
+      "person": "Homeowner Jörg Lindner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "Jörg Lindner, homeowner"
+      "person": "Consultant Miriam Scholz from Frankenlicht Solartechnik"
     }
   ],
   "extra_sources": [],
@@ -30,6 +30,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a low-pitched roof with smooth flat tiles seen from above",
       "qa": {
         "ok": true,
@@ -42,6 +43,7 @@
       "slots": [
         "roof_nocover"
       ],
+      "quality": "medium",
       "shows": "a shaded roof side with a satellite dish",
       "qa": {
         "ok": true,
@@ -54,10 +56,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "close-up of flat, smooth roof tiles without wave or roll profile",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a close-up of overlapping rows of smooth, flat, dark gray roof tiles with no wave or roll profile above a metal gutter."
+        "observed": "The close-up shows overlapping rows of flat, smooth, dark gray roof tiles with no wave or roll profile, a gutter along the eave, and a chimney and vent farther up the slope."
       }
     },
     "PXL_20261022_142518228.jpg": {
@@ -66,6 +69,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "a house wall with open lawn in front",
       "qa": {
         "ok": true,
@@ -78,10 +82,11 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "an open modern meter cabinet with a digital meter and circuit breakers",
       "qa": {
         "ok": true,
-        "observed": "The open meter cabinet contains an ISKRA digital meter displaying 004735.2 above a row of circuit breakers, and the label inside the door reads 4471."
+        "observed": "The open meter cabinet contains an ISKRA digital meter displaying 000502.3 and a row of six circuit breakers, with a handwritten “Elektro 4471” label inside the door."
       }
     },
     "PXL_20261022_143137944.jpg": {
@@ -90,10 +95,11 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1ISK0071652208 legible and a 1.8.0 reading on the LCD",
       "qa": {
         "ok": true,
-        "observed": "The photo shows an Iskraemeco MT880-D1A51-K0t digital electricity meter numbered 1ISK0071652208, with register 1.8.0 displaying 012407.3 kWh on the LCD."
+        "observed": "The photo shows an Iskraemeco MT880 digital electricity meter with serial number 1ISK0071652208 and an LCD displaying 012407.3 kWh for register 1.8.0."
       }
     },
     "PXL_20261022_143248939.jpg": {
@@ -102,10 +108,37 @@
       "slots": [
         "hak_ph"
       ],
+      "quality": "high",
       "shows": "a closed, sealed house connection box (service fuse box) with an incoming cable",
       "qa": {
         "ok": true,
-        "observed": "A closed gray service fuse box mounted on a wall has a wire seal on its right-hand fastener, a yellow electrical hazard symbol on the cover, and a thick black cable entering from below."
+        "observed": "A closed gray wall-mounted service fuse box has a wire seal on its latch, an electrical hazard symbol on its cover, and a thick black cable entering from below."
+      }
+    },
+    "PXL_20261022_143436336.jpg": {
+      "key": "roof_s2",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "a low-pitched tiled roof face seen from the garden below",
+      "qa": {
+        "ok": true,
+        "observed": "Seen from the garden below, a white house has a low-pitched roof face covered in dark tiles, with a brick chimney and a small vent pipe."
+      }
+    },
+    "PXL_20261022_143724762.jpg": {
+      "key": "cab2",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "quality": "high",
+      "shows": "an open white meter cabinet with a digital meter and circuit breakers, seen at an angle",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows an open white meter cabinet at a slight angle, with a digital electricity meter on the left and rows of circuit breakers on the right; no meter reading or model name is clearly legible."
       }
     }
   },
@@ -177,6 +210,10 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 1,
     "rejected_drafts": [],
     "open_issues": []

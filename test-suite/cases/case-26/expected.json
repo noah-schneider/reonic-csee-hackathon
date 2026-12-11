@@ -1,0 +1,697 @@
+{
+  "items": {
+    "6c27d96c-a094-4a04-a792-66b929c22029": {
+      "status": "filled",
+      "value": "20008972-5d23-4df1-8f6b-8f0933b4e24c",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 27,
+          "quote": "I'd like it somewhere in the 7-10 kWp range."
+        }
+      ]
+    },
+    "b5e75f13-f2fc-4213-8877-e749616d3f8e": {
+      "status": "filled",
+      "value": "5658cef7-0066-4811-9465-6be36adc046a",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 30,
+          "quote": "Yes, I'd like the smart energy management included."
+        }
+      ]
+    },
+    "9e6950c6-70b7-4121-acb7-f4a348826585": {
+      "status": "filled",
+      "value": "74500378-6d1d-4d7c-bfe3-ca2e3b15da79",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 36,
+          "quote": "I'd like it done in 4-6 months, if that works for you."
+        }
+      ]
+    },
+    "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
+      "status": "filled",
+      "value": "8955ab23-434a-4b0c-a7dd-402f6f300529",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 24,
+          "quote": "No, we haven't had an offer from anybody else."
+        }
+      ]
+    },
+    "3a610b58-00e9-4a9f-8250-dfde30075803": {
+      "status": "filled",
+      "value": "Wants to get away from gas step by step; a battery only if it pays off; no modules visible from the street side if possible.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 33,
+          "quote": "I want off gas bit by bit, a battery only if it pays off, and no panels you can see from the street if possible."
+        }
+      ]
+    },
+    "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
+      "status": "filled",
+      "value": "5f14b66f-ab89-4d37-acaa-bddc0666d4fd",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 17,
+          "quote": "No, the house isn't listed or anything like that."
+        }
+      ]
+    },
+    "f2e029d6-2700-460b-b79b-1c1789c52e39": {
+      "status": "filled",
+      "value": "bb8e651a-8ac4-492d-8c14-71aaee98c515",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 10,
+          "quote": "We own it, my husband and I, and this is our main home."
+        }
+      ]
+    },
+    "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
+      "status": "filled",
+      "value": "72cf61ad-64b0-4b5b-bdcb-c8d599cfcc67",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 96,
+          "quote": "Yes, you can put scaffolding up."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6199.jpg"
+        }
+      ]
+    },
+    "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
+      "value": {
+        "806a352f-7026-44bc-9101-d8dc8f9bd449": [
+          "IMG_6199.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6199.jpg"
+        }
+      ]
+    },
+    "c492d8da-7a50-4054-b0ee-6a3420847abf": {
+      "status": "filled",
+      "value": "Detached house from 1987, two storeys with an unconverted attic; windows replaced in 2011.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 14,
+          "quote": "It's detached, from 1987, two storeys and we never did up the attic. We had the windows replaced in 2011."
+        }
+      ]
+    },
+    "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
+      "value": {
+        "842e9534-7f80-452a-b4af-4f8159b44e9a": [
+          "DJI_0145.jpg",
+          "IMG_6197.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "DJI_0145.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6197.jpg"
+        }
+      ],
+      "note": "No photo for: Roof surfaces not to cover."
+    },
+    "faf31360-166e-49e0-b2e1-0448c2138fc5": {
+      "status": "filled",
+      "value": "approx. 42 degrees (measured on a rafter in the attic)",
+      "evidence": [
+        {
+          "type": "transcript",
+          "file": "extra/voice_note.txt",
+          "quote": "roof pitch is forty-two degrees, measured with the phone on a rafter up in the attic"
+        }
+      ],
+      "note": "Not spoken during the visit; from the consultant's voice note."
+    },
+    "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
+      "status": "filled",
+      "value": "60547455-9b00-432e-81f4-38548958e783",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 90,
+          "quote": "They're the Frankfurt pan tile, that's what the roofer called them."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6198.jpg"
+        }
+      ]
+    },
+    "8386b490-4831-4fd2-b8b1-2b2029872d15": {
+      "value": {
+        "a21f5534-2048-4635-9a47-4786677b58da": [
+          "IMG_6198.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6198.jpg"
+        }
+      ]
+    },
+    "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
+      "value": {
+        "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5": [
+          "IMG_6202.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6202.jpg"
+        }
+      ]
+    },
+    "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
+      "status": "filled",
+      "value": "bdde3552-a080-4c8b-a9b9-3a5f892b9e06",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 56,
+          "quote": "We won't need to replace this cabinet for the work."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6202.jpg"
+        }
+      ]
+    },
+    "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
+      "status": "missing",
+      "note": "Not covered during the visit."
+    },
+    "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+      "status": "filled",
+      "value": [
+        "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+      ],
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 71,
+          "quote": "The hot water comes from the Speicher down here in the cellar."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6206.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6208.jpg"
+        }
+      ],
+      "note": "'Speicher' is ambiguous (battery or tank); the photos show a 300 l solar hot water cylinder next to the gas boiler and no battery."
+    },
+    "1de0a7b5-efbc-484b-8b99-b7894753754a": {
+      "status": "filled",
+      "value": "1e25cf27-ece9-4fd2-9654-33b056c08c90",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 73,
+          "quote": "We've had two solar panels on the roof since 2009."
+        },
+        {
+          "type": "photo",
+          "file": "DJI_0145.jpg"
+        }
+      ],
+      "note": "The 'solar panels' are two flat-plate solar thermal collectors with pipe connections (roof photo), feeding the hot water cylinder."
+    },
+    "4a8e978c-35ba-49ef-b311-dc0b423a03d7": {
+      "value": {
+        "755742a1-44b7-4967-87e8-8d4a28a44bd9": [
+          "DJI_0145.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "DJI_0145.jpg"
+        }
+      ]
+    },
+    "aeea755f-d220-41f8-9175-f22d35fbc349": {
+      "status": "filled",
+      "value": "300 l solar hot water cylinder (Solar-Trinkwasserspeicher) heated by the gas boiler and two solar thermal collectors from 2009; two people in the household.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 75,
+          "quote": "It's just us two here, and they put the solar panels and the Speicher in together in 2009."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6208.jpg"
+        }
+      ]
+    },
+    "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0": {
+      "value": {
+        "a154952f-5a94-4b6b-b528-904b8e5683f7": [
+          "IMG_6206.jpg",
+          "IMG_6208.jpg"
+        ],
+        "02baa8c8-cfca-40e3-a872-f7e2c1b1221e": [
+          "IMG_6210.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6206.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6208.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6210.jpg"
+        }
+      ]
+    },
+    "4de79312-09c1-4786-af04-56ff91d32a12": {
+      "status": "filled",
+      "value": "Narrowest point is the cellar door at 79 cm; lowest point is a heating pipe under the cellar ceiling at 1.88 m.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "file": "extra/voice_note.txt",
+          "quote": "the cellar door is the narrowest bit at seventy-nine centimetres, and the lowest point is that heating pipe under the cellar ceiling at one metre eighty-eight"
+        }
+      ],
+      "note": "Not spoken during the visit; from the consultant's voice note."
+    },
+    "7715652d-e2de-475b-9653-781ce74620f3": {
+      "value": {
+        "30ec4aa4-f3d4-4958-adc6-c342358069c9": [
+          "IMG_6206.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6206.jpg"
+        }
+      ]
+    },
+    "409f7ad8-414c-4014-9461-a28450eae8d7": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Wall penetration, inside."
+    },
+    "f2efc498-c270-4a19-8943-9f390c5c98c6": {
+      "status": "filled",
+      "value": "Wall penetration planned through the 36 cm brick cellar wall below the laundry room window, core drilling about 30 cm above outside ground level; keep clear of the rainwater downpipe to the left.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "file": "extra/voice_note.txt",
+          "quote": "the wall penetration goes through the cellar wall under the laundry room window, that is thirty-six centimetre brick"
+        }
+      ],
+      "note": "From the consultant's voice note."
+    },
+    "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
+      "value": {
+        "1d850399-40ad-4972-ac1e-cdada9ff973c": [
+          "IMG_6212.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6212.jpg"
+        }
+      ]
+    },
+    "5dd345d5-89fc-4db5-a60c-31599a7fdf5c": {
+      "value": {
+        "401c890e-5d90-461d-98ee-d9b7073abbb9": [
+          "IMG_6212.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6212.jpg"
+        }
+      ]
+    },
+    "a2aa5384-bca5-49f5-8528-3055955fa440": {
+      "status": "filled",
+      "value": "0fd29168-7a9e-402f-ad51-bdda3d772d14",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 103,
+          "quote": "From that spot to the neighbouring buildings it's about 10-20 m."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6212.jpg"
+        }
+      ]
+    },
+    "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0": {
+      "status": "filled",
+      "value": "Outdoor unit planned at the back of the house below the laundry room window, on the paved strip next to the terrace.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 100,
+          "quote": "Out here at the back, below the laundry room window, on the paved strip next to the terrace."
+        }
+      ]
+    },
+    "04111cdb-40ae-4417-a193-33ded8e28e7d": {
+      "status": "filled",
+      "value": "22.04.1958",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 20,
+          "quote": "My date of birth is 22.04.1958."
+        }
+      ]
+    },
+    "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
+      "status": "filled",
+      "value": "38985898-169d-44b2-8b58-20e571e8765e",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 65,
+          "quote": "Right, let's go with Module 1 for that then."
+        }
+      ]
+    },
+    "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
+      "status": "filled",
+      "value": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 66,
+          "quote": "And we'll connect to the control box with a relay contact."
+        }
+      ]
+    },
+    "0c08e347-ba0f-481b-875a-622e45450818": {
+      "status": "filled",
+      "value": "92e943e4-8bda-4f45-8e41-292590318975",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 73,
+          "quote": "We've had two solar panels on the roof since 2009."
+        },
+        {
+          "type": "photo",
+          "file": "DJI_0145.jpg"
+        }
+      ],
+      "note": "The 'solar panels' the homeowner mentions are solar thermal collectors; there is no PV system and no inverter."
+    },
+    "f730f804-c238-4e42-aa2e-a58745297225": {
+      "status": "not_applicable",
+      "note": "Does not apply to this property."
+    },
+    "02312763-1094-45f4-89a8-7df62a843f2e": {
+      "status": "filled",
+      "value": "1ESY1160729415",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 50,
+          "quote": "The meter in this cabinet at the foot of the cellar stairs reads 1ESY1160729415."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6204.jpg"
+        }
+      ]
+    },
+    "28e68255-1c6f-4cec-93a1-f13444060f26": {
+      "status": "filled",
+      "value": "Cellar, meter cabinet at the foot of the cellar stairs",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 50,
+          "quote": "The meter in this cabinet at the foot of the cellar stairs reads 1ESY1160729415."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6200.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6202.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6204.jpg"
+        }
+      ],
+      "note": "The 'fuse box' in the hallway is only a sub-distribution board without a meter; the meter sits in the cabinet in the cellar."
+    },
+    "4e92c68d-178d-421d-bfe0-e730784e6feb": {
+      "status": "not_applicable",
+      "note": "Does not apply to this property."
+    },
+    "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
+      "status": "filled",
+      "value": "a26318e2-382e-40e9-a795-680e89ef7f04",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 12,
+          "quote": "Yes, it's a single-family house."
+        }
+      ]
+    },
+    "bbb6898c-dffd-44d9-8e06-a42e5643d9de": {
+      "status": "filled",
+      "value": "7a6cd366-e365-4625-8d57-0d5083ed54fd",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 52,
+          "quote": "There's just the one meter down here, always has been, so there's nothing to join together."
+        }
+      ]
+    },
+    "c72e7218-9c14-4299-84a9-f85a80aee8dc": {
+      "status": "filled",
+      "value": "97a6ed5b-9310-45e7-adcd-2d22728acfac",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 58,
+          "quote": "Yes, the meter can stay. We don't need to change it."
+        }
+      ]
+    },
+    "2541a74d-d6fb-4c29-b866-1a159bdac688": {
+      "value": {
+        "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f": [
+          "IMG_6204.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6204.jpg"
+        }
+      ]
+    },
+    "05b94107-b12a-45c5-9682-a538d7f8a6e4": {
+      "value": {},
+      "status": "not_applicable",
+      "note": "Nothing to photograph: not present."
+    },
+    "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Service connection box."
+    },
+    "c53e0089-f574-4d16-87e6-12e4046ac946": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Power of attorney."
+    },
+    "148134d0-069e-402e-8098-3799af32c279": {
+      "status": "filled",
+      "value": [
+        "9fa05e6f-ab61-4f8f-9e70-1aede7b1439a",
+        "35835be6-be60-4433-9ec5-3ddcecf98151",
+        "3e7dea0b-fe56-4e28-ade2-544ad842e264",
+        "5285d876-f281-4c9c-b3be-25b1d48851c6"
+      ]
+    },
+    "6e3005da-1499-4a57-91de-79d6f15719b5": {
+      "status": "filled",
+      "value": "22.04.1958",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 20,
+          "quote": "My date of birth is 22.04.1958."
+        }
+      ]
+    },
+    "493519fa-c6eb-463f-bc3b-1585317f8716": {
+      "status": "filled",
+      "value": "9e12a18f-4a87-439c-832d-68523f0de05f",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 65,
+          "quote": "Right, let's go with Module 1 for that then."
+        }
+      ]
+    },
+    "562091a5-de37-4c4a-93a9-500f85b53a52": {
+      "status": "filled",
+      "value": "7443579d-68df-4ac1-8c02-c115758950b0",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 66,
+          "quote": "And we'll connect to the control box with a relay contact."
+        }
+      ]
+    },
+    "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": {
+      "status": "filled",
+      "value": "1ESY1160729415",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 50,
+          "quote": "The meter in this cabinet at the foot of the cellar stairs reads 1ESY1160729415."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6204.jpg"
+        }
+      ]
+    },
+    "56a5c6e3-8b48-4181-9015-1ba7b54b6282": {
+      "status": "filled",
+      "value": "Cellar, meter cabinet at the foot of the cellar stairs",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 50,
+          "quote": "The meter in this cabinet at the foot of the cellar stairs reads 1ESY1160729415."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6200.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6202.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_6204.jpg"
+        }
+      ],
+      "note": "The 'fuse box' in the hallway is only a sub-distribution board without a meter; the meter sits in the cabinet in the cellar."
+    },
+    "3f99f655-a4fe-4fc8-87d0-411c9d5083c7": {
+      "status": "filled",
+      "value": "5770760e-0531-43c7-93b8-356842e7e52e",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 60,
+          "quote": "No, we don't need to apply for a meter."
+        }
+      ]
+    },
+    "8725cdfd-dd2a-4a6f-8de6-a927291132ab": {
+      "value": {
+        "c2cc9f8f-e808-45d9-aae5-762d7e284408": [
+          "IMG_6204.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_6204.jpg"
+        }
+      ]
+    },
+    "ddae4772-80e2-452f-b0a7-d32d8fc084e9": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Power of attorney."
+    },
+    "025b3032-678d-4113-828c-ac733e37f1cf": {
+      "status": "filled",
+      "value": [
+        "8e265141-9379-4d7f-9483-1a8643034c63",
+        "8ed0718b-6f99-4a57-8aec-2f66ed9cc929",
+        "8e5ad284-dca6-4635-8efe-b923d2448222",
+        "8f369a04-5f66-48b9-8057-c1a2df69dd73"
+      ]
+    }
+  },
+  "flags": [
+    {
+      "level": "medium",
+      "text": "Ambiguous wording: the homeowner's 'solar panels' are solar thermal collectors (no existing PV), 'the Speicher' is a 300 l hot water tank (no battery), and the 'fuse box' in the hallway is a sub-distribution board; the meter is in the cellar."
+    },
+    {
+      "level": "medium",
+      "text": "Existing solar thermal collectors take up part of the south roof: decide whether they stay or are removed when the heat pump replaces the gas boiler."
+    },
+    {
+      "level": "low",
+      "text": "Roof pitch, passage dimensions and wall penetration come from the consultant's voice note, not from the conversation. No photo of the inside wall penetration, the house connection box or the power of attorney."
+    }
+  ]
+}

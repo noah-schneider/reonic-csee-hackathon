@@ -1,10 +1,11 @@
 {
  "photos": {
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The close-up shows overlapping rows of flat, smooth dark gray roof tiles around a chimney and a small vent pipe, viewed through an open roof window."
+    "observed": "An open skylight frames a close-up of overlapping rows of flat, smooth dark gray roof tiles, with a chimney and vent pipe farther up the slope."
    }
   },
   "side": {
@@ -22,108 +23,130 @@
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open wall-mounted meter cabinet contains a digital electricity meter displaying 000376 on the left, an empty mounting bay in the center, and rows of circuit breakers on the right."
+    "observed": "The open wall-mounted cabinet contains a digital electricity meter displaying 0024637 kWh on the left and rows of circuit breakers on the right."
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an EasyMeter Q3D digital electricity meter with serial number 1ESY1163317745 legible beneath the barcode and a display reading 024051.9 kWh on register 1.8.0."
+    "observed": "The photo shows an EasyMeter Q3A digital electricity meter beneath a row of circuit breakers, with serial number 1ESY1163317745 legible below the barcode and a display reading 024051.9 kWh."
+   }
+  },
+  "roof2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The view from the garden shows a white house with a large dark-tiled roof, two skylights and a chimney above a furnished patio; the roof’s compass orientation is not apparent."
+   }
+  },
+  "cab2": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open meter cabinet contains a digital meter reading 0025317 kWh, an empty reserve field with mounting rails to its right, and ABB breakers and switches below labeled Q1, F1–F16, FI1 and FI2, with 40 A and 0.03 A markings on the blue-switch units."
    }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: Bernd says the house is from 2001, providing additional building information that should have been left open."
+    "building_info: The transcript gives a usable answer: Bernd says the house was built in 2001."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 73,
-    "quote": "Yeah, let's do about twelve kWp. We're both happy with that."
+    "segment": 110,
+    "quote": "Yeah, I'm with Katrin on that. Let's go with about twelve kWp."
    },
    "ems": {
-    "segment": 65,
-    "quote": "Yeah, I'm with you. We do want the energy manager for surplus charging after all."
+    "segment": 103,
+    "quote": "Yeah, let's get the energy manager for surplus charging."
    },
    "timeline": {
-    "segment": 70,
-    "quote": "we both agree on about five months from now, after the bathroom's finished."
+    "segment": 100,
+    "quote": "let's aim for about five months from now, once the bathroom's finished."
    },
    "competitor": {
-    "segment": 57,
-    "quote": "we did get a written offer from the Stadtwerke last month."
+    "segment": 92,
+    "quote": "But yes, we did get a written offer from the Stadtwerke last month."
    },
    "wishes": {
-    "segment": 18,
-    "quote": "The electric car arrives next year. We want a wallbox for it, and I'd like to charge it from surplus solar."
+    "segment": 83,
+    "quote": "we want a wallbox for the electric car that's coming next year, and we want to charge it with surplus solar."
    },
    "listed": {
-    "segment": 28,
-    "quote": "No, the house isn't listed."
+    "segment": 30,
+    "quote": "No, the house isn't listed. No heritage protection."
    },
    "ownership": {
-    "segment": 25,
+    "segment": 27,
     "quote": "we own it and it's our primary residence."
    },
    "scaffold": {
-    "segment": 34,
-    "quote": "Yes, scaffolding can go up here."
+    "segment": 77,
+    "quote": "you can put scaffolding up here, that's fine."
    },
    "pitch": {
-    "segment": 36,
-    "quote": "The roof pitch is 35 degrees."
+    "segment": 72,
+    "quote": "the roof pitch is 35 degrees."
    },
    "tile": {
-    "segment": 36,
-    "quote": "Yes, it's a flat tile."
+    "segment": 74,
+    "quote": "They're the flat tiles, that's what they're called."
    },
    "cab_replace": {
-    "segment": 48,
-    "quote": "the meter cabinet doesn't need replacing."
+    "segment": 52,
+    "quote": "The meter cabinet doesn't need replacing."
    },
    "dob": {
-    "segment": 59,
+    "segment": 97,
     "quote": "My date of birth is 23.11.1975."
    },
    "p14a": {
-    "segment": 52,
-    "quote": "Yes, under § 14a EnWG. We'd go with Module 1 for the reduced grid fees."
+    "segment": 106,
+    "quote": "let's go with Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 52,
-    "quote": "For the control box connection we'd use EEBUS, so that's digital."
+    "segment": 107,
+    "quote": "we'll connect to the control box digitally via EEBUS."
    },
    "existing_pv": {
-    "segment": 41,
-    "quote": "No, no PV at all, not even balcony solar."
+    "segment": 64,
+    "quote": "we don't have any solar at all, not even balcony solar."
    },
    "meter_no": {
     "segment": 46,
-    "quote": "the meter number is 1ESY1163317745."
+    "quote": "I've got the meter number as 1ESY1163317745"
    },
    "meter_loc": {
-    "segment": 43,
+    "segment": 42,
     "quote": "The meter's in the utility room next to the garage."
    },
    "property": {
-    "segment": 26,
-    "quote": "It's a single-family house, just so we're clear on that."
+    "segment": 28,
+    "quote": "Just a single-family house."
    },
    "merge": {
-    "segment": 50,
-    "quote": "No, there's no need to merge meters."
+    "segment": 51,
+    "quote": "There's just the one meter down here, always has been, so there's nothing to merge."
    },
    "meter_change": {
-    "segment": 48,
-    "quote": "And we don't need to change the meter either."
+    "segment": 54,
+    "quote": "the meter itself doesn't need changing either."
    }
   },
   "speakers": [

@@ -8,10 +8,11 @@
    }
   },
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "Weathered, flat red beaver-tail tiles with rounded lower edges overlap in staggered, fish-scale rows around a dark-clad chimney."
+    "observed": "Weathered, flat reddish-brown tiles cover the sloping roof in staggered rows, their rounded lower edges overlapping like fish scales around a masonry chimney and a metal vent pipe."
    }
   },
   "roof": {
@@ -36,125 +37,130 @@
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open white meter cabinet contains a Logarex digital electricity meter displaying “1LG0070046291” above two rows of circuit breakers."
+    "observed": "An open, wall-mounted meter cabinet contains a Logarex digital electricity meter displaying “1.8.0” and “1LOG0070046291,” with three rows of circuit breakers to its right."
    }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 26,
-    "quote": "I was thinking 5-7 kWp for the PV."
+    "segment": 92,
+    "quote": "We were thinking 5-7 kWp for the PV."
    },
    "ems": {
-    "segment": 28,
-    "quote": "Yes, I do want smart energy management."
+    "segment": 97,
+    "quote": "Yes, I'd like the smart energy management, then."
    },
    "timeline": {
-    "segment": 53,
-    "quote": "We'd like to get it done in 6-12 months."
+    "segment": 22,
+    "quote": "We'd like to have it done in 6-12 months"
    },
    "competitor": {
-    "segment": 55,
-    "quote": "No, we haven't had a competing offer."
+    "segment": 20,
+    "quote": "we haven't had a quote from anyone else"
    },
    "wishes": {
-    "segment": 18,
-    "quote": "I'd like the modules as invisible as possible, courtyard side only, and a quiet heat pump because the courtyard's so narrow."
+    "segment": 72,
+    "quote": "a quiet heat pump because the courtyard's so narrow. And the modules, only on the courtyard side, please, and as invisible as possible."
    },
    "listed": {
-    "segment": 11,
+    "segment": 78,
     "quote": "We couldn't change the facade windows because of the heritage office, and the roof colour was prescribed too."
    },
    "ownership": {
-    "segment": 6,
-    "quote": "We own the house and it's our main home."
+    "segment": 10,
+    "quote": "we own it. It's a single-family house, just us, and it's our main home."
    },
    "scaffold": {
-    "segment": 15,
-    "quote": "Yes, scaffolding can go up."
+    "segment": 84,
+    "quote": "you can put scaffolding up in the courtyard"
    },
    "building_info": {
-    "segment": 9,
-    "quote": "It's a half-timbered town house from around 1780, renovated since 2012, and the only access to the courtyard is through the gateway."
+    "segment": 12,
+    "quote": "a half-timbered town house from around 1780. We've been renovating it since 2012. You can only get to the courtyard through the gateway."
    },
    "pitch": {
-    "segment": 13,
-    "quote": "Yes, 48 degrees. And the tiles"
+    "segment": 80,
+    "quote": "The roof pitch is 48 degrees."
    },
    "tile": {
-    "segment": 13,
-    "quote": "And the tiles are beaver tail tiles"
+    "segment": 82,
+    "quote": "They're Beaver tail tiles"
    },
    "cab_replace": {
-    "segment": 35,
-    "quote": "Yes, the meter cabinet doesn't need replacing."
+    "segment": 57,
+    "quote": "we can leave the meter cabinet as it is. It doesn't need replacing."
    },
    "hotwater": {
-    "segment": 47,
-    "quote": "The hot water comes from a hot water storage tank."
+    "segment": 38,
+    "quote": "we get our hot water from the storage tank here"
    },
    "solarthermal": {
-    "segment": 24,
-    "quote": "And there's no solar thermal either."
+    "segment": 43,
+    "quote": "we don't have solar thermal at all"
    },
    "hw_info": {
-    "segment": 48,
-    "quote": "It's a 200 l tank from the 2012 renovation, and there are three of us in the household."
+    "segment": 39,
+    "quote": "the 200 l tank from the 2012 renovation, and there are three of us at home"
    },
    "passage": {
-    "segment": 43,
-    "quote": "the door is 74 cm wide and the vault is 1.85 m high at the apex."
+    "segment": 35,
+    "quote": "The door is 74 cm wide and the vault is 1.85 m high at the apex."
    },
    "boiler_notes": {
-    "segment": 45,
-    "quote": "So that's our gas condensing boiler from 2012, down here in the vaulted cellar. The sandstone walls are slightly damp."
+    "segment": 32,
+    "quote": "this gas condensing boiler is from 2012, and we're in the vaulted cellar here. The sandstone walls are slightly damp."
    },
    "distance": {
-    "segment": 20,
-    "quote": "it's < 5 m from where the heat pump would go to the neighbouring buildings"
+    "segment": 70,
+    "quote": "It's < 5 m from that spot to the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 19,
-    "quote": "The inner courtyard is the only possible spot for the heat pump. It's enclosed by neighbouring buildings on three sides."
+    "segment": 68,
+    "quote": "The inner courtyard is the only place we could put the heat pump. It's enclosed by neighbouring buildings on three sides."
    },
    "dob": {
-    "segment": 59,
-    "quote": "my date of birth is 25.07.1980."
+    "segment": 108,
+    "quote": "my date of birth is 25.07.1980"
    },
    "existing_pv": {
-    "segment": 23,
-    "quote": "No, we don't have any PV at all, not even balcony solar."
+    "segment": 90,
+    "quote": "there's no PV here now, not even balcony solar"
    },
    "meter_no": {
-    "segment": 33,
-    "quote": "the meter number is 1LOG0070046291."
+    "segment": 52,
+    "quote": "The meter number is 1LOG0070046291."
    },
    "meter_loc": {
-    "segment": 31,
-    "quote": "The meter's in the ground floor hallway, in a niche behind the front door."
+    "segment": 50,
+    "quote": "The meter's here in the ground floor hallway, in the niche behind the front door."
    },
    "property": {
-    "segment": 7,
-    "quote": "And it's a single-family house, right?"
+    "segment": 10,
+    "quote": "It's a single-family house"
    },
    "merge": {
-    "segment": 36,
-    "quote": "There's no need to merge any meters either."
+    "segment": 56,
+    "quote": "there's nothing to combine with that one"
    },
    "meter_change": {
-    "segment": 38,
-    "quote": "Yeah, the meter itself doesn't need changing."
+    "segment": 59,
+    "quote": "You can keep the meter itself too. It doesn't need changing."
    },
    "apply_meter": {
-    "segment": 39,
-    "quote": "And we don't need to apply for a meter."
+    "segment": 60,
+    "quote": "We don't need to apply for a meter either."
    }
   },
   "speakers": [

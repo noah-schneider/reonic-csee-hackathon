@@ -8,10 +8,11 @@
    }
   },
   "panel": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The close-up shows weathered grey corrugated fibre-cement roofing sheets with moss in the grooves, rusty fasteners on the ridges, and exposed fibres along a broken edge."
+    "observed": "The close-up shows old grey corrugated fibre-cement roofing sheets with rough, moss-flecked surfaces, rusted fasteners and frayed edges exposing pale fibres above a gutter."
    }
   },
   "house": {
@@ -29,100 +30,106 @@
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an EBZ-D3A digital electricity meter with serial number 1EBZ0107728136 printed above the barcode and a display reading 009156.4 kWh."
+    "observed": "The photo shows an EBZ ED300L digital electricity meter with serial number 1EBZ0107728136 legible beneath the barcode and a display reading 009156.4 kWh."
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open metal cabinet on the tiled wall of a farm building contains a digital electricity meter on the left and circuit breakers, five round fuse holders, and a red rotary switch on the right; no meter reading or model name is clearly legible."
+    "observed": "An open metal cabinet on a tiled wall beside a milk can contains a digital electricity meter on the left and three rows of breakers, four round fuse caps, and a red rotary switch marked “0” on the right."
    }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 11,
-    "quote": "As much as possible, really."
+    "segment": 23,
+    "quote": "On that big south roof I want as much as possible. Fill it up."
    },
    "ems": {
-    "segment": 53,
+    "segment": 38,
     "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 35,
-    "quote": "I'd like it done in 2-3 months."
+    "segment": 26,
+    "quote": "I'd like it done in 2-3 months, if we can."
    },
    "competitor": {
-    "segment": 31,
-    "quote": "I've already had an offer from another installer."
+    "segment": 29,
+    "quote": "I've already had an offer from another company."
    },
    "wishes": {
-    "segment": 51,
+    "segment": 35,
     "quote": "I want to feed in as much as possible and run the grain dryer on solar power."
    },
    "listed": {
-    "segment": 27,
-    "quote": "No, the barn isn't listed."
+    "segment": 90,
+    "quote": "No, the barn's not listed. There's no heritage protection on it."
    },
    "ownership": {
-    "segment": 29,
-    "quote": "I own the place and I live here full-time. It's my main home."
+    "segment": 13,
+    "quote": "I own the place and this is where I live full time."
    },
    "scaffold": {
-    "segment": 23,
-    "quote": "Yeah, you can put scaffolding up here."
+    "segment": 87,
+    "quote": "Yeah, you can put scaffolding up here, no problem."
    },
    "building_info": {
-    "segment": 17,
-    "quote": "The barn went up around 1974, and those are the original old grey corrugated panels. They've never been renewed."
+    "segment": 79,
+    "quote": "The barn went up around 1974, and that's the original roof. It's never been renewed."
    },
    "pitch": {
-    "segment": 21,
-    "quote": "The roof pitch is about 20 degrees"
+    "segment": 82,
+    "quote": "It's about 20 degrees, the slope there."
    },
    "tile": {
-    "segment": 19,
-    "quote": "old grey corrugated panels from the seventies, not tiles."
+    "segment": 80,
+    "quote": "It's those old grey corrugated panels from the seventies, not tiles."
    },
    "cab_replace": {
-    "segment": 46,
+    "segment": 68,
     "quote": "I'm not sure yet whether the meter cabinet needs replacing."
    },
    "dob": {
-    "segment": 59,
-    "quote": "my date of birth is 02.02.1963."
+    "segment": 19,
+    "quote": "My date of birth is 02.02.1963."
    },
    "existing_pv": {
-    "segment": 49,
-    "quote": "we haven't got any solar at all, not even balcony solar."
+    "segment": 48,
+    "quote": "No, we haven't got any solar at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 42,
-    "quote": "It's 1EBZ0107728136, have I got that right?"
+    "segment": 64,
+    "quote": "I've got the meter number as 1EBZ0107728136."
    },
    "meter_loc": {
-    "segment": 39,
+    "segment": 59,
     "quote": "The meter's in the barn, in the former milk room."
    },
    "property": {
-    "segment": 7,
-    "quote": "It's the barn we're talking about, not the farmhouse."
+    "segment": 21,
+    "quote": "It's the barn I want the panels on."
    },
    "merge": {
-    "segment": 45,
-    "quote": "The meters don't need merging."
+    "segment": 63,
+    "quote": "No need to put the two meters together."
    },
    "meter_change": {
-    "segment": 46,
-    "quote": "the meter itself doesn't need changing."
+    "segment": 70,
+    "quote": "The meter itself doesn't need to be changed, though."
    }
   },
   "speakers": [

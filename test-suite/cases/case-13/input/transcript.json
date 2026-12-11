@@ -4,327 +4,547 @@
     {
       "timeSeconds": 2.18,
       "speaker": "Speaker 1",
-      "text": "Morning. Verena Kraft, from Rhönwärme. Mr Baumann?"
+      "text": "Morning. You found us all right?"
     },
     {
-      "timeSeconds": 6.32,
+      "timeSeconds": 5.99,
       "speaker": "Speaker 2",
-      "text": "Yes, Gerhard. Come in, come in. You've got here right on ten."
+      "text": "Yes, hi. Verena Kraft, Rhönwärme. Mr Baumann?"
     },
     {
-      "timeSeconds": 12.46,
+      "timeSeconds": 10.15,
       "speaker": "Speaker 1",
-      "text": "Oh good. Am I all right where I've left the car?"
+      "text": "That's me. Come in, come in."
     },
     {
-      "timeSeconds": 17.24,
+      "timeSeconds": 12.99,
       "speaker": "Speaker 2",
-      "text": "Yeah, you're fine there. It's more when the bins are out that it gets a bit silly."
+      "text": "Am I all right where I've parked? By the hedge there."
     },
     {
-      "timeSeconds": 24.21,
+      "timeSeconds": 17.76,
       "speaker": "Speaker 1",
-      "text": "Right. I always ask. So, how old is the house?"
+      "text": "Oh, yes. If the postman can get round you, you're fine. He gets round anything."
     },
     {
-      "timeSeconds": 28.22,
+      "timeSeconds": 23.53,
       "speaker": "Speaker 2",
-      "text": "1967. And it's oil at the moment. That's what I rang you about."
+      "text": "Good."
     },
     {
-      "timeSeconds": 34.91,
+      "timeSeconds": 25.02,
+      "speaker": "Speaker 1",
+      "text": "You can leave your shoes on. Here, the kitchen's warmer."
+    },
+    {
+      "timeSeconds": 29.17,
       "speaker": "Speaker 2",
-      "text": "I'd just like to be rid of the oil before next winter. I keep saying I'll do it and then another winter comes round."
+      "text": "Thanks. Oh, it's nice to get out of that wind."
     },
     {
-      "timeSeconds": 43.82,
+      "timeSeconds": 34.34,
       "speaker": "Speaker 1",
-      "text": "Yeah. Shall we start downstairs, then, with the boiler?"
+      "text": "Do you want coffee? I've got some on, but it has been on for a while."
     },
     {
-      "timeSeconds": 48.56,
+      "timeSeconds": 40.27,
       "speaker": "Speaker 2",
-      "text": "Sure. Oh, did you want coffee? I should've asked you that first."
+      "text": "I'm all right, thanks. I had one in the car coming through Fulda."
     },
     {
-      "timeSeconds": 53.18,
+      "timeSeconds": 45.23,
       "speaker": "Speaker 1",
-      "text": "I'm all right, thanks. Had one in the car already."
+      "text": "Right. I'll finish mine then."
     },
     {
-      "timeSeconds": 57.08,
+      "timeSeconds": 47.92,
       "speaker": "Speaker 2",
-      "text": "This way, then. I'll go first."
+      "text": "Was it you on the phone last week?"
     },
     {
-      "timeSeconds": 60.12,
+      "timeSeconds": 52.63,
       "speaker": "Speaker 1",
-      "text": "Is this the way we'd bring the indoor unit down?"
+      "text": "That was me, yeah. The house is from 1967. My wife and I haven't been in it quite that long, although it feels like it when I start counting."
     },
     {
-      "timeSeconds": 65.66,
+      "timeSeconds": 63.61,
       "speaker": "Speaker 2",
-      "text": "Yes. Do you want me out of the way while you do that?"
+      "text": "Have you done much to it over the years?"
     },
     {
-      "timeSeconds": 71.24,
+      "timeSeconds": 68.04,
       "speaker": "Speaker 1",
-      "text": "Just for a second. I'll get the width here and then the lowest height on the way in."
+      "text": "Well, the kitchen was my brother and me. That drawer still opens if you pull from the left. He says that's nothing to do with him."
     },
     {
-      "timeSeconds": 78.62,
-      "speaker": "Speaker 1",
-      "text": "Right, the cellar door is 84 cm wide, the lowest ceiling height is 2.00 m, and the stairs are straight."
-    },
-    {
-      "timeSeconds": 87.8,
+      "timeSeconds": 79.55,
       "speaker": "Speaker 2",
-      "text": "Can I go through now?"
+      "text": "Of course not."
     },
     {
-      "timeSeconds": 90.99,
-      "speaker": "Speaker 1",
-      "text": "Yes, sorry. Is this the boiler room?"
-    },
-    {
-      "timeSeconds": 95.06,
+      "timeSeconds": 82.08,
       "speaker": "Speaker 2",
-      "text": "That's it, yeah."
+      "text": "And the water you use at the taps, is any of that heated by solar?"
     },
     {
-      "timeSeconds": 97.71,
+      "timeSeconds": 89.21,
       "speaker": "Speaker 1",
-      "text": "I'll take a photo while we're in here, if that's all right."
+      "text": "No, we haven't got solar thermal. Never had it."
     },
     {
-      "timeSeconds": 103.11,
-      "speaker": "Speaker 1",
-      "text": "And the water for the taps, how do you heat that at the moment?"
-    },
-    {
-      "timeSeconds": 109.35,
+      "timeSeconds": 93.92,
       "speaker": "Speaker 2",
-      "text": "We've got a hot water storage tank."
+      "text": "Okay."
     },
     {
-      "timeSeconds": 113.43,
+      "timeSeconds": 95.54,
       "speaker": "Speaker 1",
-      "text": "Ah, right. Is that the one under the boiler?"
+      "text": "I just want to be rid of the oil before next winter. I keep saying before winter and my wife says, well, look out the window, Gerhard."
     },
     {
-      "timeSeconds": 116.93,
+      "timeSeconds": 106.32,
       "speaker": "Speaker 2",
-      "text": "Yeah, the tank's integrated under the oil boiler, roughly 150 l, and there's two of us in the household."
+      "text": "Next winter, yeah, I know what you mean."
     },
     {
-      "timeSeconds": 123.46,
+      "timeSeconds": 110.75,
       "speaker": "Speaker 1",
-      "text": "Okay. And you've got no solar thermal for the hot water, or?"
+      "text": "Should we go down? It's through here. Hang on, let me get this bag out of your way."
     },
     {
-      "timeSeconds": 129.09,
+      "timeSeconds": 117.34,
       "speaker": "Speaker 2",
-      "text": "No, there's no solar thermal system."
+      "text": "Oh, I can get past."
     },
     {
-      "timeSeconds": 132.6,
+      "timeSeconds": 119.32,
       "speaker": "Speaker 1",
-      "text": "Right, got it."
+      "text": "Light's on the left. The other left, sorry, I'm looking at you from here."
     },
     {
-      "timeSeconds": 133.98,
+      "timeSeconds": 125.61,
       "speaker": "Speaker 2",
-      "text": "Do you want to see the oil tank as well? It's just through here."
+      "text": "Got it. I'll just check the way in as we go. This door here is the tightest bit on the way to where the indoor unit would go, is it?"
     },
     {
-      "timeSeconds": 139.41,
+      "timeSeconds": 137.68,
       "speaker": "Speaker 1",
-      "text": "Yes, please. How old are the two, the boiler and the tank?"
+      "text": "Yeah, the cellar door. Mind your elbow on that handle."
     },
     {
-      "timeSeconds": 145.78,
+      "timeSeconds": 141.38,
       "speaker": "Speaker 2",
-      "text": "The oil boiler is from 1994, and that welded 4,000 litre steel oil tank in the next room is from 1967. It's still about a third full. And the heating pipes, they're wrapped in that old white stuff with the cloth around it, it crumbles a bit here and there."
+      "text": "Could you hold it there a second?"
     },
     {
-      "timeSeconds": 164.02,
+      "timeSeconds": 144.26,
       "speaker": "Speaker 1",
-      "text": "Okay. Let's leave the wrapping alone."
+      "text": "Like that?"
     },
     {
-      "timeSeconds": 167.03,
-      "speaker": "Speaker 1",
-      "text": "I'll take a photo from here as well, if that's okay."
-    },
-    {
-      "timeSeconds": 171.96,
+      "timeSeconds": 146.59,
       "speaker": "Speaker 2",
-      "text": "Yeah, go ahead. I'll wait out here."
+      "text": "Yeah. The cellar door is 84 cm wide, the ceiling height is 2.00 m, and the stairs are straight."
     },
     {
-      "timeSeconds": 175.39,
+      "timeSeconds": 153.74,
       "speaker": "Speaker 1",
-      "text": "Thanks. While we're down here, can we do the electricity meter?"
+      "text": "Right. I usually go first because otherwise I stand here telling people how to walk down stairs."
     },
     {
-      "timeSeconds": 180.89,
+      "timeSeconds": 161.32,
       "speaker": "Speaker 2",
-      "text": "Oh yes, you've just walked past it."
+      "text": "I'll follow you."
     },
     {
-      "timeSeconds": 184.66,
-      "speaker": "Speaker 2",
-      "text": "The meter's in the cellar corridor opposite the boiler room. Right here."
-    },
-    {
-      "timeSeconds": 189.83,
+      "timeSeconds": 163.0,
       "speaker": "Speaker 1",
-      "text": "Can I just get in there for a second?"
+      "text": "Sorry about the shoes at the bottom. Those are garden shoes. Apparently I need all of them."
     },
     {
-      "timeSeconds": 193.66,
-      "speaker": "Speaker 1",
-      "text": "Right, the meter number is 1ESY1158830267."
-    },
-    {
-      "timeSeconds": 197.36,
-      "speaker": "Speaker 2",
-      "text": "You got it?"
-    },
-    {
-      "timeSeconds": 199.72,
-      "speaker": "Speaker 1",
-      "text": "Yeah. I'll take another photo now, then we can go out."
-    },
-    {
-      "timeSeconds": 204.38,
-      "speaker": "Speaker 2",
-      "text": "All right. Mind my coffee, I left it there when the bell went."
-    },
-    {
-      "timeSeconds": 210.63,
-      "speaker": "Speaker 1",
-      "text": "Oh, that's yours. I nearly put my bag down there."
-    },
-    {
-      "timeSeconds": 215.13,
-      "speaker": "Speaker 2",
-      "text": "Here we are. So we were talking about having the outdoor unit beside the cellar entrance on the west side. That's where I'd like it."
-    },
-    {
-      "timeSeconds": 225.72,
-      "speaker": "Speaker 1",
-      "text": "Okay, that's the spot we'll plan for. It's a bit chilly out here now, isn't it?"
-    },
-    {
-      "timeSeconds": 232.21,
-      "speaker": "Speaker 2",
-      "text": "It was quite nice earlier. Give it five minutes, it might change again."
-    },
-    {
-      "timeSeconds": 237.83,
-      "speaker": "Speaker 1",
-      "text": "And from that spot it's 10-20 m to the neighbouring buildings."
-    },
-    {
-      "timeSeconds": 243.84,
+      "timeSeconds": 169.89,
       "speaker": "Speaker 2",
       "text": "Mm."
     },
     {
-      "timeSeconds": 245.54,
+      "timeSeconds": 171.56,
       "speaker": "Speaker 1",
-      "text": "I'll just take a photo out here too."
+      "text": "In this one. The door sticks a little if you don't lift it."
     },
     {
-      "timeSeconds": 249.15,
+      "timeSeconds": 177.39,
       "speaker": "Speaker 2",
-      "text": "Then can we go back in? I should've brought my jumper."
+      "text": "Can I take a photo while we're in here?"
     },
     {
-      "timeSeconds": 255.14,
+      "timeSeconds": 181.58,
       "speaker": "Speaker 1",
-      "text": "Yeah, absolutely. Oh, on the reduced grid fees under § 14a EnWG, did you have a preference in the end?"
+      "text": "Yeah, go ahead. I'll move out of it."
     },
     {
-      "timeSeconds": 264.83,
+      "timeSeconds": 185.08,
       "speaker": "Speaker 2",
-      "text": "That's the one we talked about on the phone, isn't it? The module thing."
+      "text": "Thanks. You were saying about the oil. Is this also where your hot water comes from?"
     },
     {
-      "timeSeconds": 270.2,
+      "timeSeconds": 192.96,
       "speaker": "Speaker 1",
-      "text": "Yes, that's it."
+      "text": "Yeah, the hot water comes from a storage tank here."
     },
     {
-      "timeSeconds": 271.58,
+      "timeSeconds": 197.74,
       "speaker": "Speaker 2",
-      "text": "Let's go with Module 1 for the reduced grid fees."
+      "text": "Is that the bit underneath?"
     },
     {
-      "timeSeconds": 276.34,
+      "timeSeconds": 200.35,
       "speaker": "Speaker 1",
-      "text": "Okay, and the connection to the control box will be by relay contact."
+      "text": "It's built in under the oil boiler, roughly 150 l, and there's just the two of us living here."
     },
     {
-      "timeSeconds": 282.34,
+      "timeSeconds": 208.78,
       "speaker": "Speaker 2",
-      "text": "Right. Do you need to apply for a meter for me, then?"
+      "text": "Right."
     },
     {
-      "timeSeconds": 288.8,
+      "timeSeconds": 210.28,
       "speaker": "Speaker 1",
+      "text": "My daughter still says she's coming home when she visits. Which is sweet, but she's got a house of her own."
+    },
+    {
+      "timeSeconds": 219.45,
+      "speaker": "Speaker 2",
+      "text": "Oh, I still say that too."
+    },
+    {
+      "timeSeconds": 222.51,
+      "speaker": "Speaker 1",
+      "text": "Do you want to see the oil tank? It's just next door."
+    },
+    {
+      "timeSeconds": 227.77,
+      "speaker": "Speaker 2",
+      "text": "Yes, please."
+    },
+    {
+      "timeSeconds": 229.97,
+      "speaker": "Speaker 1",
+      "text": "The switch is, oh, you've got it already."
+    },
+    {
+      "timeSeconds": 234.19,
+      "speaker": "Speaker 1",
+      "text": "The oil boiler's from 1994. This is the welded 4,000 litre steel oil tank from 1967, still about a third full. And the heating pipes are wrapped in that old white stuff with the cloth around it. It crumbles a bit here and there."
+    },
+    {
+      "timeSeconds": 250.53,
+      "speaker": "Speaker 2",
+      "text": "Okay, let's leave that wrapping alone."
+    },
+    {
+      "timeSeconds": 254.41,
+      "speaker": "Speaker 1",
+      "text": "Oh, I do. I don't even put the broom there anymore."
+    },
+    {
+      "timeSeconds": 260.23,
+      "speaker": "Speaker 2",
+      "text": "I'll take another photo from here, if that's all right."
+    },
+    {
+      "timeSeconds": 264.25,
+      "speaker": "Speaker 1",
+      "text": "Sure."
+    },
+    {
+      "timeSeconds": 264.91,
+      "speaker": "Speaker 1",
+      "text": "The oil price, honestly. I remember ringing up and thinking I'd wait till Friday, as if I had some idea what Friday would do."
+    },
+    {
+      "timeSeconds": 274.27,
+      "speaker": "Speaker 2",
+      "text": "And it always goes the other way when you wait, doesn't it?"
+    },
+    {
+      "timeSeconds": 279.91,
+      "speaker": "Speaker 1",
+      "text": "Well, I remember the times it did."
+    },
+    {
+      "timeSeconds": 284.37,
+      "speaker": "Speaker 2",
+      "text": "Yeah."
+    },
+    {
+      "timeSeconds": 285.48,
+      "speaker": "Speaker 1",
+      "text": "My neighbour does the same with his gas tariff. He'll tell you what it costs before he's even said hello."
+    },
+    {
+      "timeSeconds": 295.33,
+      "speaker": "Speaker 2",
+      "text": "We get that at our kitchen table with the electricity bill."
+    },
+    {
+      "timeSeconds": 300.49,
+      "speaker": "Speaker 1",
+      "text": "Oh, good, it's not just us."
+    },
+    {
+      "timeSeconds": 304.5,
+      "speaker": "Speaker 2",
+      "text": "While we're down here, could you show me the meter?"
+    },
+    {
+      "timeSeconds": 308.52,
+      "speaker": "Speaker 1",
+      "text": "Yep, if you come back out a step."
+    },
+    {
+      "timeSeconds": 313.19,
+      "speaker": "Speaker 1",
+      "text": "The meter's in the cellar corridor, opposite the boiler room. Right here."
+    },
+    {
+      "timeSeconds": 318.96,
+      "speaker": "Speaker 2",
+      "text": "Ah, thanks. I'll just get the number while I've got the light."
+    },
+    {
+      "timeSeconds": 324.58,
+      "speaker": "Speaker 2",
+      "text": "I've got 1ESY1158830267 as the meter number here."
+    },
+    {
+      "timeSeconds": 327.97,
+      "speaker": "Speaker 1",
+      "text": "How you can see that without glasses, I don't know."
+    },
+    {
+      "timeSeconds": 332.83,
+      "speaker": "Speaker 2",
+      "text": "Oh, there's a point where I have to go back a bit."
+    },
+    {
+      "timeSeconds": 337.87,
+      "speaker": "Speaker 1",
+      "text": "Ha. You can take a photo there too if it's easier."
+    },
+    {
+      "timeSeconds": 342.18,
+      "speaker": "Speaker 2",
+      "text": "Thanks, I'll do that."
+    },
+    {
+      "timeSeconds": 344.47,
+      "speaker": "Speaker 1",
+      "text": "What was that thing you were telling me about on the phone with the grid fees? Module something?"
+    },
+    {
+      "timeSeconds": 352.29,
+      "speaker": "Speaker 2",
+      "text": "Yeah, the reduced grid fees under § 14a EnWG. We'd talked about Module 1."
+    },
+    {
+      "timeSeconds": 358.69,
+      "speaker": "Speaker 1",
+      "text": "Let's go with Module 1 for the reduced grid fees, then."
+    },
+    {
+      "timeSeconds": 363.52,
+      "speaker": "Speaker 1",
+      "text": "And there's a bit you connect up, was that right?"
+    },
+    {
+      "timeSeconds": 368.08,
+      "speaker": "Speaker 2",
+      "text": "Yes, we'll connect to the control box using a relay contact."
+    },
+    {
+      "timeSeconds": 373.93,
+      "speaker": "Speaker 1",
+      "text": "Right. But you're not putting in a request for another meter?"
+    },
+    {
+      "timeSeconds": 378.33,
+      "speaker": "Speaker 2",
       "text": "No, we won't apply for a meter."
     },
     {
-      "timeSeconds": 292.28,
-      "speaker": "Speaker 2",
-      "text": "Okay. Sorry, I think I asked you that on the phone as well."
-    },
-    {
-      "timeSeconds": 299.18,
+      "timeSeconds": 381.65,
       "speaker": "Speaker 1",
-      "text": "No worries. Oh, before I forget, could I have your date of birth?"
+      "text": "Good. Whenever I hear grid operator I think of my daughter waiting for someone to call her back. By the time they did she'd lost the bit of paper she'd written the question on."
     },
     {
-      "timeSeconds": 305.04,
+      "timeSeconds": 394.65,
       "speaker": "Speaker 2",
-      "text": "My date of birth is 21.10.1949. Tomorrow, actually. The birthday, not the year, obviously."
+      "text": "Oh no."
     },
     {
-      "timeSeconds": 312.26,
+      "timeSeconds": 396.75,
       "speaker": "Speaker 1",
-      "text": "Oh, happy birthday for tomorrow. Doing anything nice?"
+      "text": "And I can't get anyone to come and fix a garden gate. That's not the grid operator's fault, to be fair."
     },
     {
-      "timeSeconds": 315.57,
+      "timeSeconds": 405.31,
       "speaker": "Speaker 2",
-      "text": "My daughter's coming by for cake. She says don't buy one, so I'm fully expecting her to turn up with one."
+      "text": "No, probably not that one."
     },
     {
-      "timeSeconds": 325.37,
+      "timeSeconds": 407.8,
       "speaker": "Speaker 1",
-      "text": "That's a pretty good arrangement."
+      "text": "Shall we go round the side? You can see it better from the path. I'll turn this off after you."
     },
     {
-      "timeSeconds": 328.26,
+      "timeSeconds": 415.56,
       "speaker": "Speaker 2",
-      "text": "Yeah. Have you got everything you need for now?"
+      "text": "Okay, I've got the handrail."
     },
     {
-      "timeSeconds": 332.86,
+      "timeSeconds": 418.09,
       "speaker": "Speaker 1",
-      "text": "I have, thanks. I'll get back to you once I've put it all together."
+      "text": "Oh, there's your jacket. You'll want it."
     },
     {
-      "timeSeconds": 338.38,
+      "timeSeconds": 422.45,
       "speaker": "Speaker 2",
-      "text": "Lovely. Thanks for coming out."
+      "text": "I will. I thought it was going to clear up by ten."
     },
     {
-      "timeSeconds": 341.51,
+      "timeSeconds": 427.29,
       "speaker": "Speaker 1",
-      "text": "Thanks for showing me round. Bye."
+      "text": "It did, for about five minutes. Here, careful, there's wet leaves on that bit."
+    },
+    {
+      "timeSeconds": 432.66,
+      "speaker": "Speaker 2",
+      "text": "Oh, yeah."
+    },
+    {
+      "timeSeconds": 434.9,
+      "speaker": "Speaker 1",
+      "text": "That's the cellar entrance from outside there. This is the west side."
+    },
+    {
+      "timeSeconds": 441.58,
+      "speaker": "Speaker 2",
+      "text": "Yeah, we'll plan the outdoor unit beside the cellar entrance on the west side, right here."
+    },
+    {
+      "timeSeconds": 448.57,
+      "speaker": "Speaker 1",
+      "text": "Here, yeah. I can move that pot. I keep walking past it thinking I'll move it and then I don't."
+    },
+    {
+      "timeSeconds": 458.2,
+      "speaker": "Speaker 2",
+      "text": "I'll take a photo while I'm here."
+    },
+    {
+      "timeSeconds": 461.75,
+      "speaker": "Speaker 2",
+      "text": "And from this spot to the neighbouring buildings, how far would you say?"
+    },
+    {
+      "timeSeconds": 468.26,
+      "speaker": "Speaker 1",
+      "text": "I'd say 10-20 m from here to the neighbouring buildings."
+    },
+    {
+      "timeSeconds": 472.99,
+      "speaker": "Speaker 2",
+      "text": "Okay, thanks."
+    },
+    {
+      "timeSeconds": 474.62,
+      "speaker": "Speaker 1",
+      "text": "That apple tree was my wife's idea. We had four apples this year and the birds got three."
+    },
+    {
+      "timeSeconds": 481.03,
+      "speaker": "Speaker 2",
+      "text": "Was the fourth one any good?"
+    },
+    {
+      "timeSeconds": 484.54,
+      "speaker": "Speaker 1",
+      "text": "We haven't had it yet. There's a lot riding on it now."
+    },
+    {
+      "timeSeconds": 490.76,
+      "speaker": "Speaker 2",
+      "text": "Yeah, don't let it sit too long."
+    },
+    {
+      "timeSeconds": 495.04,
+      "speaker": "Speaker 1",
+      "text": "Come back this way, it's less slippery."
+    },
+    {
+      "timeSeconds": 497.89,
+      "speaker": "Speaker 2",
+      "text": "Thanks. I've left my bag by your front door, I think."
+    },
+    {
+      "timeSeconds": 503.55,
+      "speaker": "Speaker 1",
+      "text": "It's just inside, yeah. I'll get it."
+    },
+    {
+      "timeSeconds": 507.26,
+      "speaker": "Speaker 2",
+      "text": "Oh, thanks. Before I go, could I get your date of birth? I didn't get that over the phone."
+    },
+    {
+      "timeSeconds": 515.8,
+      "speaker": "Speaker 1",
+      "text": "Tomorrow, funnily enough. Well, not the year, obviously."
+    },
+    {
+      "timeSeconds": 519.49,
+      "speaker": "Speaker 1",
+      "text": "My date of birth is 21.10.1949."
+    },
+    {
+      "timeSeconds": 522.95,
+      "speaker": "Speaker 2",
+      "text": "Oh, happy birthday for tomorrow then."
+    },
+    {
+      "timeSeconds": 526.68,
+      "speaker": "Speaker 1",
+      "text": "Thank you. I think there's cake, but I'm not supposed to know."
+    },
+    {
+      "timeSeconds": 531.95,
+      "speaker": "Speaker 2",
+      "text": "I'll send you an email when I've had a chance to go through everything. You can just ring me if something comes to mind in the meantime."
+    },
+    {
+      "timeSeconds": 543.4,
+      "speaker": "Speaker 1",
+      "text": "Will do. Is that all yours there?"
+    },
+    {
+      "timeSeconds": 547.38,
+      "speaker": "Speaker 2",
+      "text": "Yep, bag and phone. Thanks for walking me round."
+    },
+    {
+      "timeSeconds": 551.53,
+      "speaker": "Speaker 1",
+      "text": "You're welcome. Oh, the postman's been, look at that."
+    },
+    {
+      "timeSeconds": 556.55,
+      "speaker": "Speaker 2",
+      "text": "See, he got round me. Bye, Mr Baumann."
+    },
+    {
+      "timeSeconds": 561.1,
+      "speaker": "Speaker 1",
+      "text": "Bye now."
     }
   ]
 }

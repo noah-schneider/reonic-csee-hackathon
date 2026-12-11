@@ -15,10 +15,11 @@
    }
   },
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A hand lifts a weathered gray concrete roof tile beside a roof window, giving a close-up view of the tiles’ wavy double-roll profile."
+    "observed": "The close-up shows rows of weathered gray concrete roof tiles with a wavy double-roll profile, with a hand lifting one tile beside a roof window."
    }
   },
   "drive": {
@@ -29,10 +30,11 @@
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The open Hager cabinet has a digital meter displaying 00024632 kWh at upper left, a blank spare field to its right, and two rows of DIN-rail breakers below."
+    "observed": "The open Hager cabinet has a digital meter displaying 80748501 in the upper left, an empty mounting field in the upper right, and three rows of DIN-rail breakers below."
    }
   },
   "boiler": {
@@ -43,17 +45,19 @@
    }
   },
   "meter": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an EMH eHZ-EDL21 digital electricity meter numbered 1EMH0048291734, with the LCD displaying register 1.8.0 and a reading of 004821.7 kWh."
+    "observed": "The photo shows an EMH eHZ-S36E8 digital electricity meter numbered 1EMH0048291734, with its LCD displaying register 1.8.0 and a reading of 004821,7 kWh."
    }
   },
   "plate": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The Viessmann boiler nameplate clearly reads “Vitodens 200-W” and lists type B2HA, year 2009, rated output 19 kW, CE 0085, and serial number 7178450208191107."
+    "observed": "The boiler nameplate clearly reads “Viessmann Vitodens 200-W” and lists type B2HA, year 2009, rated output 19 kW, and serial number 7532328 8206 1103."
    }
   },
   "out": {
@@ -62,127 +66,147 @@
     "ok": true,
     "observed": "A gravel strip runs along the base of a white house beside a paved path and garage, with a red-roofed neighbouring house visible beyond the lawn and hedge."
    }
+  },
+  "out2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Viewed from the garden lawn, a narrow gravel strip runs along the base of a white house wall beside a garage with a dark tiled roof."
+   }
+  },
+  "cab2": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Seen at an angle, the open Hager cabinet contains a digital meter reading 003427.6 kWh above two labeled rows of circuit breakers with visible B16, B10 and 40 A markings."
+   }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 21,
-    "quote": "We're looking at 10-15 kWp."
+    "segment": 15,
+    "quote": "we're looking for 10-15 kWp, somewhere in there."
    },
    "ems": {
-    "segment": 25,
-    "quote": "Yes, we want smart energy management."
+    "segment": 17,
+    "quote": "Yes, I do want smart energy management."
    },
    "timeline": {
-    "segment": 29,
+    "segment": 101,
     "quote": "We'd like the work done in 2-3 months."
    },
    "competitor": {
-    "segment": 27,
-    "quote": "We've already received an offer from another installer."
+    "segment": 13,
+    "quote": "we've already had an offer from another installer."
    },
    "wishes": {
-    "segment": 23,
-    "quote": "I'd like an 11 kW wallbox for the electric car coming in spring, around 10 kWh of battery storage, and preferably all-black modules."
+    "segment": 19,
+    "quote": "I want an 11 kW wallbox for it. And I'd like battery storage of around 10 kWh. I prefer the all-black modules"
    },
    "listed": {
-    "segment": 11,
+    "segment": 35,
     "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 7,
-    "quote": "I'm the owner and it's our primary residence."
+    "segment": 9,
+    "quote": "I own it and it's our main home."
    },
    "scaffold": {
-    "segment": 13,
-    "quote": "Yeah, you can put scaffolding up."
+    "segment": 33,
+    "quote": "you can put scaffolding up here, no problem."
    },
    "building_info": {
-    "segment": 9,
-    "quote": "Detached house, built in 1998, two storeys plus the converted attic."
+    "segment": 27,
+    "quote": "built in 1998. Two storeys plus the converted attic. The paved driveway on the south side gives you easy access for scaffolding."
    },
    "pitch": {
-    "segment": 15,
-    "quote": "The roof pitch is approx. 38 degrees."
+    "segment": 37,
+    "quote": "It's approximately 38 degrees, the roof pitch."
    },
    "tile": {
-    "segment": 17,
-    "quote": "It's the Frankfurt pan tile."
+    "segment": 39,
+    "quote": "it's the Frankfurt pan tile."
    },
    "cab_replace": {
-    "segment": 38,
-    "quote": "We don't need to replace the meter cabinet."
+    "segment": 56,
+    "quote": "we don't need to replace the meter cabinet."
    },
    "hotwater": {
-    "segment": 53,
-    "quote": "We get our hot water from a hot water storage tank."
+    "segment": 75,
+    "quote": "we get our hot water from that storage tank."
    },
    "solarthermal": {
-    "segment": 55,
-    "quote": "No, there's no solar thermal system."
+    "segment": 79,
+    "quote": "we don't have a solar thermal system."
    },
    "hw_info": {
-    "segment": 53,
-    "quote": "It's the 160 l Viessmann Vitocell tank next to the gas boiler, and there are four of us in the household."
+    "segment": 77,
+    "quote": "It's the 160 l Viessmann Vitocell tank next to the gas boiler. That's for the four of us."
    },
    "passage": {
-    "segment": 47,
-    "quote": "The narrowest point is the cellar door at 88 cm, and the lowest is 1.98 m under the stair landing."
+    "segment": 67,
+    "quote": "the narrowest bit is the cellar door at 88 cm. The lowest is 1.98 m under the stair landing"
    },
    "boiler_notes": {
-    "segment": 50,
-    "quote": "a dry boiler room with a floor drain. And that's a gas condensing boiler, a Viessmann Vitodens 200-W from 2009."
+    "segment": 72,
+    "quote": "It's dry in here and there's a floor drain. This is the Viessmann Vitodens 200-W gas condensing boiler from 2009, yeah?"
    },
    "distance": {
-    "segment": 63,
-    "quote": "It's 10-20 m from the neighbouring buildings."
+    "segment": 93,
+    "quote": "From here it's 10-20 m to the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 60,
-    "quote": "planned on the east side next to the garage, on a gravel bed. About 4 m of pipe run to the boiler room."
+    "segment": 91,
+    "quote": "east side next to the garage, on a gravel bed. It's about a 4 m pipe run to the boiler room."
    },
    "dob": {
-    "segment": 65,
+    "segment": 105,
     "quote": "my date of birth is 14.03.1981."
    },
    "p14a": {
-    "segment": 42,
-    "quote": "For the reduced grid fees under § 14a EnWG, we're going with Module 1."
+    "segment": 97,
+    "quote": "We'd like Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 42,
-    "quote": "the connection to the control box will be digital, via EEBUS."
+    "segment": 98,
+    "quote": "we'll go with digital EEBUS for the connection to the control box."
    },
    "existing_pv": {
-    "segment": 19,
-    "quote": "No, we don't have any PV, not even balcony solar."
+    "segment": 43,
+    "quote": "we've got no PV at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 36,
-    "quote": "The meter number is 1EMH0048291734."
+    "segment": 50,
+    "quote": "Meter number is 1EMH0048291734, there we go."
    },
    "meter_loc": {
-    "segment": 33,
-    "quote": "It's in the cellar corridor, the meter cabinet's on the left wall."
+    "segment": 49,
+    "quote": "The meter's in the cellar corridor, in the cabinet on the left wall."
    },
    "property": {
-    "segment": 7,
-    "quote": "Yeah, it's a single-family house."
+    "segment": 9,
+    "quote": "It's just a single-family house"
    },
    "merge": {
-    "segment": 40,
-    "quote": "There's no meter merging needed either."
+    "segment": 54,
+    "quote": "No, there's nothing to merge here."
    },
    "meter_change": {
-    "segment": 40,
-    "quote": "No meter change needed"
+    "segment": 58,
+    "quote": "the meter itself doesn't need changing."
    },
    "apply_meter": {
-    "segment": 40,
+    "segment": 60,
     "quote": "we don't need to apply for a meter."
    }
   },

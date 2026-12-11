@@ -16,11 +16,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "Andreas Maier, homeowner"
+      "person": "Leonie Fuchs, consultant from Allgäu Energiehaus"
     },
     {
       "speaker": "Speaker 2",
-      "person": "Leonie Fuchs, consultant from Allgäu Energiehaus"
+      "person": "Andreas Maier, homeowner"
     }
   ],
   "extra_sources": [],
@@ -29,6 +29,7 @@
       "key": "car",
       "role": "distractor",
       "slots": [],
+      "quality": "medium",
       "shows": "a car as the main subject",
       "qa": {
         "ok": true,
@@ -41,6 +42,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a house roof with flat dark tiles seen from the garden",
       "qa": {
         "ok": true,
@@ -53,6 +55,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "second shot of IMG_5956.jpg",
       "duplicate_of": "IMG_5956.jpg"
     },
@@ -60,6 +63,7 @@
       "key": "dog",
       "role": "distractor",
       "slots": [],
+      "quality": "medium",
       "shows": "a dog as the main subject",
       "qa": {
         "ok": true,
@@ -72,16 +76,18 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "flat smooth roof tiles in close-up",
       "qa": {
         "ok": true,
-        "observed": "A close-up shows overlapping rows of flat, smooth, dark gray roof tiles, with a chimney near the ridge and part of a metal ladder in the foreground."
+        "observed": "The close-up shows overlapping rows of flat, smooth, dark gray roof tiles, with a metal gutter along the eave and a metal bracket in the foreground."
       }
     },
     "IMG_5962.jpg": {
       "key": "mug",
       "role": "distractor",
       "slots": [],
+      "quality": "medium",
       "shows": "a coffee mug on a table as the main subject",
       "qa": {
         "ok": true,
@@ -94,10 +100,11 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "an open meter cabinet with a digital meter and breakers",
       "qa": {
         "ok": true,
-        "observed": "The open cabinet contains a digital electricity meter reading 0007848.2 kWh on the left and three rows of circuit breakers on the right."
+        "observed": "The open electrical cabinet contains a digital meter reading 003927.7 on the left and three rows of circuit breakers on the right."
       }
     },
     "IMG_5965.jpg": {
@@ -106,6 +113,7 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "second shot of IMG_5964.jpg",
       "duplicate_of": "IMG_5964.jpg"
     },
@@ -115,16 +123,18 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1LOG0068852013 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a Logarex eHZ digital electricity meter with meter number 1LOG0068852013 clearly printed below the display, which reads 052318.4 kWh for register 1.8.0."
+        "observed": "The photo shows a Logarex LXR3eD digital electricity meter displaying 052318.4 kWh, with serial number 1LOG0068852013 clearly legible beneath the barcode."
       }
     },
     "IMG_5968.jpg": {
       "key": "pocket",
       "role": "distractor",
       "slots": [],
+      "quality": "medium",
       "shows": "Accidental phone photo: mostly dark with a strip of cellar floor tiles and part of a shoe and trouser leg at a steep angle, nothing recognisable in focus.",
       "degraded": "blur"
     },
@@ -135,6 +145,7 @@
         "heating_ph",
         "indoor_ph"
       ],
+      "quality": "medium",
       "shows": "a floor-standing boiler with a hot water tank beside it",
       "qa": {
         "ok": true,
@@ -148,6 +159,7 @@
         "outdoor_ph",
         "wall_out_ph"
       ],
+      "quality": "medium",
       "shows": "a gravel area behind a garage with open land beyond",
       "qa": {
         "ok": true,
@@ -210,12 +222,12 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
-    "transcript_attempts": 2,
-    "rejected_drafts": [
-      [
-        "building_info: The transcript states that the house was built in 2003, providing usable additional information about the building."
-      ]
+    "transcript_target_segments": [
+      100,
+      140
     ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
     "open_issues": []
   }
 }

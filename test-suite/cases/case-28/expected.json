@@ -1,0 +1,430 @@
+{
+  "items": {
+    "6c27d96c-a094-4a04-a792-66b929c22029": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "b5e75f13-f2fc-4213-8877-e749616d3f8e": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "9e6950c6-70b7-4121-acb7-f4a348826585": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "3a610b58-00e9-4a9f-8250-dfde30075803": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "f2e029d6-2700-460b-b79b-1c1789c52e39": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "c492d8da-7a50-4054-b0ee-6a3420847abf": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "faf31360-166e-49e0-b2e1-0448c2138fc5": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "8386b490-4831-4fd2-b8b1-2b2029872d15": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+      "status": "filled",
+      "value": [
+        "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+      ],
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 57,
+          "quote": "The hot water comes from that storage tank underneath the oil boiler."
+        },
+        {
+          "type": "photo",
+          "file": "20261202_093517.jpg"
+        }
+      ]
+    },
+    "1de0a7b5-efbc-484b-8b99-b7894753754a": {
+      "status": "filled",
+      "value": "7c454444-86a4-4995-8aac-2abdaa94133a",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 61,
+          "quote": "No, we've never had solar thermal here."
+        }
+      ]
+    },
+    "4a8e978c-35ba-49ef-b311-dc0b423a03d7": {
+      "value": {},
+      "status": "not_applicable",
+      "note": "Nothing to photograph: not present."
+    },
+    "aeea755f-d220-41f8-9175-f22d35fbc349": {
+      "status": "filled",
+      "value": "135 l tank underneath the oil boiler; two people in the household.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 59,
+          "quote": "It's a 135 l tank underneath the oil boiler, and there's just the two of us here, me and my wife."
+        }
+      ]
+    },
+    "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0": {
+      "value": {
+        "a154952f-5a94-4b6b-b528-904b8e5683f7": [
+          "20261202_093517.jpg"
+        ],
+        "02baa8c8-cfca-40e3-a872-f7e2c1b1221e": [
+          "20261202_093851.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "20261202_093517.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "20261202_093851.jpg"
+        }
+      ]
+    },
+    "4de79312-09c1-4786-af04-56ff91d32a12": {
+      "status": "filled",
+      "value": "Cellar stairs 82 cm wide; lowest point 1.91 m under the stair head; the niche for the indoor unit is only 1.05 m wide and 0.90 m deep.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 54,
+          "quote": "82 cm wide on the stairs, 1.91 m under the stair head, and the niche is 1.05 m wide and 0.90 m deep."
+        }
+      ]
+    },
+    "7715652d-e2de-475b-9653-781ce74620f3": {
+      "value": {
+        "30ec4aa4-f3d4-4958-adc6-c342358069c9": [
+          "20261202_093517.jpg",
+          "20261202_093703.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "20261202_093517.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "20261202_093703.jpg"
+        }
+      ]
+    },
+    "409f7ad8-414c-4014-9461-a28450eae8d7": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Wall penetration, inside."
+    },
+    "f2efc498-c270-4a19-8943-9f390c5c98c6": {
+      "status": "filled",
+      "value": "Original 1973 cast-iron ribbed radiators in all rooms on a single-pipe loop (Einrohrsystem) per floor; last radiators in the loop only get lukewarm; boiler flow temperature about 75 °C in winter; pipework never modified.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 25,
+          "quote": "original heavy ribbed iron ones from 1973, in every room. All one after another on one pipe that goes round each floor."
+        },
+        {
+          "type": "photo",
+          "file": "20261202_093342.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "20261202_093426.jpg"
+        }
+      ]
+    },
+    "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
+      "value": {
+        "1d850399-40ad-4972-ac1e-cdada9ff973c": [
+          "20261202_094134.jpg",
+          "20261202_094211.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "20261202_094134.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "20261202_094211.jpg"
+        }
+      ]
+    },
+    "5dd345d5-89fc-4db5-a60c-31599a7fdf5c": {
+      "value": {
+        "401c890e-5d90-461d-98ee-d9b7073abbb9": [
+          "20261202_094134.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "20261202_094134.jpg"
+        }
+      ]
+    },
+    "a2aa5384-bca5-49f5-8528-3055955fa440": {
+      "status": "filled",
+      "value": "47566c1b-17c6-4817-9bdc-70113588cc01",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 94,
+          "quote": "from that spot it's 5-10 m to the neighbouring buildings."
+        },
+        {
+          "type": "photo",
+          "file": "20261202_094134.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "20261202_094211.jpg"
+        }
+      ]
+    },
+    "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0": {
+      "status": "filled",
+      "value": "Outdoor unit planned in the side garden against the gable wall, where the oil filler pipe is now.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 93,
+          "quote": "I'd put the outdoor unit here in the side garden against the gable wall, where the oil filler pipe is now."
+        }
+      ]
+    },
+    "04111cdb-40ae-4417-a193-33ded8e28e7d": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "0c08e347-ba0f-481b-875a-622e45450818": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "f730f804-c238-4e42-aa2e-a58745297225": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "02312763-1094-45f4-89a8-7df62a843f2e": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "28e68255-1c6f-4cec-93a1-f13444060f26": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "4e92c68d-178d-421d-bfe0-e730784e6feb": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "bbb6898c-dffd-44d9-8e06-a42e5643d9de": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "c72e7218-9c14-4299-84a9-f85a80aee8dc": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "2541a74d-d6fb-4c29-b866-1a159bdac688": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "05b94107-b12a-45c5-9682-a538d7f8a6e4": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "c53e0089-f574-4d16-87e6-12e4046ac946": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "148134d0-069e-402e-8098-3799af32c279": {
+      "status": "not_applicable",
+      "note": "PV is not part of this visit."
+    },
+    "6e3005da-1499-4a57-91de-79d6f15719b5": {
+      "status": "filled",
+      "value": "30.10.1960",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 21,
+          "quote": "My date of birth is 30.10.1960."
+        }
+      ]
+    },
+    "493519fa-c6eb-463f-bc3b-1585317f8716": {
+      "status": "filled",
+      "value": "9e12a18f-4a87-439c-832d-68523f0de05f",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 75,
+          "quote": "Let's go with Module 1 for the reduced grid fees."
+        }
+      ]
+    },
+    "562091a5-de37-4c4a-93a9-500f85b53a52": {
+      "status": "filled",
+      "value": "7443579d-68df-4ac1-8c02-c115758950b0",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 76,
+          "quote": "for the connection to the control box we'll use a relay contact."
+        }
+      ]
+    },
+    "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": {
+      "status": "filled",
+      "value": "1ISK0090452183",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 72,
+          "quote": "The meter number is 1ISK0090452183."
+        },
+        {
+          "type": "photo",
+          "file": "20261202_094508.jpg"
+        }
+      ]
+    },
+    "56a5c6e3-8b48-4181-9015-1ba7b54b6282": {
+      "status": "filled",
+      "value": "Cellar corridor, opposite the boiler niche",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 69,
+          "quote": "It's out in the cellar corridor, opposite the boiler niche."
+        }
+      ]
+    },
+    "3f99f655-a4fe-4fc8-87d0-411c9d5083c7": {
+      "status": "filled",
+      "value": "5770760e-0531-43c7-93b8-356842e7e52e",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 78,
+          "quote": "No, we won't apply for a meter."
+        }
+      ]
+    },
+    "8725cdfd-dd2a-4a6f-8de6-a927291132ab": {
+      "value": {
+        "c2cc9f8f-e808-45d9-aae5-762d7e284408": [
+          "20261202_094508.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "20261202_094508.jpg"
+        }
+      ]
+    },
+    "ddae4772-80e2-452f-b0a7-d32d8fc084e9": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Power of attorney."
+    },
+    "025b3032-678d-4113-828c-ac733e37f1cf": {
+      "status": "filled",
+      "value": [
+        "8e265141-9379-4d7f-9483-1a8643034c63",
+        "8ed0718b-6f99-4a57-8aec-2f66ed9cc929",
+        "8e5ad284-dca6-4635-8efe-b923d2448222",
+        "8f369a04-5f66-48b9-8057-c1a2df69dd73"
+      ]
+    }
+  },
+  "flags": [
+    {
+      "level": "high",
+      "text": "Heat pump feasibility at risk: 1973 cast-iron ribbed radiators on a single-pipe loop (Einrohrsystem) run at about 75 °C flow temperature. Heating load calculation and a hydraulic and radiator assessment (two-pipe conversion, larger radiators or a high-temperature/hybrid solution) are needed before any offer."
+    },
+    {
+      "level": "medium",
+      "text": "Installation niche is very tight (about 1.05 m x 0.90 m): check whether indoor unit, buffer and hot water tank fit or another room is needed."
+    },
+    {
+      "level": "low",
+      "text": "Oil boiler and tank must be decommissioned and removed. No photo of the inside wall penetration or the power of attorney."
+    }
+  ]
+}

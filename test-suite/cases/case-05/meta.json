@@ -15,11 +15,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "Thomas Wagner, homeowner"
+      "person": "Annika Busch, consultant from Fuldatal Wärmetechnik"
     },
     {
       "speaker": "Speaker 2",
-      "person": "Annika Busch, consultant from Fuldatal Wärmetechnik"
+      "person": "Thomas Wagner, homeowner"
     }
   ],
   "extra_sources": [],
@@ -31,6 +31,7 @@
         "heating_ph",
         "indoor_ph"
       ],
+      "quality": "medium",
       "shows": "a large cylindrical hot water storage tank standing next to a wall-hung boiler and connected to it with pipes",
       "qa": {
         "ok": true,
@@ -43,10 +44,11 @@
       "slots": [
         "heating_ph"
       ],
+      "quality": "high",
       "shows": "a large blue hot water storage tank with pipes attached",
       "qa": {
         "ok": true,
-        "observed": "A large blue Buderus Logalux SU200 hot water storage tank has insulated pipes attached at the top and a 0–120 °C gauge reading about 40 °C, beside a white wall-mounted Buderus unit."
+        "observed": "A large blue Buderus Logalux SU200 hot water storage tank has insulated pipes and a copper pipe attached at the top, with a front temperature gauge marked 0, 20, 40, 60, 80 and 120 °C."
       }
     },
     "IMG_3636.jpg": {
@@ -55,10 +57,11 @@
       "slots": [
         "nameplate_ph"
       ],
+      "quality": "high",
       "shows": "a boiler type plate with Logamax plus readable",
       "qa": {
         "ok": true,
-        "observed": "The boiler type plate reads “Buderus” and “Logamax plus GB162-25” and lists 2006 as the year of manufacture and 7 738 400 035 / 5178 as the serial number."
+        "observed": "The type plate on the white gas boiler reads “Buderus Heiztechnik” and “Logamax plus GB162-25” and lists 2006 as the year of manufacture and 7746900104 000887 as the serial number."
       }
     },
     "IMG_3638.jpg": {
@@ -68,6 +71,7 @@
         "outdoor_ph",
         "wall_out_ph"
       ],
+      "quality": "medium",
       "shows": "the back wall of a house beside a terrace with garden",
       "qa": {
         "ok": true,
@@ -80,10 +84,11 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1LOG0065118842 legible",
       "qa": {
         "ok": true,
-        "observed": "A Logarex E360 digital electricity meter displays 021944.8 kWh for register 1.8.0, with the serial number 1LOG0065118842 clearly legible beneath the barcode."
+        "observed": "The photo shows a Logarex E360 digital electricity meter beneath four circuit breakers, with serial number 1LOG0065118842 legible above the barcode and a display reading of 021944.8 kWh."
       }
     }
   },
@@ -120,12 +125,12 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
-    "transcript_attempts": 2,
-    "rejected_drafts": [
-      [
-        "hw_info: Line 23 gives usable hot-water details: all hot water comes from a small electric instantaneous heater under the kitchen sink, and there is no tank in the house."
-      ]
+    "transcript_target_segments": [
+      100,
+      140
     ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
     "open_issues": []
   }
 }

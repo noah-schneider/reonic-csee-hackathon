@@ -16,11 +16,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "Simon Krauß, consultant from Neckartal Energiesysteme"
+      "person": "Dr. Friederike Albrecht, homeowner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "Dr. Friederike Albrecht, homeowner"
+      "person": "Simon Krauß, consultant from Neckartal Energiesysteme"
     }
   ],
   "extra_sources": [],
@@ -31,6 +31,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "a glass conservatory attached along the facade of a house, leaving no free ground at the wall",
       "qa": {
         "ok": true,
@@ -43,6 +44,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "a very narrow strip between a house wall and a steep retaining wall or drop",
       "qa": {
         "ok": true,
@@ -55,6 +57,7 @@
       "slots": [
         "outdoor_ph"
       ],
+      "quality": "medium",
       "shows": "a neighbouring house wall very close, only a few metres behind a fence, next to a small paved area",
       "qa": {
         "ok": true,
@@ -67,6 +70,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a low-pitched tiled roof from above",
       "qa": {
         "ok": true,
@@ -80,6 +84,7 @@
         "heating_ph",
         "indoor_ph"
       ],
+      "quality": "medium",
       "shows": "a wall-hung gas boiler with a hot water tank",
       "qa": {
         "ok": true,
@@ -93,10 +98,11 @@
         "cab_ph",
         "m180"
       ],
+      "quality": "high",
       "shows": "an open modern meter cabinet with a digital meter",
       "qa": {
         "ok": true,
-        "observed": "The open wall-mounted cabinet contains an Iskraemeco digital electricity meter labeled 1ISK0083915527 on the left and two rows of circuit breakers on the right."
+        "observed": "An open wall-mounted meter cabinet contains two rows of circuit breakers and an Iskraemeco digital meter labeled “1ISK0083915527” with “1.8.0” on its display."
       }
     }
   },
@@ -147,10 +153,15 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      80,
+      110
+    ],
     "transcript_attempts": 2,
     "rejected_drafts": [
       [
-        "building_info: The transcript identifies the house as dating to 1968, providing usable additional building information."
+        "building_info: The homeowner gives the building's construction year: 1968.",
+        "outdoor_info: The homeowner says there is plenty of space all the way around the house."
       ]
     ],
     "open_issues": []

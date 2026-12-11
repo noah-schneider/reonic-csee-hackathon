@@ -6,8 +6,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 13,
-          "quote": "I'd like to stay in the 7-10 kWp range."
+          "segment": 23,
+          "quote": "I'd like something in the 7-10 kWp range."
         }
       ]
     },
@@ -17,7 +17,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 15,
+          "segment": 27,
           "quote": "No, I don't want smart energy management."
         }
       ]
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 39,
+          "segment": 33,
           "quote": "I'd like the work done in 4-6 months."
         }
       ]
@@ -39,7 +39,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 9,
+          "segment": 20,
           "quote": "No, I haven't had an offer from anyone else."
         }
       ]
@@ -50,8 +50,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 51,
-          "quote": "I want to get rid of the night-storage tariff. I'd like infrared panels in the extension later."
+          "segment": 60,
+          "quote": "I want to get rid of the night-storage tariff and put infrared panels in the extension later."
         }
       ]
     },
@@ -61,7 +61,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 29,
+          "segment": 16,
           "quote": "No, the house isn't listed."
         }
       ]
@@ -72,8 +72,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 23,
-          "quote": "I own it, yes, and it's my primary residence."
+          "segment": 14,
+          "quote": "Yes, I own it and it's my main home."
         }
       ]
     },
@@ -83,8 +83,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 37,
-          "quote": "Yes, you can put scaffolding up."
+          "segment": 97,
+          "quote": "Yes, you can put scaffolding up here."
         }
       ]
     },
@@ -99,15 +99,16 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 25,
-          "quote": "The house is from 1971, and the extension from 1979 is heated with night-storage heaters."
+          "segment": 43,
+          "quote": "The house is from 1971, with an extension from 1979 that's heated with night-storage heaters."
         }
       ]
     },
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "value": {
         "842e9534-7f80-452a-b4af-4f8159b44e9a": [
-          "20261015_132548.jpg"
+          "20261015_132548.jpg",
+          "20261015_132840.jpg"
         ]
       },
       "status": "filled",
@@ -115,6 +116,10 @@
         {
           "type": "photo",
           "file": "20261015_132548.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "20261015_132840.jpg"
         }
       ],
       "note": "No photo for: Roof surfaces not to cover."
@@ -125,8 +130,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 33,
-          "quote": "The roof pitch is 30 degrees."
+          "segment": 88,
+          "quote": "the roof pitch is 30 degrees."
         }
       ]
     },
@@ -136,8 +141,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 35,
-          "quote": "Yes, it's Frankfurt pan tile."
+          "segment": 91,
+          "quote": "that's a Frankfurt pan tile up there."
         },
         {
           "type": "photo",
@@ -179,8 +184,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 56,
-          "quote": "No, the old meter cabinet has to be replaced for that."
+          "segment": 67,
+          "quote": "the old meter cabinet has to be replaced for that."
         },
         {
           "type": "photo",
@@ -250,8 +255,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 63,
-          "quote": "Yes, my date of birth is 04.04.1952."
+          "segment": 37,
+          "quote": "my date of birth is 04.04.1952."
         }
       ]
     },
@@ -269,8 +274,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 11,
-          "quote": "No, there's no PV here at all, not even balcony solar."
+          "segment": 84,
+          "quote": "No, we've never had any solar panels here, not even balcony solar."
         }
       ]
     },
@@ -284,8 +289,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 48,
-          "quote": "It's 7384291 for the household meter"
+          "segment": 53,
+          "quote": "The household meter number is 7384291"
         },
         {
           "type": "photo",
@@ -303,8 +308,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 45,
-          "quote": "They're in the cellar, on the old meter board in the corridor."
+          "segment": 48,
+          "quote": "The meters are here in the cellar, on the old meter board in the corridor."
         }
       ]
     },
@@ -314,8 +319,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 48,
-          "quote": "It's 7384291 for the household meter, and 6120775 for the dual-tariff night-storage meter."
+          "segment": 53,
+          "quote": "The household meter number is 7384291, and the night-storage one, the dual-tariff meter, is 6120775."
         }
       ]
     },
@@ -325,8 +330,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 21,
-          "quote": "Yes, it's a single-family house."
+          "segment": 12,
+          "quote": "It's a single-family house, it's all one home."
         }
       ]
     },
@@ -336,8 +341,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 52,
-          "quote": "we'll merge the two meters into one new bidirectional meter."
+          "segment": 63,
+          "quote": "We'll merge the two meters into one new bidirectional meter."
         }
       ]
     },
@@ -347,8 +352,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 54,
-          "quote": "No, the household meter has to be changed as well."
+          "segment": 65,
+          "quote": "the meters have to be changed out."
         }
       ]
     },

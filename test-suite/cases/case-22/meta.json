@@ -31,10 +31,11 @@
       "slots": [
         "poa"
       ],
+      "quality": "high",
       "shows": "a paper form titled Vollmacht where the bank detail lines (IBAN/BIC) are left empty",
       "qa": {
         "ok": true,
-        "observed": "A signed paper form titled “Vollmacht” lies on a wooden table, with the handwritten name Thomas Weber, address Bergstraße 14, 53227 Bonn, and date 14.01.2025, while the IBAN, BIC, and Bank lines are empty."
+        "observed": "A signed paper form titled “Vollmacht” lies on a wooden table; the handwritten address reads “Am Kirschgarten 12, 69221 Dossenheim,” and the IBAN, BIC, and Bank lines are blank."
       }
     },
     "WhatsApp_Image_2026-11-05_at_13.55.13.jpg": {
@@ -43,6 +44,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a tiled house roof seen from the garden",
       "qa": {
         "ok": true,
@@ -55,10 +57,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "roof tiles with a double-roll wave profile in close-up",
       "qa": {
         "ok": true,
-        "observed": "An open skylight gives a close-up view of weathered brown roof tiles with a double-roll wave profile and moss along their edges, with a slate-clad chimney farther up the slope."
+        "observed": "Weathered brown roof tiles with a double-roll wave profile fill the foreground, with moss along the overlaps and a slate-clad chimney near the top of the slope."
       }
     },
     "WhatsApp_Image_2026-11-05_at_14.00.24.jpg": {
@@ -67,10 +70,11 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "an open older meter cabinet with a digital meter",
       "qa": {
         "ok": true,
-        "observed": "An open, weathered metal cabinet contains a digital electricity meter displaying 0014557, porcelain screw-in fuses, circuit breakers with handwritten labels, and exposed wiring."
+        "observed": "An open, weathered metal cabinet contains six ceramic screw-in fuses, rows of circuit breakers, and a digital electricity meter displaying 000478,6 kWh."
       }
     },
     "WhatsApp_Image_2026-11-05_at_14.03.27.jpg": {
@@ -79,10 +83,24 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1EBZ0105518823 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows an EBZ eHZ-E digital electricity meter with serial number 1EBZ0105518823 clearly printed above the barcode and a display reading of 047730.2 kWh."
+        "observed": "An EBZ DD3 BZ06 ETA - ODZ1 digital electricity meter beneath Hager B16 and C25 circuit breakers displays 047730.2 kWh, with meter number 1EBZ0105518823 clearly legible above the barcode."
+      }
+    },
+    "WhatsApp_Image_2026-11-05_at_14.05.58.jpg": {
+      "key": "roof2",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "a tiled house roof with a chimney seen at an angle from the garden",
+      "qa": {
+        "ok": true,
+        "observed": "Seen at an angle from the garden gate, the white house has a dark tiled roof with a brick chimney and closed roller shutters on the windows."
       }
     }
   },
@@ -150,6 +168,10 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 1,
     "rejected_drafts": [],
     "open_issues": []

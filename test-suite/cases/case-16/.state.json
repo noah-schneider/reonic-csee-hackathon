@@ -8,10 +8,11 @@
    }
   },
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A close-up at the eaves shows weathered brown roof tiles with a double-roll wave profile above a metal gutter."
+    "observed": "The close-up shows weathered brown roof tiles with a double-roll wave profile above a metal gutter, with a capped chimney farther up the slope."
    }
   },
   "m_blur": {
@@ -51,81 +52,85 @@
   }
  },
  "transcript": {
+  "target": [
+   80,
+   110
+  ],
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The customer states that the house was built in 1988, so this question is not left open."
+    "building_info: The customer states that the house was built in 1988, providing a usable answer to this open check."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 23,
-    "quote": "I'd like something in the range of 5-7 kWp."
+    "segment": 18,
+    "quote": "I was thinking 5-7 kWp, somewhere in there."
    },
    "ems": {
-    "segment": 31,
+    "segment": 32,
     "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 35,
-    "quote": "I'd like it done in 2-3 months."
+    "segment": 36,
+    "quote": "I'd like it done in 2-3 months, if that works."
    },
    "competitor": {
-    "segment": 25,
-    "quote": "I've already received an offer from another company."
+    "segment": 22,
+    "quote": "Yeah, I've already had a quote from another company."
    },
    "wishes": {
-    "segment": 27,
-    "quote": "I'd like a small battery, and I'd like the system to pay for itself within about ten years."
+    "segment": 28,
+    "quote": "I'd like a small battery, and I'd like the whole thing to pay for itself in about ten years."
    },
    "listed": {
-    "segment": 19,
-    "quote": "No, the house isn't listed."
+    "segment": 14,
+    "quote": "No, the house isn't listed or anything like that."
    },
    "ownership": {
-    "segment": 39,
-    "quote": "Yes, I own it and it's my primary residence."
+    "segment": 10,
+    "quote": "Yeah, I own it and it's where I live full time."
    },
    "scaffold": {
-    "segment": 11,
-    "quote": "Yes, you can put scaffolding up here."
+    "segment": 73,
+    "quote": "Yeah, you can put scaffolding up here, no problem."
    },
    "pitch": {
-    "segment": 15,
-    "quote": "The roof pitch is 38 degrees."
+    "segment": 66,
+    "quote": "Yeah, the roof pitch is 38 degrees."
    },
    "tile": {
-    "segment": 17,
-    "quote": "Frankfurt pan tile. I had to ask what they were called."
+    "segment": 68,
+    "quote": "They're Frankfurt pan tiles, that's the name."
    },
    "cab_replace": {
-    "segment": 52,
-    "quote": "No, the meter cabinet doesn't need replacing."
+    "segment": 54,
+    "quote": "No, we can leave the meter cabinet where it is. It doesn't need replacing."
    },
    "dob": {
-    "segment": 59,
-    "quote": "my date of birth is 29.01.1966."
+    "segment": 79,
+    "quote": "My date of birth is 29.01.1966."
    },
    "existing_pv": {
-    "segment": 33,
-    "quote": "No, there's no PV here at all, not even balcony solar."
+    "segment": 16,
+    "quote": "No, I've got no solar at all, not even a balcony panel."
    },
    "meter_loc": {
-    "segment": 43,
-    "quote": "the meter's in the laundry room in the cellar."
+    "segment": 42,
+    "quote": "The meter's in the laundry room in the cellar."
    },
    "property": {
-    "segment": 41,
-    "quote": "Yes, it's a single-family house."
+    "segment": 12,
+    "quote": "Yeah, it's a single-family house, just me here."
    },
    "merge": {
-    "segment": 56,
-    "quote": "No, you don't need to merge any meters."
+    "segment": 52,
+    "quote": "No, there's just the one meter down here, always has been. There's nothing to put together."
    },
    "meter_change": {
-    "segment": 54,
-    "quote": "No, there's no meter change needed either."
+    "segment": 56,
+    "quote": "No, the meter doesn't need changing either."
    }
   },
   "speakers": [

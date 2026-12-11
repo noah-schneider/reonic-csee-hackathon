@@ -1,0 +1,192 @@
+{
+  "id": "case-28",
+  "title": "1970s cast-iron radiators on a single-pipe loop, tight utility niche",
+  "category": "hazard",
+  "scope": "hp",
+  "edge_cases": [
+    "single-pipe heating loop (Einrohrsystem)",
+    "old ribbed cast-iron radiators",
+    "flow temperature around 75 degrees",
+    "tight installation niche",
+    "feasibility risk nobody spells out"
+  ],
+  "visit_date": "2026-12-02",
+  "people": [
+    "consultant Mareike Lorenz from Lorenz Haustechnik",
+    "homeowner Dieter Scholz"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Mareike Lorenz, consultant from Lorenz Haustechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Dieter Scholz, homeowner"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "20261202_093342.jpg": {
+      "key": "rad",
+      "role": "site",
+      "slots": [],
+      "quality": "medium",
+      "shows": "an old cast-iron ribbed (column) radiator under a window",
+      "qa": {
+        "ok": true,
+        "observed": "An old cream-painted cast-iron column radiator sits beneath a lace-curtained window, with a control valve on its right end."
+      }
+    },
+    "20261202_093426.jpg": {
+      "key": "rad_valve",
+      "role": "site",
+      "slots": [],
+      "quality": "medium",
+      "shows": "the pipe connection of an old ribbed radiator with one heating pipe running along the skirting board and continuing past the radiator",
+      "qa": {
+        "ok": true,
+        "observed": "An old cream-painted ribbed radiator connects through a valve assembly to a single heating pipe that runs along the brown skirting board and continues past the radiator to the right."
+      }
+    },
+    "20261202_093517.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "a floor-standing oil boiler with burner in a narrow cellar niche close to the walls",
+      "qa": {
+        "ok": true,
+        "observed": "A blue floor-standing Buderus oil boiler with a red front-mounted burner fills a narrow cellar niche, with exposed pipes, gauges and a red expansion tank along the back wall."
+      }
+    },
+    "20261202_093703.jpg": {
+      "key": "niche",
+      "role": "site",
+      "slots": [
+        "indoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "a narrow space beside a boiler being measured with a folding rule",
+      "qa": {
+        "ok": true,
+        "observed": "A hand holds a yellow folding rule across the narrow gap beside a blue boiler, with the 100 cm mark near the right wall."
+      }
+    },
+    "20261202_093851.jpg": {
+      "key": "plate",
+      "role": "site",
+      "slots": [
+        "nameplate_ph"
+      ],
+      "quality": "high",
+      "shows": "a boiler type plate with the text Logano G115 readable",
+      "qa": {
+        "ok": true,
+        "observed": "The metal type plate on a blue Buderus boiler clearly reads “Logano G115” and gives the year as 1996, rated output as 21 kW, and serial number as 03250796."
+      }
+    },
+    "20261202_094134.jpg": {
+      "key": "outdoor",
+      "role": "site",
+      "slots": [
+        "outdoor_ph",
+        "wall_out_ph"
+      ],
+      "quality": "medium",
+      "shows": "the gable wall of a house with a path along it, a cellar window and a neighbouring house several metres away",
+      "qa": {
+        "ok": true,
+        "observed": "A wet paved path runs along a white stucco gable wall past a cellar window, with a neighbouring house visible several metres away beyond the hedge."
+      }
+    },
+    "20261202_094211.jpg": {
+      "key": "outdoor2",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "a side garden strip between a house gable wall and a fence with a neighbouring house behind it",
+      "qa": {
+        "ok": true,
+        "observed": "A narrow paved garden path runs between a grey house gable wall and a wooden fence, with bins in the foreground and a neighbouring house visible beyond the fence."
+      }
+    },
+    "20261202_094508.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "quality": "high",
+      "shows": "a digital electricity meter with the meter number 1ISK0090452183 legible and an LCD reading with 1.8.0 visible",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows an Iskraemeco ME162 digital electricity meter numbered 1ISK0090452183, with the LCD displaying register 1.8.0 and a reading of 027305.1 kWh."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "boiler_notes",
+        "item_id": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+        "title": "Anything else noticeable",
+        "status": "filled",
+        "value": "Original 1973 cast-iron ribbed radiators in all rooms on a single-pipe loop (Einrohrsystem) per floor; last radiators in the loop only get lukewarm; boiler flow temperature about 75 °C in winter; pipework never modified."
+      },
+      {
+        "key": "passage",
+        "item_id": "4de79312-09c1-4786-af04-56ff91d32a12",
+        "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+        "status": "filled",
+        "value": "Cellar stairs 82 cm wide; lowest point 1.91 m under the stair head; the niche for the indoor unit is only 1.05 m wide and 0.90 m deep."
+      }
+    ],
+    "flags_any_of": [
+      [
+        "single-pipe",
+        "single pipe",
+        "one-pipe",
+        "Einrohr",
+        "radiator",
+        "flow temperature",
+        "hydraulic"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Heat pump feasibility at risk: 1973 cast-iron ribbed radiators on a single-pipe loop (Einrohrsystem) run at about 75 °C flow temperature. Heating load calculation and a hydraulic and radiator assessment (two-pipe conversion, larger radiators or a high-temperature/hybrid solution) are needed before any offer."
+      },
+      {
+        "level": "medium",
+        "text": "Installation niche is very tight (about 1.05 m x 0.90 m): check whether indoor unit, buffer and hot water tank fit or another room is needed."
+      },
+      {
+        "level": "low",
+        "text": "Oil boiler and tank must be decommissioned and removed. No photo of the inside wall penetration or the power of attorney."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

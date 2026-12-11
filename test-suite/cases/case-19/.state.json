@@ -15,118 +15,134 @@
    }
   },
   "m_a": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An old wall-mounted electricity meter has a visible metal disc, a single mechanical counter reading 061844 kWh, and a plate marked “Nr. 7384291”."
+    "observed": "The 1968 Landis & Gyr Form ML 262 J electricity meter (serial number 7384291) has a visible metal disc and a single mechanical counter reading 061844 kWh; its nameplate also shows 3 × 220/380 V, 10 (40) A, 50 Hz, 75 U/kWh and “Schltg. 4000”."
    }
   },
   "cab": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An old meter board holds two black electromechanical disc meters side by side above porcelain fuses and rotary switches, with the black register digits showing 217684 on the left and 140723 (day) and 063519 (night) on the right."
+    "observed": "An old meter board holds two electromechanical disc meters side by side among porcelain fuses; the black register digits read 24706 on the left and 36542 (sun) and 12834 (moon) on the right."
    }
   },
   "m_b": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an old Form C14U disc electricity meter (Nr. 6120775) with two mechanical counter rows reading HT 06428,3 kWh and NT 08915,7 kWh above the visible metal disc; the face also reads 3 × 220/380 V, 10(60) A, 50 Hz, 75 U/kWh and Schltg. 4102."
+    "observed": "The photo shows an old Form C14U three-phase electricity meter (Nr. 6120775) with a visible metal disc and two stacked counter rows displaying the digits 364235 (HT) and 072189 (NT)."
    }
   },
   "tile": {
+   "quality": "high",
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The close-up shows weathered brown roof tiles with a double-roll wave profile above a metal gutter and downspout."
+    "observed": "The close-up shows overlapping rows of weathered brown roof tiles with a double-roll wave profile above a metal gutter and downspout, with part of a ladder at left."
+   }
+  },
+  "roof2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The street-side view shows a cream-colored house with a pitched tile roof, a chimney, a skylight, and a flat-roofed extension on the right."
    }
   }
  },
  "transcript": {
+  "target": [
+   100,
+   140
+  ],
   "attempts": 1,
   "rejected_drafts": [],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 13,
-    "quote": "I'd like to stay in the 7-10 kWp range."
+    "segment": 23,
+    "quote": "I'd like something in the 7-10 kWp range."
    },
    "ems": {
-    "segment": 15,
+    "segment": 27,
     "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 39,
+    "segment": 33,
     "quote": "I'd like the work done in 4-6 months."
    },
    "competitor": {
-    "segment": 9,
+    "segment": 20,
     "quote": "No, I haven't had an offer from anyone else."
    },
    "wishes": {
-    "segment": 51,
-    "quote": "I want to get rid of the night-storage tariff. I'd like infrared panels in the extension later."
+    "segment": 60,
+    "quote": "I want to get rid of the night-storage tariff and put infrared panels in the extension later."
    },
    "listed": {
-    "segment": 29,
+    "segment": 16,
     "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 23,
-    "quote": "I own it, yes, and it's my primary residence."
+    "segment": 14,
+    "quote": "Yes, I own it and it's my main home."
    },
    "scaffold": {
-    "segment": 37,
-    "quote": "Yes, you can put scaffolding up."
+    "segment": 97,
+    "quote": "Yes, you can put scaffolding up here."
    },
    "building_info": {
-    "segment": 25,
-    "quote": "The house is from 1971, and the extension from 1979 is heated with night-storage heaters."
+    "segment": 43,
+    "quote": "The house is from 1971, with an extension from 1979 that's heated with night-storage heaters."
    },
    "pitch": {
-    "segment": 33,
-    "quote": "The roof pitch is 30 degrees."
+    "segment": 88,
+    "quote": "the roof pitch is 30 degrees."
    },
    "tile": {
-    "segment": 35,
-    "quote": "Yes, it's Frankfurt pan tile."
+    "segment": 91,
+    "quote": "that's a Frankfurt pan tile up there."
    },
    "cab_replace": {
-    "segment": 56,
-    "quote": "No, the old meter cabinet has to be replaced for that."
+    "segment": 67,
+    "quote": "the old meter cabinet has to be replaced for that."
    },
    "dob": {
-    "segment": 63,
-    "quote": "Yes, my date of birth is 04.04.1952."
+    "segment": 37,
+    "quote": "my date of birth is 04.04.1952."
    },
    "existing_pv": {
-    "segment": 11,
-    "quote": "No, there's no PV here at all, not even balcony solar."
+    "segment": 84,
+    "quote": "No, we've never had any solar panels here, not even balcony solar."
    },
    "meter_no": {
-    "segment": 48,
-    "quote": "It's 7384291 for the household meter"
+    "segment": 53,
+    "quote": "The household meter number is 7384291"
    },
    "meter_loc": {
-    "segment": 45,
-    "quote": "They're in the cellar, on the old meter board in the corridor."
+    "segment": 48,
+    "quote": "The meters are here in the cellar, on the old meter board in the corridor."
    },
    "merged_nos": {
-    "segment": 48,
-    "quote": "It's 7384291 for the household meter, and 6120775 for the dual-tariff night-storage meter."
+    "segment": 53,
+    "quote": "The household meter number is 7384291, and the night-storage one, the dual-tariff meter, is 6120775."
    },
    "property": {
-    "segment": 21,
-    "quote": "Yes, it's a single-family house."
+    "segment": 12,
+    "quote": "It's a single-family house, it's all one home."
    },
    "merge": {
-    "segment": 52,
-    "quote": "we'll merge the two meters into one new bidirectional meter."
+    "segment": 63,
+    "quote": "We'll merge the two meters into one new bidirectional meter."
    },
    "meter_change": {
-    "segment": 54,
-    "quote": "No, the household meter has to be changed as well."
+    "segment": 65,
+    "quote": "the meters have to be changed out."
    }
   },
   "speakers": [

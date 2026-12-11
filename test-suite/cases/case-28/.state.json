@@ -1,0 +1,141 @@
+{
+ "photos": {
+  "rad": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An old cream-painted cast-iron column radiator sits beneath a lace-curtained window, with a control valve on its right end."
+   }
+  },
+  "rad_valve": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An old cream-painted ribbed radiator connects through a valve assembly to a single heating pipe that runs along the brown skirting board and continues past the radiator to the right."
+   }
+  },
+  "boiler": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A blue floor-standing Buderus oil boiler with a red front-mounted burner fills a narrow cellar niche, with exposed pipes, gauges and a red expansion tank along the back wall."
+   }
+  },
+  "outdoor": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A wet paved path runs along a white stucco gable wall past a cellar window, with a neighbouring house visible several metres away beyond the hedge."
+   }
+  },
+  "outdoor2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A narrow paved garden path runs between a grey house gable wall and a wooden fence, with bins in the foreground and a neighbouring house visible beyond the fence."
+   }
+  },
+  "niche": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A hand holds a yellow folding rule across the narrow gap beside a blue boiler, with the 100 cm mark near the right wall."
+   }
+  },
+  "plate": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The metal type plate on a blue Buderus boiler clearly reads “Logano G115” and gives the year as 1996, rated output as 21 kW, and serial number as 03250796."
+   }
+  },
+  "meter": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows an Iskraemeco ME162 digital electricity meter numbered 1ISK0090452183, with the LCD displaying register 1.8.0 and a reading of 027305.1 kWh."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   100,
+   140
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 57,
+    "quote": "The hot water comes from that storage tank underneath the oil boiler."
+   },
+   "solarthermal": {
+    "segment": 61,
+    "quote": "No, we've never had solar thermal here."
+   },
+   "hw_info": {
+    "segment": 59,
+    "quote": "It's a 135 l tank underneath the oil boiler, and there's just the two of us here, me and my wife."
+   },
+   "passage": {
+    "segment": 54,
+    "quote": "82 cm wide on the stairs, 1.91 m under the stair head, and the niche is 1.05 m wide and 0.90 m deep."
+   },
+   "boiler_notes": {
+    "segment": 25,
+    "quote": "original heavy ribbed iron ones from 1973, in every room. All one after another on one pipe that goes round each floor."
+   },
+   "distance": {
+    "segment": 94,
+    "quote": "from that spot it's 5-10 m to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 93,
+    "quote": "I'd put the outdoor unit here in the side garden against the gable wall, where the oil filler pipe is now."
+   },
+   "dob": {
+    "segment": 21,
+    "quote": "My date of birth is 30.10.1960."
+   },
+   "p14a": {
+    "segment": 75,
+    "quote": "Let's go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 76,
+    "quote": "for the connection to the control box we'll use a relay contact."
+   },
+   "meter_no": {
+    "segment": 72,
+    "quote": "The meter number is 1ISK0090452183."
+   },
+   "meter_loc": {
+    "segment": 69,
+    "quote": "It's out in the cellar corridor, opposite the boiler niche."
+   },
+   "apply_meter": {
+    "segment": 78,
+    "quote": "No, we won't apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Mareike Lorenz, consultant from Lorenz Haustechnik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Dieter Scholz, homeowner"
+   }
+  ]
+ }
+}

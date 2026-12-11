@@ -31,6 +31,7 @@
       "slots": [
         "roof_cover"
       ],
+      "quality": "medium",
       "shows": "a barn with a grey corrugated sheet roof",
       "qa": {
         "ok": true,
@@ -43,10 +44,11 @@
       "slots": [
         "tile_ph"
       ],
+      "quality": "high",
       "shows": "close-up of old grey corrugated fibre-cement roofing sheets with a weathered, fibrous surface",
       "qa": {
         "ok": true,
-        "observed": "The close-up shows weathered grey corrugated fibre-cement roofing sheets with moss in the grooves, rusty fasteners on the ridges, and exposed fibres along a broken edge."
+        "observed": "The close-up shows old grey corrugated fibre-cement roofing sheets with rough, moss-flecked surfaces, rusted fasteners and frayed edges exposing pale fibres above a gutter."
       }
     },
     "IMG_7151.jpg": {
@@ -55,6 +57,7 @@
       "slots": [
         "roof_nocover"
       ],
+      "quality": "medium",
       "shows": "a brick farmhouse with a tiled roof",
       "qa": {
         "ok": true,
@@ -67,6 +70,7 @@
       "slots": [
         "scaffold_ph"
       ],
+      "quality": "medium",
       "shows": "the long wall of a barn with open concrete ground",
       "qa": {
         "ok": true,
@@ -79,10 +83,11 @@
       "slots": [
         "cab_ph"
       ],
+      "quality": "high",
       "shows": "an open meter cabinet with a meter and breakers in a farm building",
       "qa": {
         "ok": true,
-        "observed": "An open metal cabinet on the tiled wall of a farm building contains a digital electricity meter on the left and circuit breakers, five round fuse holders, and a red rotary switch on the right; no meter reading or model name is clearly legible."
+        "observed": "An open metal cabinet on a tiled wall beside a milk can contains a digital electricity meter on the left and three rows of breakers, four round fuse caps, and a red rotary switch marked “0” on the right."
       }
     },
     "IMG_7154.jpg": {
@@ -91,10 +96,11 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1EBZ0107728136 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows an EBZ-D3A digital electricity meter with serial number 1EBZ0107728136 printed above the barcode and a display reading 009156.4 kWh."
+        "observed": "The photo shows an EBZ ED300L digital electricity meter with serial number 1EBZ0107728136 legible beneath the barcode and a display reading 009156.4 kWh."
       }
     }
   },
@@ -151,6 +157,10 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 1,
     "rejected_drafts": [],
     "open_issues": []

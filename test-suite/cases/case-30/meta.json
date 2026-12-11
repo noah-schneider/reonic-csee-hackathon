@@ -1,0 +1,246 @@
+{
+  "id": "case-30",
+  "title": "Semi-detached house: party-wall fire clearance and shading from the neighbour's chimney",
+  "category": "novel",
+  "scope": "pv",
+  "edge_cases": [
+    "semi-detached house with a shared roof",
+    "own half to cover, neighbour's half and north slope not to cover",
+    "fire clearance to the party wall (Brandschutzabstand), glass-glass modules",
+    "neighbour's chimney shades the roof, seen only on photos"
+  ],
+  "visit_date": "2026-12-09",
+  "people": [
+    "consultant Lena Brückner from Brückner Solar",
+    "homeowner Emre Özdemir"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Lena Brückner, consultant from Brückner Solar"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Emre Özdemir, homeowner"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0217.jpg": {
+      "key": "over",
+      "role": "site",
+      "slots": [],
+      "quality": "medium",
+      "shows": "a semi-detached house with one continuous gable roof over two halves and a tall chimney near the middle, from above",
+      "qa": {
+        "ok": true,
+        "observed": "Viewed from above, the beige and white halves of a semi-detached house share one continuous tiled gable roof, with a tall brick chimney near the junction of the two halves."
+      }
+    },
+    "DJI_0218.jpg": {
+      "key": "south",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "a tiled roof slope of one half of a semi-detached house with the long shadow of a chimney from the adjoining half falling across part of it",
+      "qa": {
+        "ok": true,
+        "observed": "A red brick chimney on the left casts a long diagonal shadow across the gray tiled roof slope toward the eaves, passing below a skylight."
+      }
+    },
+    "IMG_1514.jpg": {
+      "key": "south2",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "the garden-side roof of a semi-detached house seen from the ground with a tall chimney on the adjoining half",
+      "qa": {
+        "ok": true,
+        "observed": "Seen from ground level in the rear garden, the semi-detached house has a dark tiled roof with two skylights and a tall brick chimney near the junction of the two halves."
+      }
+    },
+    "DJI_0219.jpg": {
+      "key": "neighbour",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "quality": "medium",
+      "shows": "a mossy tiled roof half with a tall brick chimney, belonging to one half of a semi-detached house",
+      "qa": {
+        "ok": true,
+        "observed": "The mossy tiled roof on the left half of a semi-detached house has a skylight, a satellite dish, and a tall red brick chimney beside the adjoining roof’s cleaner tiles."
+      }
+    },
+    "DJI_0220.jpg": {
+      "key": "north",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "quality": "medium",
+      "shows": "a shaded north-facing tiled roof slope with skylights",
+      "qa": {
+        "ok": true,
+        "observed": "Two rectangular skylights are set into a shaded, mossy gray tiled roof slope with a chimney near the ridge."
+      }
+    },
+    "IMG_1516.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "quality": "high",
+      "shows": "close-up of concrete roof tiles with a double-roll wavy profile (Frankfurt pan type), not flat tiles",
+      "qa": {
+        "ok": true,
+        "observed": "Weathered gray concrete roof tiles with a wavy double-roll profile fill the foreground, with moss along their overlapping edges and a chimney and two roof vents farther up the slope."
+      }
+    },
+    "IMG_1517.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "quality": "medium",
+      "shows": "the garden facade of one half of a semi-detached house with free ground along the wall",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows the white garden facade of the right half of a semi-detached house, with a table and chairs on the rear patio and clear paved ground along the rear and side walls."
+      }
+    },
+    "IMG_1518.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "quality": "high",
+      "shows": "an open meter cabinet with a digital meter, circuit breakers and a free field",
+      "qa": {
+        "ok": true,
+        "observed": "The open cabinet contains a digital meter on the left with visible digits 003423, three rows of circuit breakers on the right, and an unused covered field below the breakers."
+      }
+    },
+    "IMG_1519.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "quality": "high",
+      "shows": "a digital electricity meter with the meter number 1EMH0073316094 legible and an LCD reading with 1.8.0 visible",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows an EMH eHZ-6D1E8-00 digital electricity meter numbered 1EMH0073316094, with the LCD displaying register 1.8.0 and a reading of 079408.6 kWh."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "property",
+        "item_id": "95a7efc3-2acd-4307-a42a-d973f618f6bc",
+        "title": "Property type",
+        "status": "filled",
+        "value": "Semi-detached house"
+      },
+      {
+        "key": "wishes",
+        "item_id": "3a610b58-00e9-4a9f-8250-dfde30075803",
+        "title": "Other customer wishes",
+        "status": "filled",
+        "value": "Own half of the south roof as full as possible, right up to the neighbour's side; fine with glass-glass modules if that reduces the required distance to the party wall; battery storage."
+      },
+      {
+        "key": "roof_cover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "DJI_0218.jpg",
+            "IMG_1514.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "DJI_0219.jpg",
+            "DJI_0220.jpg"
+          ]
+        }
+      },
+      {
+        "key": "roof_nocover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "DJI_0218.jpg",
+            "IMG_1514.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "DJI_0219.jpg",
+            "DJI_0220.jpg"
+          ]
+        }
+      },
+      {
+        "key": "building_info",
+        "item_id": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+        "title": "More information about the building",
+        "status": "filled",
+        "value": "Right-hand half of a semi-detached house from 1966; both halves share one continuous gable roof and the party wall does not rise above the roof surface."
+      }
+    ],
+    "flags_any_of": [
+      [
+        "fire",
+        "Brandschutz",
+        "party wall",
+        "clearance"
+      ],
+      [
+        "chimney",
+        "shading",
+        "shade",
+        "shadow"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "Semi-detached house with a shared roof: keep the fire clearance (Brandschutzabstand) to the party wall required by the state building code; plan glass-glass modules to reduce it and confirm the exact distance before the layout."
+      },
+      {
+        "level": "medium",
+        "text": "The neighbour's tall chimney near the party line shades the adjoining part of the customer's south roof in low sun: shading analysis needed; leave that strip free or use optimisers."
+      },
+      {
+        "level": "low",
+        "text": "Neighbour's roof half and the north slope are not to be covered. No photo of the house connection box or the power of attorney."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      90,
+      130
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

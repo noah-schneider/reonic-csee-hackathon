@@ -1,0 +1,157 @@
+{
+ "photos": {
+  "roof_b": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Viewed from above, the flat bitumen roof has a white skylight dome near the center-right and a long pool of standing water along the right parapet wall."
+   }
+  },
+  "parapet": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Black bitumen sheeting on a wet flat roof turns up against the inner face of a low, metal-capped parapet wall."
+   }
+  },
+  "side": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A ladder stands on the level lawn alongside a single-storey white brick house and leans against the edge of its flat roof."
+   }
+  },
+  "membrane": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The close-up shows a weathered bitumen roofing membrane with cracks, raised blisters, and a split seam beside a work glove, with standing water in the foreground and around the roof drain."
+   }
+  },
+  "cab": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open wall-mounted cabinet has a digital electricity meter on the left, three rows of Hager circuit breakers on the right, and an unused field with blank covers below the breakers."
+   }
+  },
+  "meter": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows an EMH digital electricity meter, model eHZ-KW8E2A5L0EQ2P, labeled 1EMH0061937250, with register 1.8.0 and a reading of 052763.9 kWh visible on the LCD."
+   }
+  },
+  "roof": {
+   "quality": "medium",
+   "attempts": 2,
+   "qa": {
+    "ok": true,
+    "observed": "Viewed from above, the flat roof has a dark, weathered bitumen membrane, large puddles of standing water, and a low metal-capped parapet around its edge."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   90,
+   130
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "ems": {
+    "segment": 34,
+    "quote": "Yeah, I do want the smart energy management."
+   },
+   "competitor": {
+    "segment": 23,
+    "quote": "I've already got a quote from another solar company, by the way."
+   },
+   "wishes": {
+    "segment": 30,
+    "quote": "a battery, I want to charge the plug-in hybrid from the roof, and nothing can be screwed through the roof skin."
+   },
+   "listed": {
+    "segment": 17,
+    "quote": "the house isn't listed or anything like that."
+   },
+   "ownership": {
+    "segment": 11,
+    "quote": "I own it and this is where I live, my main home."
+   },
+   "scaffold": {
+    "segment": 68,
+    "quote": "you can put scaffolding up here, no problem."
+   },
+   "building_info": {
+    "segment": 72,
+    "quote": "Around 2004 or so. That's when they last redid the covering. Puddles sit up there for days after rain, but it's never leaked."
+   },
+   "pitch": {
+    "segment": 81,
+    "quote": "It's a flat roof with hardly any fall, about 2 degrees."
+   },
+   "tile": {
+    "segment": 73,
+    "quote": "It's just the usual black roofing felt, bitumen sheeting. No tiles up there."
+   },
+   "cab_replace": {
+    "segment": 49,
+    "quote": "we can leave this meter cabinet as it is. No need to replace it."
+   },
+   "dob": {
+    "segment": 21,
+    "quote": "on the phone, didn't you? It's 09.07.1965."
+   },
+   "p14a": {
+    "segment": 58,
+    "quote": "let's go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 60,
+    "quote": "We'll connect to the control box digitally with EEBUS."
+   },
+   "existing_pv": {
+    "segment": 55,
+    "quote": "I've never had any solar panels here, not even one of those plug-in balcony ones."
+   },
+   "meter_no": {
+    "segment": 45,
+    "quote": "the meter number is 1EMH0061937250."
+   },
+   "meter_loc": {
+    "segment": 41,
+    "quote": "The meter's in the utility room next to the garage. The meter cabinet's behind the door,"
+   },
+   "property": {
+    "segment": 14,
+    "quote": "Yeah, it's a single-family house."
+   },
+   "merge": {
+    "segment": 48,
+    "quote": "there's nothing to merge with that meter."
+   },
+   "meter_change": {
+    "segment": 50,
+    "quote": "The meter itself can stay too. It doesn't need changing."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Tobias Engel, consultant from Engel Solar & Elektro"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Rainer Hartmann, homeowner"
+   }
+  ]
+ }
+}

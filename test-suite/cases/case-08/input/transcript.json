@@ -4,356 +4,551 @@
     {
       "timeSeconds": 5.55,
       "speaker": "Speaker 1",
-      "text": "Hello. Franziska?"
+      "text": "Hi, Mr Nowak? Franziska Lehmann, Spreewald Energie."
     },
     {
-      "timeSeconds": 6.86,
+      "timeSeconds": 8.81,
       "speaker": "Speaker 2",
-      "text": "Yes, Franziska Lehmann, Spreewald Energie. Mr Nowak?"
+      "text": "Yes, hi. Come in, come in."
     },
     {
-      "timeSeconds": 10.75,
+      "timeSeconds": 12.34,
       "speaker": "Speaker 1",
-      "text": "Piotr, please. Did you find somewhere to park?"
+      "text": "I'm just past your gate with the car. Is that all right there?"
     },
     {
-      "timeSeconds": 14.27,
+      "timeSeconds": 17.79,
       "speaker": "Speaker 2",
-      "text": "I did, yeah. I went past you once. The satnav was still telling me to go straight."
+      "text": "Oh, yeah, leave it there. The man across the way has gone shopping anyway."
     },
     {
-      "timeSeconds": 22.56,
+      "timeSeconds": 24.82,
       "speaker": "Speaker 1",
-      "text": "It does that. Come in, it's a bit miserable out there."
+      "text": "Right. Shoes off?"
     },
     {
-      "timeSeconds": 27.98,
+      "timeSeconds": 27.61,
       "speaker": "Speaker 2",
-      "text": "Thanks. And you live here yourself, Piotr?"
+      "text": "No, no, just on the mat for a second. It's a bit wet out."
     },
     {
-      "timeSeconds": 31.71,
-      "speaker": "Speaker 1",
-      "text": "Yeah, it's my single-family house. I own it and it's my main home."
-    },
-    {
-      "timeSeconds": 37.87,
+      "timeSeconds": 33.67,
       "speaker": "Speaker 2",
-      "text": "Right. And is it listed at all, under Denkmalschutz?"
+      "text": "Coffee? I've literally just put it on."
     },
     {
-      "timeSeconds": 41.89,
+      "timeSeconds": 37.59,
       "speaker": "Speaker 1",
-      "text": "No, the house isn't listed."
+      "text": "Oh, thanks, I'm fine. I've had two since lunch, which was probably one too many."
     },
     {
-      "timeSeconds": 45.29,
+      "timeSeconds": 43.7,
       "speaker": "Speaker 2",
-      "text": "Have you already got any PV here? Anything that generates electricity?"
+      "text": "Here, sit wherever. Let me get that newspaper out of your way."
     },
     {
-      "timeSeconds": 50.46,
+      "timeSeconds": 49.91,
       "speaker": "Speaker 1",
+      "text": "Thanks."
+    },
+    {
+      "timeSeconds": 51.75,
+      "speaker": "Speaker 2",
+      "text": "It's just a single-family house, it's only us here."
+    },
+    {
+      "timeSeconds": 56.09,
+      "speaker": "Speaker 2",
+      "text": "I own it and it's my main home, yeah. We live here all year."
+    },
+    {
+      "timeSeconds": 62.4,
+      "speaker": "Speaker 1",
+      "text": "Mm-hm."
+    },
+    {
+      "timeSeconds": 63.8,
+      "speaker": "Speaker 1",
+      "text": "It's not listed, is it? Under Denkmalschutz?"
+    },
+    {
+      "timeSeconds": 67.23,
+      "speaker": "Speaker 2",
+      "text": "No, it's not a listed building. No."
+    },
+    {
+      "timeSeconds": 71.72,
+      "speaker": "Speaker 2",
+      "text": "Sorry, is that your, um, no, that's my letter."
+    },
+    {
+      "timeSeconds": 76.44,
+      "speaker": "Speaker 1",
+      "text": "Oh, I was about to move it. Sorry."
+    },
+    {
+      "timeSeconds": 80.88,
+      "speaker": "Speaker 1",
+      "text": "Has anybody else sent you a quote for the work yet?"
+    },
+    {
+      "timeSeconds": 85.81,
+      "speaker": "Speaker 2",
+      "text": "No, I haven't had an offer from anyone else. You're the first one I've had round."
+    },
+    {
+      "timeSeconds": 93.54,
+      "speaker": "Speaker 1",
+      "text": "Okay. And when would you actually like the work done?"
+    },
+    {
+      "timeSeconds": 99.1,
+      "speaker": "Speaker 2",
+      "text": "I'd like it done in 4-6 months, if that works. Not, you know, next week."
+    },
+    {
+      "timeSeconds": 105.47,
+      "speaker": "Speaker 1",
+      "text": "Yeah, everything takes a bit of waiting these days."
+    },
+    {
+      "timeSeconds": 109.93,
+      "speaker": "Speaker 2",
+      "text": "My brother spent all summer waiting for someone to come and fix a gate. Then they rang him the one morning he wasn't there."
+    },
+    {
+      "timeSeconds": 119.91,
+      "speaker": "Speaker 1",
+      "text": "Oh no. My daughter does that to me with lifts. The minute I sit down somewhere, she's ready."
+    },
+    {
+      "timeSeconds": 127.18,
+      "speaker": "Speaker 1",
+      "text": "Sorry, back to this. Have you ever had PV here?"
+    },
+    {
+      "timeSeconds": 131.54,
+      "speaker": "Speaker 2",
       "text": "No, we have never had PV, nothing that makes electricity."
     },
     {
-      "timeSeconds": 55.17,
+      "timeSeconds": 136.32,
       "speaker": "Speaker 2",
-      "text": "Okay."
+      "text": "We do have solar thermal collectors, though. Up on the roof since 2008. I'm actually rather proud of those, you know."
     },
     {
-      "timeSeconds": 57.1,
+      "timeSeconds": 144.54,
       "speaker": "Speaker 1",
-      "text": "We do have solar thermal, though. Those collectors on the roof, we put them in in 2008. I'm quite proud of those, actually."
+      "text": "Ah, for the water. Right."
     },
     {
-      "timeSeconds": 65.61,
+      "timeSeconds": 146.84,
+      "speaker": "Speaker 1",
+      "text": "For the electricity side, did you have a size in mind at all?"
+    },
+    {
+      "timeSeconds": 152.18,
       "speaker": "Speaker 2",
-      "text": "Ah, right."
+      "text": "I was thinking somewhere around 7-10 kWp for the PV. Does that sound like the sort of figure you meant?"
     },
     {
-      "timeSeconds": 67.33,
+      "timeSeconds": 161.92,
       "speaker": "Speaker 1",
-      "text": "I still go down and look at it sometimes when the sun comes out. My wife goes, yes, Piotr, it's still there."
+      "text": "Yeah, that's what I meant. And would you want to store some of what you make?"
     },
     {
-      "timeSeconds": 77.83,
+      "timeSeconds": 168.58,
       "speaker": "Speaker 2",
-      "text": "And with the new system, would you want to, sorry, go on."
+      "text": "I'd like to keep the solar thermal collectors if possible, and I do want a battery."
     },
     {
-      "timeSeconds": 83.56,
+      "timeSeconds": 175.46,
       "speaker": "Speaker 1",
-      "text": "I'd like to keep the solar thermal collectors if possible. And I do want battery storage with the PV."
+      "text": "Yeah, okay."
     },
     {
-      "timeSeconds": 92.63,
+      "timeSeconds": 177.65,
+      "speaker": "Speaker 1",
+      "text": "And would you like smart energy management, so you don't have to think about what to run when all the time?"
+    },
+    {
+      "timeSeconds": 185.75,
       "speaker": "Speaker 2",
-      "text": "Okay. Did you have a size in mind for the PV itself?"
+      "text": "Yes, I'd like the smart energy management. I don't want another thing to check every evening."
     },
     {
-      "timeSeconds": 97.9,
-      "speaker": "Speaker 1",
-      "text": "I was thinking 7-10 kWp for the PV, somewhere in there."
-    },
-    {
-      "timeSeconds": 103.61,
+      "timeSeconds": 192.48,
       "speaker": "Speaker 2",
-      "text": "And do you want smart energy management, so you're not having to decide yourself when everything runs?"
+      "text": "I already look at the electricity price and think, oh, I should change tariffs, and then I make dinner and forget."
     },
     {
-      "timeSeconds": 112.14,
+      "timeSeconds": 202.71,
       "speaker": "Speaker 1",
-      "text": "Yeah, I do want smart energy management. I don't want another thing to remember at breakfast."
+      "text": "Yeah, it's the gas letters for me. I open them, go oh, and put them back in the envelope."
     },
     {
-      "timeSeconds": 118.88,
+      "timeSeconds": 210.88,
       "speaker": "Speaker 2",
-      "text": "Fair. When were you hoping to have it done?"
+      "text": "Shall we go down now? It's through here."
     },
     {
-      "timeSeconds": 123.34,
-      "speaker": "Speaker 1",
-      "text": "I'd like to do it in 4-6 months. Not, um, not before Christmas or anything."
-    },
-    {
-      "timeSeconds": 129.7,
+      "timeSeconds": 214.9,
       "speaker": "Speaker 2",
-      "text": "Have you had an offer from anyone else yet?"
+      "text": "Switch is on the left. No, other left, behind you."
     },
     {
-      "timeSeconds": 133.98,
-      "speaker": "Speaker 1",
-      "text": "No, I haven't had any other offers."
-    },
-    {
-      "timeSeconds": 137.25,
+      "timeSeconds": 219.53,
       "speaker": "Speaker 2",
-      "text": "Shall we go out while it's not actually raining?"
+      "text": "Sorry about the bags."
     },
     {
-      "timeSeconds": 141.65,
+      "timeSeconds": 222.75,
       "speaker": "Speaker 1",
-      "text": "Yeah, hang on, I'll get my other shoes. I always forget until I'm halfway out."
+      "text": "Oh, you're fine. I'll go sideways."
     },
     {
-      "timeSeconds": 147.75,
+      "timeSeconds": 225.64,
+      "speaker": "Speaker 1",
+      "text": "On the way to where the indoor unit would go, is this the tight bit you measured?"
+    },
+    {
+      "timeSeconds": 231.89,
       "speaker": "Speaker 2",
-      "text": "I'll just take a photo of the garden side with the balcony in it."
+      "text": "Yeah, the cellar door is 82 cm wide, and that's the tightest bit, with a ceiling height of 2.10 m."
     },
     {
-      "timeSeconds": 153.64,
+      "timeSeconds": 240.24,
       "speaker": "Speaker 1",
-      "text": "Am I in the way?"
+      "text": "That's the lowest ceiling on the way in too?"
     },
     {
-      "timeSeconds": 156.38,
+      "timeSeconds": 244.93,
       "speaker": "Speaker 2",
-      "text": "No, you're fine there. Do you know the roof pitch and what the tiles are called?"
+      "text": "Yep. Mind your head anyway, I always say it."
     },
     {
-      "timeSeconds": 164.51,
+      "timeSeconds": 248.51,
       "speaker": "Speaker 1",
-      "text": "The roof pitch is 35 degrees. It's a Frankfurt pan tile. Frankfurter Pfanne, that's the one."
+      "text": "I'll take a quick photo while we're here."
     },
     {
-      "timeSeconds": 171.17,
+      "timeSeconds": 251.97,
       "speaker": "Speaker 2",
-      "text": "And can scaffolding go up here?"
+      "text": "Sure. You can come right in."
     },
     {
-      "timeSeconds": 174.48,
-      "speaker": "Speaker 1",
-      "text": "Yes, you can put scaffolding up here. Just tell me when so I can move the pots."
-    },
-    {
-      "timeSeconds": 181.55,
+      "timeSeconds": 255.66,
       "speaker": "Speaker 2",
-      "text": "Right, and where were you thinking for the outdoor unit?"
+      "text": "That's the Wolf gas boiler from 2008, with the solar station on the wall there."
     },
     {
-      "timeSeconds": 186.02,
+      "timeSeconds": 262.11,
       "speaker": "Speaker 1",
-      "text": "The plan is to put the outdoor unit on the north side by the cellar stairs. Round this way, sorry."
+      "text": "Mm, okay."
     },
     {
-      "timeSeconds": 194.12,
+      "timeSeconds": 264.34,
+      "speaker": "Speaker 1",
+      "text": "And what supplies the hot water you use at the taps?"
+    },
+    {
+      "timeSeconds": 269.51,
       "speaker": "Speaker 2",
-      "text": "Ah, okay. From that spot to the neighbouring buildings, what sort of distance are we talking?"
+      "text": "The hot water comes out of the storage tank."
     },
     {
-      "timeSeconds": 202.26,
-      "speaker": "Speaker 1",
-      "text": "It's 10-20 m from there to the neighbouring buildings."
-    },
-    {
-      "timeSeconds": 206.7,
+      "timeSeconds": 274.65,
       "speaker": "Speaker 2",
-      "text": "Okay. Shall we go down and look at where the indoor unit would go?"
+      "text": "It's a 300 l bivalent solar tank, fed by two flat-plate collectors on the south roof. The collectors went on in 2008."
     },
     {
-      "timeSeconds": 213.02,
-      "speaker": "Speaker 1",
-      "text": "Yep. You can leave your shoes on for this bit."
-    },
-    {
-      "timeSeconds": 217.65,
+      "timeSeconds": 283.38,
       "speaker": "Speaker 2",
-      "text": "On the way in, what's the tightest bit for carrying the unit through? Width and height, I mean."
+      "text": "I still remember going out in the garden to look at them when they'd finished. I must've gone out three times that evening."
     },
     {
-      "timeSeconds": 226.47,
+      "timeSeconds": 294.42,
       "speaker": "Speaker 1",
-      "text": "The narrowest bit is the cellar door at 82 cm wide, and the lowest ceiling height is 2.10 m."
+      "text": "I can hear why you'd rather keep them."
     },
     {
-      "timeSeconds": 234.55,
+      "timeSeconds": 298.05,
       "speaker": "Speaker 2",
-      "text": "Got it. I'll take a couple of photos down here too. So the hot water, how are you doing that now?"
+      "text": "Hang on, you've got your sleeve on my bag there."
     },
     {
-      "timeSeconds": 242.14,
+      "timeSeconds": 302.21,
       "speaker": "Speaker 1",
-      "text": "The hot water comes from the hot water storage tank."
+      "text": "Oh, thanks."
     },
     {
-      "timeSeconds": 246.95,
+      "timeSeconds": 304.22,
       "speaker": "Speaker 2",
-      "text": "That's the one you were saying the collectors feed?"
+      "text": "The meter's down here in the cellar, on the boiler room wall, just behind you."
     },
     {
-      "timeSeconds": 251.63,
+      "timeSeconds": 311.51,
       "speaker": "Speaker 1",
-      "text": "Yeah. It's a 300 l bivalent solar tank, fed by two flat-plate collectors on the south roof that went in in 2008."
+      "text": "Oh. I'll swap sides with you."
     },
     {
-      "timeSeconds": 259.87,
+      "timeSeconds": 315.26,
+      "speaker": "Speaker 1",
+      "text": "Can I take a photo here too?"
+    },
+    {
+      "timeSeconds": 318.83,
       "speaker": "Speaker 2",
-      "text": "And that's the gas boiler there?"
+      "text": "Of course. The meter number there is 1EMH0061730452."
     },
     {
-      "timeSeconds": 262.54,
+      "timeSeconds": 322.18,
       "speaker": "Speaker 1",
-      "text": "Yeah, a Wolf gas boiler from 2008 with the solar station on the wall. All went in at the same time."
+      "text": "Thanks, got it."
     },
     {
-      "timeSeconds": 272.39,
+      "timeSeconds": 325.21,
       "speaker": "Speaker 2",
-      "text": "Where's the meter, while we're down here?"
+      "text": "There's just the one meter down here, always has been, so there's nothing to merge."
     },
     {
-      "timeSeconds": 276.1,
+      "timeSeconds": 331.35,
       "speaker": "Speaker 1",
-      "text": "It's down here in the cellar, on the boiler room wall. Just there."
+      "text": "Right. We don't need to replace the meter cabinet."
     },
     {
-      "timeSeconds": 282.89,
+      "timeSeconds": 335.03,
+      "speaker": "Speaker 1",
+      "text": "The meter itself can stay as it is, so we won't be applying for a meter either."
+    },
+    {
+      "timeSeconds": 341.67,
       "speaker": "Speaker 2",
-      "text": "Okay, the meter number is 1EMH0061730452. There we go."
+      "text": "Okay, good. One less letter, maybe."
     },
     {
-      "timeSeconds": 287.26,
+      "timeSeconds": 344.58,
       "speaker": "Speaker 1",
-      "text": "I can never read those without getting right up to them."
+      "text": "Oh, before we go up, for the reduced grid fees under Section 14a, did you want to go with Module 1?"
     },
     {
-      "timeSeconds": 293.24,
+      "timeSeconds": 354.38,
       "speaker": "Speaker 2",
-      "text": "We don't need to replace the meter cabinet."
+      "text": "Yeah, let's go with Module 1 for the reduced grid fees."
     },
     {
-      "timeSeconds": 296.68,
+      "timeSeconds": 359.9,
       "speaker": "Speaker 1",
-      "text": "Oh, good."
+      "text": "Okay. And we'll use EEBUS for the digital connection to the control box."
     },
     {
-      "timeSeconds": 298.82,
+      "timeSeconds": 366.71,
       "speaker": "Speaker 2",
-      "text": "And there's no need to merge any meters."
+      "text": "Right."
     },
     {
-      "timeSeconds": 302.45,
-      "speaker": "Speaker 1",
-      "text": "Right. But does the meter itself have to be swapped?"
-    },
-    {
-      "timeSeconds": 306.61,
+      "timeSeconds": 368.77,
       "speaker": "Speaker 2",
-      "text": "No, the meter itself doesn't need changing."
+      "text": "That bit about the fees, it's not the same as changing my electricity tariff, is it? I keep getting emails about that."
     },
     {
-      "timeSeconds": 310.77,
+      "timeSeconds": 379.03,
       "speaker": "Speaker 1",
-      "text": "Okay. Nothing I have to apply for there either?"
+      "text": "No, that's separate."
     },
     {
-      "timeSeconds": 315.5,
+      "timeSeconds": 381.9,
       "speaker": "Speaker 2",
-      "text": "No, we don't need to apply for a meter."
+      "text": "Oh, okay. I just never know how long the grid operator will take to write back these days."
     },
     {
-      "timeSeconds": 320.46,
+      "timeSeconds": 391.25,
       "speaker": "Speaker 1",
-      "text": "Right. What was that thing about the lower grid fees, then? I might be mixing two things up."
+      "text": "It varies a lot. Shall we go out to the garden while the rain's stopped?"
     },
     {
-      "timeSeconds": 327.69,
+      "timeSeconds": 398.98,
       "speaker": "Speaker 2",
-      "text": "That's separate, that's the § 14a EnWG part. For the reduced grid fees we're going with Module 1."
+      "text": "Yeah, let me just grab my coat off the chair."
     },
     {
-      "timeSeconds": 334.75,
-      "speaker": "Speaker 1",
-      "text": "Module 1, okay. And how does it talk to that box you mentioned?"
-    },
-    {
-      "timeSeconds": 341.98,
+      "timeSeconds": 404.14,
       "speaker": "Speaker 2",
-      "text": "The connection to the control box will be digital, over EEBUS."
+      "text": "It was lovely in Cottbus this morning. I went out without a coat."
     },
     {
-      "timeSeconds": 346.72,
+      "timeSeconds": 409.09,
       "speaker": "Speaker 1",
-      "text": "Okay, I'll leave that bit to you."
+      "text": "There's a wind now, isn't there?"
     },
     {
-      "timeSeconds": 349.73,
+      "timeSeconds": 412.41,
       "speaker": "Speaker 2",
-      "text": "All right. I think that's it down here."
+      "text": "Yeah. This door sticks a bit, just, there you go."
     },
     {
-      "timeSeconds": 353.27,
-      "speaker": "Speaker 1",
-      "text": "Coffee before you go? I've got some on, unless my wife's finished it."
-    },
-    {
-      "timeSeconds": 358.8,
+      "timeSeconds": 417.22,
       "speaker": "Speaker 2",
-      "text": "Oh, I'm all right, thank you. One thing before I pack up, can I get your date of birth?"
+      "text": "Oh, the leaves. I did those yesterday, would you believe it."
     },
     {
-      "timeSeconds": 367.74,
+      "timeSeconds": 423.58,
       "speaker": "Speaker 1",
+      "text": "I'll take a photo of the garden side of the house now, including the balcony."
+    },
+    {
+      "timeSeconds": 429.25,
+      "speaker": "Speaker 2",
+      "text": "Yeah, go ahead. I'll get out of the way."
+    },
+    {
+      "timeSeconds": 433.69,
+      "speaker": "Speaker 1",
+      "text": "Do you know the angle of the roof, by any chance?"
+    },
+    {
+      "timeSeconds": 438.27,
+      "speaker": "Speaker 2",
+      "text": "Yeah, it's 35 degrees, the roof pitch."
+    },
+    {
+      "timeSeconds": 441.6,
+      "speaker": "Speaker 1",
+      "text": "And what do you call those tiles again?"
+    },
+    {
+      "timeSeconds": 445.9,
+      "speaker": "Speaker 2",
+      "text": "It's the Frankfurt pan tile. That's the name."
+    },
+    {
+      "timeSeconds": 450.98,
+      "speaker": "Speaker 1",
+      "text": "Ah, that's it. I had it and then it went."
+    },
+    {
+      "timeSeconds": 456.45,
+      "speaker": "Speaker 1",
+      "text": "Would it be all right to put scaffolding up here when we do the roof work?"
+    },
+    {
+      "timeSeconds": 462.53,
+      "speaker": "Speaker 2",
+      "text": "Yes, you can put scaffolding up here. I'll move my pots before you come."
+    },
+    {
+      "timeSeconds": 468.29,
+      "speaker": "Speaker 2",
+      "text": "I've got two pots with nothing in them because I keep thinking I'll put something in them."
+    },
+    {
+      "timeSeconds": 476.83,
+      "speaker": "Speaker 1",
+      "text": "That's me with the wheelbarrow. It's basically where I put things I don't want to pick up again."
+    },
+    {
+      "timeSeconds": 483.63,
+      "speaker": "Speaker 2",
+      "text": "You can get round this way to the north side. Just watch the leaves."
+    },
+    {
+      "timeSeconds": 489.69,
+      "speaker": "Speaker 1",
+      "text": "We've got the outdoor unit planned on the north side by the cellar stairs, right here."
+    },
+    {
+      "timeSeconds": 495.71,
+      "speaker": "Speaker 2",
+      "text": "Here, right, I see where you mean."
+    },
+    {
+      "timeSeconds": 499.65,
+      "speaker": "Speaker 1",
+      "text": "From that spot it's 10-20 m to the neighbouring buildings."
+    },
+    {
+      "timeSeconds": 504.11,
+      "speaker": "Speaker 2",
+      "text": "Mm-hm."
+    },
+    {
+      "timeSeconds": 504.75,
+      "speaker": "Speaker 1",
+      "text": "I'll just take another photo here."
+    },
+    {
+      "timeSeconds": 507.36,
+      "speaker": "Speaker 2",
+      "text": "That's their dog. He does that when a bicycle goes past."
+    },
+    {
+      "timeSeconds": 513.2,
+      "speaker": "Speaker 1",
+      "text": "I thought he was talking to me for a second."
+    },
+    {
+      "timeSeconds": 517.82,
+      "speaker": "Speaker 2",
+      "text": "No, he doesn't bother with us. We'll go round the front again, it's quicker."
+    },
+    {
+      "timeSeconds": 524.28,
+      "speaker": "Speaker 1",
+      "text": "Lovely, thanks. I've left my bag just inside."
+    },
+    {
+      "timeSeconds": 527.28,
+      "speaker": "Speaker 2",
+      "text": "Oh, that's my keys in the door. I wondered what I'd done with them."
+    },
+    {
+      "timeSeconds": 533.25,
+      "speaker": "Speaker 1",
+      "text": "Is email still the best way to get hold of you after today?"
+    },
+    {
+      "timeSeconds": 538.77,
+      "speaker": "Speaker 2",
+      "text": "Yeah, email's easy. I don't always hear the phone."
+    },
+    {
+      "timeSeconds": 543.63,
+      "speaker": "Speaker 1",
+      "text": "And can I get your date of birth before I go?"
+    },
+    {
+      "timeSeconds": 548.8,
+      "speaker": "Speaker 2",
       "text": "Yeah, my date of birth is 30.05.1971."
     },
     {
-      "timeSeconds": 371.76,
-      "speaker": "Speaker 2",
-      "text": "Thanks. Oh, that's my pen by your hand, sorry."
-    },
-    {
-      "timeSeconds": 377.01,
+      "timeSeconds": 551.64,
       "speaker": "Speaker 1",
-      "text": "Here you go. I'll let you out this way."
+      "text": "Thanks."
     },
     {
-      "timeSeconds": 381.79,
+      "timeSeconds": 553.43,
       "speaker": "Speaker 2",
-      "text": "Lovely, thanks for showing me round."
+      "text": "Sorry, I didn't catch your first name at the door. Franziska?"
     },
     {
-      "timeSeconds": 385.68,
+      "timeSeconds": 559.39,
       "speaker": "Speaker 1",
+      "text": "Yes, Franziska."
+    },
+    {
+      "timeSeconds": 561.61,
+      "speaker": "Speaker 2",
+      "text": "Right. If you go left out of here you'll miss the traffic by the shops."
+    },
+    {
+      "timeSeconds": 569.63,
+      "speaker": "Speaker 1",
+      "text": "Oh, good tip. Thanks for showing me round."
+    },
+    {
+      "timeSeconds": 573.91,
+      "speaker": "Speaker 2",
       "text": "Yeah, thanks for coming. Bye."
     }
   ]

@@ -6,8 +6,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 12,
-          "quote": "I'm looking for 5-7 kWp."
+          "segment": 17,
+          "quote": "I was thinking 5-7 kWp for the solar."
         }
       ]
     },
@@ -17,8 +17,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 14,
-          "quote": "I don't want smart energy management."
+          "segment": 24,
+          "quote": "No, I don't want smart energy management."
         }
       ]
     },
@@ -28,7 +28,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 17,
+          "segment": 27,
           "quote": "As soon as possible, really."
         }
       ]
@@ -39,8 +39,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 19,
-          "quote": "I haven't received any other offers."
+          "segment": 31,
+          "quote": "No, I haven't had a quote from anyone else."
         }
       ]
     },
@@ -50,8 +50,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 9,
-          "quote": "an 11 kW wallbox in the garage for the new electric car, and no battery for now."
+          "segment": 13,
+          "quote": "I want an 11 kW wallbox in the garage for the new electric car. And no battery for now."
         }
       ]
     },
@@ -61,7 +61,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 29,
+          "segment": 46,
           "quote": "No, the house isn't listed."
         }
       ]
@@ -72,8 +72,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 27,
-          "quote": "I own it, and it's my primary residence."
+          "segment": 34,
+          "quote": "I own it and it's where I live, full time."
         }
       ]
     },
@@ -83,8 +83,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 38,
-          "quote": "Yes, you can put scaffolding up here."
+          "segment": 85,
+          "quote": "Yeah, you can put scaffolding up here, no problem."
         },
         {
           "type": "photo",
@@ -112,7 +112,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 23,
+          "segment": 41,
           "quote": "The house is from 1958, and it was extended in 1972."
         }
       ]
@@ -120,7 +120,8 @@
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "value": {
         "842e9534-7f80-452a-b4af-4f8159b44e9a": [
-          "IMG_3195.jpg"
+          "IMG_3195.jpg",
+          "IMG_3200.jpg"
         ]
       },
       "status": "filled",
@@ -128,6 +129,10 @@
         {
           "type": "photo",
           "file": "IMG_3195.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "IMG_3200.jpg"
         }
       ],
       "note": "No photo for: Roof surfaces not to cover."
@@ -138,8 +143,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 31,
-          "quote": "The roof pitch is around 45 degrees."
+          "segment": 76,
+          "quote": "It's around 45 degrees, that roof."
         }
       ]
     },
@@ -149,8 +154,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 32,
-          "quote": "those are pantiles on the roof."
+          "segment": 80,
+          "quote": "Pantile, that's what those roof tiles are called."
         },
         {
           "type": "photo",
@@ -197,8 +202,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 48,
-          "quote": "My brother-in-law's an electrician and he completely redid the meter cabinet a few years ago. It's as good as new, it really is."
+          "segment": 58,
+          "quote": "That meter cabinet, my brother-in-law completely redid it a few years ago and it's as good as new."
         },
         {
           "type": "photo",
@@ -273,8 +278,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 60,
-          "quote": "My date of birth is 19.08.1955."
+          "segment": 39,
+          "quote": "It's 19.08.1955. August. My daughter"
         }
       ]
     },
@@ -292,8 +297,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 41,
-          "quote": "No, there's no PV here at all, not even balcony solar."
+          "segment": 89,
+          "quote": "No, I've never had solar, not even one of those balcony ones."
         }
       ]
     },
@@ -307,8 +312,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 50,
-          "quote": "meter number, that's 28417536."
+          "segment": 63,
+          "quote": "black meter here, number's 28417536"
         },
         {
           "type": "photo",
@@ -322,8 +327,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 44,
-          "quote": "It's in the cellar, in the coal room next to the stairs."
+          "segment": 55,
+          "quote": "It's down here in the cellar, in the coal room next to the stairs."
         }
       ]
     },
@@ -337,8 +342,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 26,
-          "quote": "Yes, it's a single-family house."
+          "segment": 35,
+          "quote": "It's a single-family house, always has been."
         }
       ]
     },
@@ -348,8 +353,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 53,
-          "quote": "No, there are no meters that need merging."
+          "segment": 65,
+          "quote": "There's just the one meter down here, always has been. There's nothing to put together."
         }
       ]
     },

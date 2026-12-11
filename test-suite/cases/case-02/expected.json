@@ -6,8 +6,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 13,
-          "quote": "As much as possible on those two sides."
+          "segment": 82,
+          "quote": "I'd like as much as possible on those two sides."
         }
       ]
     },
@@ -17,7 +17,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 35,
+          "segment": 29,
           "quote": "No, I don't want smart energy management."
         }
       ]
@@ -28,8 +28,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 55,
-          "quote": "I'd like it done as soon as possible."
+          "segment": 101,
+          "quote": "I'd like it done as soon as possible, really."
         }
       ]
     },
@@ -39,8 +39,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 57,
-          "quote": "No, I haven't received any competing offers."
+          "segment": 98,
+          "quote": "No, I haven't had a quote from anyone else."
         }
       ]
     },
@@ -50,8 +50,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 33,
-          "quote": "I want battery storage with the PV. Maybe a wallbox in a few years, but no heat pump because we've got district heating."
+          "segment": 23,
+          "quote": "We're on district heating, so no heat pump. Just solar with a battery for now. Maybe a wallbox in a few years."
         }
       ]
     },
@@ -61,7 +61,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 23,
+          "segment": 20,
           "quote": "No, the house isn't listed."
         }
       ]
@@ -72,8 +72,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 9,
-          "quote": "we own it and it's our primary residence."
+          "segment": 11,
+          "quote": "it's our own house and it's where we live full time."
         }
       ]
     },
@@ -83,8 +83,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 25,
-          "quote": "Yeah, you can put scaffolding up."
+          "segment": 90,
+          "quote": "Yeah, you can put scaffolding up here."
         },
         {
           "type": "photo",
@@ -112,15 +112,16 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 17,
-          "quote": "The house was built in 1974. The roof was completely renewed in 2015, including the battens and the underlay."
+          "segment": 16,
+          "quote": "The house was built in 1974. We had the whole roof redone in 2015, battens and underlay and everything."
         }
       ]
     },
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "value": {
         "842e9534-7f80-452a-b4af-4f8159b44e9a": [
-          "DJI_0436.jpg"
+          "DJI_0436.jpg",
+          "PXL_20261022_143436336.jpg"
         ],
         "c917b002-098d-4a22-bc66-b1846b33a641": [
           "PXL_20261022_142029522.jpg"
@@ -134,6 +135,10 @@
         },
         {
           "type": "photo",
+          "file": "PXL_20261022_143436336.jpg"
+        },
+        {
+          "type": "photo",
           "file": "PXL_20261022_142029522.jpg"
         }
       ]
@@ -144,8 +149,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 19,
-          "quote": "The pitch is 22 degrees, by the way."
+          "segment": 86,
+          "quote": "it says the roof pitch is 22 degrees."
         }
       ]
     },
@@ -155,8 +160,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 21,
-          "quote": "It's a flat tile."
+          "segment": 87,
+          "quote": "And they're flat tiles, that's what the roofer called them."
         },
         {
           "type": "photo",
@@ -181,7 +186,8 @@
     "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
       "value": {
         "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5": [
-          "PXL_20261022_142810633.jpg"
+          "PXL_20261022_142810633.jpg",
+          "PXL_20261022_143724762.jpg"
         ]
       },
       "status": "filled",
@@ -189,6 +195,10 @@
         {
           "type": "photo",
           "file": "PXL_20261022_142810633.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261022_143724762.jpg"
         }
       ]
     },
@@ -198,12 +208,16 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 46,
-          "quote": "We don't need to replace the meter cabinet."
+          "segment": 62,
+          "quote": "No, the meter cabinet can stay"
         },
         {
           "type": "photo",
           "file": "PXL_20261022_142810633.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261022_143724762.jpg"
         }
       ]
     },
@@ -213,8 +227,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 42,
-          "quote": "The cabinet number is 4471, on the electrician's sticker inside the cabinet door."
+          "segment": 56,
+          "quote": "The electrician's sticker inside the cabinet door has the cabinet number, 4471."
         }
       ]
     },
@@ -276,8 +290,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 59,
-          "quote": "my date of birth is 22.09.1968."
+          "segment": 105,
+          "quote": "My date of birth is 22.09.1968."
         }
       ]
     },
@@ -287,8 +301,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 50,
-          "quote": "on the reduced grid fees under section 14a EnWG, we're going with Module 1."
+          "segment": 68,
+          "quote": "let's go with Module 1 for the reduced grid fees."
         }
       ]
     },
@@ -298,8 +312,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 52,
-          "quote": "The connection to the control box is via a relay contact."
+          "segment": 70,
+          "quote": "we'll connect to the control box with a relay contact."
         }
       ]
     },
@@ -309,8 +323,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 29,
-          "quote": "No, we don't have any PV, not even balcony solar."
+          "segment": 33,
+          "quote": "No, we've got no solar at all, not even a balcony one."
         }
       ]
     },
@@ -324,8 +338,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 44,
-          "quote": "The meter number is 1ISK0071652208."
+          "segment": 57,
+          "quote": "the meter number itself is 1ISK0071652208"
         },
         {
           "type": "photo",
@@ -339,7 +353,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 39,
+          "segment": 51,
           "quote": "The meter's in the utility room on the ground floor, behind the front door."
         }
       ]
@@ -354,8 +368,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 9,
-          "quote": "It's a single-family house, just us."
+          "segment": 13,
+          "quote": "Yeah, it's a single-family house."
         }
       ]
     },
@@ -365,8 +379,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 48,
-          "quote": "And there's no need to merge any meters."
+          "segment": 60,
+          "quote": "Right, so there's nothing to merge here."
         }
       ]
     },
@@ -376,8 +390,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 48,
-          "quote": "No, the meter doesn't need changing either."
+          "segment": 62,
+          "quote": "the meter itself doesn't need changing either."
         }
       ]
     },

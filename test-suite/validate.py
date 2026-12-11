@@ -12,7 +12,7 @@ REPO = ROOT.parent
 CHECKLIST_PATH = REPO / 'datasets/checklist/checklist.example.en.json'
 GOLDEN_DIRS = [REPO / 'datasets/photos', REPO / 'datasets/transcripts']
 FINGERPRINT = ROOT / 'golden.fingerprint'
-N_CASES = 25
+N_CASES = 30
 FILLABLE = ('Radio', 'Checkbox', 'Image', 'Freetext')
 STATUSES = ('filled', 'missing', 'conflict', 'needs_human', 'not_applicable')
 

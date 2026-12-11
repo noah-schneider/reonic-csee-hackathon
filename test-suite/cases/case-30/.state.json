@@ -1,0 +1,181 @@
+{
+ "photos": {
+  "over": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Viewed from above, the beige and white halves of a semi-detached house share one continuous tiled gable roof, with a tall brick chimney near the junction of the two halves."
+   }
+  },
+  "south": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A red brick chimney on the left casts a long diagonal shadow across the gray tiled roof slope toward the eaves, passing below a skylight."
+   }
+  },
+  "south2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Seen from ground level in the rear garden, the semi-detached house has a dark tiled roof with two skylights and a tall brick chimney near the junction of the two halves."
+   }
+  },
+  "neighbour": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The mossy tiled roof on the left half of a semi-detached house has a skylight, a satellite dish, and a tall red brick chimney beside the adjoining roof’s cleaner tiles."
+   }
+  },
+  "side": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows the white garden facade of the right half of a semi-detached house, with a table and chairs on the rear patio and clear paved ground along the rear and side walls."
+   }
+  },
+  "tile": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Weathered gray concrete roof tiles with a wavy double-roll profile fill the foreground, with moss along their overlapping edges and a chimney and two roof vents farther up the slope."
+   }
+  },
+  "cab": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open cabinet contains a digital meter on the left with visible digits 003423, three rows of circuit breakers on the right, and an unused covered field below the breakers."
+   }
+  },
+  "meter": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows an EMH eHZ-6D1E8-00 digital electricity meter numbered 1EMH0073316094, with the LCD displaying register 1.8.0 and a reading of 079408.6 kWh."
+   }
+  },
+  "north": {
+   "quality": "medium",
+   "attempts": 3,
+   "qa": {
+    "ok": true,
+    "observed": "Two rectangular skylights are set into a shaded, mossy gray tiled roof slope with a chimney near the ridge."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   90,
+   130
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 20,
+    "quote": "I was thinking 5-7 kWp, somewhere in there."
+   },
+   "ems": {
+    "segment": 32,
+    "quote": "Yeah, I want the smart energy management."
+   },
+   "timeline": {
+    "segment": 22,
+    "quote": "I'd like it done in 2-3 months, if we can."
+   },
+   "competitor": {
+    "segment": 24,
+    "quote": "No, I haven't had an offer from anyone else."
+   },
+   "wishes": {
+    "segment": 70,
+    "quote": "my half of the south roof as full as it gets, right up to the neighbour's side. And I do want a battery with it."
+   },
+   "listed": {
+    "segment": 16,
+    "quote": "No, the house isn't listed."
+   },
+   "ownership": {
+    "segment": 10,
+    "quote": "I own this half and it's where I live full time."
+   },
+   "scaffold": {
+    "segment": 82,
+    "quote": "Yeah, you can put scaffolding up here."
+   },
+   "building_info": {
+    "segment": 64,
+    "quote": "It's one continuous gable roof over both halves, and the wall between us doesn't stick up above the roof."
+   },
+   "pitch": {
+    "segment": 67,
+    "quote": "it says the roof pitch is 40 degrees."
+   },
+   "tile": {
+    "segment": 69,
+    "quote": "that's a Frankfurt pan tile up there."
+   },
+   "cab_replace": {
+    "segment": 49,
+    "quote": "we can keep the meter cabinet you've got. That doesn't need replacing either."
+   },
+   "dob": {
+    "segment": 94,
+    "quote": "my date of birth is 05.09.1988."
+   },
+   "p14a": {
+    "segment": 54,
+    "quote": "Let's go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 57,
+    "quote": "The connection to the control box will be digital, over EEBUS."
+   },
+   "existing_pv": {
+    "segment": 30,
+    "quote": "we haven't got any solar at all, not even one of those balcony panels."
+   },
+   "meter_no": {
+    "segment": 43,
+    "quote": "The meter number is 1EMH0073316094."
+   },
+   "meter_loc": {
+    "segment": 40,
+    "quote": "The meter's here in the cellar, under the stairs."
+   },
+   "property": {
+    "segment": 64,
+    "quote": "ours is the right-hand half of the semi-detached house."
+   },
+   "merge": {
+    "segment": 45,
+    "quote": "There's just the one meter down here, always has been. There's nothing to put together with it."
+   },
+   "meter_change": {
+    "segment": 47,
+    "quote": "You don't need to change the meter for this."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Lena Brückner, consultant from Brückner Solar"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Emre Özdemir, homeowner"
+   }
+  ]
+ }
+}

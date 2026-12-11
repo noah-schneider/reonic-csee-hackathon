@@ -6,8 +6,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 5,
-          "quote": "I was looking at 10-15 kWp for the PV"
+          "segment": 21,
+          "quote": "I'd like to land somewhere around 10-15 kWp."
         }
       ]
     },
@@ -17,8 +17,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 47,
-          "quote": "Smart home energy management too, definitely, not something I'll decide on halfway through."
+          "segment": 13,
+          "quote": "I definitely want smart energy management at home."
         }
       ]
     },
@@ -28,8 +28,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 23,
-          "quote": "I'd like it done in 2-3 months."
+          "segment": 27,
+          "quote": "We'd like the work done in 2-3 months."
         }
       ]
     },
@@ -39,8 +39,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 7,
-          "quote": "I did get an offer from another installer, though."
+          "segment": 9,
+          "quote": "we've got an offer from another installer already."
         }
       ]
     },
@@ -50,8 +50,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 49,
-          "quote": "I want a dynamic electricity tariff, home energy management with open interfaces, and a wallbox with surplus charging."
+          "segment": 15,
+          "quote": "I want a dynamic electricity tariff, home energy management with open interfaces, and a wallbox that charges off the solar surplus."
         }
       ]
     },
@@ -61,7 +61,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 15,
+          "segment": 91,
           "quote": "No, the house isn't listed."
         }
       ]
@@ -72,8 +72,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 25,
-          "quote": "I'm the owner and this is my primary residence."
+          "segment": 31,
+          "quote": "we own it and it's our main home."
         }
       ]
     },
@@ -83,8 +83,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 11,
-          "quote": "Yeah, you can put up scaffolding."
+          "segment": 83,
+          "quote": "Yeah, you can put scaffolding up here."
         }
       ]
     },
@@ -100,7 +100,8 @@
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "value": {
         "842e9534-7f80-452a-b4af-4f8159b44e9a": [
-          "DJI_0777.jpg"
+          "DJI_0777.jpg",
+          "PXL_20261201_174643020.jpg"
         ]
       },
       "status": "filled",
@@ -108,6 +109,10 @@
         {
           "type": "photo",
           "file": "DJI_0777.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261201_174643020.jpg"
         }
       ],
       "note": "No photo for: Roof surfaces not to cover."
@@ -118,8 +123,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 13,
-          "quote": "The roof pitch is 25 degrees."
+          "segment": 85,
+          "quote": "the roof pitch is 25 degrees."
         }
       ]
     },
@@ -129,8 +134,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 13,
-          "quote": "flat tile, if that's what you were going to ask next."
+          "segment": 87,
+          "quote": "It's a flat tile."
         }
       ]
     },
@@ -159,8 +164,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 40,
-          "quote": "No, the meter cabinet doesn't need replacing."
+          "segment": 56,
+          "quote": "the cabinet can stay, we don't need to replace it."
         },
         {
           "type": "photo",
@@ -174,8 +179,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 38,
-          "quote": "the label on the cabinet door says ZS-0417."
+          "segment": 52,
+          "quote": "That label on the cabinet door says ZS-0417."
         }
       ]
     },
@@ -187,8 +192,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 31,
-          "quote": "It's a hot water storage tank."
+          "segment": 43,
+          "quote": "We've got a hot water storage tank."
         },
         {
           "type": "photo",
@@ -202,8 +207,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 33,
-          "quote": "No, there's no solar thermal."
+          "segment": 47,
+          "quote": "we don't have any solar thermal."
         }
       ]
     },
@@ -218,8 +223,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 31,
-          "quote": "There's a 180 l tank integrated in the gas condensing unit, and there's four of us in the household."
+          "segment": 45,
+          "quote": "it's a 180 l tank integrated in the gas condensing unit, and there's four of us in the house."
         }
       ]
     },
@@ -244,8 +249,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 27,
-          "quote": "No stairs on the way to the ground-floor utility room, and its door is 88 cm wide, height 2.40 m."
+          "segment": 37,
+          "quote": "narrowest and lowest is this ground-floor utility room door, 88 cm wide and 2.40 m high, no stairs."
         }
       ]
     },
@@ -274,15 +279,16 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 29,
-          "quote": "The gas condensing unit's from 2016, here in the ground-floor utility room, and it's underfloor heating throughout."
+          "segment": 41,
+          "quote": "It's a gas condensing unit from 2016 in the ground-floor utility room, and we've got underfloor heating throughout."
         }
       ]
     },
     "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
       "value": {
         "1d850399-40ad-4972-ac1e-cdada9ff973c": [
-          "PXL_20261201_174456925.jpg"
+          "PXL_20261201_174456925.jpg",
+          "PXL_20261201_174826579.jpg"
         ]
       },
       "status": "filled",
@@ -290,6 +296,10 @@
         {
           "type": "photo",
           "file": "PXL_20261201_174456925.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261201_174826579.jpg"
         }
       ]
     },
@@ -313,12 +323,16 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 19,
-          "quote": "It's 5-10 m to the neighbouring buildings from there."
+          "segment": 77,
+          "quote": "From here to the neighbouring buildings it's 5-10 m."
         },
         {
           "type": "photo",
           "file": "PXL_20261201_174456925.jpg"
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261201_174826579.jpg"
         }
       ]
     },
@@ -328,8 +342,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 17,
-          "quote": "Next to the carport on the north side, that's where I'd put the outdoor unit."
+          "segment": 75,
+          "quote": "I'd put the outdoor unit next to the carport on the north side."
         }
       ]
     },
@@ -339,7 +353,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 59,
+          "segment": 95,
           "quote": "my date of birth is 05.05.1985."
         }
       ]
@@ -349,7 +363,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 55,
+          "segment": 101,
           "quote": "I need to run the numbers and talk to my wife before I decide between Module 1 and Module 2."
         }
       ],
@@ -360,8 +374,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 52,
-          "quote": "EEBUS if the heat pump supports it, relay otherwise. I'll check with the manufacturer and leave the connection open for now."
+          "segment": 68,
+          "quote": "EEBUS if the model supports it, relay if it doesn't. I'll check with the manufacturer before we decide how to connect it."
         }
       ],
       "note": "EEBUS preferred if the heat pump supports it, otherwise relay contact; to be confirmed."
@@ -372,7 +386,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 7,
+          "segment": 23,
           "quote": "No, no PV at all, not even balcony solar."
         }
       ]
@@ -387,8 +401,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 36,
-          "quote": "I've got the meter number as 1LOG0073390158."
+          "segment": 54,
+          "quote": "the meter number itself is 1LOG0073390158"
         },
         {
           "type": "photo",
@@ -402,8 +416,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 35,
-          "quote": "The meter's here in the utility room on the ground floor too"
+          "segment": 49,
+          "quote": "the meter's in the ground-floor utility room as well."
         }
       ]
     },
@@ -417,8 +431,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 25,
-          "quote": "It's a single-family house."
+          "segment": 89,
+          "quote": "it's a single-family house, just us."
         }
       ]
     },
@@ -428,8 +442,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 40,
-          "quote": "No meters need merging"
+          "segment": 56,
+          "quote": "there's nothing that needs merging."
         }
       ]
     },
@@ -439,8 +453,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 40,
-          "quote": "there's no need to change the existing meter either."
+          "segment": 58,
+          "quote": "No, your existing meter doesn't need changing."
         }
       ]
     },
@@ -488,7 +502,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 59,
+          "segment": 95,
           "quote": "my date of birth is 05.05.1985."
         }
       ]
@@ -498,7 +512,7 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 55,
+          "segment": 101,
           "quote": "I need to run the numbers and talk to my wife before I decide between Module 1 and Module 2."
         }
       ],
@@ -509,8 +523,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 52,
-          "quote": "EEBUS if the heat pump supports it, relay otherwise. I'll check with the manufacturer and leave the connection open for now."
+          "segment": 68,
+          "quote": "EEBUS if the model supports it, relay if it doesn't. I'll check with the manufacturer before we decide how to connect it."
         }
       ],
       "note": "EEBUS preferred if the heat pump supports it, otherwise relay contact; to be confirmed."
@@ -521,8 +535,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 36,
-          "quote": "I've got the meter number as 1LOG0073390158."
+          "segment": 54,
+          "quote": "the meter number itself is 1LOG0073390158"
         },
         {
           "type": "photo",
@@ -536,8 +550,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 35,
-          "quote": "The meter's here in the utility room on the ground floor too"
+          "segment": 49,
+          "quote": "the meter's in the ground-floor utility room as well."
         }
       ]
     },
@@ -546,8 +560,8 @@
       "evidence": [
         {
           "type": "transcript",
-          "segment": 56,
-          "quote": "Whether we apply for a second meter depends on which module you choose, so we'll leave that open too."
+          "segment": 102,
+          "quote": "We won't know whether to apply for a second meter until you've decided on the module."
         }
       ],
       "note": "Depends on the § 14a module choice (Module 2 needs a separate meter)."

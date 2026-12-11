@@ -1,0 +1,217 @@
+{
+ "photos": {
+  "roof": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Two flat-plate solar thermal collectors sit side by side near the ridge of a brown tiled house roof, with visible pipe connections on the left and the rest of the roof slope clear."
+   }
+  },
+  "roof2": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Seen from the garden, the tiled house roof has two solar thermal collectors mounted side by side just below the ridge, with a chimney to their left and a skylight farther down the slope."
+   }
+  },
+  "subdb": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A small, open sub-distribution board on a hallway wall beside hanging coats contains two rows of circuit breakers with handwritten circuit labels and no visible electricity meter."
+   }
+  },
+  "side": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white stucco house facade has sliding glass doors opening onto a paved terrace bordered by an open, level lawn."
+   }
+  },
+  "tile": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Weathered brown concrete roof tiles with a wavy double-roll profile fill the foreground around a slate-clad chimney and a vent pipe."
+   }
+  },
+  "cab": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open metal cabinet beside wooden cellar stairs contains a digital electricity meter displaying 0006387 above a row of circuit breakers."
+   }
+  },
+  "outdoor": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The white stucco back wall has a small frosted window and a grey rainwater downpipe beside a narrow paved strip, with a neighbouring house visible beyond the garden hedge."
+   }
+  },
+  "boiler": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white wall-hung gas boiler displaying 22° sits beside a tall gray hot water cylinder, with insulated pipes and a small solar pump station with red- and blue-rimmed gauges between them."
+   }
+  },
+  "meter": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows an EasyMeter Q3DA digital electricity meter labeled 1ESY1160729415, with the LCD displaying register 1.8.0 and a reading of 038214.3 kWh."
+   }
+  },
+  "tank": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a tall gray hot water cylinder with insulated pipes, a round temperature gauge, and a front label that reads “Solar-Trinkwasserspeicher” and “300 L”."
+   }
+  },
+  "plate": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The Vaillant boiler’s nameplate sticker clearly reads “ecoTEC plus VC 196/5-5” and lists the year of manufacture as 2009 and the serial number as 210938001860."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   100,
+   140
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 27,
+    "quote": "I'd like it somewhere in the 7-10 kWp range."
+   },
+   "ems": {
+    "segment": 30,
+    "quote": "Yes, I'd like the smart energy management included."
+   },
+   "timeline": {
+    "segment": 36,
+    "quote": "I'd like it done in 4-6 months, if that works for you."
+   },
+   "competitor": {
+    "segment": 24,
+    "quote": "No, we haven't had an offer from anybody else."
+   },
+   "wishes": {
+    "segment": 33,
+    "quote": "I want off gas bit by bit, a battery only if it pays off, and no panels you can see from the street if possible."
+   },
+   "listed": {
+    "segment": 17,
+    "quote": "No, the house isn't listed or anything like that."
+   },
+   "ownership": {
+    "segment": 10,
+    "quote": "We own it, my husband and I, and this is our main home."
+   },
+   "scaffold": {
+    "segment": 96,
+    "quote": "Yes, you can put scaffolding up."
+   },
+   "building_info": {
+    "segment": 14,
+    "quote": "It's detached, from 1987, two storeys and we never did up the attic. We had the windows replaced in 2011."
+   },
+   "tile": {
+    "segment": 90,
+    "quote": "They're the Frankfurt pan tile, that's what the roofer called them."
+   },
+   "cab_replace": {
+    "segment": 56,
+    "quote": "We won't need to replace this cabinet for the work."
+   },
+   "hotwater": {
+    "segment": 71,
+    "quote": "The hot water comes from the Speicher down here in the cellar."
+   },
+   "solarthermal": {
+    "segment": 73,
+    "quote": "We've had two solar panels on the roof since 2009."
+   },
+   "hw_info": {
+    "segment": 75,
+    "quote": "It's just us two here, and they put the solar panels and the Speicher in together in 2009."
+   },
+   "distance": {
+    "segment": 103,
+    "quote": "From that spot to the neighbouring buildings it's about 10-20 m."
+   },
+   "outdoor_info": {
+    "segment": 100,
+    "quote": "Out here at the back, below the laundry room window, on the paved strip next to the terrace."
+   },
+   "dob": {
+    "segment": 20,
+    "quote": "My date of birth is 22.04.1958."
+   },
+   "p14a": {
+    "segment": 65,
+    "quote": "Right, let's go with Module 1 for that then."
+   },
+   "ctrl": {
+    "segment": 66,
+    "quote": "And we'll connect to the control box with a relay contact."
+   },
+   "existing_pv": {
+    "segment": 73,
+    "quote": "We've had two solar panels on the roof since 2009."
+   },
+   "meter_no": {
+    "segment": 50,
+    "quote": "The meter in this cabinet at the foot of the cellar stairs reads 1ESY1160729415."
+   },
+   "meter_loc": {
+    "segment": 50,
+    "quote": "The meter in this cabinet at the foot of the cellar stairs reads 1ESY1160729415."
+   },
+   "property": {
+    "segment": 12,
+    "quote": "Yes, it's a single-family house."
+   },
+   "merge": {
+    "segment": 52,
+    "quote": "There's just the one meter down here, always has been, so there's nothing to join together."
+   },
+   "meter_change": {
+    "segment": 58,
+    "quote": "Yes, the meter can stay. We don't need to change it."
+   },
+   "apply_meter": {
+    "segment": 60,
+    "quote": "No, we don't need to apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Florian Dietz, consultant from Rhön Energie"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Gisela Albrecht, homeowner"
+   }
+  ]
+ }
+}

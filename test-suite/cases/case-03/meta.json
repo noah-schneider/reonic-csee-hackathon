@@ -31,6 +31,7 @@
       "slots": [
         "heating_ph"
       ],
+      "quality": "medium",
       "shows": "a wall-hung gas boiler with a hot water tank below or beside it",
       "qa": {
         "ok": true,
@@ -43,10 +44,11 @@
       "slots": [
         "nameplate_ph"
       ],
+      "quality": "high",
       "shows": "a boiler type plate with the words ecoTEC plus readable",
       "qa": {
         "ok": true,
-        "observed": "The Vaillant boiler’s type plate reads “ecoTEC plus VC 206/3-5” and shows the year 2008 and serial number 210806002431, while the display reads 1.5 bar."
+        "observed": "The Vaillant boiler’s open flap reveals a type plate reading “ecoTEC plus VC 206/3-5,” with manufacture year 2008 and serial number 210874001541, and the control panel displays 50 °C."
       }
     },
     "20261103_093754.jpg": {
@@ -56,6 +58,7 @@
         "indoor_ph",
         "wall_in_ph"
       ],
+      "quality": "medium",
       "shows": "an empty cellar corner by an exterior wall",
       "qa": {
         "ok": true,
@@ -68,6 +71,7 @@
       "slots": [
         "outdoor_ph"
       ],
+      "quality": "medium",
       "shows": "the rear wall of a brick house with a paved strip and a neighbouring garage several metres away",
       "qa": {
         "ok": true,
@@ -80,6 +84,7 @@
       "slots": [
         "wall_out_ph"
       ],
+      "quality": "medium",
       "shows": "an exterior brick wall near ground level with a mark on it",
       "qa": {
         "ok": true,
@@ -92,10 +97,11 @@
       "slots": [
         "m180"
       ],
+      "quality": "high",
       "shows": "a digital electricity meter with the number 1EBZ0100457391 legible",
       "qa": {
         "ok": true,
-        "observed": "The photograph shows an EBZ ISKRA MT631 digital electricity meter labeled 1EBZ0100457391, with register 1.8.0 displaying 038615.2 kWh."
+        "observed": "The photo shows an EBZ EHZ363 digital electricity meter in an open cabinet, with serial number 1EBZ0100457391 legible beneath the barcode and a display reading 038615.2 kWh."
       }
     },
     "20261103_094455.jpg": {
@@ -104,10 +110,24 @@
       "slots": [
         "poa"
       ],
+      "quality": "high",
       "shows": "a filled-in, signed paper form titled Vollmacht with handwritten bank details",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a paper form titled “Vollmacht” on a wooden table, filled in by hand for Markus Schneider at Buchenweg 12, 69121 Heidelberg, with IBAN DE89 6725 0020 0004 5678 90, BIC SOLADES1HDB, the date 14.01.2025, and the signature “M. Schneider.”"
+        "observed": "A signed paper form titled “Vollmacht” lies on a wooden kitchen table beside a pen and glasses, with handwritten entries for Eichenweg 14, 49492 Osnabrück, IBAN DE89 2655 0105 0003 4127 65, BIC NÖLADE22xxx, and the date 21.01.2025."
+      }
+    },
+    "20261103_094755.jpg": {
+      "key": "outdoor2",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "the rear wall of a brick house with a paved strip, a fence and a neighbouring garage a few metres away",
+      "qa": {
+        "ok": true,
+        "observed": "A paved strip runs along the rear wall of a red-brick house, and a wooden fence separates the lawn from a neighbouring flat-roofed garage a few metres away."
       }
     }
   },
@@ -174,6 +194,10 @@
       "photos": "gpt-image-2.6-sunburst",
       "photo_check": "gpt-6.2-astra"
     },
+    "transcript_target_segments": [
+      100,
+      140
+    ],
     "transcript_attempts": 1,
     "rejected_drafts": [],
     "open_issues": []

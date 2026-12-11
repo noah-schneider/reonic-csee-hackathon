@@ -1,0 +1,221 @@
+{
+  "id": "case-27",
+  "title": "Aging flat roof with ponding water, plus a forwarded competitor quote",
+  "category": "hazard",
+  "scope": "pv",
+  "edge_cases": [
+    "flat roof: tile type Other",
+    "weathered bitumen membrane and ponding water",
+    "parapet, ballasted mounting, roofer inspection before PV",
+    "system size and timeline only in a forwarded email",
+    "extra source"
+  ],
+  "visit_date": "2026-12-07",
+  "people": [
+    "consultant Tobias Engel from Engel Solar & Elektro",
+    "homeowner Rainer Hartmann"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Tobias Engel, consultant from Engel Solar & Elektro"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Rainer Hartmann, homeowner"
+    }
+  ],
+  "extra_sources": [
+    "extra/competitor_quote_email.txt"
+  ],
+  "photos": {
+    "DJI_0307.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "a flat roof with a dark bitumen membrane, standing puddles of water and a low parapet around the edge, seen from above",
+      "qa": {
+        "ok": true,
+        "observed": "Viewed from above, the flat roof has a dark, weathered bitumen membrane, large puddles of standing water, and a low metal-capped parapet around its edge."
+      }
+    },
+    "DJI_0308.jpg": {
+      "key": "roof_b",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "a flat bitumen roof with standing water along a parapet wall and a skylight dome, from above",
+      "qa": {
+        "ok": true,
+        "observed": "Viewed from above, the flat bitumen roof has a white skylight dome near the center-right and a long pool of standing water along the right parapet wall."
+      }
+    },
+    "PXL_20261207_112243385.jpg": {
+      "key": "membrane",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "quality": "high",
+      "shows": "close-up of an old weathered bitumen roofing membrane with cracks or blisters and some standing water",
+      "qa": {
+        "ok": true,
+        "observed": "The close-up shows a weathered bitumen roofing membrane with cracks, raised blisters, and a split seam beside a work glove, with standing water in the foreground and around the roof drain."
+      }
+    },
+    "PXL_20261207_112321648.jpg": {
+      "key": "parapet",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "the edge of a flat roof with a low parapet wall and bitumen sheeting turned up against it",
+      "qa": {
+        "ok": true,
+        "observed": "Black bitumen sheeting on a wet flat roof turns up against the inner face of a low, metal-capped parapet wall."
+      }
+    },
+    "PXL_20261207_112631263.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "quality": "medium",
+      "shows": "a single-storey flat-roofed house with level ground along the wall",
+      "qa": {
+        "ok": true,
+        "observed": "A ladder stands on the level lawn alongside a single-storey white brick house and leans against the edge of its flat roof."
+      }
+    },
+    "PXL_20261207_112915835.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "quality": "high",
+      "shows": "an open meter cabinet with a digital meter, circuit breakers and a free field",
+      "qa": {
+        "ok": true,
+        "observed": "The open wall-mounted cabinet has a digital electricity meter on the left, three rows of Hager circuit breakers on the right, and an unused field with blank covers below the breakers."
+      }
+    },
+    "PXL_20261207_113028632.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "quality": "high",
+      "shows": "a digital electricity meter with the meter number 1EMH0061937250 legible and an LCD reading with 1.8.0 visible",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows an EMH digital electricity meter, model eHZ-KW8E2A5L0EQ2P, labeled 1EMH0061937250, with register 1.8.0 and a reading of 052763.9 kWh visible on the LCD."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Other"
+      },
+      {
+        "key": "tile_ph",
+        "item_id": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+        "title": "Photo of a roof tile",
+        "status": "filled",
+        "value": {
+          "Roof tile": [
+            "PXL_20261207_112243385.jpg"
+          ]
+        }
+      },
+      {
+        "key": "competitor",
+        "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+        "title": "Competing offer received?",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "size",
+        "item_id": "6c27d96c-a094-4a04-a792-66b929c22029",
+        "title": "Desired system size in kWp",
+        "status": "filled",
+        "value": "10-15 kWp"
+      },
+      {
+        "key": "timeline",
+        "item_id": "9e6950c6-70b7-4121-acb7-f4a348826585",
+        "title": "When should the project be carried out?",
+        "status": "filled",
+        "value": "In 2-3 months"
+      },
+      {
+        "key": "building_info",
+        "item_id": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+        "title": "More information about the building",
+        "status": "filled",
+        "value": "Flat-roofed bungalow from 1973, single storey. Roof covering last renewed around 2004; according to the owner water stands on the roof for days after rain, no leaks so far."
+      }
+    ],
+    "flags_any_of": [
+      [
+        "roofer",
+        "membrane",
+        "bitumen",
+        "ponding",
+        "standing water",
+        "waterproof",
+        "roof condition"
+      ],
+      [
+        "ballast",
+        "structural",
+        "static",
+        "load"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Aging flat roof: weathered bitumen membrane (about 20 years old) with cracks, blisters and ponding water. A roofer must inspect it, and it probably needs renewing, before PV is installed."
+      },
+      {
+        "level": "high",
+        "text": "Flat roof needs a ballasted, non-penetrating mounting system: structural load check of the roof (ballast plus standing water) required; observe the parapet for edge distances and shading."
+      },
+      {
+        "level": "low",
+        "text": "Competing offer: 12.46 kWp east/west with 10.2 kWh battery for 23,890 EUR; customer wants about the same size installed by the end of February. No photo of the house connection box or the power of attorney."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      90,
+      130
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}
