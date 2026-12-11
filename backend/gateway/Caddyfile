@@ -1,0 +1,16 @@
+:80 {
+	handle /actuator/health {
+		reverse_proxy api:8080
+	}
+
+	handle {
+		basic_auth {
+			reonic {$HASH}
+		}
+		redir / /swagger-ui/index.html
+		reverse_proxy api:8080 {
+			header_up -Authorization
+			header_up X-Forwarded-Proto https
+		}
+	}
+}

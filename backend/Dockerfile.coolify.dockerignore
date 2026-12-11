@@ -1,0 +1,5 @@
+**
+!backend/pom.xml
+!backend/src/main/**
+!datasets/checklist/checklist.example.en.json
+!datasets/terminology/terminology.*.json

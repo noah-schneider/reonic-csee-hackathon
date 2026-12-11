@@ -1,0 +1,78 @@
+services:
+  gateway:
+    build: ./backend/gateway
+    restart: unless-stopped
+    expose:
+      - "80"
+    environment:
+      API_PASSWORD: ${API_PASSWORD:?required}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.coolify
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/sitevisit
+      DB_USERNAME: sitevisit
+      DB_PASSWORD: ${DB_PASSWORD:?required}
+      REDIS_URL: redis://redis:6379
+      CONTENT_STORAGE_MODE: local
+      CONTENT_LOCAL_DIR: /storage
+      APP_DATASETS_DIR: /datasets
+      DEPLOYMENT_ENVIRONMENT: production
+      MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?required}
+      LANGFUSE_BASE_URL: ${LANGFUSE_BASE_URL:-https://cloud.langfuse.com}
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+    volumes:
+      - uploads:/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sitevisit
+      POSTGRES_USER: sitevisit
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sitevisit"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  uploads:
+  database:

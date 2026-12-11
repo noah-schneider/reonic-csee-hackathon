@@ -1,0 +1,15 @@
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+WORKDIR /build
+COPY backend/pom.xml .
+COPY backend/src/main src/main
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q package -DskipTests
+
+FROM eclipse-temurin:21-alpine
+RUN apk add --no-cache curl && adduser -D -u 10001 api && mkdir /storage && chown api /storage
+WORKDIR /app
+COPY --from=build /build/target/*.jar app.jar
+COPY datasets/checklist/checklist.example.en.json /datasets/checklist/
+COPY datasets/terminology/terminology.*.json /datasets/terminology/
+USER api
+EXPOSE 8080
+ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]
