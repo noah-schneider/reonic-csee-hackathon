@@ -40,136 +40,136 @@
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The transcript gives usable additional building information: it is a single-family house from 2016 in Leipzig."
+    "building_info: The homeowner states that the house was built in 2016, providing a usable answer to the open question."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
     "segment": 5,
-    "quote": "somewhere in the 10-15 kWp range"
+    "quote": "I was looking at 10-15 kWp for the PV"
    },
    "ems": {
-    "segment": 7,
-    "quote": "I want a home energy management system with open interfaces"
+    "segment": 47,
+    "quote": "Smart home energy management too, definitely, not something I'll decide on halfway through."
    },
    "timeline": {
-    "segment": 9,
-    "quote": "carry it out in 2-3 months"
+    "segment": 23,
+    "quote": "I'd like it done in 2-3 months."
    },
    "competitor": {
-    "segment": 11,
-    "quote": "I already have one competing offer"
+    "segment": 7,
+    "quote": "I did get an offer from another installer, though."
    },
    "wishes": {
-    "segment": 7,
-    "quote": "home energy management system with open interfaces, a dynamic electricity tariff, and a wallbox with surplus charging"
+    "segment": 49,
+    "quote": "I want a dynamic electricity tariff, home energy management with open interfaces, and a wallbox with surplus charging."
    },
    "listed": {
-    "segment": 13,
-    "quote": "it is not listed"
+    "segment": 15,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 13,
-    "quote": "I own it, we live here as our primary residence"
+    "segment": 25,
+    "quote": "I'm the owner and this is my primary residence."
    },
    "scaffold": {
-    "segment": 19,
-    "quote": "Scaffolding can be put up, yes"
+    "segment": 11,
+    "quote": "Yeah, you can put up scaffolding."
    },
    "pitch": {
-    "segment": 21,
-    "quote": "The roof pitch is 25 degrees"
+    "segment": 13,
+    "quote": "The roof pitch is 25 degrees."
    },
    "tile": {
-    "segment": 21,
-    "quote": "the roof covering is flat tile"
+    "segment": 13,
+    "quote": "flat tile, if that's what you were going to ask next."
    },
    "cab_replace": {
-    "segment": 37,
-    "quote": "the meter cabinet does not need replacement"
+    "segment": 40,
+    "quote": "No, the meter cabinet doesn't need replacing."
    },
    "cab_no": {
-    "segment": 39,
-    "quote": "The cabinet number is ZS-0417"
+    "segment": 38,
+    "quote": "the label on the cabinet door says ZS-0417."
    },
    "hotwater": {
-    "segment": 27,
-    "quote": "Hot water is from a storage tank"
+    "segment": 31,
+    "quote": "It's a hot water storage tank."
    },
    "solarthermal": {
-    "segment": 29,
-    "quote": "there is no solar thermal system"
+    "segment": 33,
+    "quote": "No, there's no solar thermal."
    },
    "hw_info": {
-    "segment": 27,
-    "quote": "180 l, integrated in the gas condensing unit; four people in the household"
+    "segment": 31,
+    "quote": "There's a 180 l tank integrated in the gas condensing unit, and there's four of us in the household."
    },
    "passage": {
-    "segment": 33,
-    "quote": "the door is 88 cm wide, height 2.40 m, no stairs"
+    "segment": 27,
+    "quote": "No stairs on the way to the ground-floor utility room, and its door is 88 cm wide, height 2.40 m."
    },
    "boiler_notes": {
-    "segment": 31,
-    "quote": "The gas condensing unit is from 2016, here in the ground-floor utility room"
+    "segment": 29,
+    "quote": "The gas condensing unit's from 2016, here in the ground-floor utility room, and it's underfloor heating throughout."
    },
    "distance": {
-    "segment": 61,
-    "quote": "neighbouring buildings is roughly 5-10 m"
+    "segment": 19,
+    "quote": "It's 5-10 m to the neighbouring buildings from there."
    },
    "outdoor_info": {
-    "segment": 59,
-    "quote": "outdoor unit next to the carport on the north side"
+    "segment": 17,
+    "quote": "Next to the carport on the north side, that's where I'd put the outdoor unit."
    },
    "dob": {
-    "segment": 65,
-    "quote": "My date of birth is 05.05.1985"
+    "segment": 59,
+    "quote": "my date of birth is 05.05.1985."
    },
    "p14a": {
-    "segment": 51,
-    "quote": "I have to run the numbers and talk to my wife before deciding"
+    "segment": 55,
+    "quote": "I need to run the numbers and talk to my wife before I decide between Module 1 and Module 2."
    },
    "ctrl": {
-    "segment": 56,
-    "quote": "EEBUS if the heat pump supports it, otherwise relay; I will check with the manufacturer"
+    "segment": 52,
+    "quote": "EEBUS if the heat pump supports it, relay otherwise. I'll check with the manufacturer and leave the connection open for now."
    },
    "existing_pv": {
-    "segment": 15,
-    "quote": "no existing PV, not even balcony panels"
+    "segment": 7,
+    "quote": "No, no PV at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 41,
-    "quote": "The meter number is 1LOG0073390158"
+    "segment": 36,
+    "quote": "I've got the meter number as 1LOG0073390158."
    },
    "meter_loc": {
     "segment": 35,
-    "quote": "The meter cabinet is in this utility room on the ground floor"
+    "quote": "The meter's here in the utility room on the ground floor too"
    },
    "property": {
-    "segment": 15,
-    "quote": "It is a single-family house"
+    "segment": 25,
+    "quote": "It's a single-family house."
    },
    "merge": {
-    "segment": 43,
-    "quote": "no meters need merging"
+    "segment": 40,
+    "quote": "No meters need merging"
    },
    "meter_change": {
-    "segment": 44,
-    "quote": "no meter change is needed"
+    "segment": 40,
+    "quote": "there's no need to change the existing meter either."
    },
    "apply_meter": {
-    "segment": 51,
-    "quote": "whether you apply for a second meter depends on that"
+    "segment": 56,
+    "quote": "Whether we apply for a second meter depends on which module you choose, so we'll leave that open too."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Benedikt Schramm from Sachsenenergie Haustechnik"
+    "person": "Benedikt Schramm, consultant from Sachsenenergie Haustechnik"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Tobias Richter"
+    "person": "Tobias Richter, homeowner"
    }
   ]
  }

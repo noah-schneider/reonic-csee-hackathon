@@ -4,163 +4,167 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a very narrow gravel strip between a house wall and a steep mossy retaining wall with a fence above it."
+    "observed": "A very narrow concrete path runs between a white stucco house wall and a steep, ivy-covered stone retaining wall topped by a metal railing."
    }
   },
   "out": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real outdoor photo shows a small paved courtyard beside a house, with a wooden fence and a neighbouring house wall very close behind it, plus two potted shrubs and no visible text."
+    "observed": "A neighbouring house wall stands only a few metres behind a wooden fence that borders a small brick-paved area with potted plants beside a garage."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph showing a wall-hung Vaillant gas boiler above a cylindrical hot water tank in a utility room, with no visible caption overlay or watermark."
+    "observed": "A wall-hung Vaillant gas boiler is connected by exposed pipes to a cylindrical Vaillant hot water tank directly below it."
    }
   },
   "south": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a house with a long glass conservatory attached along the facade, with no free ground visible at the wall."
+    "observed": "A glass-walled conservatory with a sloping glass roof runs along the facade of a white house, with no strip of open ground between it and the house wall."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of an open modern meter cabinet showing a digital ISKRA meter with the serial 1ISK0083915527, the year 2022, and a display reading 18.0 kWh."
+    "observed": "The open wall-mounted cabinet contains an Iskraemeco digital electricity meter labeled 1ISK0083915527 on the left and two rows of circuit breakers on the right."
    }
   },
   "roof": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An aerial real photograph shows a house with a low-pitched tiled roof viewed from above, with no legible text or watermark visible."
+    "observed": "An elevated view shows a white house with a low-pitched, dark gray tiled roof, a square chimney, and two roof vents."
    }
   }
  },
  "transcript": {
-  "attempts": 1,
-  "rejected_drafts": [],
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The transcript identifies the house as dating to 1968, providing usable additional building information."
+   ]
+  ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 9,
-    "quote": "I was thinking 10-15 kWp, if the roof allows it."
+    "segment": 15,
+    "quote": "I was thinking 10-15 kWp."
    },
    "ems": {
-    "segment": 11,
-    "quote": "please with smart energy management; I do not want a dumb setup."
+    "segment": 21,
+    "quote": "Yes, I'd like smart energy management."
    },
    "timeline": {
-    "segment": 13,
-    "quote": "In 2-3 months would be ideal, not next year."
+    "segment": 25,
+    "quote": "In 2-3 months, that's when I'd like the work done."
    },
    "competitor": {
-    "segment": 15,
-    "quote": "Yes, I have a competing offer, but it felt rushed."
+    "segment": 23,
+    "quote": "I've already received a competing offer."
    },
    "wishes": {
-    "segment": 7,
-    "quote": "I want to become as independent as possible from the utilities, so PV with battery storage, and a wallbox for two cars later."
+    "segment": 17,
+    "quote": "I want to be as independent as possible, with battery storage and a wallbox for two cars later."
    },
    "listed": {
-    "segment": 19,
-    "quote": "No, not listed, no Denkmalschutz."
+    "segment": 33,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 17,
-    "quote": "I am the owner. It is my primary residence."
+    "segment": 31,
+    "quote": "I own the house and it's my primary residence."
    },
    "scaffold": {
-    "segment": 25,
-    "quote": "Scaffolding is no problem at all; there is plenty of space all the way round"
+    "segment": 5,
+    "quote": "No problem at all, there is plenty of space all the way round the house."
    },
    "pitch": {
-    "segment": 23,
-    "quote": "The pitch is 30 degrees, and the tile type is flat tile."
+    "segment": 35,
+    "quote": "The roof pitch is 30 degrees."
    },
    "tile": {
-    "segment": 23,
-    "quote": "the tile type is flat tile."
+    "segment": 37,
+    "quote": "Yeah, they're the flat tiles."
    },
    "cab_replace": {
-    "segment": 50,
-    "quote": "no meter cabinet replacement is needed."
+    "segment": 46,
+    "quote": "The meter cabinet doesn't need replacing."
    },
    "hotwater": {
-    "segment": 31,
-    "quote": "Hot water is via a hot water storage tank."
+    "segment": 53,
+    "quote": "That's from a hot water storage tank."
    },
    "solarthermal": {
-    "segment": 33,
-    "quote": "No solar thermal system."
+    "segment": 55,
+    "quote": "No, we don't have solar thermal."
    },
    "hw_info": {
-    "segment": 37,
-    "quote": "it is a 150 l tank beside the gas boiler, and we are two people"
+    "segment": 53,
+    "quote": "It's a 150 l tank beside the gas boiler. There's just the two of us in the household."
    },
    "passage": {
-    "segment": 41,
-    "quote": "Access is at ground level through the garage, door 90 cm wide, height 2.00 m."
+    "segment": 39,
+    "quote": "It's ground level through the garage, and the tightest bit is the door, 90 cm wide, height 2.00 m."
    },
    "distance": {
-    "segment": 27,
-    "quote": "The neighbours are far away, nobody anywhere near."
+    "segment": 7,
+    "quote": "the neighbours are far away, nobody anywhere near."
    },
    "dob": {
-    "segment": 65,
+    "segment": 63,
     "quote": "My date of birth is 08.12.1974."
    },
    "p14a": {
-    "segment": 60,
-    "quote": "For § 14a, I would set it up as Module 1."
+    "segment": 59,
+    "quote": "let's go with Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 62,
-    "quote": "For connection to the control box, we plan EEBUS, digital."
+    "segment": 60,
+    "quote": "for the connection to the control box we'll use EEBUS, the digital connection."
    },
    "existing_pv": {
-    "segment": 21,
-    "quote": "No, no existing PV and no balcony solar."
+    "segment": 13,
+    "quote": "we haven't got any PV at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 49,
+    "segment": 44,
     "quote": "The meter number is 1ISK0083915527."
    },
    "meter_loc": {
-    "segment": 47,
-    "quote": "The meter is in the garage, on the wall to the house."
+    "segment": 43,
+    "quote": "The meter's here in the garage, on the wall to the house."
    },
    "property": {
-    "segment": 17,
-    "quote": "The house is a single-family house"
+    "segment": 29,
+    "quote": "Yes, it's a single-family house."
    },
    "merge": {
-    "segment": 56,
-    "quote": "There are no meters to merge here, so no merging."
+    "segment": 48,
+    "quote": "There's no need to merge any meters."
    },
    "meter_change": {
-    "segment": 52,
-    "quote": "no meter change needed for this plan."
+    "segment": 48,
+    "quote": "No meter change needed either."
    },
    "apply_meter": {
-    "segment": 54,
-    "quote": "no additional meter application from our side."
+    "segment": 50,
+    "quote": "No, we don't need to apply for a meter."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Simon Krauß from Neckartal Energiesysteme"
+    "person": "Simon Krauß, consultant from Neckartal Energiesysteme"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Dr. Friederike Albrecht"
+    "person": "Dr. Friederike Albrecht, homeowner"
    }
   ]
  }

@@ -47,100 +47,100 @@
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The transcript gives more information about the building: it is a single-family house from 1985."
+    "building_info: The transcript gives the building’s construction year as 1985, answering a field that should remain open."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 23,
-    "quote": "5-7 kWp would be the window"
+    "segment": 15,
+    "quote": "I was thinking 5-7 kWp for the new part."
    },
    "ems": {
-    "segment": 27,
-    "quote": "Yes, definitely. I want smart energy management"
+    "segment": 47,
+    "quote": "Yes, I'd like smart energy management with the battery."
    },
    "timeline": {
-    "segment": 39,
-    "quote": "In 2-3 months would be ideal"
+    "segment": 27,
+    "quote": "I'd like it done in 2-3 months."
    },
    "competitor": {
-    "segment": 37,
-    "quote": "Yes, I have one competing offer"
+    "segment": 19,
+    "quote": "I've already had an offer from another installer."
    },
    "wishes": {
-    "segment": 15,
-    "quote": "Additional modules on the east roof and a battery"
+    "segment": 11,
+    "quote": "I want additional modules on the east roof and a battery, but the old system has to keep its feed-in tariff."
    },
    "listed": {
-    "segment": 33,
-    "quote": "No, not listed. Nothing like that."
+    "segment": 23,
+    "quote": "No, the house isn't listed. There's no heritage protection."
    },
    "ownership": {
-    "segment": 31,
-    "quote": "I am the owner, and it is my primary residence"
+    "segment": 7,
+    "quote": "I own it and it's my primary residence."
    },
    "scaffold": {
-    "segment": 51,
-    "quote": "Yes, scaffolding can be put up here"
+    "segment": 25,
+    "quote": "you can put scaffolding up here."
    },
    "pitch": {
-    "segment": 47,
-    "quote": "the roof pitch is 32 degrees"
+    "segment": 17,
+    "quote": "32 degrees. I remember that one"
    },
    "tile": {
-    "segment": 49,
-    "quote": "Frankfurt pan tile. The roofer said that last time."
+    "segment": 21,
+    "quote": "Frankfurt pan tile. I always forget"
    },
    "cab_replace": {
-    "segment": 72,
-    "quote": "no meter cabinet replacement needed for this project"
+    "segment": 42,
+    "quote": "The meter cabinet doesn't need replacing either."
    },
    "dob": {
-    "segment": 81,
-    "quote": "31.08.1960."
+    "segment": 55,
+    "quote": "my date of birth is 31.08.1960."
    },
    "p14a": {
-    "segment": 77,
-    "quote": "Yes, Module 1, please."
+    "segment": 49,
+    "quote": "let's go with Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 79,
-    "quote": "Yes, relay contact is okay."
+    "segment": 50,
+    "quote": "The connection to the control box will be by relay contact."
    },
    "existing_pv": {
-    "segment": 11,
-    "quote": "Existing PV, yes, on the south roof since 2012."
+    "segment": 9,
+    "quote": "that's the existing PV system on the south roof."
    },
    "existing_details": {
-    "segment": 17,
-    "quote": "It has 5.4 kWp, 24 modules, installed in 2012."
+    "segment": 31,
+    "quote": "The old system is 5.4 kWp with 24 modules, went in in 2012, and it still gets the feed-in tariff."
    },
    "meter_loc": {
-    "segment": 62,
-    "quote": "the meter location is cellar, next to the inverter"
+    "segment": 33,
+    "quote": "The meter's in the cellar, right next to the inverter."
    },
    "property": {
-    "segment": 35,
-    "quote": "Yes, single-family house."
+    "segment": 7,
+    "quote": "It's a single-family house, just the one household."
    },
    "merge": {
-    "segment": 68,
-    "quote": "no meter merging needed"
+    "segment": 40,
+    "quote": "No, there's no need to merge any meters."
    },
    "meter_change": {
-    "segment": 70,
-    "quote": "no meter change needed for the offer planning"
+    "segment": 38,
+    "quote": "No, we don't need to change the meter for this."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Carina Schubert from Mainfranken Solar"
+    "person": "Carina Schubert, consultant from Mainfranken Solar"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Wolfgang Becker"
+    "person": "Wolfgang Becker, homeowner"
    }
   ]
  }

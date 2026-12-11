@@ -49,66 +49,66 @@
   "open_issues": [],
   "evidence": {
    "hotwater": {
-    "segment": 31,
-    "quote": "Hot water is through a hot water storage tank."
+    "segment": 35,
+    "quote": "We use a hot water storage tank."
    },
    "solarthermal": {
-    "segment": 35,
-    "quote": "No, no solar thermal system."
+    "segment": 41,
+    "quote": "No, we don't have solar thermal."
    },
    "hw_info": {
-    "segment": 33,
-    "quote": "It is a 160 l tank beside the gas boiler"
+    "segment": 37,
+    "quote": "It's a 160 l tank beside the gas boiler, and there are four of us in the household."
    },
    "passage": {
-    "segment": 25,
-    "quote": "Outside cellar stairs, door 90 cm wide, height 2.00 m."
+    "segment": 26,
+    "quote": "the door at the outside cellar stairs, 90 cm wide, height 2.00 m."
    },
    "boiler_notes": {
-    "segment": 37,
-    "quote": "The gas boiler is from 2001; radiators, partly replaced in 2015."
+    "segment": 33,
+    "quote": "The gas boiler's from 2001. We've got radiators, some of those were replaced in 2015. Not all of them."
    },
    "distance": {
-    "segment": 14,
-    "quote": "distance to the neighbouring building is under five metres."
+    "segment": 16,
+    "quote": "the neighbouring building is under 5 m away from the spot you've picked."
    },
    "outdoor_info": {
-    "segment": 69,
-    "quote": "Planned spot is the narrow side passage, right there beside the light shaft"
+    "segment": 13,
+    "quote": "We picked this narrow side passage, right there beside the light shaft of the cellar window."
    },
    "dob": {
-    "segment": 59,
-    "quote": "20.02.1977."
+    "segment": 61,
+    "quote": "My date of birth is 20.02.1977."
    },
    "p14a": {
     "segment": 55,
-    "quote": "Then take Module 1."
+    "quote": "for the reduced grid fees we're going with Module 1."
    },
    "ctrl": {
-    "segment": 57,
-    "quote": "Yes, EEBUS, digital."
+    "segment": 56,
+    "quote": "the connection to the control box will be EEBUS (digital)."
    },
    "meter_no": {
     "segment": 48,
-    "quote": "meter number 1EMH0059946603."
+    "quote": "the meter number is 1EMH0059946603."
    },
    "meter_loc": {
-    "segment": 44,
-    "quote": "meter location is cellar, hobby room."
+    "segment": 45,
+    "quote": "The meter's in the cellar, in the hobby room."
    },
    "apply_meter": {
-    "segment": 51,
-    "quote": "No, please do not apply for a meter."
+    "segment": 57,
+    "quote": "I don't want you to apply for a meter."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Dominik Hermes from Rheinwärme Technik"
+    "person": "Dominik Hermes, consultant from Rheinwärme Technik"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Petra Schmitz"
+    "person": "Petra Schmitz, homeowner"
    }
   ]
  }

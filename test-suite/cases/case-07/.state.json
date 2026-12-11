@@ -4,42 +4,42 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of an old electrical meter board with ceramic screw-in fuses and an old disc meter, showing the readable text “Kilowattstunden,” “Drehstromzähler,” and “Form C1580.”"
+    "observed": "An old wooden meter board holds six ceramic screw-in fuses above a disc meter showing 37786 followed by a red 0, with no modern circuit breakers visible."
    }
   },
   "fuses": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A close-up real photograph of an old electrical fuse panel with several white porcelain screw-in fuses, with no legible numbers or model names visible."
+    "observed": "Six old white porcelain screw-in fuses sit in two rows of three on black wall-mounted panels beside an electricity meter; no numbers or model names are clearly legible."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a real old Ferraris electromechanical electricity meter with a mechanical counter reading 084291 kWh, model Form C14 U, and serial number 28417536."
+    "observed": "An old glass-fronted electromechanical electricity meter shows a metal disc beneath a mechanical counter reading 084291 kWh; its nameplate reads “Form E 71,” “Nr. 28417536,” “230 V,” “10 (40) A,” “50 Hz,” “375 U/kWh,” and “Kl. 2.”"
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real close-up photograph of weathered red S-shaped clay pantiles on a sloped roof, with no readable text or overlays."
+    "observed": "The close-up shows overlapping rows of weathered, red-brown S-shaped clay pantiles flecked with lichen above a metal gutter."
    }
   },
   "side": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph shows the side of a house with a concrete path running along the wall beside a garden and garage."
+    "observed": "A paved path runs along the cream-colored side wall of a house toward a brown garage door, with a garden bed on the other side of the path."
    }
   },
   "roof": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a white older house with a steep red tiled roof and a chimney, with dormer windows and a garage."
+    "observed": "An older cream-colored house has a steep roof of weathered red tiles, with a brick chimney near the ridge and a single skylight lower on the slope."
    }
   }
  },
@@ -49,86 +49,86 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 19,
-    "quote": "something in the 5 to 7 kWp range."
+    "segment": 12,
+    "quote": "I'm looking for 5-7 kWp."
    },
    "ems": {
-    "segment": 25,
-    "quote": "Keep it simple, no smart energy management."
+    "segment": 14,
+    "quote": "I don't want smart energy management."
    },
    "timeline": {
-    "segment": 27,
+    "segment": 17,
     "quote": "As soon as possible, really."
    },
    "competitor": {
-    "segment": 29,
-    "quote": "No competing offer. I wanted to speak with you first."
+    "segment": 19,
+    "quote": "I haven't received any other offers."
    },
    "wishes": {
-    "segment": 66,
-    "quote": "no battery for now, and an 11 kW wallbox in the garage"
+    "segment": 9,
+    "quote": "an 11 kW wallbox in the garage for the new electric car, and no battery for now."
    },
    "listed": {
-    "segment": 13,
-    "quote": "this is not listed. Nothing like that."
+    "segment": 29,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 9,
-    "quote": "I own it, it's my main home, single-family house"
+    "segment": 27,
+    "quote": "I own it, and it's my primary residence."
    },
    "scaffold": {
-    "segment": 41,
-    "quote": "Yes, scaffolding can be put up."
+    "segment": 38,
+    "quote": "Yes, you can put scaffolding up here."
    },
    "building_info": {
-    "segment": 15,
-    "quote": "House from 1958, and it was extended in 1972."
+    "segment": 23,
+    "quote": "The house is from 1958, and it was extended in 1972."
    },
    "pitch": {
-    "segment": 35,
-    "quote": "around 45 degrees."
+    "segment": 31,
+    "quote": "The roof pitch is around 45 degrees."
    },
    "tile": {
-    "segment": 37,
-    "quote": "Yes, pantile. The same style as it always had."
+    "segment": 32,
+    "quote": "those are pantiles on the roof."
    },
    "cab_replace": {
-    "segment": 83,
-    "quote": "it was completely redone a few years ago by my brother-in-law, the electrician, and it's as good as new"
+    "segment": 48,
+    "quote": "My brother-in-law's an electrician and he completely redid the meter cabinet a few years ago. It's as good as new, it really is."
    },
    "dob": {
-    "segment": 11,
-    "quote": "That is 19.08.1955."
+    "segment": 60,
+    "quote": "My date of birth is 19.08.1955."
    },
    "existing_pv": {
-    "segment": 17,
-    "quote": "No existing PV system, and no balcony solar either."
+    "segment": 41,
+    "quote": "No, there's no PV here at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 80,
-    "quote": "and meter number 28417536."
+    "segment": 50,
+    "quote": "meter number, that's 28417536."
    },
    "meter_loc": {
-    "segment": 49,
-    "quote": "In the cellar, coal room next to the stairs."
+    "segment": 44,
+    "quote": "It's in the cellar, in the coal room next to the stairs."
    },
    "property": {
-    "segment": 9,
-    "quote": "single-family house, just me and my wife."
+    "segment": 26,
+    "quote": "Yes, it's a single-family house."
    },
    "merge": {
-    "segment": 57,
-    "quote": "No, no meters need merging."
+    "segment": 53,
+    "quote": "No, there are no meters that need merging."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Kevin Marx from Emscher Solar"
+    "person": "Kevin Marx, consultant from Emscher Solar"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Erwin Schuster"
+    "person": "Erwin Schuster, homeowner"
    }
   ]
  }

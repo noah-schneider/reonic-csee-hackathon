@@ -4,49 +4,49 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An aerial real photo shows a low-pitched house roof covered with smooth flat dark tiles, with no readable text, watermark, solar panels, or outdoor AC unit visible."
+    "observed": "An elevated view shows a white house with a low-pitched hip roof covered in rows of smooth, flat gray tiles and a capped chimney near the ridge."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph shows a close-up of flat, smooth gray roof tiles on a pitched roof with gutters and a ladder visible, and no readable text or model numbers are present."
+    "observed": "The photo shows a close-up of overlapping rows of smooth, flat, dark gray roof tiles with no wave or roll profile above a metal gutter."
    }
   },
   "roof_n": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real outdoor photo of a house with a shaded dark roof side and a satellite dish mounted near the roof ridge, with no readable text visible."
+    "observed": "A gray satellite dish stands near the ridge of a shaded, dark-tiled roof, with a chimney to its right and a skylight farther down the slope."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an open modern electrical meter cabinet with a digital ISKRA meter above a row of circuit breakers, and the only clearly readable number is 4471 on a note on the door."
+    "observed": "The open meter cabinet contains an ISKRA digital meter displaying 004735.2 above a row of circuit breakers, and the label inside the door reads 4471."
    }
   },
   "side": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows the side wall of a house with a grassy open lawn in front, with no readable text, captions, or watermarks visible."
+    "observed": "The photo shows a cream-colored stucco house wall with two windows and a wall-mounted hose reel, with a narrow garden bed and open green lawn in front."
    }
   },
   "hak": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows a closed gray electrical service box with a warning symbol, a sealed lock on the side, and a black incoming cable entering from below."
+    "observed": "A closed gray service fuse box mounted on a wall has a wire seal on its right-hand fastener, a yellow electrical hazard symbol on the cover, and a thick black cable entering from below."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of an ISKRA digital electricity meter shows serial number 1ISK0071652208 and the LCD reading 1.8.0."
+    "observed": "The photo shows an Iskraemeco MT880-D1A51-K0t digital electricity meter numbered 1ISK0071652208, with register 1.8.0 displaying 012407.3 kWh on the LCD."
    }
   }
  },
@@ -56,102 +56,102 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 9,
-    "quote": "As much as possible, really."
+    "segment": 13,
+    "quote": "As much as possible on those two sides."
    },
    "ems": {
-    "segment": 17,
-    "quote": "Simple inverter, battery, app if it comes with it, but no gadgets."
+    "segment": 35,
+    "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 19,
-    "quote": "As soon as possible, if I'm honest."
+    "segment": 55,
+    "quote": "I'd like it done as soon as possible."
    },
    "competitor": {
-    "segment": 22,
-    "quote": "No, not yet. You're the first one who actually came out."
+    "segment": 57,
+    "quote": "No, I haven't received any competing offers."
    },
    "wishes": {
-    "segment": 13,
-    "quote": "We have district heating, and that stays. Maybe a wallbox in a few years"
+    "segment": 33,
+    "quote": "I want battery storage with the PV. Maybe a wallbox in a few years, but no heat pump because we've got district heating."
    },
    "listed": {
-    "segment": 28,
-    "quote": "No, nothing like that."
+    "segment": 23,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 24,
-    "quote": "we own it, and we live here. It's our primary residence."
+    "segment": 9,
+    "quote": "we own it and it's our primary residence."
    },
    "scaffold": {
-    "segment": 44,
-    "quote": "Yes, no issue. There is room along the front and the garden side."
+    "segment": 25,
+    "quote": "Yeah, you can put scaffolding up."
    },
    "building_info": {
-    "segment": 36,
-    "quote": "Built in 1974. The roof was completely renewed in 2015, including the battens and the underlay."
+    "segment": 17,
+    "quote": "The house was built in 1974. The roof was completely renewed in 2015, including the battens and the underlay."
    },
    "pitch": {
-    "segment": 38,
-    "quote": "The roofer wrote 22 degrees on the documents."
+    "segment": 19,
+    "quote": "The pitch is 22 degrees, by the way."
    },
    "tile": {
-    "segment": 40,
-    "quote": "Flat tile. The invoice says flat tile"
+    "segment": 21,
+    "quote": "It's a flat tile."
    },
    "cab_replace": {
-    "segment": 57,
-    "quote": "no cabinet replacement is planned."
+    "segment": 46,
+    "quote": "We don't need to replace the meter cabinet."
    },
    "cab_no": {
-    "segment": 56,
-    "quote": "the electrician's sticker says 4471."
+    "segment": 42,
+    "quote": "The cabinet number is 4471, on the electrician's sticker inside the cabinet door."
    },
    "dob": {
-    "segment": 70,
-    "quote": "Sure, 22.09.1968."
+    "segment": 59,
+    "quote": "my date of birth is 22.09.1968."
    },
    "p14a": {
-    "segment": 66,
-    "quote": "Yes, Module 1 is fine."
+    "segment": 50,
+    "quote": "on the reduced grid fees under section 14a EnWG, we're going with Module 1."
    },
    "ctrl": {
-    "segment": 68,
-    "quote": "Relay contact, yes."
+    "segment": 52,
+    "quote": "The connection to the control box is via a relay contact."
    },
    "existing_pv": {
-    "segment": 64,
-    "quote": "No existing PV, no balcony solar either."
+    "segment": 29,
+    "quote": "No, we don't have any PV, not even balcony solar."
    },
    "meter_no": {
-    "segment": 53,
-    "quote": "I read 1ISK0071652208."
+    "segment": 44,
+    "quote": "The meter number is 1ISK0071652208."
    },
    "meter_loc": {
-    "segment": 48,
-    "quote": "it's in the utility room on the ground floor, behind the front door."
+    "segment": 39,
+    "quote": "The meter's in the utility room on the ground floor, behind the front door."
    },
    "property": {
-    "segment": 26,
-    "quote": "Yes, single-family house."
+    "segment": 9,
+    "quote": "It's a single-family house, just us."
    },
    "merge": {
-    "segment": 60,
-    "quote": "No, no merging. Just this one."
+    "segment": 48,
+    "quote": "And there's no need to merge any meters."
    },
    "meter_change": {
-    "segment": 62,
-    "quote": "No, no meter change needed."
+    "segment": 48,
+    "quote": "No, the meter doesn't need changing either."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Miriam Scholz from Frankenlicht Solartechnik"
+    "person": "Miriam Scholz, consultant from Frankenlicht Solartechnik"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Jörg Lindner"
+    "person": "Jörg Lindner, homeowner"
    }
   ]
  }

@@ -69,131 +69,135 @@
   }
  },
  "transcript": {
-  "attempts": 1,
-  "rejected_drafts": [],
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The transcript states that the house was built in 2003, providing usable additional information about the building."
+   ]
+  ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 17,
-    "quote": "I was thinking 10-15 kWp"
+    "segment": 18,
+    "quote": "I was thinking 10-15 kWp for the PV."
    },
    "ems": {
-    "segment": 27,
-    "quote": "Yes, I want smart energy management"
+    "segment": 24,
+    "quote": "Yeah, I do want smart energy management."
    },
    "timeline": {
-    "segment": 29,
-    "quote": "If it works, in 2-3 months"
+    "segment": 16,
+    "quote": "I'd like it done in 2-3 months."
    },
    "competitor": {
-    "segment": 21,
-    "quote": "No competing offer received"
+    "segment": 14,
+    "quote": "I haven't received any other offers."
    },
    "wishes": {
-    "segment": 23,
-    "quote": "Battery storage, definitely. And an emergency power function for the freezer would be nice"
+    "segment": 22,
+    "quote": "I'd like battery storage. And emergency power for the freezer would be nice."
    },
    "listed": {
-    "segment": 15,
-    "quote": "No, not listed"
+    "segment": 12,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 11,
-    "quote": "it is our main home, so owner and primary residence"
+    "segment": 10,
+    "quote": "I own it and it's my primary residence."
    },
    "scaffold": {
-    "segment": 49,
-    "quote": "Yes, scaffolding can be put up"
+    "segment": 32,
+    "quote": "Yeah, scaffolding can go up here, no problem."
    },
    "pitch": {
-    "segment": 43,
-    "quote": "Yes, 28 degrees"
+    "segment": 30,
+    "quote": "It's 28 degrees, and the tiles are flat tiles."
    },
    "tile": {
-    "segment": 45,
-    "quote": "Flat tile"
+    "segment": 30,
+    "quote": "the tiles are flat tiles."
    },
    "cab_replace": {
-    "segment": 75,
-    "quote": "Meter cabinet replacement, no"
+    "segment": 46,
+    "quote": "The meter cabinet doesn't need replacing for this."
    },
    "hotwater": {
-    "segment": 83,
-    "quote": "Hot water storage tank, beside the boiler"
+    "segment": 57,
+    "quote": "We get our hot water from a hot water storage tank."
    },
    "solarthermal": {
-    "segment": 87,
-    "quote": "No solar thermal system"
+    "segment": 60,
+    "quote": "No, we don't have a solar thermal system."
    },
    "hw_info": {
-    "segment": 85,
-    "quote": "It is a 200 l tank beside the oil condensing boiler, and we are five people in the household"
+    "segment": 58,
+    "quote": "It's a 200 l tank beside the oil condensing boiler. There are five people in the household."
    },
    "passage": {
-    "segment": 61,
-    "quote": "cellar stairs 95 cm wide, door 88 cm, height 2.15 m"
+    "segment": 41,
+    "quote": "Cellar stairs 95 cm wide, door 88 cm, height 2.15 m."
    },
    "boiler_notes": {
-    "segment": 79,
-    "quote": "oil condensing boiler from 2003 with three plastic oil tanks in the next room"
+    "segment": 55,
+    "quote": "It's an oil condensing boiler from 2003 with three plastic oil tanks in the next room."
    },
    "distance": {
-    "segment": 53,
-    "quote": "roughly 20-50 m to neighbouring buildings"
+    "segment": 37,
+    "quote": "The neighbouring buildings are 20-50 m from that spot."
    },
    "outdoor_info": {
-    "segment": 51,
-    "quote": "Behind the garage, out of sight from the terrace"
+    "segment": 35,
+    "quote": "The outdoor unit is planned behind the garage, out of sight from the terrace."
    },
    "dob": {
-    "segment": 39,
-    "quote": "17.07.1978"
+    "segment": 26,
+    "quote": "my date of birth is 17.07.1978."
    },
    "p14a": {
-    "segment": 31,
-    "quote": "Yes, Module 1 is okay"
+    "segment": 50,
+    "quote": "The option for the reduced grid fees here is Module 1."
    },
    "ctrl": {
-    "segment": 33,
-    "quote": "EEBUS digital is fine with me"
+    "segment": 52,
+    "quote": "the connection to the control box will be EEBUS, digital."
    },
    "existing_pv": {
-    "segment": 19,
-    "quote": "No existing PV, no balcony solar either"
+    "segment": 20,
+    "quote": "No, we don't have any PV, not even balcony solar."
    },
    "meter_no": {
-    "segment": 67,
-    "quote": "It says 1LOG0068852013"
+    "segment": 44,
+    "quote": "The meter number is 1LOG0068852013."
    },
    "meter_loc": {
-    "segment": 63,
-    "quote": "meter location is cellar, technical room"
+    "segment": 43,
+    "quote": "The meter's in the cellar, in the technical room."
    },
    "property": {
-    "segment": 13,
-    "quote": "Single-family house, yes"
+    "segment": 10,
+    "quote": "Yeah, it's a single-family house."
    },
    "merge": {
-    "segment": 69,
-    "quote": "No, meters need merging, no"
+    "segment": 48,
+    "quote": "No, there's no meter merging needed."
    },
    "meter_change": {
-    "segment": 73,
-    "quote": "Meter change needed, no"
+    "segment": 48,
+    "quote": "We don't need to change the meter or apply for one either."
    },
    "apply_meter": {
-    "segment": 71,
-    "quote": "Apply for a meter, no"
+    "segment": 48,
+    "quote": "We don't need to change the meter or apply for one either."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Leonie Fuchs from Allgäu Energiehaus"
+    "person": "Andreas Maier, homeowner"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Andreas Maier"
+    "person": "Leonie Fuchs, consultant from Allgäu Energiehaus"
    }
   ]
  }

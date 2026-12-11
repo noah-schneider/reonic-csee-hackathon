@@ -4,49 +4,49 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real aerial photo of a red tiled roof with two dark flat-plate solar thermal collectors mounted side by side, with no legible text visible."
+    "observed": "Two flat-plate solar thermal collectors sit side by side near the ridge of a red tiled roof, with black insulated pipes running over the ridge."
    }
   },
   "balcony": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a house balcony railing with two photovoltaic modules mounted side by side and no visible text, watermark, or caption overlay."
+    "observed": "Two photovoltaic modules are mounted side by side on a metal balcony railing between two flower boxes, with no legible numbers or model names."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real close-up photo of weathered reddish roof tiles with a double-roll wave profile on a sloped roof, with gutter leaves and a ladder visible."
+    "observed": "The close-up shows weathered red roof tiles with a double-roll wave profile above a leaf-filled gutter, with a chimney farther up the slope."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a boiler room showing a WOLF wall-hung boiler beside a tall WOLF hot water tank and a central solar pump station/manifold, with no visible caption overlay or watermark."
+    "observed": "A white wall-hung WOLF boiler sits to the left of a tall silver hot water tank, with a two-gauge solar pump station and a white expansion vessel on the wall to the right."
    }
   },
   "plate": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a real boiler type plate sticker from WOLF, model CGB-20, with readable details including Baujahr 2008, 230 V AC, 50 Hz, 125 W, and Ident.-Nr. 8616201."
+    "observed": "The type plate sticker on the side of the wall-mounted gas condensing boiler identifies it as a WOLF CGB-20, built in 2008, serial number 8262199, with rated outputs of 4.8–19.6 kW at 80/60 °C and 5.2–20.6 kW at 50/30 °C."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open electrical meter cabinet with a digital meter and multiple breakers is shown in a real photograph, and I can make out a meter reading of about 006807 with no visible watermark or caption overlay."
+    "observed": "The open wall-mounted cabinet contains a digital electricity meter on the left and three rows of circuit breakers on the right; the meter reading is too faint to confirm."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a Landis+Gyr E450 digital electricity meter showing the legible number 1EMH0061730452 and a display reading 030218.6 kWh."
+    "observed": "The photo shows an EMH eHZ-ED300L digital electricity meter with serial number 1EMH0061730452 printed above the barcode and a display reading of 030218.6 kWh for register 1.8.0."
    }
   }
  },
@@ -54,132 +54,132 @@
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The transcript gives usable building information: the house is from 1996 and located in Cottbus."
+    "building_info: The homeowner states that the house was built in 1996, providing a usable answer to this open question."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 17,
-    "quote": "I was thinking 7-10 kWp."
+    "segment": 18,
+    "quote": "I was thinking 7-10 kWp for the PV"
    },
    "ems": {
-    "segment": 73,
-    "quote": "smart energy management should bring all together"
+    "segment": 20,
+    "quote": "I do want smart energy management."
    },
    "timeline": {
-    "segment": 23,
-    "quote": "In 4-6 months would be good."
+    "segment": 22,
+    "quote": "I'd like to do it in 4-6 months."
    },
    "competitor": {
-    "segment": 21,
-    "quote": "No competing offer received."
+    "segment": 24,
+    "quote": "I haven't had any other offers."
    },
    "wishes": {
-    "segment": 15,
-    "quote": "keep the solar thermal collectors if possible, and battery storage wanted"
+    "segment": 16,
+    "quote": "I'd like to keep the solar thermal collectors if possible. And I do want battery storage with the PV."
    },
    "listed": {
-    "segment": 27,
-    "quote": "No, not listed."
+    "segment": 8,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 25,
-    "quote": "owner and primary residence"
+    "segment": 6,
+    "quote": "I own it and it's my main home."
    },
    "scaffold": {
-    "segment": 39,
-    "quote": "Yes, scaffolding can be put up."
+    "segment": 32,
+    "quote": "Yes, you can put scaffolding up here."
    },
    "pitch": {
-    "segment": 35,
-    "quote": "35 degrees"
+    "segment": 30,
+    "quote": "The roof pitch is 35 degrees."
    },
    "tile": {
-    "segment": 37,
-    "quote": "Frankfurt pan tile."
+    "segment": 30,
+    "quote": "It's a Frankfurt pan tile."
    },
    "cab_replace": {
-    "segment": 65,
-    "quote": "no meter cabinet replacement"
+    "segment": 51,
+    "quote": "We don't need to replace the meter cabinet."
    },
    "hotwater": {
-    "segment": 13,
-    "quote": "Yes, hot water storage tank."
+    "segment": 42,
+    "quote": "The hot water comes from the hot water storage tank."
    },
    "solarthermal": {
-    "segment": 11,
-    "quote": "Yes, solar thermal."
+    "segment": 12,
+    "quote": "We do have solar thermal, though."
    },
    "hw_info": {
-    "segment": 11,
-    "quote": "Two flat-plate collectors on the south roof, installed in 2008, and they feed a 300 l bivalent solar tank."
+    "segment": 44,
+    "quote": "It's a 300 l bivalent solar tank, fed by two flat-plate collectors on the south roof that went in in 2008."
    },
    "passage": {
-    "segment": 49,
-    "quote": "Cellar door 82 cm wide, ceiling height 2.10 m."
+    "segment": 40,
+    "quote": "The narrowest bit is the cellar door at 82 cm wide, and the lowest ceiling height is 2.10 m."
    },
    "boiler_notes": {
-    "segment": 53,
-    "quote": "Wolf gas boiler from 2008 with solar station on the wall."
+    "segment": 46,
+    "quote": "a Wolf gas boiler from 2008 with the solar station on the wall"
    },
    "distance": {
-    "segment": 45,
-    "quote": "I would say 10-20 m"
+    "segment": 36,
+    "quote": "It's 10-20 m from there to the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 43,
-    "quote": "Outdoor unit planned on the north side by the cellar stairs."
+    "segment": 34,
+    "quote": "The plan is to put the outdoor unit on the north side by the cellar stairs."
    },
    "dob": {
-    "segment": 71,
-    "quote": "30.05.1971."
+    "segment": 66,
+    "quote": "my date of birth is 30.05.1971."
    },
    "p14a": {
-    "segment": 67,
-    "quote": "Let's take Module 1."
+    "segment": 59,
+    "quote": "For the reduced grid fees we're going with Module 1."
    },
    "ctrl": {
-    "segment": 69,
-    "quote": "EEBUS, digital."
+    "segment": 61,
+    "quote": "The connection to the control box will be digital, over EEBUS."
    },
    "existing_pv": {
-    "segment": 9,
+    "segment": 10,
     "quote": "No, we have never had PV, nothing that makes electricity."
    },
    "meter_no": {
-    "segment": 59,
-    "quote": "1EMH0061730452."
+    "segment": 49,
+    "quote": "the meter number is 1EMH0061730452."
    },
    "meter_loc": {
-    "segment": 57,
-    "quote": "here in the cellar, on the boiler room wall"
+    "segment": 48,
+    "quote": "It's down here in the cellar, on the boiler room wall."
    },
    "property": {
-    "segment": 29,
-    "quote": "Single-family house"
+    "segment": 6,
+    "quote": "Yeah, it's my single-family house."
    },
    "merge": {
-    "segment": 63,
-    "quote": "no meters to merge"
+    "segment": 53,
+    "quote": "there's no need to merge any meters."
    },
    "meter_change": {
-    "segment": 65,
-    "quote": "no meter change"
+    "segment": 55,
+    "quote": "No, the meter itself doesn't need changing."
    },
    "apply_meter": {
-    "segment": 65,
-    "quote": "don't apply for a meter"
+    "segment": 57,
+    "quote": "No, we don't need to apply for a meter."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Franziska Lehmann from Spreewald Energie"
+    "person": "Piotr Nowak, homeowner"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Piotr Nowak"
+    "person": "Franziska Lehmann, consultant from Spreewald Energie"
    }
   ]
  }

@@ -4,63 +4,63 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real aerial photo shows an unobstructed pitched tiled roof on a detached house seen from above, with no readable text or numbers."
+    "observed": "An elevated exterior photograph shows the dark gray tiled roof of a detached white house, with a clear view from ridge to eaves and a small vent pipe on the right side of the slope."
    }
   },
   "roof_n": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a house with a pitched roof, featuring a dormer and two skylights, with no visible text or watermark."
+    "observed": "A weathered gray-tiled pitched roof has a wide central dormer, two skylights flanking it, and a capped chimney near the ridge."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real close-up photo of weathered concrete roof tiles with a double-roll wavy profile (Frankfurt pan/double roman type), with no legible text visible."
+    "observed": "A hand lifts a weathered gray concrete roof tile beside a roof window, giving a close-up view of the tiles’ wavy double-roll profile."
    }
   },
   "drive": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a white house facade with a large level paved driveway in front, with no readable text or numbers visible."
+    "observed": "A white gabled house faces a broad, level area of gray block paving, with a bicycle parked near the entrance and the rest of the foreground clear."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of an open modern electrical meter cabinet with a digital meter, multiple DIN-rail breakers, and an empty free field on the upper right, with no visible watermark or caption."
+    "observed": "The open Hager cabinet has a digital meter displaying 00024632 kWh at upper left, a blank spare field to its right, and two rows of DIN-rail breakers below."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a wall-hung Viessmann gas boiler next to a separate tall cylindrical hot water tank in a utility room, with no visible caption overlay or watermark."
+    "observed": "A wall-hung Viessmann gas boiler with a display reading 50° is connected by copper pipes to a separate cylindrical hot water tank on its right."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a Landis+Gyr E450 digital electricity meter shows meter number 1EMH0048291734 and LCD register 1.8.0 with a reading of 004821.7 kWh."
+    "observed": "The photo shows an EMH eHZ-EDL21 digital electricity meter numbered 1EMH0048291734, with the LCD displaying register 1.8.0 and a reading of 004821.7 kWh."
    }
   },
   "plate": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a Viessmann boiler nameplate sticker with the readable model text \"Vitodens 200-W,\" along with type B2HA, year 2009, and serial number 7248576601632107."
+    "observed": "The Viessmann boiler nameplate clearly reads “Vitodens 200-W” and lists type B2HA, year 2009, rated output 19 kW, CE 0085, and serial number 7178450208191107."
    }
   },
   "out": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real outdoor photo shows a gravel strip along the wall of a house beside a garage, with a neighboring house visible in the distance."
+    "observed": "A gravel strip runs along the base of a white house beside a paved path and garage, with a red-roofed neighbouring house visible beyond the lawn and hedge."
    }
   }
  },
@@ -70,130 +70,130 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 23,
-    "quote": "somewhere between 10 and 15 kWp"
+    "segment": 21,
+    "quote": "We're looking at 10-15 kWp."
    },
    "ems": {
-    "segment": 35,
-    "quote": "Yes, smart energy management is definitely wanted"
+    "segment": 25,
+    "quote": "Yes, we want smart energy management."
    },
    "timeline": {
-    "segment": 39,
-    "quote": "Ideally in two to three months"
+    "segment": 29,
+    "quote": "We'd like the work done in 2-3 months."
    },
    "competitor": {
-    "segment": 37,
-    "quote": "We did receive another offer already, yes."
+    "segment": 27,
+    "quote": "We've already received an offer from another installer."
    },
    "wishes": {
-    "segment": 30,
-    "quote": "all-black modules, around 10 kWh storage, and an 11 kW wallbox"
+    "segment": 23,
+    "quote": "I'd like an 11 kW wallbox for the electric car coming in spring, around 10 kWh of battery storage, and preferably all-black modules."
    },
    "listed": {
-    "segment": 15,
-    "quote": "No, no heritage protection, nothing listed."
+    "segment": 11,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 13,
-    "quote": "My wife and I own it, and this is our main home."
+    "segment": 7,
+    "quote": "I'm the owner and it's our primary residence."
    },
    "scaffold": {
-    "segment": 21,
-    "quote": "scaffolding can be put up on the south side"
+    "segment": 13,
+    "quote": "Yeah, you can put scaffolding up."
    },
    "building_info": {
-    "segment": 11,
-    "quote": "detached house, built in 1998, two storeys plus converted attic; the paved driveway on the south side"
+    "segment": 9,
+    "quote": "Detached house, built in 1998, two storeys plus the converted attic."
    },
    "pitch": {
-    "segment": 17,
-    "quote": "Roof pitch is about 38 degrees"
+    "segment": 15,
+    "quote": "The roof pitch is approx. 38 degrees."
    },
    "tile": {
-    "segment": 19,
-    "quote": "The tiles are Frankfurt pan tiles."
+    "segment": 17,
+    "quote": "It's the Frankfurt pan tile."
    },
    "cab_replace": {
-    "segment": 52,
-    "quote": "we can plan without replacing the meter cabinet"
+    "segment": 38,
+    "quote": "We don't need to replace the meter cabinet."
    },
    "hotwater": {
-    "segment": 66,
-    "quote": "Hot water comes from this storage tank."
+    "segment": 53,
+    "quote": "We get our hot water from a hot water storage tank."
    },
    "solarthermal": {
-    "segment": 70,
-    "quote": "No solar thermal system, no tubes"
+    "segment": 55,
+    "quote": "No, there's no solar thermal system."
    },
    "hw_info": {
-    "segment": 68,
-    "quote": "It's a 160 l Viessmann Vitocell tank next to the gas boiler, and four people use it."
+    "segment": 53,
+    "quote": "It's the 160 l Viessmann Vitocell tank next to the gas boiler, and there are four of us in the household."
    },
    "passage": {
-    "segment": 61,
-    "quote": "narrowest point is the cellar door at 88 cm; lowest point is 1.98 m under the stair landing"
+    "segment": 47,
+    "quote": "The narrowest point is the cellar door at 88 cm, and the lowest is 1.98 m under the stair landing."
    },
    "boiler_notes": {
-    "segment": 63,
-    "quote": "boiler room is dry, there is a floor drain, and the gas condensing boiler is a Viessmann Vitodens 200-W from 2009"
+    "segment": 50,
+    "quote": "a dry boiler room with a floor drain. And that's a gas condensing boiler, a Viessmann Vitodens 200-W from 2009."
    },
    "distance": {
-    "segment": 76,
-    "quote": "The neighbouring buildings are roughly 10 to 20 m away"
+    "segment": 63,
+    "quote": "It's 10-20 m from the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 74,
-    "quote": "east side next to the garage, on gravel; about 4 m pipe run to the boiler room"
+    "segment": 60,
+    "quote": "planned on the east side next to the garage, on a gravel bed. About 4 m of pipe run to the boiler room."
    },
    "dob": {
-    "segment": 80,
-    "quote": "My date of birth is 14.03.1981, if you need it."
+    "segment": 65,
+    "quote": "my date of birth is 14.03.1981."
    },
    "p14a": {
-    "segment": 55,
-    "quote": "Please go with Module 1, the reduced grid fee option."
+    "segment": 42,
+    "quote": "For the reduced grid fees under § 14a EnWG, we're going with Module 1."
    },
    "ctrl": {
-    "segment": 57,
-    "quote": "EEBUS, digital, if the devices support it."
+    "segment": 42,
+    "quote": "the connection to the control box will be digital, via EEBUS."
    },
    "existing_pv": {
-    "segment": 33,
-    "quote": "No, no existing PV, and no balcony solar either."
+    "segment": 19,
+    "quote": "No, we don't have any PV, not even balcony solar."
    },
    "meter_no": {
-    "segment": 44,
-    "quote": "Let me read the meter number: 1EMH0048291734."
+    "segment": 36,
+    "quote": "The meter number is 1EMH0048291734."
    },
    "meter_loc": {
-    "segment": 43,
-    "quote": "Meter cabinet is in the cellar corridor, on the left wall."
+    "segment": 33,
+    "quote": "It's in the cellar corridor, the meter cabinet's on the left wall."
    },
    "property": {
-    "segment": 11,
-    "quote": "it's a detached house, built in 1998"
+    "segment": 7,
+    "quote": "Yeah, it's a single-family house."
    },
    "merge": {
-    "segment": 47,
-    "quote": "No, nothing to merge."
+    "segment": 40,
+    "quote": "There's no meter merging needed either."
    },
    "meter_change": {
-    "segment": 51,
-    "quote": "No meter change needed, that's clear."
+    "segment": 40,
+    "quote": "No meter change needed"
    },
    "apply_meter": {
-    "segment": 49,
-    "quote": "No, please do not apply for another meter."
+    "segment": 40,
+    "quote": "we don't need to apply for a meter."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Jonas Reuter from Hellweg Energietechnik"
+    "person": "Jonas Reuter, consultant from Hellweg Energietechnik"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Markus Brandt"
+    "person": "Markus Brandt, homeowner"
    }
   ]
  }

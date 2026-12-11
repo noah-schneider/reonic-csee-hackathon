@@ -49,130 +49,130 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 17,
-    "quote": "seven to ten kWp in mind"
+    "segment": 23,
+    "quote": "We were thinking 7-10 kWp for the PV."
    },
    "ems": {
-    "segment": 21,
-    "quote": "I want smart energy management with it"
+    "segment": 63,
+    "quote": "Yes, we want smart energy management."
    },
    "timeline": {
-    "segment": 7,
-    "quote": "More like in 4-6 months"
+    "segment": 27,
+    "quote": "We'd like it done in 4-6 months."
    },
    "competitor": {
-    "segment": 9,
-    "quote": "No, no competing offer received"
+    "segment": 29,
+    "quote": "No, we haven't had an offer from anyone else."
    },
    "wishes": {
-    "segment": 5,
-    "quote": "PV, heat pump, and the wallbox, all in one project"
+    "segment": 7,
+    "quote": "11 kW wallbox at the parking space in front of the house. And I'd like the PV, heat pump and wallbox all in one project."
    },
    "listed": {
-    "segment": 11,
-    "quote": "it is not listed, no heritage protection"
+    "segment": 13,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 11,
-    "quote": "Yes, owner and primary residence"
+    "segment": 9,
+    "quote": "I'm the owner and this is my primary residence."
    },
    "scaffold": {
-    "segment": 23,
-    "quote": "Yes, scaffolding can be put up"
+    "segment": 15,
+    "quote": "Yeah, scaffolding can go up."
    },
    "building_info": {
-    "segment": 33,
-    "quote": "All four houses hang on that one supply"
+    "segment": 31,
+    "quote": "The supply loops through the party wall into our old sealed box labelled 35 A. All four houses share that one supply."
    },
    "pitch": {
-    "segment": 25,
-    "quote": "The pitch is 35 degrees"
+    "segment": 17,
+    "quote": "It's 35 degrees. I had to look it up"
    },
    "tile": {
-    "segment": 25,
-    "quote": "the tiles are Frankfurt pan tile"
+    "segment": 19,
+    "quote": "Frankfurt pan tile, that's what they're called."
    },
    "cab_replace": {
-    "segment": 41,
-    "quote": "Not sure. That is one of the things"
+    "segment": 48,
+    "quote": "I'm not sure yet whether the meter cabinet needs replacing."
    },
    "hotwater": {
-    "segment": 49,
-    "quote": "it works as an instantaneous water heater"
+    "segment": 37,
+    "quote": "it's an instantaneous water heater, basically."
    },
    "solarthermal": {
-    "segment": 51,
-    "quote": "no solar thermal system either"
+    "segment": 41,
+    "quote": "No, there's no solar thermal system."
    },
    "hw_info": {
-    "segment": 53,
-    "quote": "a new tank is needed with the heat pump"
+    "segment": 38,
+    "quote": "you'll need a new tank with the heat pump."
    },
    "passage": {
-    "segment": 57,
-    "quote": "The cellar stairs are 80 cm wide with a quarter turn"
+    "segment": 43,
+    "quote": "Cellar stairs 80 cm wide with a quarter turn; door 76 cm; height 1.92 m."
    },
    "boiler_notes": {
-    "segment": 61,
-    "quote": "Boiler in the kitchen niche, indoor unit in the cellar laundry room"
+    "segment": 35,
+    "quote": "Vaillant gas combi boiler hangs in that kitchen niche, not in the cellar. The indoor unit would go in the cellar laundry room."
    },
    "distance": {
-    "segment": 65,
-    "quote": "About 5-10 m"
+    "segment": 57,
+    "quote": "It's 5-10 m from the neighbouring buildings."
    },
    "outdoor_info": {
-    "segment": 63,
-    "quote": "Only in the small rear garden, really"
+    "segment": 55,
+    "quote": "The outdoor unit can only go in the small rear garden. The neighbours' gardens adjoin ours on both sides."
    },
    "dob": {
-    "segment": 43,
-    "quote": "16.04.1987"
+    "segment": 69,
+    "quote": "my date of birth is 16.04.1987."
    },
    "p14a": {
-    "segment": 45,
-    "quote": "Yes, Module 1 is fine"
+    "segment": 64,
+    "quote": "for the reduced grid fees under § 14a EnWG, we're going with Module 1."
    },
    "ctrl": {
-    "segment": 47,
-    "quote": "Relay contact, yes"
+    "segment": 66,
+    "quote": "The connection to the control box is via a relay contact."
    },
    "existing_pv": {
-    "segment": 19,
-    "quote": "No existing PV, and no balcony solar either"
+    "segment": 21,
+    "quote": "No, no PV at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 37,
-    "quote": "The meter number is 1EMH0057309981"
+    "segment": 46,
+    "quote": "The meter number is 1EMH0057309981."
    },
    "meter_loc": {
-    "segment": 37,
-    "quote": "The meter is in the cellar, under the stairs"
+    "segment": 33,
+    "quote": "The meter's in the cellar under the stairs."
    },
    "property": {
-    "segment": 13,
-    "quote": "It is a mid-terrace single-family house"
+    "segment": 11,
+    "quote": "it's a mid-terrace single-family house."
    },
    "merge": {
-    "segment": 39,
-    "quote": "No merging, no meter change"
+    "segment": 50,
+    "quote": "There's no need to merge meters"
    },
    "meter_change": {
-    "segment": 39,
-    "quote": "no meter change"
+    "segment": 50,
+    "quote": "No meter change is needed."
    },
    "apply_meter": {
-    "segment": 39,
-    "quote": "please do not apply for a meter"
+    "segment": 50,
+    "quote": "we don't need to apply for a meter."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Hauke Brandes from Weserstrom Technik"
+    "person": "Hauke Brandes, consultant from Weserstrom Technik"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Jan Oltmanns"
+    "person": "Jan Oltmanns, homeowner"
    }
   ]
  }

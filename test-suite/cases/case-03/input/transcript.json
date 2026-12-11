@@ -4,377 +4,332 @@
     {
       "timeSeconds": 3.71,
       "speaker": "Speaker 1",
-      "text": "Good morning, Mrs Petersen? Lars Thomsen from Nordwärme Haustechnik."
+      "text": "Mrs Petersen? Morning. Lars Thomsen, Nordwärme Haustechnik."
     },
     {
-      "timeSeconds": 8.59,
+      "timeSeconds": 7.85,
       "speaker": "Speaker 2",
-      "text": "Good morning, yes, come in out of the wind. It is doing Husum things again."
+      "text": "Hello, yes, come in. Did you find somewhere to park? My sister always goes straight past."
     },
     {
-      "timeSeconds": 14.38,
+      "timeSeconds": 13.99,
       "speaker": "Speaker 1",
-      "text": "It really is. The car door nearly came back at me."
+      "text": "I did, yeah. I was a little early so I sat in the van till 09:15."
     },
     {
-      "timeSeconds": 19.56,
+      "timeSeconds": 20.98,
       "speaker": "Speaker 2",
-      "text": "That sounds like here, yes. You found the house all right?"
+      "text": "Oh, you could have rung. I've been up for hours. Coffee? I've just put it on."
     },
     {
-      "timeSeconds": 25.56,
+      "timeSeconds": 29.05,
       "speaker": "Speaker 1",
-      "text": "Yes, no problem. Parking was easy at this time."
+      "text": "Maybe when we come back up, if that's all right."
     },
     {
-      "timeSeconds": 30.17,
+      "timeSeconds": 34.04,
       "speaker": "Speaker 2",
-      "text": "Good. Would you like coffee, or do you want to look around first?"
+      "text": "Of course. Just put your bag there if you like. Oh, actually, you'll need it, won't you."
     },
     {
-      "timeSeconds": 36.44,
+      "timeSeconds": 41.87,
       "speaker": "Speaker 1",
-      "text": "Maybe first the heating, and coffee later if we are not in your way too long."
+      "text": "I'll keep it with me. So this is the brick house from 1983, right? I just want to make sure I've got the right notes."
     },
     {
-      "timeSeconds": 43.46,
+      "timeSeconds": 52.58,
       "speaker": "Speaker 2",
-      "text": "To say it right away, I only want the gas heating replaced. Solar panels are not a topic for me."
+      "text": "That's right. And it's just the gas heating I'm replacing. Solar panels are not a topic for me. I did say that on the phone but I don't know who I spoke to."
     },
     {
-      "timeSeconds": 51.74,
+      "timeSeconds": 65.22,
       "speaker": "Speaker 1",
-      "text": "That is clear. Today is about the heat pump and the gas heating change, nothing on the roof for panels."
+      "text": "Okay, just the change from gas to a heat pump."
     },
     {
-      "timeSeconds": 61.8,
+      "timeSeconds": 70.97,
       "speaker": "Speaker 2",
-      "text": "Exactly. I know people like them, but for me, no."
+      "text": "Yes. I taught for years and now I'm retired, and it's only me here. I don't want to turn it into a great big project."
     },
     {
-      "timeSeconds": 66.96,
+      "timeSeconds": 81.79,
       "speaker": "Speaker 1",
-      "text": "Understood."
+      "text": "Shall we start in the cellar then? I'll take a few photos while we're going round, if that's okay."
     },
     {
-      "timeSeconds": 68.6,
+      "timeSeconds": 90.59,
       "speaker": "Speaker 2",
-      "text": "It is a brick house from 1983, and I have been here in Husum a long time now."
+      "text": "That's fine. Hang on, I'll go first or we'll both try to get through at once."
     },
     {
-      "timeSeconds": 76.53,
+      "timeSeconds": 97.83,
       "speaker": "Speaker 1",
-      "text": "You mentioned on the phone you were a teacher, right?"
+      "text": "Is the meter down here too? We can do that on the way."
     },
     {
-      "timeSeconds": 81.05,
+      "timeSeconds": 103.49,
       "speaker": "Speaker 2",
-      "text": "Yes, retired teacher. I live alone now, so the house is quieter than it used to be."
+      "text": "The meter's in the cellar, at the bottom of the stairs on the right. I'll open it for you."
     },
     {
-      "timeSeconds": 87.06,
+      "timeSeconds": 110.16,
       "speaker": "Speaker 1",
-      "text": "For the utility paperwork later, may I note your date of birth?"
+      "text": "Thanks. The meter number is 1EBZ0100457391. I'll take a photo while we've got it open."
     },
     {
-      "timeSeconds": 92.06,
+      "timeSeconds": 116.14,
       "speaker": "Speaker 2",
-      "text": "03.11.1954. So, yes, today I turn seventy-two."
+      "text": "Now, I did want a separate meter for the heat pump tariff. Is that something I have to ask for myself? Because I've already been on the phone to enough people this week."
     },
     {
-      "timeSeconds": 95.81,
+      "timeSeconds": 130.62,
       "speaker": "Speaker 1",
-      "text": "Oh, congratulations. Then I am here on a special morning."
+      "text": "We can apply on your behalf. So yes, we'll apply for a separate heat pump meter."
     },
     {
-      "timeSeconds": 100.68,
+      "timeSeconds": 137.98,
       "speaker": "Speaker 2",
-      "text": "Thank you. My daughter called already, so I am officially awake."
+      "text": "Lovely. There was something about modules. I wrote it on the back of an envelope and then I put the envelope somewhere safe, which was a mistake."
     },
     {
-      "timeSeconds": 105.69,
+      "timeSeconds": 148.28,
       "speaker": "Speaker 1",
-      "text": "Very good. For the heat pump tariff, you wanted a separate meter, right?"
+      "text": "With the separate meter, we'll go with Module 2 for the reduced grid fees under § 14a EnWG."
     },
     {
-      "timeSeconds": 112.03,
+      "timeSeconds": 156.42,
       "speaker": "Speaker 2",
-      "text": "Yes, I want a separate meter for the heat pump tariff."
+      "text": "Two, yes. That was it."
     },
     {
-      "timeSeconds": 116.16,
+      "timeSeconds": 158.6,
       "speaker": "Speaker 1",
-      "text": "Then we should apply for that meter with the grid operator."
+      "text": "And we'll use a relay contact for the connection to the control box."
     },
     {
-      "timeSeconds": 120.3,
+      "timeSeconds": 163.43,
       "speaker": "Speaker 2",
-      "text": "Yes, please apply for it through Nordwärme."
+      "text": "Right. Shall I shut that now? I can't stand here and hold it and show you where we're going."
     },
     {
-      "timeSeconds": 124.24,
-      "speaker": "Speaker 2",
-      "text": "And here is the signed power of attorney. I put it in this folder so I would not forget it."
-    },
-    {
-      "timeSeconds": 132.3,
+      "timeSeconds": 172.07,
       "speaker": "Speaker 1",
-      "text": "Perfect, thank you. I will take that with me and scan it at the office."
+      "text": "Yeah, I'm done there. Where are we headed?"
     },
     {
-      "timeSeconds": 138.58,
+      "timeSeconds": 175.99,
       "speaker": "Speaker 2",
-      "text": "Good, because if I keep papers on the kitchen table, they disappear under newspapers."
+      "text": "Along here to the boiler room. That's where the indoor part's going, isn't it?"
     },
     {
-      "timeSeconds": 144.9,
+      "timeSeconds": 181.91,
       "speaker": "Speaker 1",
-      "text": "Happens to me too. Where is your meter cabinet?"
+      "text": "Yes. Give me a second with the tape before we go in."
     },
     {
-      "timeSeconds": 150.2,
+      "timeSeconds": 187.43,
       "speaker": "Speaker 2",
-      "text": "In the cellar, at the bottom of the stairs on the right."
+      "text": "Oh, sorry, am I in the way again? I'll just step back."
     },
     {
-      "timeSeconds": 155.58,
+      "timeSeconds": 193.97,
       "speaker": "Speaker 1",
-      "text": "Okay, then we can start there and work our way to the boiler room."
+      "text": "Thanks. I'll do the width here and then go back to the pipes."
     },
     {
-      "timeSeconds": 161.47,
+      "timeSeconds": 199.69,
       "speaker": "Speaker 2",
-      "text": "Mind the last step, it is a little awkward."
+      "text": "Shall I hold the door while you do that?"
     },
     {
-      "timeSeconds": 165.64,
+      "timeSeconds": 203.87,
       "speaker": "Speaker 1",
-      "text": "Thanks, I will. I will take a photo of the meter area for the file."
+      "text": "Please. The narrowest point is the boiler room door at 80 cm. And the lowest point is 1.95 m under the heating pipes in the cellar corridor."
     },
     {
-      "timeSeconds": 172.47,
+      "timeSeconds": 214.47,
       "speaker": "Speaker 2",
-      "text": "The meter number is 1EBZ0100457391, I wrote it here as well."
+      "text": "Okay. Can I let go now?"
     },
     {
-      "timeSeconds": 178.18,
+      "timeSeconds": 217.96,
       "speaker": "Speaker 1",
-      "text": "Great, I have it. The light is enough, no need to hold the torch."
+      "text": "Yep, I've got it. So that's the Vaillant ecoTEC plus gas boiler from 2008."
     },
     {
-      "timeSeconds": 185.09,
+      "timeSeconds": 224.8,
       "speaker": "Speaker 2",
-      "text": "All right, I will just stand out of your way."
+      "text": "Yes. That takes me back. I was still teaching then, and everything in the house had to happen in the school holidays."
     },
     {
-      "timeSeconds": 189.63,
+      "timeSeconds": 234.84,
       "speaker": "Speaker 1",
-      "text": "For § 14a EnWG, the reduced grid fees option, we need to choose the module."
+      "text": "And it's radiators throughout, no underfloor heating? The room's dry, by the way. I'll note that down."
     },
     {
-      "timeSeconds": 195.35,
+      "timeSeconds": 241.87,
       "speaker": "Speaker 2",
-      "text": "I read the letter and then I read it again, and honestly it did not become nicer."
+      "text": "Yes, radiators throughout, no underfloor heating."
     },
     {
-      "timeSeconds": 203.42,
+      "timeSeconds": 244.39,
       "speaker": "Speaker 1",
-      "text": "No, it is written in a very official way. For your wish with the separate heat pump meter, Module 2 fits."
+      "text": "Okay. Hot water comes from a hot water storage tank, then, not straight through the boiler."
     },
     {
-      "timeSeconds": 211.27,
+      "timeSeconds": 252.06,
       "speaker": "Speaker 2",
-      "text": "Then choose Module 2."
+      "text": "Yes, that's the 120 l Vaillant tank under the wall-hung boiler. It's only me in the household, but I do use the bathtub regularly."
     },
     {
-      "timeSeconds": 213.49,
+      "timeSeconds": 260.9,
       "speaker": "Speaker 1",
-      "text": "And connection to the control box, for this we will plan relay contact."
+      "text": "Right, good to know. And just to separate this from the panels you mentioned earlier, is there any solar thermal for the hot water now?"
     },
     {
-      "timeSeconds": 219.43,
+      "timeSeconds": 270.09,
       "speaker": "Speaker 2",
-      "text": "Relay contact, all right. I will not pretend I can explain that to anyone."
+      "text": "No, there's no solar thermal system. No."
     },
     {
-      "timeSeconds": 225.68,
+      "timeSeconds": 274.0,
       "speaker": "Speaker 1",
-      "text": "That is fine, I just need to record it correctly."
+      "text": "Okay. I'll take a photo in here before we go back up."
     },
     {
-      "timeSeconds": 230.07,
+      "timeSeconds": 279.43,
       "speaker": "Speaker 2",
-      "text": "The boiler room is through here, this narrow door. I always turn sideways with the laundry basket."
+      "text": "I'll wait here. I can hear the rain again. It was perfectly nice when I went out for the paper."
     },
     {
-      "timeSeconds": 236.52,
+      "timeSeconds": 287.83,
       "speaker": "Speaker 1",
-      "text": "I will measure it once, just to be safe for bringing the indoor unit in."
+      "text": "It'll probably have stopped by the time we get to the garden. It did that all the way into Husum this morning."
     },
     {
-      "timeSeconds": 242.85,
+      "timeSeconds": 296.01,
       "speaker": "Speaker 2",
-      "text": "Yes, please. I do not want someone stuck in the doorway with a machine."
+      "text": "Oh, that could take all day then. Come on, we'll go round anyway."
     },
     {
-      "timeSeconds": 248.78,
+      "timeSeconds": 301.56,
       "speaker": "Speaker 1",
-      "text": "So the narrowest point is the boiler room door at 80 cm; lowest point is 1.95 m under the heating pipes in the cellar corridor."
+      "text": "Yep. Let me get my bag. There we go."
     },
     {
-      "timeSeconds": 258.84,
+      "timeSeconds": 305.67,
       "speaker": "Speaker 2",
-      "text": "Good. It feels lower when I carry something, but numbers are numbers."
+      "text": "Mind my coat, I'm just pulling it on. I was thinking here, where we are now. Well, a little to your left."
     },
     {
-      "timeSeconds": 263.03,
+      "timeSeconds": 314.7,
       "speaker": "Speaker 1",
-      "text": "The new indoor unit would stand in this boiler room after the old gas unit is removed."
+      "text": "Under the window there?"
     },
     {
-      "timeSeconds": 270.35,
+      "timeSeconds": 316.27,
       "speaker": "Speaker 2",
-      "text": "Yes, if it can stay in here, that would be easiest for me."
+      "text": "Yes, that's the kitchen window. I can never tell where somebody's pointing when I'm standing next to them."
     },
     {
-      "timeSeconds": 277.35,
+      "timeSeconds": 323.98,
       "speaker": "Speaker 1",
-      "text": "I see the wall-hung boiler here."
+      "text": "Right, we'll plan the outdoor unit behind the house on the garden side under the kitchen window. The neighbour's garage is the closest building."
     },
     {
-      "timeSeconds": 280.56,
+      "timeSeconds": 335.58,
       "speaker": "Speaker 2",
-      "text": "It is a Vaillant ecoTEC plus gas boiler from 2008."
+      "text": "That's the garage, yes. I thought you meant their house for a second."
     },
     {
-      "timeSeconds": 284.59,
+      "timeSeconds": 341.44,
       "speaker": "Speaker 1",
-      "text": "I note: Vaillant ecoTEC plus gas boiler from 2008, radiators throughout, no underfloor heating, and the room is dry."
+      "text": "No, I mean the garage. It's 5-10 m from the proposed spot to the closest neighbouring building."
     },
     {
-      "timeSeconds": 293.41,
+      "timeSeconds": 347.96,
       "speaker": "Speaker 2",
-      "text": "Dry, yes. That is one good thing about this cellar."
+      "text": "All right. Oh, you're getting dripped on there. If you come this way a bit, it's better."
     },
     {
-      "timeSeconds": 298.41,
+      "timeSeconds": 355.95,
       "speaker": "Speaker 1",
-      "text": "And hot water, is it produced by the boiler into a cylinder?"
+      "text": "Thanks. I'll just take one more photo out here and then we can get out of the rain."
     },
     {
-      "timeSeconds": 305.02,
+      "timeSeconds": 363.97,
       "speaker": "Speaker 2",
-      "text": "Yes, hot water comes from a hot water storage tank."
+      "text": "I'll go and get the coffee. You do drink coffee, don't you? I didn't actually wait for you to answer."
     },
     {
-      "timeSeconds": 310.41,
+      "timeSeconds": 373.92,
       "speaker": "Speaker 1",
-      "text": "The tank underneath the wall-hung boiler?"
+      "text": "I do. Just a little, thanks, no milk."
     },
     {
-      "timeSeconds": 313.99,
+      "timeSeconds": 378.51,
       "speaker": "Speaker 2",
-      "text": "It is a 120 l Vaillant tank under the wall-hung boiler; one person in the household, and I use the bathtub regularly."
+      "text": "There you go. Oh, and here's the signed power of attorney. Take it now or I'll leave it right here under my cup."
     },
     {
-      "timeSeconds": 323.52,
+      "timeSeconds": 389.41,
       "speaker": "Speaker 1",
-      "text": "Okay, that is helpful. Bathing changes the hot water comfort a bit."
+      "text": "Got it, thanks. I'll put it straight in the folder. I do still need your date of birth for the application."
     },
     {
-      "timeSeconds": 327.77,
+      "timeSeconds": 398.57,
       "speaker": "Speaker 2",
-      "text": "Yes, especially in winter. I am not giving up the bathtub."
+      "text": "My date of birth is 03.11.1954. Yes, it's today. My sister's coming over later, assuming she finds somewhere to park."
     },
     {
-      "timeSeconds": 332.42,
+      "timeSeconds": 405.47,
       "speaker": "Speaker 1",
-      "text": "Do you have solar thermal on the roof for hot water?"
+      "text": "Oh, happy birthday! And you let me spend the morning opening cupboards."
     },
     {
-      "timeSeconds": 336.96,
+      "timeSeconds": 410.5,
       "speaker": "Speaker 2",
-      "text": "No, there is no solar thermal system."
+      "text": "Well, it's as good a day as any. I'd just like to know what happens next, roughly. I don't mean dates."
     },
     {
-      "timeSeconds": 341.23,
+      "timeSeconds": 418.85,
       "speaker": "Speaker 1",
-      "text": "Fine. I will take a photo of the boiler area and the tank now."
+      "text": "I'll go back through my notes and put together the quote for the heating. And I've got the authorization from you for the meter application."
     },
     {
-      "timeSeconds": 347.78,
+      "timeSeconds": 429.61,
       "speaker": "Speaker 2",
-      "text": "The cellar is not pretty, but it is honest."
+      "text": "Good. Can you send the quote by email? I know people think retired teachers want everything on paper but I really don't."
     },
     {
-      "timeSeconds": 352.07,
+      "timeSeconds": 439.34,
       "speaker": "Speaker 1",
-      "text": "Most boiler rooms are. Nothing to worry about."
+      "text": "Of course. I'll use the email we arranged the visit on."
     },
     {
-      "timeSeconds": 355.7,
+      "timeSeconds": 444.32,
       "speaker": "Speaker 2",
-      "text": "Shall we go outside now, before it starts raining harder?"
+      "text": "Yes. And I'll let you finish that before I start moving you towards the door."
     },
     {
-      "timeSeconds": 360.16,
+      "timeSeconds": 450.87,
       "speaker": "Speaker 1",
-      "text": "Yes, let us look at the garden side."
+      "text": "No, I'm good, thank you. That was just what I needed."
     },
     {
-      "timeSeconds": 363.63,
+      "timeSeconds": 455.67,
       "speaker": "Speaker 2",
-      "text": "Careful on the terrace tiles. They get slippery with this weather."
+      "text": "Hang on, your bag."
     },
     {
-      "timeSeconds": 369.72,
+      "timeSeconds": 457.84,
       "speaker": "Speaker 1",
-      "text": "Thanks. The planned outdoor unit would be behind the house on the garden side under the kitchen window, right?"
+      "text": "Oh. Thank you. Nearly left with just the folder."
     },
     {
-      "timeSeconds": 377.8,
+      "timeSeconds": 463.14,
       "speaker": "Speaker 2",
-      "text": "Yes, behind the house on the garden side under the kitchen window; the neighbour's garage is the closest building."
-    },
-    {
-      "timeSeconds": 386.61,
-      "speaker": "Speaker 1",
-      "text": "And the distance from the place to neighbouring buildings is in the 5-10 m range."
-    },
-    {
-      "timeSeconds": 393.19,
-      "speaker": "Speaker 2",
-      "text": "Yes, 5-10 m, not right against their wall."
-    },
-    {
-      "timeSeconds": 396.6,
-      "speaker": "Speaker 1",
-      "text": "I will take a photo from here as well, just for positioning."
-    },
-    {
-      "timeSeconds": 401.86,
-      "speaker": "Speaker 2",
-      "text": "My neighbour parks in that garage, but he is usually away during the day."
-    },
-    {
-      "timeSeconds": 407.09,
-      "speaker": "Speaker 1",
-      "text": "Good to know for access, though the installer team will arrange timing with you."
-    },
-    {
-      "timeSeconds": 413.14,
-      "speaker": "Speaker 2",
-      "text": "Fine. And again, no solar panels, yes? I do not want that to come back in the papers."
-    },
-    {
-      "timeSeconds": 421.3,
-      "speaker": "Speaker 1",
-      "text": "Yes, noted. Heat pump for the gas heating replacement, separate heat pump meter, no solar panels."
-    },
-    {
-      "timeSeconds": 428.75,
-      "speaker": "Speaker 2",
-      "text": "That sounds like what I want. Now I can finally offer you that coffee."
+      "text": "Bye, then. Take care in that rain."
     }
   ]
 }

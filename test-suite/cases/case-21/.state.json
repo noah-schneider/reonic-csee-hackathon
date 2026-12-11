@@ -37,103 +37,107 @@
   }
  },
  "transcript": {
-  "attempts": 1,
-  "rejected_drafts": [],
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: Bernd says the house is from 2001, providing additional building information that should have been left open."
+   ]
+  ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 103,
-    "quote": "Yes, let us go with about twelve kWp."
+    "segment": 73,
+    "quote": "Yeah, let's do about twelve kWp. We're both happy with that."
    },
    "ems": {
-    "segment": 84,
-    "quote": "We do want the energy manager for surplus charging."
+    "segment": 65,
+    "quote": "Yeah, I'm with you. We do want the energy manager for surplus charging after all."
    },
    "timeline": {
-    "segment": 92,
-    "quote": "Yes, about five months from now. I can live with that."
+    "segment": 70,
+    "quote": "we both agree on about five months from now, after the bathroom's finished."
    },
    "competitor": {
-    "segment": 95,
-    "quote": "the Stadtwerke sent a written offer last month. I concede."
+    "segment": 57,
+    "quote": "we did get a written offer from the Stadtwerke last month."
    },
    "wishes": {
-    "segment": 20,
-    "quote": "wallbox for the electric car that arrives next year, and if possible surplus charging."
+    "segment": 18,
+    "quote": "The electric car arrives next year. We want a wallbox for it, and I'd like to charge it from surplus solar."
    },
    "listed": {
-    "segment": 24,
-    "quote": "No, not listed."
+    "segment": 28,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 26,
-    "quote": "Yes, owner and primary residence."
+    "segment": 25,
+    "quote": "we own it and it's our primary residence."
    },
    "scaffold": {
-    "segment": 38,
-    "quote": "Scaffolding is no problem, yes."
+    "segment": 34,
+    "quote": "Yes, scaffolding can go up here."
    },
    "pitch": {
-    "segment": 42,
-    "quote": "Right, 35 degrees. I rounded badly."
+    "segment": 36,
+    "quote": "The roof pitch is 35 degrees."
    },
    "tile": {
-    "segment": 44,
-    "quote": "Flat tile."
+    "segment": 36,
+    "quote": "Yes, it's a flat tile."
    },
    "cab_replace": {
-    "segment": 61,
-    "quote": "no meter cabinet replacement."
+    "segment": 48,
+    "quote": "the meter cabinet doesn't need replacing."
    },
    "dob": {
-    "segment": 75,
-    "quote": "Use mine, 23.11.1975."
+    "segment": 59,
+    "quote": "My date of birth is 23.11.1975."
    },
    "p14a": {
-    "segment": 68,
-    "quote": "We would apply Module 1"
+    "segment": 52,
+    "quote": "Yes, under § 14a EnWG. We'd go with Module 1 for the reduced grid fees."
    },
    "ctrl": {
-    "segment": 70,
-    "quote": "EEBUS, digital, not a relay solution."
+    "segment": 52,
+    "quote": "For the control box connection we'd use EEBUS, so that's digital."
    },
    "existing_pv": {
-    "segment": 73,
-    "quote": "No existing PV, no balcony solar, nothing."
+    "segment": 41,
+    "quote": "No, no PV at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 60,
-    "quote": "It is 1ESY1163317745."
+    "segment": 46,
+    "quote": "the meter number is 1ESY1163317745."
    },
    "meter_loc": {
-    "segment": 55,
-    "quote": "Yes, utility room next to the garage."
+    "segment": 43,
+    "quote": "The meter's in the utility room next to the garage."
    },
    "property": {
-    "segment": 29,
-    "quote": "Yes, single-family house."
+    "segment": 26,
+    "quote": "It's a single-family house, just so we're clear on that."
    },
    "merge": {
-    "segment": 63,
-    "quote": "no meters need merging."
+    "segment": 50,
+    "quote": "No, there's no need to merge meters."
    },
    "meter_change": {
-    "segment": 63,
-    "quote": "No meter change needed either"
+    "segment": 48,
+    "quote": "And we don't need to change the meter either."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "homeowner Bernd Fischer"
+    "person": "Bernd Fischer, homeowner"
    },
    {
     "speaker": "Speaker 2",
-    "person": "consultant Julia Brenner from Lahn-Dill Solar"
+    "person": "Julia Brenner, consultant from Lahn-Dill Solar"
    },
    {
     "speaker": "Speaker 3",
-    "person": "homeowner Katrin Fischer"
+    "person": "Katrin Fischer, homeowner"
    }
   ]
  }

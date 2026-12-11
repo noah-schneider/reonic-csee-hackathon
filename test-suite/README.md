@@ -26,9 +26,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Pillow on
 ```
 
 `generate.py` reads `OPENAPI_PLATFORM_KEY` from `../.env`. Options: `--cases case-01,case-07`,
-`--redo-transcripts`, `--workers N`. To redo one photo, delete the file and re-run.
-Models: `gpt-5.5` (transcripts and transcript audit), `gpt-image-2` medium quality (photos),
-`gpt-5.4-mini` (photo content check). `gpt-image-1` is not available on this key.
+`--redo-transcripts`, `--redo-photos`, `--workers N`. To redo one photo, delete the file and re-run.
+Models: `gpt-6.2-sol` (transcripts and transcript audit), `gpt-image-2.6-sunburst` medium quality (photos),
+`gpt-6.2-astra` (photo content check).
 
 ## Golden-set holdout
 

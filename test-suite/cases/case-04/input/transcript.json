@@ -4,437 +4,307 @@
     {
       "timeSeconds": 3.17,
       "speaker": "Speaker 1",
-      "text": "Good afternoon, Mr Kovačević? Nils Ackermann from Ruhrstrom Energie."
+      "text": "Hi, are you Nils? Sorry, I was just putting my phone away."
     },
     {
-      "timeSeconds": 6.97,
+      "timeSeconds": 8.09,
       "speaker": "Speaker 2",
-      "text": "Yes, hello. You found it okay?"
+      "text": "Yeah, Nils Ackermann from Ruhrstrom Energie. Mr Kovačević? Hi."
     },
     {
-      "timeSeconds": 9.77,
+      "timeSeconds": 11.93,
       "speaker": "Speaker 1",
-      "text": "Yes, parking was the bigger sport, but it worked two streets down."
+      "text": "Dragan, yeah. I've got one appointment behind me and one still to go, so I'm a little bit in a rush."
     },
     {
-      "timeSeconds": 14.34,
+      "timeSeconds": 19.46,
       "speaker": "Speaker 2",
-      "text": "Sorry, Duisburg at this time is, yeah. I also only have a short window, I need to go to another appointment."
+      "text": "No worries. I went round twice looking for somewhere to park. It's that time of day, isn't it? And it's getting dark already."
     },
     {
-      "timeSeconds": 23.08,
+      "timeSeconds": 28.96,
       "speaker": "Speaker 1",
-      "text": "That's fine. We keep it practical and I take a few photos on the way."
+      "text": "Yeah. I don't live in Duisburg myself, so I always think I've left enough time to get here and then, no."
     },
     {
-      "timeSeconds": 28.93,
+      "timeSeconds": 36.88,
       "speaker": "Speaker 2",
-      "text": "No coffee then, unfortunately."
+      "text": "Right. And this is the rental property you called about? A multi-family house?"
     },
     {
-      "timeSeconds": 30.57,
+      "timeSeconds": 41.49,
       "speaker": "Speaker 1",
-      "text": "No worries, I already had too much today."
+      "text": "Yeah, it's a multi-family house, three flats."
     },
     {
-      "timeSeconds": 34.66,
+      "timeSeconds": 45.16,
       "speaker": "Speaker 2",
-      "text": "Good, then quick, please. I came from out of town and the traffic was terrible."
+      "text": "If we just step back a bit here. No, sorry, you go past."
     },
     {
-      "timeSeconds": 40.95,
+      "timeSeconds": 50.73,
       "speaker": "Speaker 1",
-      "text": "To start, this is the house with the three flats, correct?"
+      "text": "It's a three-flat house from 1962. The front facade is right on the public pavement, so we'd need a permit from the city for scaffolding here."
     },
     {
-      "timeSeconds": 46.03,
+      "timeSeconds": 60.77,
       "speaker": "Speaker 2",
-      "text": "Three flats, yes, one on each floor, house is from 1962."
+      "text": "Right, but scaffolding can go up once you've got that permit."
     },
     {
-      "timeSeconds": 50.95,
+      "timeSeconds": 65.69,
       "speaker": "Speaker 1",
-      "text": "Okay, so multi-family house, not a single-family home with an extra apartment."
+      "text": "Yeah, we can put scaffolding up."
     },
     {
-      "timeSeconds": 57.04,
+      "timeSeconds": 69.31,
       "speaker": "Speaker 2",
-      "text": "Yes, multi-family. And only me as owner, no owners' association or anything."
+      "text": "Okay. I'll take a quick photo while we're out here, if that's all right."
     },
     {
-      "timeSeconds": 61.57,
+      "timeSeconds": 74.56,
       "speaker": "Speaker 1",
-      "text": "Any heritage protection, Denkmalschutz, that you know of?"
+      "text": "Sure. Oh, it's colder than it was when I left this morning."
     },
     {
-      "timeSeconds": 65.89,
+      "timeSeconds": 80.23,
       "speaker": "Speaker 2",
-      "text": "No, no Denkmalschutz. It is normal old, not protected old."
+      "text": "And is it just you who owns it, or is there anyone else we'd need to speak to?"
     },
     {
-      "timeSeconds": 70.84,
+      "timeSeconds": 88.26,
       "speaker": "Speaker 1",
-      "text": "Good. I will look at the roof from the street first, without climbing anywhere."
+      "text": "No, I'm the sole owner. It's just me."
     },
     {
-      "timeSeconds": 76.3,
+      "timeSeconds": 91.68,
       "speaker": "Speaker 2",
-      "text": "The front is directly on the pavement, you see. There is no front garden."
+      "text": "Okay. Is the house listed at all? Denkmalschutz?"
     },
     {
-      "timeSeconds": 81.31,
+      "timeSeconds": 94.66,
       "speaker": "Speaker 1",
-      "text": "Right, three-flat house from 1962, front facade right on the public pavement, scaffolding there needs a city permit."
+      "text": "No, the house isn't listed."
     },
     {
-      "timeSeconds": 89.81,
+      "timeSeconds": 98.16,
       "speaker": "Speaker 2",
-      "text": "It can be put up, yes, I just need you to tell me what to request."
+      "text": "I'll have a quick look up from here. You don't have to come out into the road with me."
     },
     {
-      "timeSeconds": 97.87,
+      "timeSeconds": 107.45,
       "speaker": "Speaker 1",
-      "text": "Sure. For the back side we see in a moment whether it is easier."
+      "text": "Oh, sorry, I thought you said to come over."
     },
     {
-      "timeSeconds": 103.86,
+      "timeSeconds": 111.46,
       "speaker": "Speaker 2",
-      "text": "I bought it years ago, but I don't know every cable here. The tenants know more than me sometimes."
+      "text": "No, you're fine. Is there any PV already, including any balcony solar the tenants might have put up?"
     },
     {
-      "timeSeconds": 111.96,
+      "timeSeconds": 119.18,
       "speaker": "Speaker 1",
-      "text": "That's very common with rental houses. For the PV size, do you have a number in mind, like small self-consumption only?"
+      "text": "No, there's no PV and no balcony solar."
     },
     {
-      "timeSeconds": 119.88,
+      "timeSeconds": 122.7,
       "speaker": "Speaker 2",
-      "text": "No, as much as possible. If the roof allows it, fill it, basically."
+      "text": "And solar thermal, anything for heating water from the sun?"
     },
     {
-      "timeSeconds": 125.32,
+      "timeSeconds": 126.99,
       "speaker": "Speaker 1",
-      "text": "For timing, are you thinking this winter, or more next year?"
+      "text": "No, there's no solar thermal system."
     },
     {
-      "timeSeconds": 131.81,
+      "timeSeconds": 131.34,
       "speaker": "Speaker 2",
-      "text": "Not now, but in six to twelve months. I need to plan money and also talk with the tenants."
+      "text": "Right. For the PV, did you have a size in mind, in kilowatt peak, or are you more thinking let’s see what fits?"
     },
     {
-      "timeSeconds": 139.6,
+      "timeSeconds": 140.67,
       "speaker": "Speaker 1",
-      "text": "Okay, medium term. Not urgent next week."
-    },
-    {
-      "timeSeconds": 143.86,
-      "speaker": "Speaker 2",
-      "text": "No, no. Also, I heard about Mieterstrom."
+      "text": "As much as possible, really. I don't have a number in my head."
     },
     {
       "timeSeconds": 147.26,
-      "speaker": "Speaker 1",
-      "text": "Tenant electricity, yes."
-    },
-    {
-      "timeSeconds": 148.65,
       "speaker": "Speaker 2",
-      "text": "I am interested in a Mieterstrom model, if it keeps the costs low for the tenants. They complain enough about everything."
+      "text": "Mm-hm."
     },
     {
-      "timeSeconds": 158.09,
+      "timeSeconds": 148.63,
       "speaker": "Speaker 1",
-      "text": "Understood, keep tenant costs low. We can check the structure for that."
+      "text": "Sorry, that was my phone. Keep going."
     },
     {
-      "timeSeconds": 162.5,
+      "timeSeconds": 151.54,
       "speaker": "Speaker 2",
-      "text": "There is no PV on it, and no balcony solar either."
+      "text": "When would you actually want the work done?"
     },
     {
-      "timeSeconds": 168.68,
+      "timeSeconds": 155.57,
       "speaker": "Speaker 1",
-      "text": "No balcony modules from tenants?"
+      "text": "I'd say in 6-12 months. I'm not trying to get it done this winter."
     },
     {
-      "timeSeconds": 171.22,
+      "timeSeconds": 160.64,
       "speaker": "Speaker 2",
-      "text": "No, I told them not to hang things without asking."
+      "text": "Okay, got you."
     },
     {
-      "timeSeconds": 176.33,
+      "timeSeconds": 163.45,
       "speaker": "Speaker 1",
-      "text": "And solar thermal on the roof, old collectors for hot water?"
+      "text": "I did want to ask you about Mieterstrom. I'm interested in a tenant electricity model. The thing for me is keeping costs low for the tenants."
     },
     {
-      "timeSeconds": 181.07,
+      "timeSeconds": 174.59,
       "speaker": "Speaker 2",
-      "text": "No solar thermal."
+      "text": "Yeah, we can talk through how that would work."
     },
     {
-      "timeSeconds": 183.22,
+      "timeSeconds": 179.35,
       "speaker": "Speaker 1",
-      "text": "I will take photos from the front here, mainly for planning the scaffold and cable route."
+      "text": "Good. Sorry, I keep looking at the time. Shall we go down now?"
     },
     {
-      "timeSeconds": 190.19,
+      "timeSeconds": 184.79,
       "speaker": "Speaker 2",
-      "text": "Fine. The neighbour always watches, don't mind him."
+      "text": "Yeah, let's do the cellar."
     },
     {
-      "timeSeconds": 193.43,
+      "timeSeconds": 187.72,
       "speaker": "Speaker 1",
-      "text": "People get curious when someone points a phone at a roof."
+      "text": "Hang on. No, other pocket. There we go."
     },
     {
-      "timeSeconds": 198.51,
+      "timeSeconds": 191.79,
       "speaker": "Speaker 2",
-      "text": "Exactly. We can go through the side passage to the back."
+      "text": "Thanks. Can we get into the boiler room while we're down here?"
     },
     {
-      "timeSeconds": 204.62,
+      "timeSeconds": 196.35,
       "speaker": "Speaker 1",
-      "text": "After you."
+      "text": "No, we can't get into the boiler room today. The caretaker has the key and he's not here."
     },
     {
-      "timeSeconds": 205.77,
+      "timeSeconds": 204.21,
       "speaker": "Speaker 2",
-      "text": "Careful, the gate sticks. I asked the caretaker to oil it, but, well."
+      "text": "Okay, we'll leave that then. Do you know how the tenants get their hot water?"
     },
     {
-      "timeSeconds": 211.63,
+      "timeSeconds": 212.05,
       "speaker": "Speaker 1",
-      "text": "This is the rear courtyard?"
+      "text": "I'm not sure. I think the flats have electric instantaneous heaters, but the ground floor might have a tank. I'd have to ask the tenants."
     },
     {
-      "timeSeconds": 214.86,
+      "timeSeconds": 222.5,
       "speaker": "Speaker 2",
-      "text": "Yes. Garden, not really a garden, more a courtyard. The tenants put bins here."
+      "text": "Sure."
     },
     {
-      "timeSeconds": 222.32,
+      "timeSeconds": 223.53,
       "speaker": "Speaker 1",
-      "text": "For a heat pump outdoor unit, is there any other place you would allow, side or front?"
+      "text": "Sorry, I'm not here much, so if you ask me what somebody's got in their flat, I just, yeah."
     },
     {
-      "timeSeconds": 229.93,
+      "timeSeconds": 232.71,
       "speaker": "Speaker 2",
-      "text": "I think only rear courtyard. Front is impossible with the pavement, side is not really usable."
+      "text": "No, that's fine. Is this where you came to show me the meters?"
     },
     {
-      "timeSeconds": 237.91,
+      "timeSeconds": 239.75,
       "speaker": "Speaker 1",
-      "text": "The neighbouring wall is close here."
+      "text": "Yeah, the meters are here in the cellar hallway, in the shared meter cabinet."
     },
     {
-      "timeSeconds": 240.68,
+      "timeSeconds": 246.22,
       "speaker": "Speaker 2",
-      "text": "Yes, about three metres, I would say. It is very close."
+      "text": "Which one's the common supply, the landlord meter?"
     },
     {
-      "timeSeconds": 246.63,
+      "timeSeconds": 250.84,
       "speaker": "Speaker 1",
-      "text": "So less than five metres to the neighbouring building."
+      "text": "There are three meters here in the cellar hallway and I don't know which one is the landlord meter."
     },
     {
-      "timeSeconds": 251.32,
+      "timeSeconds": 258.25,
       "speaker": "Speaker 2",
-      "text": "Exactly."
+      "text": "All right. The cabinet with the three meters looks dated. An electrician has to look at whether it can stay."
     },
     {
-      "timeSeconds": 253.01,
+      "timeSeconds": 267.63,
       "speaker": "Speaker 1",
-      "text": "I will note the only possible spot is the rear courtyard, with the neighbouring building roughly three metres away."
+      "text": "Right, okay."
     },
     {
-      "timeSeconds": 261.23,
+      "timeSeconds": 269.6,
       "speaker": "Speaker 2",
-      "text": "If it becomes too complicated, tell me. I don't want trouble with the neighbours."
+      "text": "I'll take a photo down here too. Just one second."
     },
     {
-      "timeSeconds": 266.77,
+      "timeSeconds": 274.89,
       "speaker": "Speaker 1",
-      "text": "We first check noise and distances properly. Today I only collect what is here."
+      "text": "Does that mean the meters need to be merged?"
     },
     {
-      "timeSeconds": 273.65,
+      "timeSeconds": 279.43,
       "speaker": "Speaker 2",
-      "text": "Okay. Can we go downstairs now? I really need to watch the time."
+      "text": "No, the meters don't need merging. That's a separate question from whether the cabinet can stay."
     },
     {
-      "timeSeconds": 279.34,
+      "timeSeconds": 285.71,
       "speaker": "Speaker 1",
-      "text": "Yes. Boiler room first?"
+      "text": "Okay. I can show you out the back quickly if we go up now."
     },
     {
-      "timeSeconds": 282.23,
+      "timeSeconds": 292.59,
       "speaker": "Speaker 2",
-      "text": "The caretaker has the key and he is not there, so we don't get into the boiler room."
+      "text": "Yeah, just for the outdoor unit."
     },
     {
-      "timeSeconds": 290.03,
+      "timeSeconds": 295.64,
       "speaker": "Speaker 1",
-      "text": "So no access to the boiler room during the visit."
+      "text": "After you. Oh, no, I'll go first, sorry."
     },
     {
-      "timeSeconds": 294.03,
+      "timeSeconds": 299.83,
       "speaker": "Speaker 2",
-      "text": "No. I thought he would be here, but he doesn't answer."
+      "text": "Cheers."
     },
     {
-      "timeSeconds": 299.05,
+      "timeSeconds": 300.98,
       "speaker": "Speaker 1",
-      "text": "How do the flats get hot water, do you know? Central from there or inside the flats?"
+      "text": "The rear courtyard is the only possible spot for the heat pump. That wall of the neighbouring building is about 3 m away."
     },
     {
-      "timeSeconds": 306.56,
+      "timeSeconds": 309.34,
       "speaker": "Speaker 2",
-      "text": "I am not completely sure. I think the flats have electric instantaneous heaters, but the ground floor maybe has a tank. I would have to ask the tenants."
+      "text": "Right, so that's < 5 m from the heat pump spot to the neighbouring building."
     },
     {
-      "timeSeconds": 317.32,
+      "timeSeconds": 315.94,
       "speaker": "Speaker 1",
-      "text": "Okay, please ask them later, but we leave it open for now."
+      "text": "Yeah."
     },
     {
-      "timeSeconds": 323.17,
+      "timeSeconds": 317.87,
       "speaker": "Speaker 2",
-      "text": "I manage remotely, so I don't see daily things. If something breaks, they call, otherwise not."
+      "text": "I'll just take a quick photo out here as well."
     },
     {
-      "timeSeconds": 330.17,
+      "timeSeconds": 321.92,
       "speaker": "Speaker 1",
-      "text": "Understood. Now cellar hallway?"
+      "text": "My hands are freezing. Oh, sorry, that's my phone again."
     },
     {
-      "timeSeconds": 332.56,
+      "timeSeconds": 327.04,
       "speaker": "Speaker 2",
-      "text": "Yes, this way. Watch your head on the stairs."
+      "text": "I was just going to ask if you wanted me to, uh—"
     },
     {
-      "timeSeconds": 337.76,
+      "timeSeconds": 332.4,
       "speaker": "Speaker 1",
-      "text": "Thanks. It smells like every cellar in the Ruhrgebiet."
-    },
-    {
-      "timeSeconds": 342.06,
-      "speaker": "Speaker 2",
-      "text": "Old house smell, yes."
-    },
-    {
-      "timeSeconds": 344.29,
-      "speaker": "Speaker 1",
-      "text": "Here are the meters?"
-    },
-    {
-      "timeSeconds": 346.37,
-      "speaker": "Speaker 2",
-      "text": "Yes, three electricity meters in the cellar hallway."
-    },
-    {
-      "timeSeconds": 349.8,
-      "speaker": "Speaker 1",
-      "text": "This is the shared meter cabinet in the cellar hallway, right?"
-    },
-    {
-      "timeSeconds": 355.07,
-      "speaker": "Speaker 2",
-      "text": "Yes, cellar hallway, shared cabinet."
-    },
-    {
-      "timeSeconds": 358.22,
-      "speaker": "Speaker 1",
-      "text": "Do you know which one is the common supply, lights, hallway, that kind of thing?"
-    },
-    {
-      "timeSeconds": 364.45,
-      "speaker": "Speaker 2",
-      "text": "No, I don't know which one is the common or landlord meter. There are three meters and I don't want to guess."
-    },
-    {
-      "timeSeconds": 373.27,
-      "speaker": "Speaker 1",
-      "text": "Then we should not assign them today. I will take a photo for the electrician."
-    },
-    {
-      "timeSeconds": 379.77,
-      "speaker": "Speaker 2",
-      "text": "Please no guessing. Last year we had confusion with a tenant and bills, and I don't need that again."
-    },
-    {
-      "timeSeconds": 388.24,
-      "speaker": "Speaker 1",
-      "text": "The cabinet with the three meters looks dated; an electrician has to look at whether it can stay like this."
-    },
-    {
-      "timeSeconds": 396.42,
-      "speaker": "Speaker 2",
-      "text": "So you cannot say now if it is okay?"
-    },
-    {
-      "timeSeconds": 400.34,
-      "speaker": "Speaker 1",
-      "text": "No, I don't want to promise that. The electrician decides after checking it."
-    },
-    {
-      "timeSeconds": 405.82,
-      "speaker": "Speaker 2",
-      "text": "I don't want to merge tenant meters or anything like that."
-    },
-    {
-      "timeSeconds": 410.68,
-      "speaker": "Speaker 1",
-      "text": "No merging of meters noted."
-    },
-    {
-      "timeSeconds": 413.35,
-      "speaker": "Speaker 2",
-      "text": "If Mieterstrom can work with clean accounting, good. If not, we talk."
-    },
-    {
-      "timeSeconds": 418.24,
-      "speaker": "Speaker 1",
-      "text": "I'll take a few more photos of the cabinet and the cellar route."
-    },
-    {
-      "timeSeconds": 423.98,
-      "speaker": "Speaker 2",
-      "text": "Okay, but please don't put tenant names in anything public."
-    },
-    {
-      "timeSeconds": 429.33,
-      "speaker": "Speaker 1",
-      "text": "Of course, only internal planning. We are almost done."
-    },
-    {
-      "timeSeconds": 432.8,
-      "speaker": "Speaker 2",
-      "text": "Good, because I really have to leave now. My phone is already buzzing."
-    },
-    {
-      "timeSeconds": 438.79,
-      "speaker": "Speaker 1",
-      "text": "Of course. I have the main points and the missing boiler room access."
-    },
-    {
-      "timeSeconds": 444.28,
-      "speaker": "Speaker 2",
-      "text": "Send me an email with what you still need from me, especially the hot water question."
-    },
-    {
-      "timeSeconds": 451.61,
-      "speaker": "Speaker 1",
-      "text": "Will do. Thanks for making the time."
-    },
-    {
-      "timeSeconds": 455.06,
-      "speaker": "Speaker 2",
-      "text": "Bye."
-    },
-    {
-      "timeSeconds": 456.91,
-      "speaker": "Speaker 1",
-      "text": "Bye, have a good drive."
+      "text": "Sorry, I've got to go now, that's my next appointment. Can you call me? Sorry, I really have to run."
     }
   ]
 }

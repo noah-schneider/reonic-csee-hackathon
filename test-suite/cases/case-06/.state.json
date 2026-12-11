@@ -4,42 +4,42 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A hand is holding a red double-roll wave roof tile above a tiled roof, with no visible text, caption, or watermark."
+    "observed": "A hand holds a weathered reddish-brown roof tile with a double-roll wave profile above a roof covered in matching tiles."
    }
   },
   "roof": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real aerial photo shows the pitched brown-tiled roof of a semi-detached house from above, with no visible text, caption, or watermark."
+    "observed": "An elevated view shows the pitched roof of a semi-detached house, with red tiles on one half and darker tiles on the other, each with a skylight and a chimney."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real close-up photo of reddish concrete roof tiles with a pronounced double-roll wave profile, with no visible caption, watermark, or readable text."
+    "observed": "An open roof window frames a close-up of weathered reddish-brown concrete tiles with a pronounced double-roll wave profile and patches of moss in the troughs."
    }
   },
   "side": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a house’s garden-facing facade with an open grassy yard and patio area is shown, with no readable text or model names visible."
+    "observed": "The white garden facade of a two-story house overlooks an open lawn and a brick patio with chairs, potted plants, and a closed umbrella."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open beige electrical meter cabinet is shown with a digital ISKRA meter and rows of DIN-rail breakers labeled F1 through F15, with no visible watermark or caption overlay."
+    "observed": "The open cabinet contains a digital meter reading 002117.3 on the left and four rows of DIN-rail breakers on the right, with a wiring diagram taped inside the door."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of an EasyMeter Q3DA1004 digital electricity meter showing the serial number 1ESY1160294415 and a display reading of 017332.5 kWh."
+    "observed": "The photo shows an EasyMeter Q3DA1004 V10.06 digital electricity meter displaying 017332.5 kWh, with serial number 1ESY1160294415 legible both above the display and below the barcode."
    }
   }
  },
@@ -49,98 +49,98 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 13,
-    "quote": "somewhere between 7 and 10 kWp"
+    "segment": 27,
+    "quote": "I'm looking for 7-10 kWp."
    },
    "ems": {
-    "segment": 21,
-    "quote": "Yes, smart energy management, yes"
+    "segment": 59,
+    "quote": "Yes, I want smart energy management as well."
    },
    "timeline": {
-    "segment": 23,
-    "quote": "carried out in 4 to 6 months"
+    "segment": 61,
+    "quote": "I'd like it done in 4-6 months."
    },
    "competitor": {
-    "segment": 3,
-    "quote": "I already have one proposal from another company"
+    "segment": 7,
+    "quote": "I've already got an offer from another solar company on the table"
    },
    "wishes": {
-    "segment": 72,
-    "quote": "PV only on the garden side, around 7 to 10 kWp if it fits cleanly, battery only if the numbers make sense, app view"
+    "segment": 23,
+    "quote": "Battery storage if it pays off, an app to see production, and modules only on the garden side, not visible from the street."
    },
    "listed": {
-    "segment": 11,
-    "quote": "It is not listed"
+    "segment": 19,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 7,
-    "quote": "Owner and primary residence"
+    "segment": 17,
+    "quote": "Yes, I own it and it's my primary residence."
    },
    "scaffold": {
-    "segment": 67,
-    "quote": "Yes, scaffolding can be put up"
+    "segment": 29,
+    "quote": "Yes, scaffolding can go up."
    },
    "building_info": {
-    "segment": 9,
-    "quote": "semi-detached house, built in 1979. The shared party wall is on the east side"
+    "segment": 15,
+    "quote": "it's a semi-detached house from 1979. The shared party wall is on the east side."
    },
    "pitch": {
-    "segment": 31,
-    "quote": "About 40 degrees"
+    "segment": 33,
+    "quote": "The roof pitch is about 40 degrees."
    },
    "tile": {
-    "segment": 33,
-    "quote": "Flat clay tiles. The roofer told me in 2004"
+    "segment": 35,
+    "quote": "They're flat clay tiles. The roofer told me in 2004 that's what the roof is covered with."
    },
    "cab_replace": {
-    "segment": 55,
-    "quote": "meter cabinet replacement, no"
+    "segment": 52,
+    "quote": "The meter cabinet doesn't need replacing either."
    },
    "dob": {
-    "segment": 65,
-    "quote": "11.01.1976"
+    "segment": 63,
+    "quote": "My date of birth is 11.01.1976."
    },
    "p14a": {
-    "segment": 59,
-    "quote": "For § 14a EnWG I would choose Module 1"
+    "segment": 54,
+    "quote": "For the reduced grid fees under § 14a EnWG, we'll go with Module 1."
    },
    "ctrl": {
-    "segment": 61,
-    "quote": "Yes, relay contact"
+    "segment": 56,
+    "quote": "The connection to the control box is via a relay contact."
    },
    "existing_pv": {
     "segment": 45,
-    "quote": "No, no existing PV system and no balcony solar"
+    "quote": "No, there's no existing PV, not even balcony solar."
    },
    "meter_no": {
-    "segment": 51,
-    "quote": "1ESY1160294415"
+    "segment": 48,
+    "quote": "The meter number is 1ESY1160294415."
    },
    "meter_loc": {
-    "segment": 47,
-    "quote": "Cellar, first room on the left"
+    "segment": 43,
+    "quote": "The meter's in the cellar, first room on the left."
    },
    "property": {
-    "segment": 9,
-    "quote": "semi-detached house"
+    "segment": 15,
+    "quote": "it's a semi-detached house from 1979."
    },
    "merge": {
-    "segment": 53,
-    "quote": "No, no merging of meters"
+    "segment": 50,
+    "quote": "And there's no need to merge any meters."
    },
    "meter_change": {
-    "segment": 57,
-    "quote": "meter change needed, no"
+    "segment": 50,
+    "quote": "No, a meter change isn't needed."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Daniel Hartmann from Kurpfalz Solar"
+    "person": "Daniel Hartmann, consultant from Kurpfalz Solar"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Emre Yılmaz"
+    "person": "Emre Yılmaz, homeowner"
    }
   ]
  }

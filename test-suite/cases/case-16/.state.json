@@ -54,88 +54,88 @@
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The transcript gives additional building information: the house is from 1988."
+    "building_info: The customer states that the house was built in 1988, so this question is not left open."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 7,
-    "quote": "I was thinking 5-7 kWp, nothing enormous."
+    "segment": 23,
+    "quote": "I'd like something in the range of 5-7 kWp."
    },
    "ems": {
-    "segment": 28,
-    "quote": "No, I don't want smart energy management. Please keep it simple."
+    "segment": 31,
+    "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 31,
-    "quote": "If it works, in 2-3 months would be good."
+    "segment": 35,
+    "quote": "I'd like it done in 2-3 months."
    },
    "competitor": {
-    "segment": 13,
-    "quote": "I did get another offer already, so I have something to compare with."
+    "segment": 25,
+    "quote": "I've already received an offer from another company."
    },
    "wishes": {
-    "segment": 75,
-    "quote": "small battery and roughly ten years payback"
+    "segment": 27,
+    "quote": "I'd like a small battery, and I'd like the system to pay for itself within about ten years."
    },
    "listed": {
-    "segment": 24,
-    "quote": "No, no heritage protection or anything like that."
+    "segment": 19,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 20,
-    "quote": "Yes, I'm the owner and this is my primary residence."
+    "segment": 39,
+    "quote": "Yes, I own it and it's my primary residence."
    },
    "scaffold": {
-    "segment": 42,
-    "quote": "Yes, scaffolding can be put up."
+    "segment": 11,
+    "quote": "Yes, you can put scaffolding up here."
    },
    "pitch": {
-    "segment": 35,
-    "quote": "The paperwork says 38 degrees."
+    "segment": 15,
+    "quote": "The roof pitch is 38 degrees."
    },
    "tile": {
-    "segment": 37,
-    "quote": "Frankfurt pan tile."
+    "segment": 17,
+    "quote": "Frankfurt pan tile. I had to ask what they were called."
    },
    "cab_replace": {
-    "segment": 64,
-    "quote": "No, the meter cabinet does not need replacing."
+    "segment": 52,
+    "quote": "No, the meter cabinet doesn't need replacing."
    },
    "dob": {
-    "segment": 73,
-    "quote": "29.01.1966."
+    "segment": 59,
+    "quote": "my date of birth is 29.01.1966."
    },
    "existing_pv": {
-    "segment": 26,
-    "quote": "No, no existing PV, and no balcony solar either."
+    "segment": 33,
+    "quote": "No, there's no PV here at all, not even balcony solar."
    },
    "meter_loc": {
-    "segment": 54,
-    "quote": "Yes, cellar, laundry room."
+    "segment": 43,
+    "quote": "the meter's in the laundry room in the cellar."
    },
    "property": {
-    "segment": 22,
-    "quote": "Yes, single-family house."
+    "segment": 41,
+    "quote": "Yes, it's a single-family house."
    },
    "merge": {
-    "segment": 68,
-    "quote": "there are no meters to merge."
+    "segment": 56,
+    "quote": "No, you don't need to merge any meters."
    },
    "meter_change": {
-    "segment": 66,
-    "quote": "no meter change is needed"
+    "segment": 54,
+    "quote": "No, there's no meter change needed either."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Marvin Roth from Saarpfalz Solar"
+    "person": "Marvin Roth, consultant from Saarpfalz Solar"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Birgit Engel"
+    "person": "Birgit Engel, homeowner"
    }
   ]
  }

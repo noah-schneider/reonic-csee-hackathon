@@ -4,49 +4,49 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real basement utility-room photo shows a wall-hung Vaillant gas boiler with a Vaillant hot water tank directly below it, with no visible model number or caption overlay."
+    "observed": "A wall-hung Vaillant gas boiler sits directly above a cylindrical Vaillant hot water tank, with connecting pipework between them and a white flue exiting through the wall."
    }
   },
   "plate": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a Vaillant boiler type plate is shown, and the model text \"ecoTEC plus VC 206/3-5\" is readable along with \"2008\" and a serial number."
+    "observed": "The Vaillant boiler’s type plate reads “ecoTEC plus VC 206/3-5” and shows the year 2008 and serial number 210806002431, while the display reads 1.5 bar."
    }
   },
   "indoor": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of an empty basement/cellar corner beside an exterior wall with a small window, with a measuring stick leaning in the corner and no visible caption or watermark."
+    "observed": "The cellar corner has a bare concrete floor, a small window in the exterior wall, exposed pipes, a partial view of a utility sink, and a measuring stick leaning below the window."
    }
   },
   "wall": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of an exterior brick wall near ground level with a white chalk-like vertical mark and circle on the bricks beside a small window, with no readable text or model numbers."
+    "observed": "A white chalk-like mark is visible on an exterior red brick wall near ground level, between a metal downspout and a low window."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a digital electricity meter labeled EBZ/SGM-D4-A with the number 1EBZ0100457391 clearly visible."
+    "observed": "The photograph shows an EBZ ISKRA MT631 digital electricity meter labeled 1EBZ0100457391, with register 1.8.0 displaying 038615.2 kWh."
    }
   },
   "poa": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows a filled-in and signed German form titled \"Vollmacht\" with handwritten details including \"Müller, Thomas\", \"Bahnhofstr. 12\", \"83607 Holzkirchen\", date \"14.03.1976\", phone \"08024 / 12345\", IBAN \"DE12 7005 4306 0011 2233 44\", BIC \"BYLADEM1WOR\", and bank \"Sparkasse Holzkirchen\"."
+    "observed": "The photo shows a paper form titled “Vollmacht” on a wooden table, filled in by hand for Markus Schneider at Buchenweg 12, 69121 Heidelberg, with IBAN DE89 6725 0020 0004 5678 90, BIC SOLADES1HDB, the date 14.01.2025, and the signature “M. Schneider.”"
    }
   },
   "outdoor": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real outdoor photo shows the rear wall of a brick house with a paved strip along it and a neighboring garage several metres away across a lawn."
+    "observed": "A paved strip runs along the red brick rear wall beneath a kitchen window, and a neighbouring flat-roofed garage stands several metres away beyond the lawn and wooden fence."
    }
   }
  },
@@ -56,66 +56,66 @@
   "open_issues": [],
   "evidence": {
    "hotwater": {
-    "segment": 52,
-    "quote": "hot water comes from a hot water storage tank."
+    "segment": 34,
+    "quote": "Hot water comes from a hot water storage tank"
    },
    "solarthermal": {
-    "segment": 58,
-    "quote": "there is no solar thermal system."
+    "segment": 37,
+    "quote": "No, there's no solar thermal system."
    },
    "hw_info": {
-    "segment": 54,
-    "quote": "It is a 120 l Vaillant tank under the wall-hung boiler; one person in the household, and I use the bathtub regularly."
+    "segment": 35,
+    "quote": "120 l Vaillant tank under the wall-hung boiler. It's only me in the household, but I do use the bathtub regularly."
    },
    "passage": {
-    "segment": 43,
-    "quote": "narrowest point is the boiler room door at 80 cm; lowest point is 1.95 m under the heating pipes in the cellar corridor."
+    "segment": 28,
+    "quote": "boiler room door at 80 cm. And the lowest point is 1.95 m under the heating pipes in the cellar corridor."
    },
    "boiler_notes": {
-    "segment": 49,
-    "quote": "Vaillant ecoTEC plus gas boiler from 2008, radiators throughout, no underfloor heating, and the room is dry."
+    "segment": 32,
+    "quote": "it's radiators throughout, no underfloor heating? The room's dry, by the way."
    },
    "distance": {
-    "segment": 67,
-    "quote": "distance from the place to neighbouring buildings is in the 5-10 m range."
+    "segment": 48,
+    "quote": "It's 5-10 m from the proposed spot to the closest neighbouring building."
    },
    "outdoor_info": {
-    "segment": 66,
-    "quote": "behind the house on the garden side under the kitchen window; the neighbour's garage is the closest building."
+    "segment": 46,
+    "quote": "outdoor unit behind the house on the garden side under the kitchen window. The neighbour's garage is the closest building."
    },
    "dob": {
-    "segment": 15,
-    "quote": "03.11.1954. So, yes, today I turn seventy-two."
+    "segment": 55,
+    "quote": "My date of birth is 03.11.1954."
    },
    "p14a": {
-    "segment": 36,
-    "quote": "Then choose Module 2."
+    "segment": 18,
+    "quote": "we'll go with Module 2 for the reduced grid fees under § 14a EnWG."
    },
    "ctrl": {
-    "segment": 37,
-    "quote": "connection to the control box, for this we will plan relay contact."
+    "segment": 20,
+    "quote": "we'll use a relay contact for the connection to the control box."
    },
    "meter_no": {
-    "segment": 30,
-    "quote": "The meter number is 1EBZ0100457391"
+    "segment": 14,
+    "quote": "The meter number is 1EBZ0100457391."
    },
    "meter_loc": {
-    "segment": 26,
-    "quote": "In the cellar, at the bottom of the stairs on the right."
+    "segment": 13,
+    "quote": "The meter's in the cellar, at the bottom of the stairs on the right."
    },
    "apply_meter": {
-    "segment": 21,
-    "quote": "Yes, please apply for it through Nordwärme."
+    "segment": 16,
+    "quote": "we'll apply for a separate heat pump meter."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Lars Thomsen from Nordwärme Haustechnik"
+    "person": "Lars Thomsen, consultant from Nordwärme Haustechnik"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Helga Petersen"
+    "person": "Helga Petersen, homeowner"
    }
   ]
  }

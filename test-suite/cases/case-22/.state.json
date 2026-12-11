@@ -42,86 +42,86 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 21,
-    "quote": "I was thinking around 7-10 kWp"
+    "segment": 27,
+    "quote": "I was thinking 7-10 kWp for the system."
    },
    "ems": {
-    "segment": 23,
-    "quote": "Yes, definitely. I like to see it in an app and use it intelligently."
+    "segment": 35,
+    "quote": "Then yes, I want smart energy management too."
    },
    "timeline": {
-    "segment": 25,
-    "quote": "In 6-12 months would fit"
+    "segment": 31,
+    "quote": "I'd say in 6-12 months."
    },
    "competitor": {
-    "segment": 27,
-    "quote": "No, not yet. I only spoke briefly to a neighbor, but no offer."
+    "segment": 37,
+    "quote": "No, I haven't had another offer."
    },
    "wishes": {
-    "segment": 21,
-    "quote": "I would like battery storage. Mainly I want it installed before I move in next year."
+    "segment": 29,
+    "quote": "And I want it installed before I move in next year. I'd like battery storage as well."
    },
    "listed": {
-    "segment": 15,
-    "quote": "No, no listed building."
+    "segment": 21,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 9,
-    "quote": "My brother and I inherited it together this summer, we applied for the certificate of inheritance, but it is still pending"
+    "segment": 55,
+    "quote": "We applied for the certificate of inheritance but it hasn't come yet, and the land register still shows Dad. I'm not living here yet."
    },
    "scaffold": {
-    "segment": 37,
-    "quote": "Yes, that should be possible."
+    "segment": 23,
+    "quote": "Yes, you can put scaffolding up here."
    },
    "building_info": {
-    "segment": 17,
-    "quote": "Yes, a single-family house from 1976, and since my father died it has been empty."
+    "segment": 7,
+    "quote": "The house is from 1976. It's been empty since Dad died."
    },
    "pitch": {
-    "segment": 33,
-    "quote": "It says 30 degrees."
+    "segment": 17,
+    "quote": "The roof pitch is 30 degrees."
    },
    "tile": {
-    "segment": 35,
-    "quote": "Frankfurt pan tile, that is what the roofer told my father years ago."
+    "segment": 19,
+    "quote": "It's a Frankfurt pan tile."
    },
    "cab_replace": {
-    "segment": 51,
-    "quote": "No, I am not sure about the meter cabinet replacement."
+    "segment": 46,
+    "quote": "I'm not sure whether the meter cabinet needs replacing."
    },
    "dob": {
-    "segment": 13,
-    "quote": "Yes, it is 09.02.1979."
+    "segment": 61,
+    "quote": "my date of birth is 09.02.1979."
    },
    "existing_pv": {
-    "segment": 19,
-    "quote": "No, nothing. No existing PV and no balcony panel."
+    "segment": 25,
+    "quote": "No, there's no PV here, not even balcony solar."
    },
    "meter_no": {
-    "segment": 45,
-    "quote": "It is 1EBZ0105518823."
+    "segment": 44,
+    "quote": "the meter number is 1EBZ0105518823."
    },
    "meter_loc": {
     "segment": 41,
-    "quote": "In the cellar, first room on the right."
+    "quote": "The meter's in the cellar, first room on the right."
    },
    "property": {
-    "segment": 17,
-    "quote": "Yes, a single-family house from 1976"
+    "segment": 11,
+    "quote": "Yes, it's a single-family house."
    },
    "merge": {
-    "segment": 48,
-    "quote": "So no meters need merging"
+    "segment": 50,
+    "quote": "And no meters need to be merged."
    },
    "meter_change": {
     "segment": 48,
-    "quote": "I will write no meter change needed."
+    "quote": "The meter itself doesn't need changing."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Matthias Keller from Mainfranken Solar"
+    "person": "Matthias Keller, consultant from Mainfranken Solar"
    },
    {
     "speaker": "Speaker 2",

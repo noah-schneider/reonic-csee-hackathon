@@ -4,28 +4,28 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a house roof covered with S-shaped curved clay pantiles (single wave profile), with a dormer window, gutters, and a chimney pipe visible."
+    "observed": "Rows of weathered reddish-brown clay pantiles, each with a single S-shaped wave profile, cover a pitched roof around a dormer and a slate-clad chimney."
    }
   },
   "front": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real street photograph shows a three-storey apartment house standing directly at the pavement with a tiled gable roof, with parked cars in front."
+    "observed": "A grey two-storey apartment house with a red tiled gable roof stands directly on the pavement, with a lit entrance and cars parked along the kerb."
    }
   },
   "yard": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real-looking narrow rear courtyard is shown with a neighboring brick building wall just a few metres away, along with a white building facade, bins, and a bicycle."
+    "observed": "The narrow paved rear courtyard has white walls on either side, a neighbouring red-brick wall only a few metres away, four bins against the brickwork and two bicycles on the right."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows an open gray meter cabinet with three electricity meters labeled roughly “1.OG”, “2.OG”, and “DG”, with meter numbers that appear to read about 0320711, 0337701, and 0502901."
+    "observed": "An open metal cabinet contains three electricity meters labeled “Wohnung 1,” “Wohnung 2,” and “Wohnung 3,” with circuit breakers beneath them."
    }
   }
  },
@@ -35,86 +35,86 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 21,
-    "quote": "as much as possible. If the roof allows it, fill it"
+    "segment": 24,
+    "quote": "As much as possible, really."
    },
    "timeline": {
-    "segment": 23,
-    "quote": "in six to twelve months"
+    "segment": 28,
+    "quote": "I'd say in 6-12 months."
    },
    "wishes": {
-    "segment": 27,
-    "quote": "interested in a Mieterstrom model, if it keeps the costs low for the tenants"
+    "segment": 30,
+    "quote": "I'm interested in a tenant electricity model. The thing for me is keeping costs low for the tenants."
    },
    "listed": {
-    "segment": 13,
-    "quote": "No, no Denkmalschutz"
+    "segment": 16,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 11,
-    "quote": "only me as owner, no owners' association"
+    "segment": 14,
+    "quote": "No, I'm the sole owner. It's just me."
    },
    "scaffold": {
-    "segment": 17,
-    "quote": "It can be put up, yes"
+    "segment": 10,
+    "quote": "Yeah, we can put scaffolding up."
    },
    "building_info": {
-    "segment": 16,
-    "quote": "three-flat house from 1962, front facade right on the public pavement, scaffolding there needs a city permit"
+    "segment": 8,
+    "quote": "a three-flat house from 1962. The front facade is right on the public pavement, so we'd need a permit from the city for scaffolding"
    },
    "cab_replace": {
-    "segment": 72,
-    "quote": "cabinet with the three meters looks dated; an electrician has to look at whether it can stay"
+    "segment": 45,
+    "quote": "The cabinet with the three meters looks dated. An electrician has to look at whether it can stay."
    },
    "hotwater": {
-    "segment": 57,
-    "quote": "the flats have electric instantaneous heaters, but the ground floor maybe has a tank"
+    "segment": 38,
+    "quote": "I'm not sure. I think the flats have electric instantaneous heaters, but the ground floor might have a tank. I'd have to ask the tenants"
    },
    "solarthermal": {
-    "segment": 33,
-    "quote": "No solar thermal"
+    "segment": 22,
+    "quote": "No, there's no solar thermal system."
    },
    "boiler_notes": {
-    "segment": 53,
-    "quote": "The caretaker has the key and he is not there, so we don't get into the boiler room"
+    "segment": 36,
+    "quote": "we can't get into the boiler room today. The caretaker has the key and he's not here."
    },
    "distance": {
-    "segment": 46,
-    "quote": "less than five metres to the neighbouring building"
+    "segment": 55,
+    "quote": "that's < 5 m from the heat pump spot to the neighbouring building."
    },
    "outdoor_info": {
-    "segment": 48,
-    "quote": "only possible spot is the rear courtyard, with the neighbouring building roughly three metres away"
+    "segment": 54,
+    "quote": "The rear courtyard is the only possible spot for the heat pump. That wall of the neighbouring building is about 3 m away."
    },
    "existing_pv": {
-    "segment": 29,
-    "quote": "There is no PV on it, and no balcony solar either"
+    "segment": 20,
+    "quote": "No, there's no PV and no balcony solar."
    },
    "meter_no": {
-    "segment": 69,
-    "quote": "There are three meters and I don't want to guess"
+    "segment": 44,
+    "quote": "There are three meters here in the cellar hallway and I don't know which one is the landlord meter."
    },
    "meter_loc": {
-    "segment": 67,
-    "quote": "Yes, cellar hallway, shared cabinet"
+    "segment": 42,
+    "quote": "the meters are here in the cellar hallway, in the shared meter cabinet."
    },
    "property": {
-    "segment": 10,
-    "quote": "so multi-family house"
+    "segment": 6,
+    "quote": "it's a multi-family house, three flats."
    },
    "merge": {
-    "segment": 76,
-    "quote": "No merging of meters noted"
+    "segment": 49,
+    "quote": "No, the meters don't need merging."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Nils Ackermann from Ruhrstrom Energie"
+    "person": "Dragan Kovačević, property owner"
    },
    {
     "speaker": "Speaker 2",
-    "person": "owner Dragan Kovačević"
+    "person": "Nils Ackermann, consultant from Ruhrstrom Energie"
    }
   ]
  }

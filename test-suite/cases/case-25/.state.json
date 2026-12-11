@@ -42,70 +42,70 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 29,
-    "quote": "something like 5 to 7 kWp"
+    "segment": 33,
+    "quote": "I was thinking 5-7 kWp."
    },
    "ems": {
-    "segment": 33,
-    "quote": "I don't want smart energy management"
+    "segment": 37,
+    "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 35,
-    "quote": "In four to six months would be good"
+    "segment": 43,
+    "quote": "I'd like the work done in 4-6 months."
    },
    "competitor": {
-    "segment": 37,
-    "quote": "No, I haven't received another offer"
+    "segment": 41,
+    "quote": "No, I haven't had an offer from anyone else."
    },
    "wishes": {
-    "segment": 9,
-    "quote": "modules only on the south side of the main roof, and the garage roof stays free for my green roof"
+    "segment": 25,
+    "quote": "Only on the south side of the main roof. The garage roof stays free because I'm planning a green roof there."
    },
    "listed": {
     "segment": 19,
-    "quote": "No, it is not listed, no heritage protection"
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 21,
-    "quote": "I own it, and I live here myself. It is my primary residence"
+    "segment": 11,
+    "quote": "I own it and it's my primary residence."
    },
    "scaffold": {
-    "segment": 39,
-    "quote": "Yes, scaffolding can be put up"
+    "segment": 29,
+    "quote": "Yeah, you can put up scaffolding here."
    },
    "building_info": {
-    "segment": 13,
-    "quote": "The house is from 1936, and the attached garage has a flat bitumen roof from the 1990s"
+    "segment": 17,
+    "quote": "The house is from 1936, with a steep main roof and an attached garage with a flat bitumen roof from the 1990s."
    },
    "pitch": {
-    "segment": 15,
-    "quote": "50 degrees on the main roof, and the garage roof is flat"
+    "segment": 21,
+    "quote": "it's 50 degrees on the main roof and the garage roof is flat."
    },
    "tile": {
-    "segment": 17,
-    "quote": "They are beaver tail tiles"
+    "segment": 23,
+    "quote": "the tiles are beaver tail."
    },
    "existing_pv": {
-    "segment": 27,
-    "quote": "No, no PV, no balcony solar either"
+    "segment": 35,
+    "quote": "No, there's no solar here, not even balcony solar."
    },
    "meter_loc": {
-    "segment": 47,
-    "quote": "In the cellar, in the tenant's cellar compartment"
+    "segment": 49,
+    "quote": "The meter cabinet is down here in the cellar, in the tenant's cellar compartment."
    },
    "property": {
-    "segment": 23,
-    "quote": "Yes, it is a single-family house"
+    "segment": 13,
+    "quote": "Yes, it's a single-family house."
    },
    "merge": {
-    "segment": 53,
-    "quote": "No, no merging, nothing like that"
+    "segment": 55,
+    "quote": "No, the meters don't need merging."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "Sebastian Kessler from Kessler Solartechnik"
+    "person": "Sebastian Kessler, consultant from Kessler Solartechnik"
    },
    {
     "speaker": "Speaker 2",

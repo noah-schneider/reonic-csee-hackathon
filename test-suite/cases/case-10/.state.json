@@ -4,21 +4,21 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a red brick barn with a large grey corrugated sheet roof, with a tractor parked beside it."
+    "observed": "A green tractor with a front loader is parked beside a red brick barn with a moss-flecked grey corrugated sheet roof."
    }
   },
   "panel": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A close-up real photograph of old grey corrugated fibre-cement roofing sheets with a weathered, fibrous surface and rusted fasteners, with no readable text."
+    "observed": "The close-up shows weathered grey corrugated fibre-cement roofing sheets with moss in the grooves, rusty fasteners on the ridges, and exposed fibres along a broken edge."
    }
   },
   "house": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a brick farmhouse with a tiled roof, seen from the front with a large bare tree in the foreground."
+    "observed": "A red brick farmhouse with a steep tiled roof, a dormer, and white-framed windows stands behind a leafless tree beside a wooden outbuilding."
    }
   },
   "side": {
@@ -50,89 +50,89 @@
   "evidence": {
    "size": {
     "segment": 11,
-    "quote": "For the kWp, honestly as much as possible"
+    "quote": "As much as possible, really."
    },
    "ems": {
-    "segment": 17,
-    "quote": "No, no smart energy management"
+    "segment": 53,
+    "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 23,
-    "quote": "in two or three months"
+    "segment": 35,
+    "quote": "I'd like it done in 2-3 months."
    },
    "competitor": {
-    "segment": 21,
-    "quote": "Yes, one competing offer came in last week"
+    "segment": 31,
+    "quote": "I've already had an offer from another installer."
    },
    "wishes": {
-    "segment": 13,
-    "quote": "I want to feed in as much as possible, and when the grain dryer runs"
+    "segment": 51,
+    "quote": "I want to feed in as much as possible and run the grain dryer on solar power."
    },
    "listed": {
-    "segment": 25,
-    "quote": "And no, it's not listed."
+    "segment": 27,
+    "quote": "No, the barn isn't listed."
    },
    "ownership": {
-    "segment": 25,
-    "quote": "I own it, and I live in the farmhouse here as my primary residence."
+    "segment": 29,
+    "quote": "I own the place and I live here full-time. It's my main home."
    },
    "scaffold": {
-    "segment": 39,
-    "quote": "Yes, scaffolding can be put up."
+    "segment": 23,
+    "quote": "Yeah, you can put scaffolding up here."
    },
    "building_info": {
-    "segment": 33,
-    "quote": "barn built around 1974, roof is original, old grey corrugated panels, never renewed"
+    "segment": 17,
+    "quote": "The barn went up around 1974, and those are the original old grey corrugated panels. They've never been renewed."
    },
    "pitch": {
-    "segment": 37,
-    "quote": "About 20 degrees."
+    "segment": 21,
+    "quote": "The roof pitch is about 20 degrees"
    },
    "tile": {
-    "segment": 35,
-    "quote": "No tiles, just those old grey corrugated panels from the seventies"
+    "segment": 19,
+    "quote": "old grey corrugated panels from the seventies, not tiles."
    },
    "cab_replace": {
-    "segment": 57,
-    "quote": "Not sure about meter cabinet replacement."
+    "segment": 46,
+    "quote": "I'm not sure yet whether the meter cabinet needs replacing."
    },
    "dob": {
-    "segment": 27,
-    "quote": "That's 02.02.1963."
+    "segment": 59,
+    "quote": "my date of birth is 02.02.1963."
    },
    "existing_pv": {
-    "segment": 19,
-    "quote": "No, no existing PV."
+    "segment": 49,
+    "quote": "we haven't got any solar at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 51,
-    "quote": "Meter number is 1EBZ0107728136."
+    "segment": 42,
+    "quote": "It's 1EBZ0107728136, have I got that right?"
    },
    "meter_loc": {
-    "segment": 45,
-    "quote": "In the barn, in the former milk room."
+    "segment": 39,
+    "quote": "The meter's in the barn, in the former milk room."
    },
    "property": {
     "segment": 7,
-    "quote": "it's the barn I want to use"
+    "quote": "It's the barn we're talking about, not the farmhouse."
    },
    "merge": {
-    "segment": 53,
-    "quote": "No, no merging. The barn meter should stay separate."
+    "segment": 45,
+    "quote": "The meters don't need merging."
    },
    "meter_change": {
-    "segment": 55,
-    "quote": "No meter change needed"
+    "segment": 46,
+    "quote": "the meter itself doesn't need changing."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Tobias Wilken from Hasetal Solar"
+    "person": "Tobias Wilken, consultant from Hasetal Solar"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Heinrich Meyer"
+    "person": "Heinrich Meyer, homeowner"
    }
   ]
  }

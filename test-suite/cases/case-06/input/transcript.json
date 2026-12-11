@@ -4,402 +4,342 @@
     {
       "timeSeconds": 5.26,
       "speaker": "Speaker 1",
-      "text": "Hello, Mr Yılmaz? Daniel Hartmann from Kurpfalz Solar. Sorry, I found a spot two streets over, the parking is a bit lively today."
+      "text": "Hi, Mr Yılmaz? Daniel Hartmann, Kurpfalz Solar."
     },
     {
-      "timeSeconds": 14.58,
+      "timeSeconds": 8.39,
       "speaker": "Speaker 2",
-      "text": "Yes, hello, come in. No problem, Friday afternoon in Mannheim, always the same. Do you want coffee or water?"
+      "text": "Yeah, Emre. Come in. Did you find somewhere to park?"
     },
     {
-      "timeSeconds": 23.3,
+      "timeSeconds": 13.54,
       "speaker": "Speaker 1",
-      "text": "Water would be great, thanks. And we can just walk around as we talk, if that is fine."
+      "text": "I did. I went past you once. The satnav said I'd arrived while I was still at the corner."
     },
     {
-      "timeSeconds": 30.56,
+      "timeSeconds": 21.14,
       "speaker": "Speaker 2",
-      "text": "Sure. I printed the other offer, by the way. It is on the kitchen table, because I already have one proposal from another company."
+      "text": "Oh, it does that. My sister still rings me from the corner and she's been coming here for years."
     },
     {
-      "timeSeconds": 40.77,
+      "timeSeconds": 29.42,
       "speaker": "Speaker 1",
-      "text": "Okay, good to know. I will not read it line by line now, but it helps me understand where you are coming from."
+      "text": "Should we do the outside while we've still got some light?"
+    },
+    {
+      "timeSeconds": 33.8,
+      "speaker": "Speaker 2",
+      "text": "Yeah. Here, I'll just get my shoes back on."
+    },
+    {
+      "timeSeconds": 39.22,
+      "speaker": "Speaker 1",
+      "text": "No rush."
+    },
+    {
+      "timeSeconds": 40.75,
+      "speaker": "Speaker 2",
+      "text": "I've already got an offer from another solar company on the table, by the way. It's in the kitchen somewhere."
     },
     {
       "timeSeconds": 49.03,
-      "speaker": "Speaker 2",
-      "text": "Exactly. I am an engineer, not electrical, but I like to understand what people are offering."
-    },
-    {
-      "timeSeconds": 57.44,
       "speaker": "Speaker 1",
-      "text": "That makes sense. First, just broadly, you are looking for photovoltaics on this house, not a rental property or anything?"
+      "text": "Right. You don't have to dig it out unless there's something in there you want to talk through."
     },
     {
-      "timeSeconds": 65.2,
+      "timeSeconds": 56.84,
       "speaker": "Speaker 2",
-      "text": "Yes, it is our own place, and we live here. Owner and primary residence, you can put it like that."
+      "text": "No, I'd rather hear what you come up with first. Otherwise we'll spend the whole time with me pointing at their piece of paper."
     },
     {
-      "timeSeconds": 73.48,
+      "timeSeconds": 67.4,
       "speaker": "Speaker 1",
-      "text": "And the house is the semi-detached one, right side as seen from the street?"
+      "text": "Fair enough. You mentioned on the phone that you're an engineer?"
     },
     {
-      "timeSeconds": 79.79,
+      "timeSeconds": 71.98,
       "speaker": "Speaker 2",
-      "text": "Yes, semi-detached house, built in 1979. The shared party wall is on the east side, with the neighbour."
+      "text": "Yeah, but in a different field. Which means I ask a lot of questions and not necessarily the right ones."
     },
     {
-      "timeSeconds": 88.01,
+      "timeSeconds": 80.26,
       "speaker": "Speaker 1",
-      "text": "All right. Any heritage protection, Denkmalschutz, or special preservation rules here?"
+      "text": "That's fine. Is this the way round?"
     },
     {
-      "timeSeconds": 92.59,
+      "timeSeconds": 83.06,
       "speaker": "Speaker 2",
-      "text": "No, nothing like that. It is not listed."
+      "text": "Yeah, go ahead. I'll pull the door to."
     },
     {
-      "timeSeconds": 96.08,
+      "timeSeconds": 87.22,
       "speaker": "Speaker 1",
-      "text": "Good. What are you imagining size-wise, roughly?"
+      "text": "Was it a semi-detached house you said?"
     },
     {
-      "timeSeconds": 98.88,
+      "timeSeconds": 90.38,
       "speaker": "Speaker 2",
-      "text": "I was thinking somewhere between 7 and 10 kWp. Under 7 feels too small, over 10 maybe too much for us."
+      "text": "Yeah, it's a semi-detached house from 1979. The shared party wall is on the east side."
     },
     {
-      "timeSeconds": 107.24,
+      "timeSeconds": 97.67,
       "speaker": "Speaker 1",
-      "text": "Okay, 7 to 10 kWp. And you mentioned in your message you were careful about the view from the street."
+      "text": "East, right. And you're the owner yourself?"
     },
     {
-      "timeSeconds": 114.61,
+      "timeSeconds": 101.76,
       "speaker": "Speaker 2",
-      "text": "Yes, that is important. Modules only on the garden side, not on the street side. My wife is very clear on that."
+      "text": "Yes, I own it and it's my primary residence."
     },
     {
-      "timeSeconds": 124.0,
+      "timeSeconds": 106.69,
       "speaker": "Speaker 1",
-      "text": "Understood. We will look from outside in a minute. Battery, is that a fixed wish or more a question of numbers?"
+      "text": "And it's not listed, is it?"
     },
     {
-      "timeSeconds": 133.53,
+      "timeSeconds": 109.91,
       "speaker": "Speaker 2",
-      "text": "Battery storage if it pays off. I do not want a big box just because it looks modern."
+      "text": "No, the house isn't listed. Hang on, that thing will catch on your coat."
     },
     {
-      "timeSeconds": 141.83,
+      "timeSeconds": 115.44,
       "speaker": "Speaker 1",
-      "text": "Fair. And app access, production view, that sort of thing?"
+      "text": "Ah, cheers. I'll take a photo while we're out here."
     },
     {
-      "timeSeconds": 146.42,
-      "speaker": "Speaker 2",
-      "text": "Yes, definitely. I want an app where I can see the production, consumption if possible, and not only a green light on a device."
-    },
-    {
-      "timeSeconds": 155.25,
-      "speaker": "Speaker 1",
-      "text": "Then smart energy management is something you would want, with the system coordinating loads and giving proper data?"
-    },
-    {
-      "timeSeconds": 163.7,
-      "speaker": "Speaker 2",
-      "text": "Yes, smart energy management, yes. If I do it, then I want it properly connected."
-    },
-    {
-      "timeSeconds": 170.32,
-      "speaker": "Speaker 1",
-      "text": "Timeline-wise, are you in a hurry before winter, or is this for next year?"
-    },
-    {
-      "timeSeconds": 177.69,
-      "speaker": "Speaker 2",
-      "text": "Not tomorrow. I would like it carried out in 4 to 6 months, if that is realistic."
-    },
-    {
-      "timeSeconds": 184.89,
-      "speaker": "Speaker 1",
-      "text": "That is realistic enough for planning. Before we go down to the cellar, can we look at the roof from the garden?"
-    },
-    {
-      "timeSeconds": 194.93,
-      "speaker": "Speaker 2",
-      "text": "Yes, through here. Sorry, the kids left the footballs everywhere."
-    },
-    {
-      "timeSeconds": 199.84,
-      "speaker": "Speaker 1",
-      "text": "No worries, I have two at home, I know the landscape."
-    },
-    {
-      "timeSeconds": 203.91,
-      "speaker": "Speaker 2",
-      "text": "Here, from the terrace you can see the garden side quite well."
-    },
-    {
-      "timeSeconds": 208.21,
-      "speaker": "Speaker 1",
-      "text": "I am taking a few photos now, just for the planning file."
-    },
-    {
-      "timeSeconds": 213.66,
-      "speaker": "Speaker 2",
-      "text": "Fine."
-    },
-    {
-      "timeSeconds": 214.43,
-      "speaker": "Speaker 1",
-      "text": "The pitch, do you know it from documents or from the roofer?"
-    },
-    {
-      "timeSeconds": 220.34,
-      "speaker": "Speaker 2",
-      "text": "About 40 degrees. I remember that from when we discussed the roof in 2004."
-    },
-    {
-      "timeSeconds": 225.87,
-      "speaker": "Speaker 1",
-      "text": "And the covering?"
-    },
-    {
-      "timeSeconds": 228.88,
-      "speaker": "Speaker 2",
-      "text": "Flat clay tiles. The roofer told me in 2004, and I am quite sure of that."
-    },
-    {
-      "timeSeconds": 235.99,
-      "speaker": "Speaker 1",
-      "text": "Okay. Is there access to that skylight from upstairs, so I can get a closer look without going onto the roof?"
-    },
-    {
-      "timeSeconds": 245.07,
-      "speaker": "Speaker 2",
-      "text": "Yes, upstairs, left room. Mind the small desk, my son builds things there."
-    },
-    {
-      "timeSeconds": 251.37,
-      "speaker": "Speaker 1",
-      "text": "I will be careful."
-    },
-    {
-      "timeSeconds": 254.44,
-      "speaker": "Speaker 2",
-      "text": "The weather was nicer this morning. Now everything looks grey."
-    },
-    {
-      "timeSeconds": 259.21,
-      "speaker": "Speaker 1",
-      "text": "At least it is dry. I will climb to the skylight and take close-ups of the tiles."
-    },
-    {
-      "timeSeconds": 265.4,
-      "speaker": "Speaker 2",
-      "text": "No problem. They are flat clay tiles, really. That is what the roofer called them in 2004."
-    },
-    {
-      "timeSeconds": 271.39,
-      "speaker": "Speaker 1",
-      "text": "Okay, got it."
-    },
-    {
-      "timeSeconds": 273.86,
-      "speaker": "Speaker 2",
-      "text": "You see why I do not want panels on the street side, yes? It is quite visible from there."
-    },
-    {
-      "timeSeconds": 282.22,
-      "speaker": "Speaker 1",
-      "text": "Yes, I understand the preference. I am taking one more photo here, then we can head down."
-    },
-    {
-      "timeSeconds": 289.36,
+      "timeSeconds": 120.49,
       "speaker": "Speaker 2",
       "text": "Sure."
     },
     {
-      "timeSeconds": 290.57,
+      "timeSeconds": 121.38,
       "speaker": "Speaker 1",
-      "text": "Do you already have any PV, maybe a small balcony unit, anything registered?"
+      "text": "Before I go upstairs, what's important to you about how this ends up looking?"
     },
     {
-      "timeSeconds": 295.91,
+      "timeSeconds": 128.75,
       "speaker": "Speaker 2",
-      "text": "No, no existing PV system and no balcony solar."
+      "text": "Battery storage if it pays off, an app to see production, and modules only on the garden side, not visible from the street. Sorry, the first two aren't really about looks."
     },
     {
-      "timeSeconds": 299.58,
+      "timeSeconds": 141.59,
       "speaker": "Speaker 1",
-      "text": "Okay. Then the meter area would be helpful. Where is it located?"
+      "text": "No, that's good. That's exactly the sort of thing I need to know."
     },
     {
-      "timeSeconds": 304.68,
+      "timeSeconds": 148.11,
       "speaker": "Speaker 2",
-      "text": "Cellar, first room on the left. The stairs are a bit narrow."
+      "text": "Yeah, on the battery I'd rather see the numbers. I don't want one just because there's a box for it on the quote."
     },
     {
-      "timeSeconds": 309.82,
+      "timeSeconds": 158.18,
       "speaker": "Speaker 1",
-      "text": "No problem. I will watch the bag."
+      "text": "Yep. Have you got a range in mind for the PV itself?"
     },
     {
-      "timeSeconds": 312.39,
+      "timeSeconds": 162.58,
       "speaker": "Speaker 2",
-      "text": "Light switch is here, wait, there we go."
+      "text": "I'm looking for 7-10 kWp. Somewhere in there."
     },
     {
-      "timeSeconds": 316.32,
+      "timeSeconds": 165.54,
       "speaker": "Speaker 1",
-      "text": "Thanks. I am taking photos of the meter area now."
+      "text": "And scaffolding, are you okay with that going up?"
     },
     {
-      "timeSeconds": 321.27,
+      "timeSeconds": 169.8,
       "speaker": "Speaker 2",
-      "text": "Okay. The meter number is 1ESY1160294415, if you need it clear."
+      "text": "Yes, scaffolding can go up. Just give me some notice so I can move the pots. My daughter does the labels and I always put them back in the wrong ones."
     },
     {
-      "timeSeconds": 327.69,
+      "timeSeconds": 181.52,
       "speaker": "Speaker 1",
-      "text": "Got it, 1ESY1160294415. For the current plan, no second meter that needs to be combined with this, right?"
+      "text": "Is there anything still growing in those in November?"
     },
     {
-      "timeSeconds": 336.4,
+      "timeSeconds": 186.27,
       "speaker": "Speaker 2",
-      "text": "No, no merging of meters. Just this household meter."
+      "text": "Something is. Not necessarily what it says on the label."
     },
     {
-      "timeSeconds": 341.65,
+      "timeSeconds": 190.43,
       "speaker": "Speaker 1",
-      "text": "And from what we plan for PV here, I do not see a reason to replace the whole meter cabinet. Is replacing it something anyone told you was required?"
+      "text": "Ha. Do you know the roof pitch, roughly?"
     },
     {
-      "timeSeconds": 351.8,
+      "timeSeconds": 195.48,
       "speaker": "Speaker 2",
-      "text": "No. The other company also said meter cabinet replacement, no."
+      "text": "The roof pitch is about 40 degrees."
     },
     {
-      "timeSeconds": 356.8,
+      "timeSeconds": 198.88,
       "speaker": "Speaker 1",
-      "text": "And the grid operator side, meter change needed, did anybody mention that?"
+      "text": "And the tiles, do you happen to know what they are?"
     },
     {
-      "timeSeconds": 362.05,
+      "timeSeconds": 204.34,
       "speaker": "Speaker 2",
-      "text": "No, meter change needed, no. At least that is what I have been told."
+      "text": "They're flat clay tiles. The roofer told me in 2004 that's what the roof is covered with. Flat clay, definitely."
     },
     {
-      "timeSeconds": 368.19,
+      "timeSeconds": 213.27,
       "speaker": "Speaker 1",
-      "text": "All right. For the grid fee option under § 14a EnWG, if we set it up with controllable equipment later, our standard note would ask your choice."
+      "text": "Can we go up to the skylight? I'll take a couple of close-ups of the tiles from there."
     },
     {
-      "timeSeconds": 380.96,
+      "timeSeconds": 220.96,
       "speaker": "Speaker 2",
-      "text": "I read a little about it. For § 14a EnWG I would choose Module 1."
+      "text": "Yeah, come back through here. Do you want me to hold that for you while you climb up?"
     },
     {
-      "timeSeconds": 387.96,
+      "timeSeconds": 229.03,
       "speaker": "Speaker 1",
-      "text": "Okay, Module 1. And for connection to the control box, do you prefer the simple relay contact route?"
+      "text": "Just the bag, thanks. I've got the phone."
     },
     {
-      "timeSeconds": 395.82,
+      "timeSeconds": 232.13,
       "speaker": "Speaker 2",
-      "text": "Yes, relay contact. Keep it robust."
+      "text": "Right. I'll stay here then."
     },
     {
-      "timeSeconds": 399.02,
+      "timeSeconds": 234.09,
       "speaker": "Speaker 1",
-      "text": "Good. We can go back upstairs before we both freeze down here."
+      "text": "Okay, got it."
     },
     {
-      "timeSeconds": 404.17,
+      "timeSeconds": 236.56,
       "speaker": "Speaker 2",
-      "text": "Yes, the cellar is always colder than it should be."
+      "text": "Here you are. Do you want a coffee before we go down?"
     },
     {
-      "timeSeconds": 408.74,
+      "timeSeconds": 242.05,
       "speaker": "Speaker 1",
-      "text": "One admin thing for the offer and later registration, I need your date of birth."
+      "text": "I'm all right, thanks. Where's the meter?"
     },
     {
-      "timeSeconds": 415.62,
+      "timeSeconds": 245.26,
       "speaker": "Speaker 2",
-      "text": "Sure, 11.01.1976."
+      "text": "The meter's in the cellar, first room on the left. I'll go ahead of you."
     },
     {
-      "timeSeconds": 417.4,
+      "timeSeconds": 251.29,
       "speaker": "Speaker 1",
-      "text": "Thanks. And scaffolding, can it be put up along the garden side when the time comes?"
+      "text": "Thanks. Any solar already, even one of those plug-in balcony ones?"
     },
     {
-      "timeSeconds": 424.06,
+      "timeSeconds": 255.92,
       "speaker": "Speaker 2",
-      "text": "Yes, scaffolding can be put up. We may need to move some pots, but that is fine."
+      "text": "No, there's no existing PV, not even balcony solar. I did look at those adverts for a while, but I never bought one."
     },
     {
-      "timeSeconds": 432.47,
+      "timeSeconds": 264.63,
       "speaker": "Speaker 1",
-      "text": "Good. I will make a note without going into the flowers. Your garden is still very green for November."
+      "text": "Right. Give me a second, I'll get a photo down here as well."
     },
     {
-      "timeSeconds": 441.77,
+      "timeSeconds": 270.08,
       "speaker": "Speaker 2",
-      "text": "My wife does most of it. I only carry bags of soil and pretend I helped."
+      "text": "I can move out of your way. Or am I standing where you need to be?"
     },
     {
-      "timeSeconds": 448.54,
+      "timeSeconds": 276.82,
       "speaker": "Speaker 1",
-      "text": "That is a familiar division of labour. Back to the kitchen, then I can summarise what I heard."
+      "text": "You're fine. The meter number is 1ESY1160294415."
     },
     {
-      "timeSeconds": 455.28,
+      "timeSeconds": 279.39,
       "speaker": "Speaker 2",
-      "text": "Please."
+      "text": "Does that have to be changed for this? The meter, I mean."
     },
     {
-      "timeSeconds": 456.34,
+      "timeSeconds": 284.78,
       "speaker": "Speaker 1",
-      "text": "So, for the offer: PV only on the garden side, around 7 to 10 kWp if it fits cleanly, battery only if the numbers make sense, app view and smart energy management included."
+      "text": "No, a meter change isn't needed. And there's no need to merge any meters."
     },
     {
-      "timeSeconds": 468.25,
+      "timeSeconds": 291.24,
       "speaker": "Speaker 2",
-      "text": "Yes, that is exactly the direction."
+      "text": "Right, and the cabinet itself? That's what I meant to ask first."
     },
     {
-      "timeSeconds": 471.26,
+      "timeSeconds": 298.09,
       "speaker": "Speaker 1",
-      "text": "Timeline 4 to 6 months, no heritage issue, owner occupied, and we take the existing competing offer into account without copying it blindly."
+      "text": "The meter cabinet doesn't need replacing either."
     },
     {
-      "timeSeconds": 479.2,
+      "timeSeconds": 302.2,
       "speaker": "Speaker 2",
-      "text": "That sounds fair. I do not need the cheapest thing, I need something reasonable."
+      "text": "Good. Oh, while we're on this, the reduced grid fees. That fourteen a thing. I keep mixing up the names of the modules."
     },
     {
-      "timeSeconds": 485.94,
+      "timeSeconds": 313.37,
       "speaker": "Speaker 1",
-      "text": "I will prepare the proposal and may call if one small detail is missing. Otherwise you should have it next week."
+      "text": "For the reduced grid fees under § 14a EnWG, we'll go with Module 1."
     },
     {
-      "timeSeconds": 494.5,
+      "timeSeconds": 318.61,
       "speaker": "Speaker 2",
-      "text": "Perfect. Thanks for coming out, Mr Hartmann."
+      "text": "Module 1, right. And how does it connect to the control box, then?"
     },
     {
-      "timeSeconds": 498.09,
+      "timeSeconds": 324.64,
       "speaker": "Speaker 1",
-      "text": "Thank you for the time and the water. Have a good afternoon."
+      "text": "The connection to the control box is via a relay contact."
     },
     {
-      "timeSeconds": 502.34,
+      "timeSeconds": 329.55,
       "speaker": "Speaker 2",
-      "text": "You too, and good luck finding your car again."
+      "text": "Got it. Shall we go back up? It's that door there. No, sorry, the one I'm holding."
+    },
+    {
+      "timeSeconds": 336.81,
+      "speaker": "Speaker 1",
+      "text": "Cheers. We talked about the app, but separately from that, do you want smart energy management as well?"
+    },
+    {
+      "timeSeconds": 345.9,
+      "speaker": "Speaker 2",
+      "text": "Yes, I want smart energy management as well. It's not just the screen with the production on it that I'm after."
+    },
+    {
+      "timeSeconds": 355.11,
+      "speaker": "Speaker 1",
+      "text": "Right. And timing wise, when would you want the work done?"
+    },
+    {
+      "timeSeconds": 360.53,
+      "speaker": "Speaker 2",
+      "text": "I'd like it done in 4-6 months. I'm not trying to squeeze it in before Christmas or anything like that."
+    },
+    {
+      "timeSeconds": 368.92,
+      "speaker": "Speaker 1",
+      "text": "Okay. Oh, before I put the phone away, I don't have your date of birth with the contact details you sent."
+    },
+    {
+      "timeSeconds": 377.51,
+      "speaker": "Speaker 2",
+      "text": "My date of birth is 11.01.1976. Did my email come through all right, though?"
+    },
+    {
+      "timeSeconds": 383.8,
+      "speaker": "Speaker 1",
+      "text": "It did, yeah. I'll send everything there, and I'll keep the battery separate so you can see what it does to the numbers."
+    },
+    {
+      "timeSeconds": 393.86,
+      "speaker": "Speaker 2",
+      "text": "That'd be good. Oh, your bag. You almost got out of here without it."
+    },
+    {
+      "timeSeconds": 399.53,
+      "speaker": "Speaker 1",
+      "text": "I knew I was forgetting something. Thanks, Emre."
+    },
+    {
+      "timeSeconds": 403.21,
+      "speaker": "Speaker 2",
+      "text": "Thanks for coming. Take care."
     }
   ]
 }

@@ -4,6 +4,7 @@
   python generate.py                      everything that is not on disk yet (safe to re-run)
   python generate.py --cases case-01,case-07
   python generate.py --redo-transcripts   rewrite transcripts (photos are kept)
+  python generate.py --redo-photos        regenerate photos (transcripts are kept)
 
 Needs OPENAPI_PLATFORM_KEY in ../.env and Pillow. Never reads datasets/photos or datasets/transcripts.
 """
@@ -17,7 +18,7 @@ from PIL import Image, ImageChops, ImageEnhance
 from validate import CHECKLIST_PATH, FILLABLE, banned_hits, snapshot_golden
 
 ROOT = Path(__file__).resolve().parent
-TEXT_MODEL, VISION_MODEL, IMAGE_MODEL = 'gpt-5.5', 'gpt-5.4-mini', 'gpt-image-2'
+TEXT_MODEL, VISION_MODEL, IMAGE_MODEL = 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-image-2.6-sunburst'
 KEY = next(l.split('=', 1)[1].strip().strip('"\'') for l in (ROOT.parent / '.env').read_text().splitlines() if l.startswith('OPENAPI_PLATFORM_KEY='))
 CHECKLIST = json.loads(CHECKLIST_PATH.read_text())
 ITEMS = [(bi, it) for bi, b in enumerate(CHECKLIST['blocks']) for s in b['segments'] for it in s['items']]
@@ -283,9 +284,9 @@ def post_process(im, how):
     return im
 
 
-def make_photo(spec, p, name):
+def make_photo(spec, p, name, redo=False):
     out = case_dir(spec) / 'input/photos' / name
-    if out.exists() and p['k'] in load_state(spec)['photos']:
+    if not redo and out.exists() and p['k'] in load_state(spec)['photos']:
         return
     cam = 'DJI' if p.get('cam') == 'DJI' else 'phone'
     body = {'model': IMAGE_MODEL, 'prompt': STYLE[cam] + p['prompt'] + STYLE_END, 'quality': 'medium', 'output_format': 'jpeg',
@@ -442,6 +443,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cases', default='')
     ap.add_argument('--redo-transcripts', action='store_true')
+    ap.add_argument('--redo-photos', action='store_true')
     ap.add_argument('--workers', type=int, default=10)
     a = ap.parse_args()
     snapshot_golden()
@@ -464,7 +466,7 @@ def main():
             names = photo_names(s)
             for p in s['photos']:
                 if not p.get('post', '').startswith('dup:'):
-                    pool.submit(guarded, make_photo, s, p, names[p['k']])
+                    pool.submit(guarded, make_photo, s, p, names[p['k']], a.redo_photos)
 
     cases = [finish_case(s) for s in specs if (case_dir(s) / 'input').exists()]
     (ROOT / 'manifest.json').write_text(json.dumps({

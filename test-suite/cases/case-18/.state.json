@@ -40,84 +40,84 @@
   "attempts": 2,
   "rejected_drafts": [
    [
-    "building_info: The transcript gives additional building information: the house was built in 1995 and is in Goslar."
+    "building_info: The homeowner states that the house was built in 1995, providing usable additional information about the building."
    ]
   ],
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 10,
-    "quote": "around 7-10 kWp, not the absolute maximum."
+    "segment": 29,
+    "quote": "We're looking for something in the 7-10 kWp range."
    },
    "ems": {
-    "segment": 14,
-    "quote": "I want smart energy management."
+    "segment": 35,
+    "quote": "Yes, we'd like smart energy management as well."
    },
    "timeline": {
-    "segment": 22,
-    "quote": "In 2-3 months would be ideal"
+    "segment": 39,
+    "quote": "We'd like to have it done in 2-3 months."
    },
    "competitor": {
-    "segment": 19,
-    "quote": "No, no competing offer."
+    "segment": 41,
+    "quote": "No, we haven't received any other offers."
    },
    "wishes": {
-    "segment": 12,
-    "quote": "Battery storage is important for us, and a wallbox should be prepared for later"
+    "segment": 31,
+    "quote": "we'd like battery storage and we'd like it prepared for a wallbox later."
    },
    "listed": {
-    "segment": 29,
-    "quote": "No, nothing listed at all."
+    "segment": 14,
+    "quote": "No, the house isn't listed or anything like that."
    },
    "ownership": {
-    "segment": 25,
-    "quote": "I am the owner, and it is our primary residence."
+    "segment": 12,
+    "quote": "Yes, we own the house and it's our primary residence."
    },
    "scaffold": {
-    "segment": 46,
-    "quote": "Yes, scaffolding can be put up."
+    "segment": 22,
+    "quote": "Yes, you can put scaffolding up."
    },
    "pitch": {
-    "segment": 39,
-    "quote": "The roof pitch is 45 degrees."
+    "segment": 16,
+    "quote": "the roof pitch is 45 degrees."
    },
    "tile": {
-    "segment": 41,
-    "quote": "Yes, beaver tail. The roofer called them Biberschwanz"
+    "segment": 18,
+    "quote": "They're Beaver tail tiles, yes."
    },
    "cab_replace": {
-    "segment": 60,
-    "quote": "because it is locked today, I will send a picture of the inside later"
+    "segment": 52,
+    "quote": "I'll send you a photo of the inside once I've got the key."
    },
    "dob": {
-    "segment": 68,
-    "quote": "It is 13.03.1973."
+    "segment": 57,
+    "quote": "my date of birth is 13.03.1973."
    },
    "existing_pv": {
-    "segment": 31,
-    "quote": "no existing PV and no balcony solar either"
+    "segment": 27,
+    "quote": "No, we don't have any solar, not even balcony solar."
    },
    "meter_loc": {
-    "segment": 52,
-    "quote": "ground floor hallway, in the built-in cabinet beside the cellar door"
+    "segment": 44,
+    "quote": "The meter's in the ground floor hallway, in the built-in cabinet beside the cellar door."
    },
    "property": {
-    "segment": 27,
-    "quote": "Yes, it is a single-family house."
+    "segment": 10,
+    "quote": "It's a single-family house, by the way."
    },
    "merge": {
-    "segment": 64,
-    "quote": "No, no meters need merging."
+    "segment": 55,
+    "quote": "No, we don't need any meters merged."
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Fabian Lorenz from Harzer Sonnenstrom"
+    "person": "Fabian Lorenz, consultant from Harzer Sonnenstrom"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Monika Dietrich"
+    "person": "Monika Dietrich, homeowner"
    }
   ]
  }

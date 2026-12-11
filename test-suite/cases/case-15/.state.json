@@ -56,90 +56,90 @@
   "open_issues": [],
   "evidence": {
    "size": {
-    "segment": 27,
-    "quote": "I was thinking of 7-10 kWp, somewhere in that range."
+    "segment": 39,
+    "quote": "I was thinking 7-10 kWp for the system."
    },
    "ems": {
-    "segment": 31,
+    "segment": 43,
     "quote": "No, I don't want smart energy management."
    },
    "timeline": {
-    "segment": 37,
-    "quote": "In 4-6 months would be good."
+    "segment": 47,
+    "quote": "I'd like it done in 4-6 months."
    },
    "competitor": {
-    "segment": 35,
-    "quote": "No, I have not received a competing offer."
+    "segment": 45,
+    "quote": "No, I haven't received any other offers."
    },
    "wishes": {
-    "segment": 23,
-    "quote": "The oak stays, no argument, and I want to charge an e-bike and later maybe a car."
+    "segment": 11,
+    "quote": "I'd like to charge the e-bike at home off it, and later maybe a car. But, uh, see that big oak? That stays."
    },
    "listed": {
-    "segment": 11,
-    "quote": "No, the building is not listed."
+    "segment": 51,
+    "quote": "No, the house isn't listed."
    },
    "ownership": {
-    "segment": 9,
-    "quote": "Yes, I own it, and I live here myself."
+    "segment": 49,
+    "quote": "Yes, I own it and it's my primary residence."
    },
    "scaffold": {
-    "segment": 59,
-    "quote": "Yes, scaffolding can be put up."
+    "segment": 25,
+    "quote": "Yes, you can put scaffolding up here."
    },
    "building_info": {
-    "segment": 13,
-    "quote": "So, 1961 house, roof never redone; father put that lightning rod thing on the roof; big old oak stands in the south-west garden corner."
+    "segment": 15,
+    "quote": "1961 and the roof's never been redone. My father had that lightning rod thing put on the roof. And that big old oak's"
    },
    "pitch": {
-    "segment": 17,
-    "quote": "the roof pitch is about 42 degrees."
+    "segment": 20,
+    "quote": "That's about 42 degrees for the roof pitch."
    },
    "tile": {
-    "segment": 17,
-    "quote": "Pantile, and the roof pitch is about 42 degrees."
+    "segment": 22,
+    "quote": "And Pantile for the tile type."
    },
    "cab_replace": {
-    "segment": 53,
-    "quote": "No meter cabinet replacement."
+    "segment": 60,
+    "quote": "The meter cabinet doesn't need replacing."
    },
    "dob": {
-    "segment": 57,
-    "quote": "My date of birth is 06.06.1957."
+    "segment": 67,
+    "quote": "my date of birth is 06.06.1957."
    },
    "existing_pv": {
-    "segment": 49,
-    "quote": "No existing PV system, and no balcony solar either."
+    "segment": 41,
+    "quote": "No, no PV at all, not even balcony solar."
    },
    "meter_no": {
-    "segment": 47,
-    "quote": "The meter number is 1EBZ0103364570."
+    "segment": 58,
+    "quote": "I've got the meter number as 1EBZ0103364570."
    },
    "meter_loc": {
-    "segment": 43,
-    "quote": "The meter is in the cellar, next to the stairs."
+    "segment": 53,
+    "quote": "The meter's in the cellar, next to the stairs."
    },
    "property": {
-    "segment": 9,
-    "quote": "It is a single-family house."
+    "segment": 49,
+    "quote": "It's a single-family house, just so we're clear."
    },
    "merge": {
-    "segment": 51,
-    "quote": "No, there are no meters to merge."
+    "segment": 62,
+    "quote": "no meters need merging either."
    },
    "meter_change": {
-    "segment": 55,
-    "quote": "No meter change needed."
+    "segment": 62,
+    "quote": "No, there's no meter change needed"
    }
   },
   "speakers": [
    {
     "speaker": "Speaker 1",
-    "person": "consultant Jana Vogt from Münsterland Solar"
+    "person": "Jana Vogt, consultant from Münsterland Solar"
    },
    {
     "speaker": "Speaker 2",
-    "person": "homeowner Reinhard Sommer"
+    "person": "Reinhard Sommer, homeowner"
    }
   ]
  }
