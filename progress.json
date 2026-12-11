@@ -9,7 +9,7 @@
     {
       "name": "Fill free text",
       "confidence": 0.5,
-      "note": "14/20 scored free-text answers matched by status and token overlap across case-01 and case-05."
+      "note": "Docker eval matched 15/20 free-text answers by status and token overlap (11/13 in case-01, 4/7 in case-05). The earlier run matched 14/20."
     },
     {
       "name": "Sort photos into image slots",
@@ -18,13 +18,13 @@
     },
     {
       "name": "Evidence for every answer",
-      "confidence": 0.4,
-      "note": "Langfuse shows 85 cited quotes verified verbatim across two cases."
+      "confidence": 0.3,
+      "note": "All 87 final transcript citations matched verbatim and all 60 photo references resolved. In case-01 the meter serial was cited as the cabinet number."
     },
     {
       "name": "Flag gaps (missing photos and information)",
       "confidence": 0.2,
-      "note": "The case-01 missing-photo flag did not meet the reference keyword overlap threshold."
+      "note": "Case-01 mentioned the missing photos across separate flags, so no single flag met the reference overlap threshold. Both visits left the inside wall photo open as expected."
     },
     {
       "name": "Flag conflicts (photo vs. conversation)",
@@ -34,7 +34,7 @@
     {
       "name": "Flag overlooked risks (meter cabinet, asbestos)",
       "confidence": 0,
-      "note": ""
+      "note": "In both Docker visits, combining flags introduced unsupported asbestos and oil tank warnings and described a 35 A fuse as reported."
     },
     {
       "name": "User can correct a field or add a photo",
@@ -49,7 +49,7 @@
     {
       "name": "End-to-end demo",
       "confidence": 0.5,
-      "note": "REST lifecycle passed with H2, local storage and stubbed AI. Two live AI evaluations completed and exported full Langfuse traces and scores."
+      "note": "REST tests passed with stubbed AI. Both Docker outputs passed visualizer validation. Case-01 completed 21/26 required tasks (1 not applicable) and case-05 completed 23/26 (16 not applicable)."
     }
   ],
   "items": {
@@ -100,8 +100,8 @@
     },
     "c492d8da-7a50-4054-b0ee-6a3420847abf": {
       "label": "PV: Building and scaffolding › More information about the building",
-      "confidence": 0.0,
-      "note": "0/1 measured answers matched on status and value (case-01)."
+      "confidence": 0.3,
+      "note": "Case-01 matched on status and value in the Docker run but missed in the earlier run. Only one distinct visit tested."
     },
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "label": "PV: Roof planning › Photos of the roof surfaces",
@@ -136,7 +136,7 @@
     "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
       "label": "PV: Meter cabinet › Meter cabinet number",
       "confidence": 0,
-      "note": "case-01 expected missing and got filled."
+      "note": "Case-01 used the meter serial as the cabinet number with 0.99 confidence, although the note says no cabinet number was documented. Expected missing."
     },
     "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
       "label": "HP: Basic planning information › How is hot water supplied?",
