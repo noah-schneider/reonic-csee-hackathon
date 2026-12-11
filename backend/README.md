@@ -4,17 +4,20 @@ Java 21 / Spring Boot 3.5 backend implementing the swappable 5-stage multimodal 
 
 ## Coolify production
 
-Use the repository root and `/compose.coolify.yaml` on branch `deploy/reonic-api`.
-Assign `https://reonic-api.pitpath.net` to `gateway` only. The public health
-check is `/actuator/health`. Swagger UI and `/api/v1` use HTTP Basic auth
-with username `reonic` and the runtime secret `API_PASSWORD`.
+Use the Dockerfile build pack on branch `deploy/reonic-api` with repository root
+as the build context and `/backend/Dockerfile.coolify` as the Dockerfile.
+Cyclone builds `registry.pitpath.net/prod/reonic-api`. Tempest serves port 8080
+at `https://reonic-api.pitpath.net` and checks `/actuator/health` internally.
+Coolify's proxy handles HTTP Basic auth. Use username `reonic` and the password
+stored as `API_PASSWORD`. When rotating it, update the proxy setting too.
 
-Set `DB_PASSWORD`, `API_PASSWORD`, `OPENAI_API_KEY` and the optional Langfuse
-variables below as runtime variables. Keep the database password stable across
-deployments. Back up the PostgreSQL volume and the uploads volume.
+Use the private PostgreSQL and Redis connections for `DB_URL` (JDBC),
+`DB_USERNAME`, `DB_PASSWORD` and `REDIS_URL`. Set `APP_DATASETS_DIR=/datasets`,
+`CONTENT_LOCAL_DIR=/storage`, `OPENAI_API_KEY` and the optional Langfuse
+variables below at runtime. Keep secrets out of builds.
 
-Uploads default to the persistent `/storage` volume. For an existing Cloudflare
-R2 bucket, set `CONTENT_STORAGE_MODE=s3`, `CONTENT_S3_REGION=auto`,
+Production uses an existing Cloudflare R2 bucket. Set
+`CONTENT_STORAGE_MODE=s3`, `CONTENT_S3_REGION=auto`, `CONTENT_S3_AUTO_CREATE_BUCKET=false`,
 `CONTENT_S3_ENDPOINT` (the account S3 URL without the bucket name),
 `CONTENT_S3_BUCKET`, `CONTENT_S3_ACCESS_KEY` and `CONTENT_S3_SECRET_KEY`.
 Use bucket-scoped object read/write credentials. Before switching, pause writes
