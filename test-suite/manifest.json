@@ -14,7 +14,7 @@
       "input": "cases/case-01/input",
       "expected": "cases/case-01/expected.json",
       "meta": "cases/case-01/meta.json",
-      "segments": 85,
+      "segments": 71,
       "photos": 9,
       "extra_sources": [],
       "expected_status_counts": {
@@ -39,7 +39,7 @@
       "input": "cases/case-02/input",
       "expected": "cases/case-02/expected.json",
       "meta": "cases/case-02/meta.json",
-      "segments": 80,
+      "segments": 66,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -65,7 +65,7 @@
       "input": "cases/case-03/input",
       "expected": "cases/case-03/expected.json",
       "meta": "cases/case-03/meta.json",
-      "segments": 75,
+      "segments": 66,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -93,7 +93,7 @@
       "input": "cases/case-04/input",
       "expected": "cases/case-04/expected.json",
       "meta": "cases/case-04/meta.json",
-      "segments": 87,
+      "segments": 61,
       "photos": 4,
       "extra_sources": [],
       "expected_status_counts": {
@@ -118,7 +118,7 @@
       "input": "cases/case-05/input",
       "expected": "cases/case-05/expected.json",
       "meta": "cases/case-05/meta.json",
-      "segments": 78,
+      "segments": 63,
       "photos": 5,
       "extra_sources": [],
       "expected_status_counts": {
@@ -143,7 +143,7 @@
       "input": "cases/case-06/input",
       "expected": "cases/case-06/expected.json",
       "meta": "cases/case-06/meta.json",
-      "segments": 80,
+      "segments": 68,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -170,7 +170,7 @@
       "input": "cases/case-07/input",
       "expected": "cases/case-07/expected.json",
       "meta": "cases/case-07/meta.json",
-      "segments": 90,
+      "segments": 68,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -196,7 +196,7 @@
       "input": "cases/case-08/input",
       "expected": "cases/case-08/expected.json",
       "meta": "cases/case-08/meta.json",
-      "segments": 80,
+      "segments": 71,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -222,7 +222,7 @@
       "input": "cases/case-09/input",
       "expected": "cases/case-09/expected.json",
       "meta": "cases/case-09/meta.json",
-      "segments": 80,
+      "segments": 69,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -248,7 +248,7 @@
       "input": "cases/case-10/input",
       "expected": "cases/case-10/expected.json",
       "meta": "cases/case-10/meta.json",
-      "segments": 77,
+      "segments": 64,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -273,7 +273,7 @@
       "input": "cases/case-11/input",
       "expected": "cases/case-11/expected.json",
       "meta": "cases/case-11/meta.json",
-      "segments": 77,
+      "segments": 66,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -300,7 +300,7 @@
       "input": "cases/case-12/input",
       "expected": "cases/case-12/expected.json",
       "meta": "cases/case-12/meta.json",
-      "segments": 78,
+      "segments": 74,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -326,7 +326,7 @@
       "input": "cases/case-13/input",
       "expected": "cases/case-13/expected.json",
       "meta": "cases/case-13/meta.json",
-      "segments": 88,
+      "segments": 65,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -353,7 +353,7 @@
       "input": "cases/case-14/input",
       "expected": "cases/case-14/expected.json",
       "meta": "cases/case-14/meta.json",
-      "segments": 91,
+      "segments": 67,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -380,7 +380,7 @@
       "input": "cases/case-15/input",
       "expected": "cases/case-15/expected.json",
       "meta": "cases/case-15/meta.json",
-      "segments": 76,
+      "segments": 73,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -408,7 +408,7 @@
       "input": "cases/case-16/input",
       "expected": "cases/case-16/expected.json",
       "meta": "cases/case-16/meta.json",
-      "segments": 82,
+      "segments": 67,
       "photos": 7,
       "extra_sources": [],
       "expected_status_counts": {
@@ -434,7 +434,7 @@
       "input": "cases/case-17/input",
       "expected": "cases/case-17/expected.json",
       "meta": "cases/case-17/meta.json",
-      "segments": 108,
+      "segments": 71,
       "photos": 12,
       "extra_sources": [],
       "expected_status_counts": {
@@ -460,7 +460,7 @@
       "input": "cases/case-18/input",
       "expected": "cases/case-18/expected.json",
       "meta": "cases/case-18/meta.json",
-      "segments": 87,
+      "segments": 64,
       "photos": 5,
       "extra_sources": [],
       "expected_status_counts": {
@@ -488,7 +488,7 @@
       "input": "cases/case-19/input",
       "expected": "cases/case-19/expected.json",
       "meta": "cases/case-19/meta.json",
-      "segments": 79,
+      "segments": 70,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -515,7 +515,7 @@
       "input": "cases/case-20/input",
       "expected": "cases/case-20/expected.json",
       "meta": "cases/case-20/meta.json",
-      "segments": 105,
+      "segments": 65,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -542,7 +542,7 @@
       "input": "cases/case-21/input",
       "expected": "cases/case-21/expected.json",
       "meta": "cases/case-21/meta.json",
-      "segments": 110,
+      "segments": 78,
       "photos": 5,
       "extra_sources": [],
       "expected_status_counts": {
@@ -595,7 +595,7 @@
       "input": "cases/case-23/input",
       "expected": "cases/case-23/expected.json",
       "meta": "cases/case-23/meta.json",
-      "segments": 76,
+      "segments": 64,
       "photos": 5,
       "extra_sources": [],
       "expected_status_counts": {
@@ -621,7 +621,7 @@
       "input": "cases/case-24/input",
       "expected": "cases/case-24/expected.json",
       "meta": "cases/case-24/meta.json",
-      "segments": 79,
+      "segments": 66,
       "photos": 6,
       "extra_sources": [],
       "expected_status_counts": {
@@ -648,7 +648,7 @@
       "input": "cases/case-25/input",
       "expected": "cases/case-25/expected.json",
       "meta": "cases/case-25/meta.json",
-      "segments": 81,
+      "segments": 69,
       "photos": 5,
       "extra_sources": [
         "extra/email_followup.txt"
@@ -667,6 +667,6 @@
   "totals": {
     "cases": 25,
     "photos": 157,
-    "segments": 2099
+    "segments": 1696
   }
 }

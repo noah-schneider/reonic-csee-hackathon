@@ -4,35 +4,35 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A close-up real photograph of a sloped roof covered with flat beaver-tail tiles with rounded lower edges, with no readable text visible."
+    "observed": "The close-up shows overlapping rows of frost-dusted, reddish-brown flat roof tiles with rounded beaver-tail lower edges."
    }
   },
   "roof": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph shows a steep red tiled house roof viewed from the garden, with dormer windows and a chimney, and no readable text is visible."
+    "observed": "The view from a frosty garden shows a house with a steep red-tiled roof, a chimney, a skylight, and a dormer window."
    }
   },
   "door": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a fully closed beige cabinet door with vent slats, with no interior visible and no readable text or numbers."
+    "observed": "A white vented metal cabinet door beside a coat rack is fully closed, with no cabinet interior visible."
    }
   },
   "side": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph showing the side of a house with a paved path beside a narrow lawn, with no readable text visible."
+    "observed": "A paved path runs between the side of a white stucco house and a lightly frosted lawn bordered by a hedge."
    }
   },
   "hak": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a real wall-mounted utility/house connection box with its door closed and sealed, next to gas piping and a meter with partly legible digits."
+    "observed": "A closed gray house connection box is mounted on the wall beside a gas meter, with a wire seal through its latch and a black conduit running from its base to the floor."
    }
   }
  },

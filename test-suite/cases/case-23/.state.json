@@ -1,38 +1,38 @@
 {
  "photos": {
   "roof": {
-   "attempts": 1,
+   "attempts": 2,
    "qa": {
     "ok": true,
-    "observed": "An overhead real photo shows a modern house roof with flat dark tiles, with neighboring houses and a carport visible nearby."
+    "observed": "The photo shows a modern white house from above, with rows of flat dark gray tiles and two short vent pipes on its pitched roof."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open modern electrical meter cabinet is shown with a digital meter, breakers and several empty spare panel spaces, photographed indoors with no visible caption overlay or watermark."
+    "observed": "The open wall-mounted cabinet contains a digital electricity meter displaying 0007536, two full rows of circuit breakers, spare breaker slots, and a router with unused mounting space below it."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a modern utility room shows a tall white compact heating unit/cabinet beside plumbing and a washing machine, with no clearly readable model name or text."
+    "observed": "A tall, compact white heating unit with a digital control panel stands beside exposed heating pipes and an expansion tank in a modern tiled utility room with a front-loading washer; no numbers or model names are clearly legible."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a Landis+Gyr Logarex digital electricity meter is shown, with the number 1LOG0073390158 legible on the meter face."
+    "observed": "The photo shows a Logarex E320 LZ10 digital electricity meter with the number 1LOG0073390158 clearly printed above the barcode and a display reading 019604.7 kWh."
    }
   },
   "outdoor": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows the side of a house beside a wooden carport, with a neighbouring house several metres away in the background."
+    "observed": "The side of a white house faces a wooden carport sheltering a car, with a neighbouring house several metres away beyond the lawn and fence."
    }
   }
  },

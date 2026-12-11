@@ -2,6 +2,8 @@
 
 Challenge context: [README.md](README.md) and [docs/site-visit-copilot-context.md](docs/site-visit-copilot-context.md). Checklist types: [docs/reference/checklist.types.ts](docs/reference/checklist.types.ts).
 
+UI and copy follow Reonic's look and voice: [docs/reonic-design-language.md](docs/reonic-design-language.md) (colors, type, components, status pills, tone, drop-in shadcn theme).
+
 ## Checklist visualizer (`visualizer/`)
 
 Vite + React + shadcn. Shows a checklist template with everything an empty one can contain (blocks, segments, every item type, options, image slots, conditions). It also validates the template against `checklist.types.ts`, checks a filled checklist (pipeline output) for validity and completion, and colors our progress.

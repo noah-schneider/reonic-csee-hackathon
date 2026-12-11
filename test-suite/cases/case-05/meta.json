@@ -15,11 +15,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "Annika Busch, consultant from Fuldatal Wärmetechnik"
+      "person": "Thomas Wagner, homeowner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "Thomas Wagner, homeowner"
+      "person": "Annika Busch, consultant from Fuldatal Wärmetechnik"
     }
   ],
   "extra_sources": [],
@@ -34,7 +34,7 @@
       "shows": "a large cylindrical hot water storage tank standing next to a wall-hung boiler and connected to it with pipes",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a wall-hung Buderus boiler connected by pipes to a large blue cylindrical hot water storage tank, with no visible watermark or caption overlay."
+        "observed": "A large blue cylindrical hot water storage tank stands beside a white wall-hung Buderus boiler, with copper and gray-insulated pipes connecting the two."
       }
     },
     "IMG_3635.jpg": {
@@ -46,7 +46,7 @@
       "shows": "a large blue hot water storage tank with pipes attached",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a large blue Buderus Logalux SU200 hot water storage tank with attached pipes, in a utility room."
+        "observed": "A large blue Buderus Logalux SU200 hot water storage tank has insulated pipes attached at the top and a 0–120 °C gauge reading about 40 °C, beside a white wall-mounted Buderus unit."
       }
     },
     "IMG_3636.jpg": {
@@ -58,7 +58,7 @@
       "shows": "a boiler type plate with Logamax plus readable",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a Buderus boiler type plate showing \"Logamax plus GB162-25\" with details including BN 0432, 24,0 kW, 25,6 kW, 22,1 kW, 23,7 kW, 3 bar, 90 °C, IP X4D, 20 mbar, and BJ 2006."
+        "observed": "The boiler type plate reads “Buderus” and “Logamax plus GB162-25” and lists 2006 as the year of manufacture and 7 738 400 035 / 5178 as the serial number."
       }
     },
     "IMG_3638.jpg": {
@@ -71,7 +71,7 @@
       "shows": "the back wall of a house beside a terrace with garden",
       "qa": {
         "ok": true,
-        "observed": "A real outdoor photo shows the back wall of a house beside a stone terrace and a narrow garden path with hedges."
+        "observed": "The white back wall of a house has a window and glass patio doors facing a paved terrace with a table and chair beside a hedge-lined garden lawn."
       }
     },
     "IMG_3640.jpg": {
@@ -83,7 +83,7 @@
       "shows": "a digital electricity meter with the number 1LOG0065118842 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a real Logarex digital electricity meter, and the number 1LOG0065118842 is legible on the meter."
+        "observed": "A Logarex E360 digital electricity meter displays 021944.8 kWh for register 1.8.0, with the serial number 1LOG0065118842 clearly legible beneath the barcode."
       }
     }
   },
@@ -116,12 +116,16 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
-    "transcript_attempts": 1,
-    "rejected_drafts": [],
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "hw_info: Line 23 gives usable hot-water details: all hot water comes from a small electric instantaneous heater under the kitchen sink, and there is no tank in the house."
+      ]
+    ],
     "open_issues": []
   }
 }

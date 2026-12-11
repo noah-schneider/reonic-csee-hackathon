@@ -15,11 +15,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Miriam Scholz from Frankenlicht Solartechnik"
+      "person": "Miriam Scholz, consultant from Frankenlicht Solartechnik"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Jörg Lindner"
+      "person": "Jörg Lindner, homeowner"
     }
   ],
   "extra_sources": [],
@@ -33,7 +33,7 @@
       "shows": "a low-pitched roof with smooth flat tiles seen from above",
       "qa": {
         "ok": true,
-        "observed": "An aerial real photo shows a low-pitched house roof covered with smooth flat dark tiles, with no readable text, watermark, solar panels, or outdoor AC unit visible."
+        "observed": "An elevated view shows a white house with a low-pitched hip roof covered in rows of smooth, flat gray tiles and a capped chimney near the ridge."
       }
     },
     "PXL_20261022_142029522.jpg": {
@@ -45,7 +45,7 @@
       "shows": "a shaded roof side with a satellite dish",
       "qa": {
         "ok": true,
-        "observed": "A real outdoor photo of a house with a shaded dark roof side and a satellite dish mounted near the roof ridge, with no readable text visible."
+        "observed": "A gray satellite dish stands near the ridge of a shaded, dark-tiled roof, with a chimney to its right and a skylight farther down the slope."
       }
     },
     "PXL_20261022_142240068.jpg": {
@@ -57,7 +57,7 @@
       "shows": "close-up of flat, smooth roof tiles without wave or roll profile",
       "qa": {
         "ok": true,
-        "observed": "A real photograph shows a close-up of flat, smooth gray roof tiles on a pitched roof with gutters and a ladder visible, and no readable text or model numbers are present."
+        "observed": "The photo shows a close-up of overlapping rows of smooth, flat, dark gray roof tiles with no wave or roll profile above a metal gutter."
       }
     },
     "PXL_20261022_142518228.jpg": {
@@ -69,7 +69,7 @@
       "shows": "a house wall with open lawn in front",
       "qa": {
         "ok": true,
-        "observed": "A real photo shows the side wall of a house with a grassy open lawn in front, with no readable text, captions, or watermarks visible."
+        "observed": "The photo shows a cream-colored stucco house wall with two windows and a wall-mounted hose reel, with a narrow garden bed and open green lawn in front."
       }
     },
     "PXL_20261022_142810633.jpg": {
@@ -81,7 +81,7 @@
       "shows": "an open modern meter cabinet with a digital meter and circuit breakers",
       "qa": {
         "ok": true,
-        "observed": "The photo shows an open modern electrical meter cabinet with a digital ISKRA meter above a row of circuit breakers, and the only clearly readable number is 4471 on a note on the door."
+        "observed": "The open meter cabinet contains an ISKRA digital meter displaying 004735.2 above a row of circuit breakers, and the label inside the door reads 4471."
       }
     },
     "PXL_20261022_143137944.jpg": {
@@ -93,7 +93,7 @@
       "shows": "a digital electricity meter with the number 1ISK0071652208 legible and a 1.8.0 reading on the LCD",
       "qa": {
         "ok": true,
-        "observed": "A real photo of an ISKRA digital electricity meter shows serial number 1ISK0071652208 and the LCD reading 1.8.0."
+        "observed": "The photo shows an Iskraemeco MT880-D1A51-K0t digital electricity meter numbered 1ISK0071652208, with register 1.8.0 displaying 012407.3 kWh on the LCD."
       }
     },
     "PXL_20261022_143248939.jpg": {
@@ -105,7 +105,7 @@
       "shows": "a closed, sealed house connection box (service fuse box) with an incoming cable",
       "qa": {
         "ok": true,
-        "observed": "A real photo shows a closed gray electrical service box with a warning symbol, a sealed lock on the side, and a black incoming cable entering from below."
+        "observed": "A closed gray service fuse box mounted on a wall has a wire seal on its right-hand fastener, a yellow electrical hazard symbol on the cover, and a thick black cable entering from below."
       }
     }
   },
@@ -173,9 +173,9 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 1,
     "rejected_drafts": [],

@@ -17,11 +17,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Jana Vogt from Münsterland Solar"
+      "person": "Jana Vogt, consultant from Münsterland Solar"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Reinhard Sommer"
+      "person": "Reinhard Sommer, homeowner"
     }
   ],
   "extra_sources": [],
@@ -35,7 +35,7 @@
       "shows": "a tiled roof with a lightning conductor wire along the ridge and a large tree close to the roof",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a red tiled house roof with a lightning conductor wire running along the ridge and a large tree growing very close beside the roof."
+        "observed": "A lightning conductor wire runs along the ridge of a red-tiled roof past a brick chimney, and a large leafy tree overhangs the roof."
       }
     },
     "IMG_4156.jpg": {
@@ -45,7 +45,7 @@
       "shows": "a lightning protection down conductor running down a house wall",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a house wall shows a metal lightning protection down conductor running vertically down the exterior wall beside a window."
+        "observed": "A metal lightning protection down conductor runs from the roof gutter to the ground, secured by brackets to the white stucco wall beside a window."
       }
     },
     "IMG_4157.jpg": {
@@ -57,7 +57,7 @@
       "shows": "old curved clay roof tiles with heavy moss and visible cracks",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of old curved clay roof tiles covered in heavy moss and lichen, with visible cracks and broken tiles."
+        "observed": "Thick green moss and pale lichen cover old, curved red clay roof tiles, and a long jagged crack splits the tile near the center."
       }
     },
     "IMG_4158.jpg": {
@@ -69,7 +69,7 @@
       "shows": "a large tree casting a shadow over a substantial part of a house roof",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a house with a large tree casting shadows over a substantial part of the roof, with no readable text or numbers visible."
+        "observed": "A large overhanging tree casts a dappled shadow across the center and right side of a white house’s tiled roof, which has a skylight and a brick chimney."
       }
     },
     "IMG_4160.jpg": {
@@ -81,7 +81,7 @@
       "shows": "an open meter cabinet with a digital meter and breakers",
       "qa": {
         "ok": true,
-        "observed": "An open electrical meter cabinet with a digital kWh meter and multiple circuit breakers is shown, and no readable model name or number is clear from the meter display."
+        "observed": "The open metal cabinet contains a digital electricity meter on the left and a row of circuit breakers at the upper right; the meter reading and model name are not clearly legible."
       }
     },
     "IMG_4161.jpg": {
@@ -93,7 +93,7 @@
       "shows": "a digital electricity meter with the number 1EBZ0103364570 legible",
       "qa": {
         "ok": true,
-        "observed": "A real photo of an EMH metering digital electricity meter labeled 1EBZ0103364570, showing a kWh reading of 03369.5."
+        "observed": "The photo shows an EBZ ED300L digital electricity meter with serial number 1EBZ0103364570 legible beneath the barcode and a display reading 033691.5 kWh for register 1.8.0."
       }
     },
     "IMG_4163.jpg": {
@@ -105,7 +105,7 @@
       "shows": "a house facade with free lawn in front",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a white house facade with several windows and a free lawn in front, viewed from the yard gate."
+        "observed": "A white stucco house with a tiled roof and a recessed front door faces an open green lawn bordered by a low hedge and a metal gate."
       }
     }
   },
@@ -161,9 +161,9 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 1,
     "rejected_drafts": [],

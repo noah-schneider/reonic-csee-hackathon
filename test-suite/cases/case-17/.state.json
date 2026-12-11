@@ -4,28 +4,28 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real garden-view photo of a house with a roof covered in flat dark tiles, with no readable text or model names visible."
+    "observed": "Seen from the garden, the white house has a pitched roof covered in rows of flat, dark tiles, with a chimney near the ridge and a snow guard above the eaves."
    }
   },
   "car": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a dark green Volvo station wagon parked in a driveway between houses with mountains in the background."
+    "observed": "A dark Volvo station wagon with roof rails is parked on gravel beside a white house with a wooden balcony; no model name or license plate number is legible."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A close-up real photograph of flat, smooth dark roof tiles on a pitched roof, with no readable text or numbers visible."
+    "observed": "A close-up shows overlapping rows of flat, smooth, dark gray roof tiles, with a chimney near the ridge and part of a metal ladder in the foreground."
    }
   },
   "dog": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real outdoor photo shows a happy Bernese mountain dog sitting on grass beside a house and fence, with no readable text visible."
+    "observed": "A large black, white, and brown dog sits on the grass beside a white house, looking up at the camera with its mouth open."
    }
   },
   "pocket": {
@@ -36,35 +36,35 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph shows a blue coffee mug on a wooden table as the main subject, with a plate of cake, a brochure, and keys nearby in a kitchen."
+    "observed": "A dark blue coffee mug sits prominently on a wooden table beside a slice of marble cake, with a folder and keys farther back and a wall-mounted boiler in the background."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows an open electrical meter cabinet with a digital meter and multiple breakers, with circuit numbers visible and the label \"2003\" on the panel."
+    "observed": "The open cabinet contains a digital electricity meter reading 0007848.2 kWh on the left and three rows of circuit breakers on the right."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a real Logarex digital electricity meter (LXE300) with the serial number 1LOG0068852013 legible and no visible caption overlay or watermark."
+    "observed": "The photo shows a Logarex eHZ digital electricity meter with meter number 1LOG0068852013 clearly printed below the display, which reads 052318.4 kWh for register 1.8.0."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a boiler room showing a floor-standing boiler beside a tall hot water tank, with no readable model text visible."
+    "observed": "A floor-standing boiler with a polished metal flue stands beside a tall cylindrical hot water tank in a tiled utility room; no numbers or model names are legible."
    }
   },
   "outdoor": {
-   "attempts": 3,
+   "attempts": 2,
    "qa": {
     "ok": true,
-    "observed": "A real outdoor photo shows a gravel strip beside a house and garage-like building with open grassy land and distant hills beyond."
+    "observed": "A gravel strip runs along a white stucco wall opposite a wooden outbuilding stacked with firewood, with an open green field and a farmhouse beyond."
    }
   }
  },

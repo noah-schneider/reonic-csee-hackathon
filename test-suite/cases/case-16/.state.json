@@ -4,49 +4,49 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real ground-level photograph of a house with a steep tiled roof, with a streetlamp and front yard visible."
+    "observed": "The ground-level photo shows a white house with a sloping brown tiled roof, a chimney, and a single skylight."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real close-up photo of a roof covered in brown double-roll wave profile tiles, with no visible text or watermark."
+    "observed": "A close-up at the eaves shows weathered brown roof tiles with a double-roll wave profile above a metal gutter."
    }
   },
   "m_blur": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows an ISKRA electricity meter in a cabinet, labeled \"Drehstromzähler MT681\" with meter number \"1 ISK00 7166 2287\" and display reading \"000018\"."
+    "observed": "An open wall-mounted cabinet contains a digital electricity meter labeled 13468257 and displaying 0002874, with circuit breakers above and below it."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of an open electrical meter cabinet with circuit breakers, partly covered by a large finger in the foreground; no clear readable text or model numbers are legible."
+    "observed": "The open meter cabinet contains a digital meter displaying 0064318 and three rows of circuit breakers, while a blurred finger obscures much of the lower-left portion of the photo."
    }
   },
   "m_glare": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of an ISKRA electricity meter labeled MT175-D1A52, with a bright flash glare washing out the display so the reading cannot be read; other visible text includes “Made in EU 2011”."
+    "observed": "An electricity meter sits below circuit breakers in an open cabinet, and bright flash glare on its clear cover makes the display unreadable; no numbers or model names are legible."
    }
   },
   "side": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph shows the facade of a house with a paved driveway beside it, with no readable text visible."
+    "observed": "A block-paved driveway leads to the brown garage door beside the illuminated entrance of a white stucco house."
    }
   },
   "hak": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a closed gray electrical connection box mounted on a rough cellar wall, with no readable text visible."
+    "observed": "A closed gray electrical connection box is mounted on a rough white cellar wall, with cables entering from above and below and a small red seal hanging from the latch."
    }
   }
  },

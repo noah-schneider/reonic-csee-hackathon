@@ -4,42 +4,42 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a house roof covered with rows of blue photovoltaic solar panels, with no readable text visible."
+    "observed": "Three rows of blue photovoltaic modules cover most of the visible slope of a tiled house roof, with no legible numbers or model names."
    }
   },
   "inv": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a red wall-mounted SMA Sunny Boy solar inverter installed in a cellar, with no visible watermark or caption overlay."
+    "observed": "A red SMA solar inverter is mounted on a white cellar wall beside an electricity meter displaying 0018567, with a rotary disconnect switch below."
    }
   },
   "inv_plate": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a red SMA inverter shows a readable label with the model text \"SUNNY BOY 5000TL-21\" and related specifications including \"SB 5000TL-21\" and serial number \"2117E20059\"."
+    "observed": "The wall-mounted SMA solar inverter has a clearly readable type label showing “SUNNY BOY 5000TL-21,” model “SB 5000TL-21,” and serial number 1900532147."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows an open electrical meter cabinet with a digital eBZ meter and several circuit breakers, including a yellow label reading \"PV-Anlage\"."
+    "observed": "The open cabinet contains a digital electricity meter on the left and three rows of circuit breakers on the right; the meter reading and model labels are not clearly legible."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a real ISKRA emh1 digital electricity meter with the LCD displaying 1.8.0 and the serial number 1EMH0052207918 visible on the face."
+    "observed": "The photo shows an EMH eHZ-ZW8E2A5L0EK2P digital electricity meter in an open cabinet, with meter number 1EMH0052207918 beneath the barcode and an LCD showing register 1.8.0 with a reading of 078442.6 kWh."
    }
   },
   "roof_e": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real aerial photo of a house with a mostly bare tiled roof and a single skylight, with no readable text visible."
+    "observed": "The weathered brown tiled roof has a skylight, a chimney, and a television antenna, but no visible solar modules."
    }
   }
  },

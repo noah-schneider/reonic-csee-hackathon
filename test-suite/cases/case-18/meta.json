@@ -16,11 +16,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Fabian Lorenz from Harzer Sonnenstrom"
+      "person": "Fabian Lorenz, consultant from Harzer Sonnenstrom"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Monika Dietrich"
+      "person": "Monika Dietrich, homeowner"
     }
   ],
   "extra_sources": [],
@@ -34,7 +34,7 @@
       "shows": "a steep tiled house roof seen from the garden",
       "qa": {
         "ok": true,
-        "observed": "A real photograph shows a steep red tiled house roof viewed from the garden, with dormer windows and a chimney, and no readable text is visible."
+        "observed": "The view from a frosty garden shows a house with a steep red-tiled roof, a chimney, a skylight, and a dormer window."
       }
     },
     "PXL_20261204_094651581.jpg": {
@@ -46,7 +46,7 @@
       "shows": "flat roof tiles with rounded lower edges (beaver tail) in close-up",
       "qa": {
         "ok": true,
-        "observed": "A close-up real photograph of a sloped roof covered with flat beaver-tail tiles with rounded lower edges, with no readable text visible."
+        "observed": "The close-up shows overlapping rows of frost-dusted, reddish-brown flat roof tiles with rounded beaver-tail lower edges."
       }
     },
     "PXL_20261204_094748719.jpg": {
@@ -56,7 +56,7 @@
       "shows": "a completely closed cabinet door with nothing of the interior visible",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a fully closed beige cabinet door with vent slats, with no interior visible and no readable text or numbers."
+        "observed": "A white vented metal cabinet door beside a coat rack is fully closed, with no cabinet interior visible."
       }
     },
     "PXL_20261204_094940112.jpg": {
@@ -68,7 +68,7 @@
       "shows": "a house side with a path and lawn",
       "qa": {
         "ok": true,
-        "observed": "A real photograph showing the side of a house with a paved path beside a narrow lawn, with no readable text visible."
+        "observed": "A paved path runs between the side of a white stucco house and a lightly frosted lawn bordered by a hedge."
       }
     },
     "PXL_20261204_095248249.jpg": {
@@ -80,7 +80,7 @@
       "shows": "a closed, sealed house connection box on a wall",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a real wall-mounted utility/house connection box with its door closed and sealed, next to gas piping and a meter with partly legible digits."
+        "observed": "A closed gray house connection box is mounted on the wall beside a gas meter, with a wire seal through its latch and a black conduit running from its base to the floor."
       }
     }
   },
@@ -131,14 +131,14 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 2,
     "rejected_drafts": [
       [
-        "building_info: The transcript gives additional building information: the house was built in 1995 and is in Goslar."
+        "building_info: The homeowner states that the house was built in 1995, providing usable additional information about the building."
       ]
     ],
     "open_issues": []

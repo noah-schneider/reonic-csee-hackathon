@@ -18,11 +18,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Nils Ackermann from Ruhrstrom Energie"
+      "person": "Dragan Kovačević, property owner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "owner Dragan Kovačević"
+      "person": "Nils Ackermann, consultant from Ruhrstrom Energie"
     }
   ],
   "extra_sources": [],
@@ -37,7 +37,7 @@
       "shows": "a multi-storey apartment house standing directly at the pavement with a tiled gable roof",
       "qa": {
         "ok": true,
-        "observed": "A real street photograph shows a three-storey apartment house standing directly at the pavement with a tiled gable roof, with parked cars in front."
+        "observed": "A grey two-storey apartment house with a red tiled gable roof stands directly on the pavement, with a lit entrance and cars parked along the kerb."
       }
     },
     "WhatsApp_Image_2026-11-19_at_16.37.22.jpg": {
@@ -49,7 +49,7 @@
       "shows": "S-shaped curved clay pantiles (single wave profile)",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a house roof covered with S-shaped curved clay pantiles (single wave profile), with a dormer window, gutters, and a chimney pipe visible."
+        "observed": "Rows of weathered reddish-brown clay pantiles, each with a single S-shaped wave profile, cover a pitched roof around a dormer and a slate-clad chimney."
       }
     },
     "WhatsApp_Image_2026-11-19_at_16.39.38.jpg": {
@@ -61,7 +61,7 @@
       "shows": "an open meter cabinet with three electricity meters",
       "qa": {
         "ok": true,
-        "observed": "A real photo shows an open gray meter cabinet with three electricity meters labeled roughly “1.OG”, “2.OG”, and “DG”, with meter numbers that appear to read about 0320711, 0337701, and 0502901."
+        "observed": "An open metal cabinet contains three electricity meters labeled “Wohnung 1,” “Wohnung 2,” and “Wohnung 3,” with circuit breakers beneath them."
       }
     },
     "WhatsApp_Image_2026-11-19_at_16.42.50.jpg": {
@@ -73,7 +73,7 @@
       "shows": "a narrow rear courtyard with a neighbouring building wall only a few metres away",
       "qa": {
         "ok": true,
-        "observed": "A real-looking narrow rear courtyard is shown with a neighboring brick building wall just a few metres away, along with a white building facade, bins, and a bicycle."
+        "observed": "The narrow paved rear courtyard has white walls on either side, a neighbouring red-brick wall only a few metres away, four bins against the brickwork and two bicycles on the right."
       }
     }
   },
@@ -197,9 +197,9 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 1,
     "rejected_drafts": [],

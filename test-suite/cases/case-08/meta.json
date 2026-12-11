@@ -16,11 +16,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Franziska Lehmann from Spreewald Energie"
+      "person": "Piotr Nowak, homeowner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Piotr Nowak"
+      "person": "Franziska Lehmann, consultant from Spreewald Energie"
     }
   ],
   "extra_sources": [],
@@ -35,7 +35,7 @@
       "shows": "a tiled roof with two solar thermal flat-plate collectors on it",
       "qa": {
         "ok": true,
-        "observed": "A real aerial photo of a red tiled roof with two dark flat-plate solar thermal collectors mounted side by side, with no legible text visible."
+        "observed": "Two flat-plate solar thermal collectors sit side by side near the ridge of a red tiled roof, with black insulated pipes running over the ridge."
       }
     },
     "20261017_134432.jpg": {
@@ -45,7 +45,7 @@
       "shows": "two photovoltaic modules mounted on a balcony railing",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a house balcony railing with two photovoltaic modules mounted side by side and no visible text, watermark, or caption overlay."
+        "observed": "Two photovoltaic modules are mounted side by side on a metal balcony railing between two flower boxes, with no legible numbers or model names."
       }
     },
     "20261017_134501.jpg": {
@@ -57,7 +57,7 @@
       "shows": "roof tiles with a double-roll wave profile in close-up",
       "qa": {
         "ok": true,
-        "observed": "A real close-up photo of weathered reddish roof tiles with a double-roll wave profile on a sloped roof, with gutter leaves and a ladder visible."
+        "observed": "The close-up shows weathered red roof tiles with a double-roll wave profile above a leaf-filled gutter, with a chimney farther up the slope."
       }
     },
     "20261017_134819.jpg": {
@@ -70,7 +70,7 @@
       "shows": "a wall-hung boiler next to a tall hot water tank and a solar pump station",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a boiler room showing a WOLF wall-hung boiler beside a tall WOLF hot water tank and a central solar pump station/manifold, with no visible caption overlay or watermark."
+        "observed": "A white wall-hung WOLF boiler sits to the left of a tall silver hot water tank, with a two-gauge solar pump station and a white expansion vessel on the wall to the right."
       }
     },
     "20261017_135025.jpg": {
@@ -82,7 +82,7 @@
       "shows": "a boiler type plate sticker",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a real boiler type plate sticker from WOLF, model CGB-20, with readable details including Baujahr 2008, 230 V AC, 50 Hz, 125 W, and Ident.-Nr. 8616201."
+        "observed": "The type plate sticker on the side of the wall-mounted gas condensing boiler identifies it as a WOLF CGB-20, built in 2008, serial number 8262199, with rated outputs of 4.8–19.6 kW at 80/60 °C and 5.2–20.6 kW at 50/30 °C."
       }
     },
     "20261017_135117.jpg": {
@@ -94,7 +94,7 @@
       "shows": "an open meter cabinet with a digital meter and breakers",
       "qa": {
         "ok": true,
-        "observed": "An open electrical meter cabinet with a digital meter and multiple breakers is shown in a real photograph, and I can make out a meter reading of about 006807 with no visible watermark or caption overlay."
+        "observed": "The open wall-mounted cabinet contains a digital electricity meter on the left and three rows of circuit breakers on the right; the meter reading is too faint to confirm."
       }
     },
     "20261017_135507.jpg": {
@@ -106,7 +106,7 @@
       "shows": "a digital electricity meter with the number 1EMH0061730452 legible",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a Landis+Gyr E450 digital electricity meter showing the legible number 1EMH0061730452 and a display reading 030218.6 kWh."
+        "observed": "The photo shows an EMH eHZ-ED300L digital electricity meter with serial number 1EMH0061730452 printed above the barcode and a display reading of 030218.6 kWh for register 1.8.0."
       }
     }
   },
@@ -166,14 +166,14 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 2,
     "rejected_drafts": [
       [
-        "building_info: The transcript gives usable building information: the house is from 1996 and located in Cottbus."
+        "building_info: The homeowner states that the house was built in 1996, providing a usable answer to this open question."
       ]
     ],
     "open_issues": []

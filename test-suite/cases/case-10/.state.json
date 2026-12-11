@@ -25,21 +25,21 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a long brick barn wall beside open concrete ground, with no legible text visible."
+    "observed": "A long red-brick barn wall with a wooden sliding door and several windows faces an open concrete yard."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a digital electricity meter labeled EBZ shows the serial number 1EBZ0107728136 and a display reading 009156.4 kWh."
+    "observed": "The photo shows an EBZ-D3A digital electricity meter with serial number 1EBZ0107728136 printed above the barcode and a display reading 009156.4 kWh."
    }
   },
   "cab": {
-   "attempts": 2,
+   "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows an open electrical meter cabinet in a farm-like tiled room, with a digital meter and multiple breakers/switches visible; only the marking \"CE\" is clearly readable."
+    "observed": "An open metal cabinet on the tiled wall of a farm building contains a digital electricity meter on the left and circuit breakers, five round fuse holders, and a red rotary switch on the right; no meter reading or model name is clearly legible."
    }
   }
  },

@@ -4,42 +4,42 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a narrow paved passage between two houses, showing a basement lightwell with a metal grating beside the left wall and the neighbouring house just a few metres away."
+    "observed": "A narrow paved passage separates two houses only a few metres apart, with a metal grate covering a basement lightwell along the left wall and two bins at the far end."
    }
   },
   "shaft": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows a basement lightwell with a metal grating in front of a cellar window at the foot of a house wall."
+    "observed": "A metal grating covers a basement lightwell in front of a white-framed cellar window at the foot of a stucco house wall."
    }
   },
   "window": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a narrow gap between two houses shows a neighbouring house wall with a window just a few metres away, with no visible text or watermark."
+    "observed": "Across a narrow fenced passage, a neighbouring house has a white stucco wall with a curtained window only a few metres away."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real cellar photo shows a boiler with a large hot water tank beside it, and no visible caption overlay or watermark; the small badge on the boiler appears to read Buderus."
+    "observed": "A blue floor-standing boiler with a metal flue stands beside a tall white cylindrical hot water tank in a cellar; no numbers or model names are legible."
    }
   },
   "plate": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a Buderus Heiztechnik boiler type plate for a Logano G124, showing Herstell-Nr. 2101525124, Baujahr 2001, and ratings such as 20 kW and 22,5 kW."
+    "observed": "The metal type plate on the Buderus Logano G124 boiler lists type G124-20, year 2001, rated output 20 kW, fuel Erdgas H (G20), standard DIN 4702-1, and serial number 2412001873."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a real EMH digital electricity meter with the legible number 1EMH0059946603 and a display reading of 036129.3 kWh."
+    "observed": "The photo shows an EMH eHZ digital electricity meter beneath Hager circuit breakers, with the number 1EMH0059946603 legible above the barcode and a display reading 036129.3 kWh."
    }
   }
  },

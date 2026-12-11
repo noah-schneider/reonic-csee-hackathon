@@ -44,7 +44,7 @@
     {
       "name": "Own generated test cases",
       "confidence": 0.85,
-      "note": "25 realistic cases (2,099 transcript segments, 157 generated photos) in test-suite/ covering core, conflicts, hazards, photo quality, metering, and novel edge cases; validate.py passes 100% with realism lint and golden-set holdout."
+      "note": "25 realistic cases (1,696 transcript segments via gpt-6.2-sol, 157 photos via gpt-image-2.6-sunburst + gpt-6.2-astra QA) in test-suite/ covering core, conflicts, hazards, photo quality, metering, and novel edge cases; validate.py passes 100% with realism lint and golden-set holdout."
     },
     {
       "name": "End-to-end demo",

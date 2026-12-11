@@ -17,11 +17,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Kevin Marx from Emscher Solar"
+      "person": "Kevin Marx, consultant from Emscher Solar"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Erwin Schuster"
+      "person": "Erwin Schuster, homeowner"
     }
   ],
   "extra_sources": [],
@@ -35,7 +35,7 @@
       "shows": "an old meter board with screw-in fuses and an old disc meter, no modern circuit breakers",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of an old electrical meter board with ceramic screw-in fuses and an old disc meter, showing the readable text “Kilowattstunden,” “Drehstromzähler,” and “Form C1580.”"
+        "observed": "An old wooden meter board holds six ceramic screw-in fuses above a disc meter showing 37786 followed by a red 0, with no modern circuit breakers visible."
       }
     },
     "IMG_3192.jpg": {
@@ -47,7 +47,7 @@
       "shows": "close-up of old porcelain screw-in fuses",
       "qa": {
         "ok": true,
-        "observed": "A close-up real photograph of an old electrical fuse panel with several white porcelain screw-in fuses, with no legible numbers or model names visible."
+        "observed": "Six old white porcelain screw-in fuses sit in two rows of three on black wall-mounted panels beside an electricity meter; no numbers or model names are clearly legible."
       }
     },
     "IMG_3193.jpg": {
@@ -59,7 +59,7 @@
       "shows": "an old electromechanical electricity meter with a spinning disc and mechanical counter",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a real old Ferraris electromechanical electricity meter with a mechanical counter reading 084291 kWh, model Form C14 U, and serial number 28417536."
+        "observed": "An old glass-fronted electromechanical electricity meter shows a metal disc beneath a mechanical counter reading 084291 kWh; its nameplate reads “Form E 71,” “Nr. 28417536,” “230 V,” “10 (40) A,” “50 Hz,” “375 U/kWh,” and “Kl. 2.”"
       }
     },
     "IMG_3195.jpg": {
@@ -71,7 +71,7 @@
       "shows": "a steep tiled roof of an older house with a chimney",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a white older house with a steep red tiled roof and a chimney, with dormer windows and a garage."
+        "observed": "An older cream-colored house has a steep roof of weathered red tiles, with a brick chimney near the ridge and a single skylight lower on the slope."
       }
     },
     "IMG_3197.jpg": {
@@ -83,7 +83,7 @@
       "shows": "S-shaped clay pantiles in close-up",
       "qa": {
         "ok": true,
-        "observed": "A real close-up photograph of weathered red S-shaped clay pantiles on a sloped roof, with no readable text or overlays."
+        "observed": "The close-up shows overlapping rows of weathered, red-brown S-shaped clay pantiles flecked with lichen above a metal gutter."
       }
     },
     "IMG_3198.jpg": {
@@ -95,7 +95,7 @@
       "shows": "a house side with a path along the wall",
       "qa": {
         "ok": true,
-        "observed": "A real photograph shows the side of a house with a concrete path running along the wall beside a garden and garage."
+        "observed": "A paved path runs along the cream-colored side wall of a house toward a brown garage door, with a garden bed on the other side of the path."
       }
     }
   },
@@ -144,9 +144,9 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 1,
     "rejected_drafts": [],

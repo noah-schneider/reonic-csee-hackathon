@@ -15,11 +15,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Daniel Hartmann from Kurpfalz Solar"
+      "person": "Daniel Hartmann, consultant from Kurpfalz Solar"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Emre Yılmaz"
+      "person": "Emre Yılmaz, homeowner"
     }
   ],
   "extra_sources": [],
@@ -33,7 +33,7 @@
       "shows": "the pitched roof of a semi-detached house from above",
       "qa": {
         "ok": true,
-        "observed": "A real aerial photo shows the pitched brown-tiled roof of a semi-detached house from above, with no visible text, caption, or watermark."
+        "observed": "An elevated view shows the pitched roof of a semi-detached house, with red tiles on one half and darker tiles on the other, each with a skylight and a chimney."
       }
     },
     "PXL_20261106_160000537.jpg": {
@@ -45,7 +45,7 @@
       "shows": "close-up of roof tiles with a pronounced double-roll wave profile made of concrete, clearly not flat tiles",
       "qa": {
         "ok": true,
-        "observed": "A real close-up photo of reddish concrete roof tiles with a pronounced double-roll wave profile, with no visible caption, watermark, or readable text."
+        "observed": "An open roof window frames a close-up of weathered reddish-brown concrete tiles with a pronounced double-roll wave profile and patches of moss in the troughs."
       }
     },
     "PXL_20261106_160040493.jpg": {
@@ -57,7 +57,7 @@
       "shows": "a roof tile with a double-roll wave profile held in a hand",
       "qa": {
         "ok": true,
-        "observed": "A hand is holding a red double-roll wave roof tile above a tiled roof, with no visible text, caption, or watermark."
+        "observed": "A hand holds a weathered reddish-brown roof tile with a double-roll wave profile above a roof covered in matching tiles."
       }
     },
     "PXL_20261106_160115645.jpg": {
@@ -69,7 +69,7 @@
       "shows": "the garden facade of a house with free ground",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a house’s garden-facing facade with an open grassy yard and patio area is shown, with no readable text or model names visible."
+        "observed": "The white garden facade of a two-story house overlooks an open lawn and a brick patio with chairs, potted plants, and a closed umbrella."
       }
     },
     "PXL_20261106_160246081.jpg": {
@@ -81,7 +81,7 @@
       "shows": "an open meter cabinet with a digital meter and DIN-rail breakers",
       "qa": {
         "ok": true,
-        "observed": "An open beige electrical meter cabinet is shown with a digital ISKRA meter and rows of DIN-rail breakers labeled F1 through F15, with no visible watermark or caption overlay."
+        "observed": "The open cabinet contains a digital meter reading 002117.3 on the left and four rows of DIN-rail breakers on the right, with a wiring diagram taped inside the door."
       }
     },
     "PXL_20261106_160436522.jpg": {
@@ -93,7 +93,7 @@
       "shows": "a digital electricity meter with the number 1ESY1160294415 legible",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of an EasyMeter Q3DA1004 digital electricity meter showing the serial number 1ESY1160294415 and a display reading of 017332.5 kWh."
+        "observed": "The photo shows an EasyMeter Q3DA1004 V10.06 digital electricity meter displaying 017332.5 kWh, with serial number 1ESY1160294415 legible both above the display and below the barcode."
       }
     }
   },
@@ -137,9 +137,9 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 1,
     "rejected_drafts": [],

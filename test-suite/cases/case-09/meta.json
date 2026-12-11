@@ -16,11 +16,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Simon Krauß from Neckartal Energiesysteme"
+      "person": "Simon Krauß, consultant from Neckartal Energiesysteme"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Dr. Friederike Albrecht"
+      "person": "Dr. Friederike Albrecht, homeowner"
     }
   ],
   "extra_sources": [],
@@ -34,7 +34,7 @@
       "shows": "a glass conservatory attached along the facade of a house, leaving no free ground at the wall",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a house with a long glass conservatory attached along the facade, with no free ground visible at the wall."
+        "observed": "A glass-walled conservatory with a sloping glass roof runs along the facade of a white house, with no strip of open ground between it and the house wall."
       }
     },
     "IMG_2658.jpg": {
@@ -46,7 +46,7 @@
       "shows": "a very narrow strip between a house wall and a steep retaining wall or drop",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a very narrow gravel strip between a house wall and a steep mossy retaining wall with a fence above it."
+        "observed": "A very narrow concrete path runs between a white stucco house wall and a steep, ivy-covered stone retaining wall topped by a metal railing."
       }
     },
     "IMG_2659.jpg": {
@@ -58,7 +58,7 @@
       "shows": "a neighbouring house wall very close, only a few metres behind a fence, next to a small paved area",
       "qa": {
         "ok": true,
-        "observed": "A real outdoor photo shows a small paved courtyard beside a house, with a wooden fence and a neighbouring house wall very close behind it, plus two potted shrubs and no visible text."
+        "observed": "A neighbouring house wall stands only a few metres behind a wooden fence that borders a small brick-paved area with potted plants beside a garage."
       }
     },
     "DJI_0604.jpg": {
@@ -70,7 +70,7 @@
       "shows": "a low-pitched tiled roof from above",
       "qa": {
         "ok": true,
-        "observed": "An aerial real photograph shows a house with a low-pitched tiled roof viewed from above, with no legible text or watermark visible."
+        "observed": "An elevated view shows a white house with a low-pitched, dark gray tiled roof, a square chimney, and two roof vents."
       }
     },
     "IMG_2661.jpg": {
@@ -83,7 +83,7 @@
       "shows": "a wall-hung gas boiler with a hot water tank",
       "qa": {
         "ok": true,
-        "observed": "A real photograph showing a wall-hung Vaillant gas boiler above a cylindrical hot water tank in a utility room, with no visible caption overlay or watermark."
+        "observed": "A wall-hung Vaillant gas boiler is connected by exposed pipes to a cylindrical Vaillant hot water tank directly below it."
       }
     },
     "IMG_2663.jpg": {
@@ -96,7 +96,7 @@
       "shows": "an open modern meter cabinet with a digital meter",
       "qa": {
         "ok": true,
-        "observed": "A real photo of an open modern meter cabinet showing a digital ISKRA meter with the serial 1ISK0083915527, the year 2022, and a display reading 18.0 kWh."
+        "observed": "The open wall-mounted cabinet contains an Iskraemeco digital electricity meter labeled 1ISK0083915527 on the left and two rows of circuit breakers on the right."
       }
     }
   },
@@ -143,12 +143,16 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
-    "transcript_attempts": 1,
-    "rejected_drafts": [],
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The transcript identifies the house as dating to 1968, providing usable additional building information."
+      ]
+    ],
     "open_issues": []
   }
 }

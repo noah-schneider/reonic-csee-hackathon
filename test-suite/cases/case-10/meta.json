@@ -16,11 +16,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Tobias Wilken from Hasetal Solar"
+      "person": "Tobias Wilken, consultant from Hasetal Solar"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Heinrich Meyer"
+      "person": "Heinrich Meyer, homeowner"
     }
   ],
   "extra_sources": [],
@@ -34,7 +34,7 @@
       "shows": "a barn with a grey corrugated sheet roof",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a red brick barn with a large grey corrugated sheet roof, with a tractor parked beside it."
+        "observed": "A green tractor with a front loader is parked beside a red brick barn with a moss-flecked grey corrugated sheet roof."
       }
     },
     "IMG_7150.jpg": {
@@ -46,7 +46,7 @@
       "shows": "close-up of old grey corrugated fibre-cement roofing sheets with a weathered, fibrous surface",
       "qa": {
         "ok": true,
-        "observed": "A close-up real photograph of old grey corrugated fibre-cement roofing sheets with a weathered, fibrous surface and rusted fasteners, with no readable text."
+        "observed": "The close-up shows weathered grey corrugated fibre-cement roofing sheets with moss in the grooves, rusty fasteners on the ridges, and exposed fibres along a broken edge."
       }
     },
     "IMG_7151.jpg": {
@@ -58,7 +58,7 @@
       "shows": "a brick farmhouse with a tiled roof",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a brick farmhouse with a tiled roof, seen from the front with a large bare tree in the foreground."
+        "observed": "A red brick farmhouse with a steep tiled roof, a dormer, and white-framed windows stands behind a leafless tree beside a wooden outbuilding."
       }
     },
     "IMG_7152.jpg": {
@@ -70,7 +70,7 @@
       "shows": "the long wall of a barn with open concrete ground",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a long brick barn wall beside open concrete ground, with no legible text visible."
+        "observed": "A long red-brick barn wall with a wooden sliding door and several windows faces an open concrete yard."
       }
     },
     "IMG_7153.jpg": {
@@ -82,7 +82,7 @@
       "shows": "an open meter cabinet with a meter and breakers in a farm building",
       "qa": {
         "ok": true,
-        "observed": "A real photo shows an open electrical meter cabinet in a farm-like tiled room, with a digital meter and multiple breakers/switches visible; only the marking \"CE\" is clearly readable."
+        "observed": "An open metal cabinet on the tiled wall of a farm building contains a digital electricity meter on the left and circuit breakers, five round fuse holders, and a red rotary switch on the right; no meter reading or model name is clearly legible."
       }
     },
     "IMG_7154.jpg": {
@@ -94,7 +94,7 @@
       "shows": "a digital electricity meter with the number 1EBZ0107728136 legible",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a digital electricity meter labeled EBZ shows the serial number 1EBZ0107728136 and a display reading 009156.4 kWh."
+        "observed": "The photo shows an EBZ-D3A digital electricity meter with serial number 1EBZ0107728136 printed above the barcode and a display reading 009156.4 kWh."
       }
     }
   },
@@ -147,9 +147,9 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 1,
     "rejected_drafts": [],

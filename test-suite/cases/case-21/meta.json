@@ -18,15 +18,15 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "homeowner Bernd Fischer"
+      "person": "Bernd Fischer, homeowner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "consultant Julia Brenner from Lahn-Dill Solar"
+      "person": "Julia Brenner, consultant from Lahn-Dill Solar"
     },
     {
       "speaker": "Speaker 3",
-      "person": "homeowner Katrin Fischer"
+      "person": "Katrin Fischer, homeowner"
     }
   ],
   "extra_sources": [],
@@ -40,7 +40,7 @@
       "shows": "a house roof with flat dark tiles from above",
       "qa": {
         "ok": true,
-        "observed": "An aerial real-photo view of a house with a large dark flat-tile roof seen from above, with no readable text."
+        "observed": "An elevated view shows a white house with rows of dark gray tiles on its pitched roof, two skylights, and a chimney."
       }
     },
     "IMG_8494.jpg": {
@@ -52,7 +52,7 @@
       "shows": "flat smooth roof tiles in close-up",
       "qa": {
         "ok": true,
-        "observed": "A real close-up photo of a gray roof covered with flat smooth roof tiles, with no readable text or numbers visible."
+        "observed": "The close-up shows overlapping rows of flat, smooth dark gray roof tiles around a chimney and a small vent pipe, viewed through an open roof window."
       }
     },
     "IMG_8495.jpg": {
@@ -64,7 +64,7 @@
       "shows": "a house facade with terrace and lawn",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a house facade with a terrace and a lawn in the foreground, with no readable text visible."
+        "observed": "The photo shows a white two-story house facade with glass doors opening onto a paved terrace with covered furniture and a closed umbrella beside a green lawn."
       }
     },
     "IMG_8497.jpg": {
@@ -76,7 +76,7 @@
       "shows": "an open modern meter cabinet with a digital meter",
       "qa": {
         "ok": true,
-        "observed": "An open modern electrical meter cabinet is shown with a digital meter installed on the left and several circuit breakers and switches around it, with no legible model text visible."
+        "observed": "An open wall-mounted meter cabinet contains a digital electricity meter displaying 000376 on the left, an empty mounting bay in the center, and rows of circuit breakers on the right."
       }
     },
     "IMG_8499.jpg": {
@@ -88,7 +88,7 @@
       "shows": "a digital electricity meter with the number 1ESY1163317745 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a real EasyMeter Q3A digital electricity meter, and the number 1ESY1163317745 is clearly legible on the front label and barcode area."
+        "observed": "The photo shows an EasyMeter Q3D digital electricity meter with serial number 1ESY1163317745 legible beneath the barcode and a display reading 024051.9 kWh on register 1.8.0."
       }
     }
   },
@@ -135,12 +135,16 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
-    "transcript_attempts": 1,
-    "rejected_drafts": [],
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: Bernd says the house is from 2001, providing additional building information that should have been left open."
+      ]
+    ],
     "open_issues": []
   }
 }

@@ -4,35 +4,35 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows a paper form titled \"Vollmacht\" with the IBAN and BIC lines left blank, filled with handwritten details including \"Meyer, Hans,\" \"Blumenweg 24,\" \"26160 Bad Zwischenahn,\" phone \"0472 / 123 4567,\" and date \"23.05.2024.\""
+    "observed": "A signed paper form titled “Vollmacht” lies on a wooden table, with the handwritten name Thomas Weber, address Bergstraße 14, 53227 Bonn, and date 14.01.2025, while the IBAN, BIC, and Bank lines are empty."
    }
   },
   "roof": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real outdoor photograph shows a white house with a dark tiled roof viewed from a garden with bushes and trees in the foreground."
+    "observed": "Seen from an overgrown garden, a light-colored house has a pitched brown tiled roof, a dark chimney, and closed window shutters."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph shows a close-up of brown roof tiles with a double-roll wave profile on a house roof, with no readable text visible."
+    "observed": "An open skylight gives a close-up view of weathered brown roof tiles with a double-roll wave profile and moss along their edges, with a slate-clad chimney farther up the slope."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a Landis+Gyr E650 digital electricity meter showing the legible ID number 1EBZ0105518823."
+    "observed": "The photo shows an EBZ eHZ-E digital electricity meter with serial number 1EBZ0105518823 clearly printed above the barcode and a display reading of 047730.2 kWh."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open older electrical meter cabinet is shown in a real photograph, with a digital ISKRA meter visible along with labels such as “I-ON” and several handwritten circuit labels."
+    "observed": "An open, weathered metal cabinet contains a digital electricity meter displaying 0014557, porcelain screw-in fuses, circuit breakers with handwritten labels, and exposed wiring."
    }
   }
  },

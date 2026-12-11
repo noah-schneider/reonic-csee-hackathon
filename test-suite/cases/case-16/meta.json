@@ -18,11 +18,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Marvin Roth from Saarpfalz Solar"
+      "person": "Marvin Roth, consultant from Saarpfalz Solar"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Birgit Engel"
+      "person": "Birgit Engel, homeowner"
     }
   ],
   "extra_sources": [],
@@ -36,7 +36,7 @@
       "shows": "a tiled house roof seen from the ground",
       "qa": {
         "ok": true,
-        "observed": "A real ground-level photograph of a house with a steep tiled roof, with a streetlamp and front yard visible."
+        "observed": "The ground-level photo shows a white house with a sloping brown tiled roof, a chimney, and a single skylight."
       }
     },
     "IMG_5429.jpg": {
@@ -48,7 +48,7 @@
       "shows": "roof tiles with a double-roll wave profile in close-up",
       "qa": {
         "ok": true,
-        "observed": "A real close-up photo of a roof covered in brown double-roll wave profile tiles, with no visible text or watermark."
+        "observed": "A close-up at the eaves shows weathered brown roof tiles with a double-roll wave profile above a metal gutter."
       }
     },
     "IMG_5430.jpg": {
@@ -61,7 +61,7 @@
       "degraded": "blur",
       "qa": {
         "ok": true,
-        "observed": "A real photo shows an ISKRA electricity meter in a cabinet, labeled \"Drehstromzähler MT681\" with meter number \"1 ISK00 7166 2287\" and display reading \"000018\"."
+        "observed": "An open wall-mounted cabinet contains a digital electricity meter labeled 13468257 and displaying 0002874, with circuit breakers above and below it."
       }
     },
     "IMG_5432.jpg": {
@@ -73,7 +73,7 @@
       "shows": "an electricity meter where a bright flash reflection or glare covers the display so the reading cannot be read",
       "qa": {
         "ok": true,
-        "observed": "A real photo of an ISKRA electricity meter labeled MT175-D1A52, with a bright flash glare washing out the display so the reading cannot be read; other visible text includes “Made in EU 2011”."
+        "observed": "An electricity meter sits below circuit breakers in an open cabinet, and bright flash glare on its clear cover makes the display unreadable; no numbers or model names are legible."
       }
     },
     "IMG_5433.jpg": {
@@ -85,7 +85,7 @@
       "shows": "an open meter cabinet with a finger or thumb covering a substantial part of the picture",
       "qa": {
         "ok": true,
-        "observed": "A real photo of an open electrical meter cabinet with circuit breakers, partly covered by a large finger in the foreground; no clear readable text or model numbers are legible."
+        "observed": "The open meter cabinet contains a digital meter displaying 0064318 and three rows of circuit breakers, while a blurred finger obscures much of the lower-left portion of the photo."
       }
     },
     "IMG_5435.jpg": {
@@ -98,7 +98,7 @@
       "degraded": "dark",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a closed gray electrical connection box mounted on a rough cellar wall, with no readable text visible."
+        "observed": "A closed gray electrical connection box is mounted on a rough white cellar wall, with cables entering from above and below and a small red seal hanging from the latch."
       }
     },
     "IMG_5437.jpg": {
@@ -110,7 +110,7 @@
       "shows": "a house facade with a paved driveway",
       "qa": {
         "ok": true,
-        "observed": "A real photograph shows the facade of a house with a paved driveway beside it, with no readable text visible."
+        "observed": "A block-paved driveway leads to the brown garage door beside the illuminated entrance of a white stucco house."
       }
     }
   },
@@ -170,14 +170,14 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 2,
     "rejected_drafts": [
       [
-        "building_info: The transcript gives additional building information: the house is from 1988."
+        "building_info: The customer states that the house was built in 1988, so this question is not left open."
       ]
     ],
     "open_issues": []

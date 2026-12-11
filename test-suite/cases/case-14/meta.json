@@ -17,11 +17,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Ole Jansen from Trave Heiztechnik"
+      "person": "Susanne Krüger, homeowner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Susanne Krüger"
+      "person": "Ole Jansen, consultant from Trave Heiztechnik"
     }
   ],
   "extra_sources": [],
@@ -33,7 +33,7 @@
       "shows": "a steep, narrow, winding cellar staircase seen from the top",
       "qa": {
         "ok": true,
-        "observed": "A real photo looking down a steep, narrow, winding cellar staircase with wooden steps and white walls, with no readable text visible."
+        "observed": "Viewed from the top, a steep, narrow wooden staircase winds between white plaster walls into a cellar with exposed pipes and a small window."
       }
     },
     "PXL_20261117_144453630.jpg": {
@@ -43,7 +43,7 @@
       "shows": "a narrow doorway being measured with a folding rule or tape measure",
       "qa": {
         "ok": true,
-        "observed": "A real photo shows a narrow wooden doorway at the top of a stairwell being measured horizontally with a yellow folding rule/tape measure, with no visible caption overlay or watermark."
+        "observed": "A hand holds a yellow folding rule across a narrow wooden doorway at the top of a steep stairway, but the measurement is not clearly legible."
       }
     },
     "PXL_20261117_144713292.jpg": {
@@ -53,7 +53,7 @@
       "shows": "a low beam over a cellar passage with a folding rule measuring the height",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a cellar stair passage with a low dark wooden beam overhead and a yellow folding rule standing vertically to measure the clearance; no readable text or model names are visible."
+        "observed": "A yellow folding rule extends from the concrete floor to the underside of a low wooden beam over a cellar passage beside the stairs, but the exact height is not legible."
       }
     },
     "PXL_20261117_145110912.jpg": {
@@ -66,7 +66,7 @@
       "shows": "an older boiler and tank in a cramped cellar room",
       "qa": {
         "ok": true,
-        "observed": "A real photo shows an older boiler and a large white tank packed into a cramped cellar utility room, with no legible model text visible."
+        "observed": "An older boiler with a metal flue stands beside a tall white cylindrical tank in a cramped cellar, with a red expansion vessel between them and pipes along the low ceiling."
       }
     },
     "PXL_20261117_145343711.jpg": {
@@ -79,7 +79,7 @@
       "shows": "a small back yard with a rear house wall",
       "qa": {
         "ok": true,
-        "observed": "A small paved backyard is shown with the rear wall of a house, windows, a drainpipe, and trash bins, with no readable text visible."
+        "observed": "A small brick-paved back yard runs along a white stucco rear house wall with windows and a downspout, with three wheeled bins and potted plants against the boundary wall."
       }
     },
     "PXL_20261117_145439084.jpg": {
@@ -91,7 +91,7 @@
       "shows": "a digital electricity meter with the number 1ISK0079201146 legible",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a digital electricity meter labeled ISKRAEMECO MT681 shows the legible number 1ISK0079201146."
+        "observed": "The photo shows an Iskraemeco eX3 digital electricity meter in a wooden cabinet, with serial number 1ISK0079201146 legible above the barcode and a display reading of 015873.0 kWh."
       }
     }
   },
@@ -128,9 +128,9 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 1,
     "rejected_drafts": [],

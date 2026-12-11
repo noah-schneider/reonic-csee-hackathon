@@ -18,11 +18,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Robert Engelhardt from Pfälzer Solarbau"
+      "person": "Robert Engelhardt, consultant from Pfälzer Solarbau"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Ursula Zimmermann"
+      "person": "Ursula Zimmermann, homeowner"
     }
   ],
   "extra_sources": [],
@@ -36,7 +36,7 @@
       "shows": "an old meter board with two electromechanical disc meters side by side",
       "qa": {
         "ok": true,
-        "observed": "A real photo of an old electrical meter board with two side-by-side electromechanical disc meters; the left meter appears to read 000669 kWh and the right meter’s main register appears to read 000899 kWh, with no visible watermark or caption overlay."
+        "observed": "An old meter board holds two black electromechanical disc meters side by side above porcelain fuses and rotary switches, with the black register digits showing 217684 on the left and 140723 (day) and 063519 (night) on the right."
       }
     },
     "20261015_131750.jpg": {
@@ -48,7 +48,7 @@
       "shows": "an old disc electricity meter with a single mechanical counter",
       "qa": {
         "ok": true,
-        "observed": "A real photo of an old Ferraris disc electricity meter with a single mechanical counter showing 061844 kWh, labeled Nr. 7384291 and 10(60)A 220V 50 Hz 375 U/kWh, with 1987 printed below."
+        "observed": "An old wall-mounted electricity meter has a visible metal disc, a single mechanical counter reading 061844 kWh, and a plate marked “Nr. 7384291”."
       }
     },
     "20261015_132144.jpg": {
@@ -60,7 +60,7 @@
       "shows": "an old disc electricity meter with two counter rows (dual tariff)",
       "qa": {
         "ok": true,
-        "observed": "A real photo of an old AEG Drehstromzähler electricity meter with two counter rows labeled HT and NT, showing readings around 05945 and 03616, model C14U, Nr. 6120775."
+        "observed": "The photo shows an old Form C14U disc electricity meter (Nr. 6120775) with two mechanical counter rows reading HT 06428,3 kWh and NT 08915,7 kWh above the visible metal disc; the face also reads 3 × 220/380 V, 10(60) A, 50 Hz, 75 U/kWh and Schltg. 4102."
       }
     },
     "20261015_132230.jpg": {
@@ -70,7 +70,7 @@
       "shows": "an old electric night-storage heater in a room",
       "qa": {
         "ok": true,
-        "observed": "A real indoor photograph shows an old cream-colored electric night-storage heater beneath a window in a wood-paneled room, with no readable model text visible."
+        "observed": "An old beige electric night-storage heater with a lower front grille and a control dial stands beneath a lace-curtained window in a wood-paneled room; no numbers or model name are legible."
       }
     },
     "20261015_132548.jpg": {
@@ -82,7 +82,7 @@
       "shows": "a tiled house roof with an attached extension",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a house with a tiled roof and an attached extension, with no visible text, model names, watermarks, solar panels, or outdoor HVAC units."
+        "observed": "The white house has a pitched brown tiled roof with a brick chimney and an attached flat-roofed extension on the right."
       }
     },
     "20261015_132759.jpg": {
@@ -94,7 +94,7 @@
       "shows": "roof tiles with a double-roll wave profile in close-up",
       "qa": {
         "ok": true,
-        "observed": "A real close-up photo of dark roof tiles with a double-roll wave profile on a pitched roof, with no readable text."
+        "observed": "The close-up shows weathered brown roof tiles with a double-roll wave profile above a metal gutter and downspout."
       }
     }
   },
@@ -159,9 +159,9 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
     "transcript_attempts": 1,
     "rejected_drafts": [],

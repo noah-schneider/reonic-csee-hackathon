@@ -4,42 +4,42 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows a narrow wooden doorway at the top of a stairwell being measured horizontally with a yellow folding rule/tape measure, with no visible caption overlay or watermark."
+    "observed": "A hand holds a yellow folding rule across a narrow wooden doorway at the top of a steep stairway, but the measurement is not clearly legible."
    }
   },
   "stairs": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo looking down a steep, narrow, winding cellar staircase with wooden steps and white walls, with no readable text visible."
+    "observed": "Viewed from the top, a steep, narrow wooden staircase winds between white plaster walls into a cellar with exposed pipes and a small window."
    }
   },
   "beam": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a cellar stair passage with a low dark wooden beam overhead and a yellow folding rule standing vertically to measure the clearance; no readable text or model names are visible."
+    "observed": "A yellow folding rule extends from the concrete floor to the underside of a low wooden beam over a cellar passage beside the stairs, but the exact height is not legible."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo shows an older boiler and a large white tank packed into a cramped cellar utility room, with no legible model text visible."
+    "observed": "An older boiler with a metal flue stands beside a tall white cylindrical tank in a cramped cellar, with a red expansion vessel between them and pipes along the low ceiling."
    }
   },
   "outdoor": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A small paved backyard is shown with the rear wall of a house, windows, a drainpipe, and trash bins, with no readable text visible."
+    "observed": "A small brick-paved back yard runs along a white stucco rear house wall with windows and a downspout, with three wheeled bins and potted plants against the boundary wall."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a digital electricity meter labeled ISKRAEMECO MT681 shows the legible number 1ISK0079201146."
+    "observed": "The photo shows an Iskraemeco eX3 digital electricity meter in a wooden cabinet, with serial number 1ISK0079201146 legible above the barcode and a display reading of 015873.0 kWh."
    }
   }
  },

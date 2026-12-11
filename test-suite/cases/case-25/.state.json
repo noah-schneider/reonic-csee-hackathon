@@ -4,35 +4,35 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An aerial real photograph shows a house with a steep red tiled main roof and an attached flat-roofed garage, with no legible text visible."
+    "observed": "The photo shows a cream-colored house from above, with a steep red-tiled main roof and an attached flat-roofed garage on the right."
    }
   },
   "south": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real aerial photo shows a steep orange tiled house roof side with mostly free surface, including two roof windows and a chimney, with no readable text."
+    "observed": "The steep red-tiled roof slope is mostly unobstructed, with a brick chimney and vent pipe near the ridge and a small dormer on the right."
    }
   },
   "garage": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a real overhead view of a flat garage roof with dark bitumen covering and gravel on top, with no legible text visible."
+    "observed": "The photo shows a flat garage roof from above, with puddles and patches of moss on its dark, overlapping bitumen sheets."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real close-up photo of a steep roof covered with reddish-brown flat beaver-tail tiles with rounded lower edges, with no readable text visible."
+    "observed": "The close-up shows overlapping rows of weathered, flat reddish-brown beaver-tail roof tiles with rounded lower edges, with a brick chimney and a metal vent pipe near the ridge."
    }
   },
   "side": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a house facade with a narrow gravel path running along the wall beside a garden, with no readable text visible."
+    "observed": "A narrow gravel path runs along the stucco facade of a house with white-framed windows, beside a lawn bordered by flowering rose bushes."
    }
   }
  },

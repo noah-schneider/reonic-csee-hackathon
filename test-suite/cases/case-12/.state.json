@@ -4,42 +4,42 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real street-level photo of a row of brick terraced houses with a parked Audi car in front, with no visible caption overlay or watermark."
+    "observed": "Seen from the street at dusk, a row of two-storey red-brick terraced houses has a dark tiled roof, small front gardens and a Volkswagen Golf parked on one driveway."
    }
   },
   "hak": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of an old sealed electrical connection box on a cellar wall with a cable entering through the wall, labeled \"35 A\"."
+    "observed": "A weathered black electrical connection box labeled “35 A” is mounted on a white cellar wall, with a wire seal on its cover and a thick cable curving out of the wall into the top of the box."
    }
   },
   "roof": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An aerial real photograph shows the continuous roof of a row of terraced houses with back gardens below and no readable text."
+    "observed": "An elevated view shows a continuous dark tiled roof with skylights and brick chimneys spanning a row of terraced houses, with patios and gardens below."
    }
   },
   "meter": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a digital electricity meter labeled EMH/eHZ-Zähler, with the number 1EMH0057309981 legible."
+    "observed": "The photo shows an EMH eHZ-W25E8-00-L0 digital electricity meter with the number 1EMH0057309981 printed above the barcode and a display reading 026480.9 kWh."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real kitchen photo shows a compact wall-hung Vaillant ecoTEC pro gas boiler mounted above the floor with no hot water tank visible."
+    "observed": "A compact white Vaillant gas boiler hangs between kitchen cabinets above the counter, with a flue extending to the ceiling, exposed pipes below, and no hot water tank visible."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "An open older meter cabinet is shown with a digital meter in the lower center and multiple rows of breakers and fuses above it; no legible model text is clearly readable."
+    "observed": "An open older meter cabinet beneath wooden stairs contains two rows of circuit breakers above a digital electricity meter whose reading and model name are not legible."
    }
   }
  },

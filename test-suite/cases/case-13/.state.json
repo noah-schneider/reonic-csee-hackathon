@@ -4,49 +4,49 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows a worn Viessmann boiler nameplate for a Vitola-biferral Ölheizkessel, with legible details including Baujahr 1994, Nenn-Wärmeleistung 27 kW, Öldurchsatz 2,1 kg/h, zul. Betriebsüberdruck 3 bar, and Herstell-Nummer 7545541."
+    "observed": "A scratched metal nameplate on a blue Viessmann Vitola-biferral oil boiler lists DIN 4702, a manufacture year of 1994, a rated output of 27 kW, and boiler number 724631."
    }
   },
   "tank": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph shows a large old steel heating oil tank filling a narrow cellar room, with no legible text or model numbers visible."
+    "observed": "A large steel heating oil tank with chipped green paint, rust spots, pipes and a top-mounted gauge fills most of a low-ceilinged cellar room; no numbers or model names are clearly legible."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of an old floor-standing blue Viessmann oil boiler with a red oil burner attached, shown in a basement/boiler room with no visible caption overlay or watermark."
+    "observed": "An old blue floor-standing Viessmann oil boiler has a red front-mounted oil burner, exposed fuel lines, and a metal flue venting into the basement wall."
    }
   },
   "pipes": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "The photo shows old ceiling pipes wrapped in cloth with crumbling white fibrous insulation exposed at a damaged joint, and no readable text, caption, or watermark is visible."
+    "observed": "Old overhead pipes have yellowed cloth wrapping that has torn away at a bend, exposing crumbling white fibrous insulation."
    }
   },
   "indoor": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a basement/cellar utility room shows an empty corner by an exterior wall with a small barred window, pipes, and a boiler."
+    "observed": "The cellar corner has clear concrete floor space beside an exterior wall with a small barred window, with an orange boiler, a red tank, and exposed pipes to the left."
    }
   },
   "outdoor": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of the side of a house with a sloped outside cellar/basement entrance and a neighboring house visible in the distance."
+    "observed": "A metal railing borders the outside cellar entrance along the side of a stucco house, and a neighbouring house with a dark tiled roof is visible beyond the hedge."
    }
   },
   "meter": {
-   "attempts": 2,
+   "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a digital electricity meter labeled EasyMeter shows the legible number 1ESY1158830267."
+    "observed": "The photo shows an EasyMeter digital electricity meter in an open cabinet, with serial number 1ESY1158830267 legible above the barcode and register 1.8.0 displaying 041207.1 kWh."
    }
   }
  },

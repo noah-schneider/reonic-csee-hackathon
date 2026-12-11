@@ -16,11 +16,11 @@
   "speakers": [
     {
       "speaker": "Speaker 1",
-      "person": "consultant Leonie Fuchs from Allgäu Energiehaus"
+      "person": "Andreas Maier, homeowner"
     },
     {
       "speaker": "Speaker 2",
-      "person": "homeowner Andreas Maier"
+      "person": "Leonie Fuchs, consultant from Allgäu Energiehaus"
     }
   ],
   "extra_sources": [],
@@ -32,7 +32,7 @@
       "shows": "a car as the main subject",
       "qa": {
         "ok": true,
-        "observed": "A real photograph of a dark green Volvo station wagon parked in a driveway between houses with mountains in the background."
+        "observed": "A dark Volvo station wagon with roof rails is parked on gravel beside a white house with a wooden balcony; no model name or license plate number is legible."
       }
     },
     "IMG_5956.jpg": {
@@ -44,7 +44,7 @@
       "shows": "a house roof with flat dark tiles seen from the garden",
       "qa": {
         "ok": true,
-        "observed": "A real garden-view photo of a house with a roof covered in flat dark tiles, with no readable text or model names visible."
+        "observed": "Seen from the garden, the white house has a pitched roof covered in rows of flat, dark tiles, with a chimney near the ridge and a snow guard above the eaves."
       }
     },
     "IMG_5957.jpg": {
@@ -63,7 +63,7 @@
       "shows": "a dog as the main subject",
       "qa": {
         "ok": true,
-        "observed": "A real outdoor photo shows a happy Bernese mountain dog sitting on grass beside a house and fence, with no readable text visible."
+        "observed": "A large black, white, and brown dog sits on the grass beside a white house, looking up at the camera with its mouth open."
       }
     },
     "IMG_5960.jpg": {
@@ -75,7 +75,7 @@
       "shows": "flat smooth roof tiles in close-up",
       "qa": {
         "ok": true,
-        "observed": "A close-up real photograph of flat, smooth dark roof tiles on a pitched roof, with no readable text or numbers visible."
+        "observed": "A close-up shows overlapping rows of flat, smooth, dark gray roof tiles, with a chimney near the ridge and part of a metal ladder in the foreground."
       }
     },
     "IMG_5962.jpg": {
@@ -85,7 +85,7 @@
       "shows": "a coffee mug on a table as the main subject",
       "qa": {
         "ok": true,
-        "observed": "A real photograph shows a blue coffee mug on a wooden table as the main subject, with a plate of cake, a brochure, and keys nearby in a kitchen."
+        "observed": "A dark blue coffee mug sits prominently on a wooden table beside a slice of marble cake, with a folder and keys farther back and a wall-mounted boiler in the background."
       }
     },
     "IMG_5964.jpg": {
@@ -97,7 +97,7 @@
       "shows": "an open meter cabinet with a digital meter and breakers",
       "qa": {
         "ok": true,
-        "observed": "A real photo shows an open electrical meter cabinet with a digital meter and multiple breakers, with circuit numbers visible and the label \"2003\" on the panel."
+        "observed": "The open cabinet contains a digital electricity meter reading 0007848.2 kWh on the left and three rows of circuit breakers on the right."
       }
     },
     "IMG_5965.jpg": {
@@ -118,7 +118,7 @@
       "shows": "a digital electricity meter with the number 1LOG0068852013 legible",
       "qa": {
         "ok": true,
-        "observed": "The photo shows a real Logarex digital electricity meter (LXE300) with the serial number 1LOG0068852013 legible and no visible caption overlay or watermark."
+        "observed": "The photo shows a Logarex eHZ digital electricity meter with meter number 1LOG0068852013 clearly printed below the display, which reads 052318.4 kWh for register 1.8.0."
       }
     },
     "IMG_5968.jpg": {
@@ -138,7 +138,7 @@
       "shows": "a floor-standing boiler with a hot water tank beside it",
       "qa": {
         "ok": true,
-        "observed": "A real photo of a boiler room showing a floor-standing boiler beside a tall hot water tank, with no readable model text visible."
+        "observed": "A floor-standing boiler with a polished metal flue stands beside a tall cylindrical hot water tank in a tiled utility room; no numbers or model names are legible."
       }
     },
     "IMG_5972.jpg": {
@@ -151,7 +151,7 @@
       "shows": "a gravel area behind a garage with open land beyond",
       "qa": {
         "ok": true,
-        "observed": "A real outdoor photo shows a gravel strip beside a house and garage-like building with open grassy land and distant hills beyond."
+        "observed": "A gravel strip runs along a white stucco wall opposite a wooden outbuilding stacked with firewood, with an open green field and a farmhouse beyond."
       }
     }
   },
@@ -206,12 +206,16 @@
   },
   "generation": {
     "models": {
-      "transcript": "gpt-5.5",
-      "photos": "gpt-image-2",
-      "photo_check": "gpt-5.4-mini"
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
     },
-    "transcript_attempts": 1,
-    "rejected_drafts": [],
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The transcript states that the house was built in 2003, providing usable additional information about the building."
+      ]
+    ],
     "open_issues": []
   }
 }

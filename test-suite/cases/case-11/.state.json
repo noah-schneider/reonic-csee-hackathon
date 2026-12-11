@@ -4,42 +4,42 @@
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a historic half-timbered town house on a narrow old-town street, with no readable text visible."
+    "observed": "A historic half-timbered town house with cream plaster, dark exposed beams and three dormers stands between adjoining houses on a cobbled old-town street."
    }
   },
   "tile": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photo of a steep roof covered with flat rounded beaver-tail tiles laid in overlapping fish-scale rows, with nearby houses in the background."
+    "observed": "Weathered, flat red beaver-tail tiles with rounded lower edges overlap in staggered, fish-scale rows around a dark-clad chimney."
    }
   },
   "roof": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real courtyard photo showing a steep red roof covered with flat round-ended tiles on a house, with no visible text or watermark."
+    "observed": "Seen from a cobbled courtyard, the house has a steep roof covered in overlapping rows of flat, round-ended red tiles, with a wooden dormer and a chimney."
    }
   },
   "yard": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a narrow cobblestone inner courtyard enclosed by the walls of neighboring buildings, with an arched wooden gate, bicycles, and trash bins visible."
+    "observed": "Stone walls and a half-timbered building enclose a narrow cobblestone courtyard with parked bicycles, potted plants, and a partly open wooden gate."
    }
   },
   "boiler": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph of a vaulted stone cellar showing a wall-mounted boiler and a large white hot water tank, with no readable text visible."
+    "observed": "A white wall-mounted boiler and a large cylindrical hot water tank sit side by side beneath the vaulted stone ceiling of a cellar; no numbers or model names are legible."
    }
   },
   "cab": {
    "attempts": 1,
    "qa": {
     "ok": true,
-    "observed": "A real photograph shows an open modern meter cabinet with a digital meter labeled “Logarex,” and the meter display shows “1.8.8” and “11.000070846291.”"
+    "observed": "An open white meter cabinet contains a Logarex digital electricity meter displaying “1LG0070046291” above two rows of circuit breakers."
    }
   }
  },
