@@ -1,0 +1,408 @@
+package de.pitpath.sitevisit.services;
+
+import de.pitpath.sitevisit.checklist.ChecklistEngine;
+import de.pitpath.sitevisit.checklist.ChecklistModels.*;
+import de.pitpath.sitevisit.config.AppProperties;
+import de.pitpath.sitevisit.entities.*;
+import de.pitpath.sitevisit.enums.RunStatus;
+import de.pitpath.sitevisit.enums.SourceType;
+import de.pitpath.sitevisit.exceptions.types.BadRequestException;
+import de.pitpath.sitevisit.exceptions.types.ConflictException;
+import de.pitpath.sitevisit.exceptions.types.ResourceNotFoundException;
+import de.pitpath.sitevisit.observability.PipelineTracer;
+import de.pitpath.sitevisit.observability.TraceContext;
+import de.pitpath.sitevisit.pipeline.PipelineModels.*;
+import de.pitpath.sitevisit.pipeline.PipelineOrchestrator;
+import de.pitpath.sitevisit.pipeline.spi.FollowUpGenerator;
+import de.pitpath.sitevisit.repositories.*;
+import de.pitpath.sitevisit.requests.*;
+import de.pitpath.sitevisit.responses.*;
+import de.pitpath.sitevisit.storage.ContentStorageService;
+import de.pitpath.sitevisit.storage.ImageThumbnailService;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.LinkOption;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.util.*;
+import lombok.RequiredArgsConstructor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+
+@Service
+@RequiredArgsConstructor
+public class VisitService {
+
+    private static final Logger log = LoggerFactory.getLogger(VisitService.class);
+    private final VisitRepository visits;
+    private final VisitPhotoRepository photos;
+    private final VisitSourceRepository sources;
+    private final PipelineRunRepository runs;
+    private final ItemOverrideRepository overrides;
+    private final ChecklistTemplateService templates;
+    private final ChecklistEngine engine;
+    private final ContentStorageService storage;
+    private final ImageThumbnailService images;
+    private final VisitJson json;
+    private final VisitChecklistState state;
+    private final VisitInputFolder inputFolders;
+    private final AppProperties properties;
+    private final PipelineOrchestrator pipeline;
+    private final FollowUpGenerator followUp;
+    private final PipelineTracer tracer;
+
+    public List<VisitResponse> list() {
+        return visits.findAllByOrderByCreatedAtDesc().stream().map(VisitResponse::from).toList();
+    }
+
+    public VisitEntity get(UUID id) {
+        return visits.findById(id).orElseThrow(() -> new ResourceNotFoundException("Visit not found"));
+    }
+
+    @Transactional
+    public VisitResponse create(VisitRequest request) {
+        ChecklistTemplateEntity template = request.checklistTemplateId() == null
+                ? templates.getDefault() : templates.get(request.checklistTemplateId());
+        var visit = new VisitEntity();
+        visit.setChecklistTemplateId(template.getId());
+        updateFields(visit, request.title(), request.visitDate(), request.customerName(), request.address(), request.notes());
+        return VisitResponse.from(visits.save(visit));
+    }
+
+    @Transactional
+    public VisitResponse update(UUID id, VisitUpdateRequest request) {
+        VisitEntity visit = lock(id);
+        updateFields(visit, request.title(), request.visitDate(), request.customerName(), request.address(), request.notes());
+        return VisitResponse.from(visits.saveAndFlush(visit));
+    }
+
+    @Transactional
+    public void delete(UUID id) {
+        VisitEntity visit = lock(id);
+        if (runs.existsByVisitIdAndStatusIn(id, List.of(RunStatus.QUEUED, RunStatus.RUNNING))) {
+            throw new ConflictException("Wait for the active pipeline run to finish before deleting this visit");
+        }
+        List<String> keys = new ArrayList<>();
+        photos.findByVisitIdOrderByFilenameAsc(id).forEach(photo -> {
+            keys.add(photo.getStorageKey());
+            if (photo.getThumbnailKey() != null) keys.add(photo.getThumbnailKey());
+        });
+        sources.findByVisitIdOrderByCreatedAtAsc(id).forEach(source -> {
+            if (source.getStorageKey() != null) keys.add(source.getStorageKey());
+        });
+        visits.delete(visit);
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                keys.forEach(VisitService.this::deleteObject);
+            }
+        });
+    }
+
+    private static void updateFields(VisitEntity visit, String title, LocalDate date, String customer, String address, String notes) {
+        visit.setTitle(title.trim());
+        visit.setVisitDate(date);
+        visit.setCustomerName(customer);
+        visit.setAddress(address);
+        visit.setNotes(notes);
+    }
+
+    @Transactional
+    public VisitPhotoResponse uploadPhoto(UUID id, String filename, String mime, byte[] bytes) {
+        lock(id);
+        String safeName = requireFilename(filename);
+        if (mime == null || !mime.matches("image/[a-zA-Z0-9.+-]{1,120}") || bytes.length == 0) {
+            throw new BadRequestException("Upload a nonempty image with an image content type");
+        }
+        String sha256 = images.sha256(bytes);
+        Optional<VisitPhotoEntity> existing = photos.findByVisitIdAndFilename(id, safeName);
+        if (existing.isPresent()) {
+            if (sha256.equals(existing.get().getSha256())) return photoResponse(existing.get());
+            throw new ConflictException("A different photo already uses this filename");
+        }
+
+        ImageThumbnailService.ImageMetadata image = images.inspectAndThumbnail(bytes);
+        if (image.width() == null || image.thumbnailJpeg() == null) {
+            throw new BadRequestException("Could not decode the photo. Upload a JPEG or PNG image");
+        }
+        String key = id + "/photos/" + UUID.randomUUID();
+        store(key, bytes, mime);
+        store(key + "-thumb", image.thumbnailJpeg(), "image/jpeg");
+        var entity = new VisitPhotoEntity();
+        entity.setVisitId(id);
+        entity.setFilename(safeName);
+        entity.setContentType(mime);
+        entity.setSizeBytes(bytes.length);
+        entity.setSha256(sha256);
+        entity.setStorageKey(key);
+        entity.setThumbnailKey(key + "-thumb");
+        entity.setWidth(image.width());
+        entity.setHeight(image.height());
+        return photoResponse(photos.save(entity));
+    }
+
+    public List<VisitPhotoResponse> listPhotos(UUID id) {
+        get(id);
+        return photos.findByVisitIdOrderByFilenameAsc(id).stream().map(this::photoResponse).toList();
+    }
+
+    public PhotoContent photoContent(UUID id, UUID photoId, String variant) {
+        VisitPhotoEntity photo = photos.findByIdAndVisitId(photoId, id)
+                .orElseThrow(() -> new ResourceNotFoundException("Visit photo not found"));
+        return switch (variant) {
+            case "original" -> new PhotoContent(photo.getSha256(), photo.getContentType(), photo.getStorageKey());
+            case "thumb" -> {
+                if (photo.getThumbnailKey() == null) throw new ResourceNotFoundException("Photo thumbnail not found");
+                yield new PhotoContent(photo.getSha256(), "image/jpeg", photo.getThumbnailKey());
+            }
+            default -> throw new BadRequestException("Photo variant must be original or thumb");
+        };
+    }
+
+    public byte[] readPhoto(PhotoContent content) {
+        return storage.get(content.key());
+    }
+
+    private VisitPhotoResponse photoResponse(VisitPhotoEntity photo) {
+        return VisitPhotoResponse.from(photo, json.read(photo.getObservationJson(), PhotoObservation.class));
+    }
+
+    @Transactional
+    public VisitSourceResponse uploadTranscript(UUID id, TranscriptDocument document) {
+        lock(id);
+        if (document == null || document.segments() == null || document.segments().stream().anyMatch(segment ->
+                segment == null || segment.speaker() == null || segment.text() == null || !Double.isFinite(segment.timeSeconds())
+                        || segment.timeSeconds() < 0)) {
+            throw new BadRequestException("Transcript needs segments with a speaker, text, and nonnegative timeSeconds");
+        }
+        String serialized = json.write(document);
+        sources.deleteByVisitIdAndSourceType(id, SourceType.TRANSCRIPT);
+        var source = source(id, SourceType.TRANSCRIPT, "transcript.json", "application/json",
+                serialized.getBytes(StandardCharsets.UTF_8));
+        source.setRawContentJson(serialized);
+        return sourceResponse(sources.save(source));
+    }
+
+    @Transactional
+    public VisitSourceResponse uploadAudio(UUID id, String filename, String mime, byte[] bytes, boolean immediate) {
+        lock(id);
+        if (bytes.length == 0) throw new BadRequestException("Upload a nonempty voice note");
+        String name = "extra/" + requireFilename(filename);
+        String type = mime == null ? "application/octet-stream" : mime;
+        if (!type.matches("(audio|video|application)/[a-zA-Z0-9.+-]{1,115}")) {
+            throw new BadRequestException("Invalid audio content type");
+        }
+        requireUniqueSource(id, name);
+        var audio = source(id, SourceType.AUDIO_VOICE_NOTE, name, type, bytes);
+        String key = id + "/audio/" + UUID.randomUUID();
+        store(key, bytes, type);
+        audio.setStorageKey(key);
+        if (immediate) audio.setExtractedText(pipeline.transcribeVoiceNote(id, bytes, filename, type));
+        return sourceResponse(sources.save(audio));
+    }
+
+    @Transactional
+    public VisitSourceResponse uploadDocument(UUID id, String filename, String text) {
+        lock(id);
+        String name = "extra/" + requireFilename(filename);
+        if (text == null || text.isBlank()) throw new BadRequestException("The document is empty");
+        requireUniqueSource(id, name);
+        var source = source(id, SourceType.EXTRA_DOCUMENT, name, "text/plain", text.getBytes(StandardCharsets.UTF_8));
+        source.setExtractedText(text);
+        return sourceResponse(sources.save(source));
+    }
+
+    public List<VisitSourceResponse> listSources(UUID id) {
+        get(id);
+        return sources.findByVisitIdOrderByCreatedAtAsc(id).stream().map(this::sourceResponse).toList();
+    }
+
+    private void requireUniqueSource(UUID id, String name) {
+        if (sources.findByVisitIdOrderByCreatedAtAsc(id).stream().anyMatch(source -> name.equals(source.getFilename()))) {
+            throw new ConflictException("A visit source already uses this filename");
+        }
+    }
+
+    private VisitSourceEntity source(UUID id, SourceType type, String filename, String mime, byte[] bytes) {
+        var source = new VisitSourceEntity();
+        source.setVisitId(id);
+        source.setSourceType(type);
+        source.setFilename(filename);
+        source.setContentType(mime);
+        source.setSha256(images.sha256(bytes));
+        return source;
+    }
+
+    private VisitSourceResponse sourceResponse(VisitSourceEntity source) {
+        return VisitSourceResponse.from(source, json.read(source.getRawContentJson(), TranscriptDocument.class));
+    }
+
+    public FilledChecklist exportChecklist(UUID id) {
+        return json.filled(get(id).getFilledChecklistJson());
+    }
+
+    @Transactional(readOnly = true)
+    public VisitChecklistResponse checklist(UUID id) {
+        return checklist(get(id));
+    }
+
+    private VisitChecklistResponse checklist(VisitEntity visit) {
+        ChecklistTemplateEntity entity = templates.get(visit.getChecklistTemplateId());
+        Checklist checklist = templates.read(entity);
+        FilledChecklist fill = json.filled(visit.getFilledChecklistJson());
+        Map<String, VisitChecklistResponse.LockedOverride> locked = new LinkedHashMap<>();
+        overrides.findByVisitId(visit.getId()).stream().filter(ItemOverrideEntity::isLocked).forEach(override ->
+                locked.put(override.getItemId(), new VisitChecklistResponse.LockedOverride(true, override.getUpdatedAt())));
+        List<VisitPhotoResponse> responses = photos.findByVisitIdOrderByFilenameAsc(visit.getId()).stream()
+                .map(this::photoResponse).toList();
+        return new VisitChecklistResponse(ChecklistTemplateResponse.Summary.from(entity), checklist, fill.items(),
+                Map.copyOf(locked), engine.hiddenItemIds(checklist, fill), responses, fill.flags(), engine.computeStats(checklist, fill));
+    }
+
+    @Transactional
+    public VisitChecklistResponse override(UUID id, String itemId, ItemOverrideRequest request) {
+        VisitEntity visit = lock(id);
+        Checklist checklist = templates.read(templates.get(visit.getChecklistTemplateId()));
+        IndexedItem indexed = engine.indexById(checklist).get(itemId);
+        if (indexed == null || !indexed.item().isFillable()) throw new ResourceNotFoundException("Fillable checklist item not found");
+        FilledItem value = request.toItem();
+        FilledChecklist single = new FilledChecklist(Map.of(itemId, value), List.of());
+        List<ValidationIssue> errors = engine.validateFill(checklist, single).stream()
+                .filter(issue -> "error".equals(issue.level())).toList();
+        if (!errors.isEmpty()) throw new BadRequestException("Invalid checklist answer. " + errors);
+        validateOperatorEvidence(id, indexed.item(), value);
+        ItemOverrideEntity entry = overrides.findByVisitIdAndItemId(id, itemId).orElseGet(ItemOverrideEntity::new);
+        entry.setVisitId(id);
+        entry.setItemId(itemId);
+        entry.setLocked(true);
+        entry.setValueJson(json.write(value.value()));
+        entry.setStatus(value.status().wire());
+        entry.setEvidenceJson(value.evidence() == null ? null : json.write(value.evidence()));
+        entry.setNote(value.note());
+        overrides.saveAndFlush(entry);
+        FilledChecklist updated = state.apply(checklist, json.filled(visit.getFilledChecklistJson()), state.locked(id));
+        visit.setFilledChecklistJson(json.write(updated));
+        visits.save(visit);
+        return checklist(visit);
+    }
+
+    private void validateOperatorEvidence(UUID id, ChecklistItem item, FilledItem value) {
+        List<Evidence> evidence = value.evidence() == null ? List.of() : value.evidence();
+        if (!"Image".equals(item.type()) && evidence.isEmpty()) return;
+        Set<String> filenames = new HashSet<>();
+        photos.findByVisitIdOrderByFilenameAsc(id).forEach(photo -> filenames.add(photo.getFilename()));
+        if ("Image".equals(item.type()) && value.value() instanceof Map<?, ?> slots) {
+            for (Object files : slots.values()) {
+                if (!(files instanceof Collection<?> names) || names.stream().anyMatch(file -> !filenames.contains(file))) {
+                    throw new BadRequestException("An image slot may only cite uploaded visit photos");
+                }
+            }
+        }
+        List<VisitSourceEntity> visitSources = evidence.isEmpty() ? List.of() : sources.findByVisitIdOrderByCreatedAtAsc(id);
+        for (Evidence citation : evidence) {
+            if ("photo".equals(citation.type()) && filenames.contains(citation.file())) continue;
+            if ("transcript".equals(citation.type()) && citation.quote() != null && !citation.quote().isBlank()
+                    && visitSources.stream().anyMatch(source -> containsQuote(source, citation))) continue;
+            throw new BadRequestException("An evidence citation does not match an uploaded visit source");
+        }
+    }
+
+    private boolean containsQuote(VisitSourceEntity source, Evidence citation) {
+        if (citation.file() != null) {
+            return source.getFilename().equals(citation.file()) && source.getExtractedText() != null
+                    && source.getExtractedText().contains(citation.quote());
+        }
+        if (source.getSourceType() != SourceType.TRANSCRIPT || citation.segment() == null) return false;
+        List<TranscriptSegment> segments = json.read(source.getRawContentJson(), TranscriptDocument.class).safeSegments();
+        int i = citation.segment();
+        return i >= 0 && i < segments.size() && segments.get(i).text().contains(citation.quote());
+    }
+
+    public FollowUpDraft followUp(UUID id, FollowUpRequest request) {
+        VisitEntity visit = get(id);
+        Checklist checklist = templates.read(templates.get(visit.getChecklistTemplateId()));
+        FilledChecklist filled = json.filled(visit.getFilledChecklistJson());
+        String language = request.language() == null || request.language().isBlank() ? "en" : request.language();
+        TraceContext trace = tracer.startTrace("site-visit-follow-up", id.toString(), List.of("visit", "follow-up"),
+                Map.of("language", language, "completion", engine.computeStats(checklist, filled)), Map.of());
+        try {
+            FollowUpDraft draft = followUp.generate(checklist, filled, request.recipient(), visit.getCustomerName(), language, trace);
+            tracer.finishTrace(trace, Map.of("missingItems", draft.missingItems().size()), Map.of());
+            return draft;
+        } catch (RuntimeException e) {
+            tracer.finishTrace(trace, Map.of("error", e.getClass().getSimpleName()), Map.of());
+            throw e;
+        }
+    }
+
+    @Transactional
+    public VisitResponse importFolder(FolderImportRequest request) {
+        try {
+            Path root = Path.of(properties.visitImportDir()).toRealPath();
+            Path supplied = Path.of(request.folder());
+            if (!supplied.isAbsolute()) supplied = root.resolve(supplied);
+            Path folder = supplied.normalize();
+            if (!folder.startsWith(root) || folder.equals(root)) throw new BadRequestException("Folder must be inside the visit import directory");
+            if (!folder.getFileName().toString().equals("input")) folder = folder.resolve("input");
+            for (Path component : root.relativize(folder)) {
+                root = root.resolve(component);
+                if (!Files.isDirectory(root, LinkOption.NOFOLLOW_LINKS)) throw new BadRequestException("Visit input folder not found");
+            }
+            VisitInputFolder.Input input = inputFolders.read(folder);
+            VisitRequest visitRequest = request.visit();
+            if (visitRequest == null) {
+                String title = input.transcript() == null ? null : input.transcript().meetingName();
+                if (title == null || title.isBlank()) title = "Site visit";
+                visitRequest = new VisitRequest(title.substring(0, Math.min(title.length(), 255)), null, null, null, null, null);
+            }
+            VisitResponse visit = create(visitRequest);
+            if (input.transcript() != null) uploadTranscript(visit.id(), input.transcript());
+            for (VisitInputFolder.PhotoFile photo : input.photos()) {
+                uploadPhoto(visit.id(), photo.filename(), photo.contentType(), photo.bytes());
+            }
+            for (ExtraDocument doc : input.extraDocuments()) {
+                uploadDocument(visit.id(), doc.filename().substring("extra/".length()), doc.text());
+            }
+            return visit;
+        } catch (IOException | java.nio.file.InvalidPathException e) {
+            throw new BadRequestException("Could not read the visit input folder");
+        }
+    }
+
+    private VisitEntity lock(UUID id) {
+        return visits.findForUpdate(id).orElseThrow(() -> new ResourceNotFoundException("Visit not found"));
+    }
+
+    private static String requireFilename(String filename) {
+        if (filename == null || filename.isBlank() || filename.length() > 240 || filename.startsWith(".")
+                || filename.contains("/") || filename.contains("\\") || filename.chars().anyMatch(Character::isISOControl)) {
+            throw new BadRequestException("Invalid upload filename");
+        }
+        return filename;
+    }
+
+    private void store(String key, byte[] bytes, String type) {
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCompletion(int status) {
+                if (status == STATUS_ROLLED_BACK) deleteObject(key);
+            }
+        });
+        storage.put(key, bytes, type);
+    }
+
+    private void deleteObject(String key) {
+        try {
+            storage.delete(key);
+        } catch (RuntimeException e) {
+            log.warn("Could not remove a stored visit file: {}", e.getClass().getSimpleName());
+        }
+    }
+
+    public record PhotoContent(String sha256, String contentType, String key) {}
+}

@@ -9,6 +9,11 @@
     "solar thermal system present"
   ],
   "visit_date": "2026-10-17",
+  "appointment": {
+    "start": "13:15",
+    "end": "14:45",
+    "address": "Am Kiefernring 8, 03046 Cottbus"
+  },
   "people": [
     "consultant Franziska Lehmann from Spreewald Energie",
     "homeowner Piotr Nowak"

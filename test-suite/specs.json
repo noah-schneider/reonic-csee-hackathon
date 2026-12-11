@@ -11,6 +11,11 @@
   ],
   "meeting": "First appointment - heat pump and PV",
   "date": "2026-11-14",
+  "appointment": {
+    "start": "10:30",
+    "end": "12:00",
+    "address": "Lindenbogen 12, 59423 Unna"
+  },
   "start": "10:32",
   "camera": "IMG",
   "speakers": [
@@ -992,6 +997,11 @@
   ],
   "meeting": "First appointment - heat pump and PV - Nowak",
   "date": "2026-10-17",
+  "appointment": {
+    "start": "13:15",
+    "end": "14:45",
+    "address": "Am Kiefernring 8, 03046 Cottbus"
+  },
   "start": "13:30",
   "camera": "S",
   "speakers": [

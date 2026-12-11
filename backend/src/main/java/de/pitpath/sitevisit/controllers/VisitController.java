@@ -1,0 +1,66 @@
+package de.pitpath.sitevisit.controllers;
+
+import de.pitpath.sitevisit.constants.AppUrls;
+import de.pitpath.sitevisit.requests.*;
+import de.pitpath.sitevisit.responses.VisitResponse;
+import de.pitpath.sitevisit.services.VisitService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import java.net.URI;
+import java.util.List;
+import java.util.UUID;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping(AppUrls.VISITS)
+@RequiredArgsConstructor
+@Tag(name = "Visits")
+public class VisitController {
+
+    private final VisitService visits;
+
+    @GetMapping
+    @Operation(summary = "List visits")
+    public List<VisitResponse> list() {
+        return visits.list();
+    }
+
+    @GetMapping("/{visitId}")
+    @Operation(summary = "Get a visit")
+    public VisitResponse get(@PathVariable UUID visitId) {
+        return VisitResponse.from(visits.get(visitId));
+    }
+
+    @PostMapping
+    @Operation(summary = "Create a visit")
+    public ResponseEntity<VisitResponse> create(@Valid @RequestBody VisitRequest request) {
+        return created(visits.create(request));
+    }
+
+    @PutMapping("/{visitId}")
+    @Operation(summary = "Update visit details")
+    public VisitResponse update(@PathVariable UUID visitId, @Valid @RequestBody VisitUpdateRequest request) {
+        return visits.update(visitId, request);
+    }
+
+    @DeleteMapping("/{visitId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Delete a visit and its uploads")
+    public void delete(@PathVariable UUID visitId) {
+        visits.delete(visitId);
+    }
+
+    @PostMapping("/import-folder")
+    @Operation(summary = "Import a visit from the configured visit import directory")
+    public ResponseEntity<VisitResponse> importFolder(@Valid @RequestBody FolderImportRequest request) {
+        return created(visits.importFolder(request));
+    }
+
+    private static ResponseEntity<VisitResponse> created(VisitResponse visit) {
+        return ResponseEntity.created(URI.create(AppUrls.VISITS + "/" + visit.id())).body(visit);
+    }
+}

@@ -3,33 +3,33 @@
   "areas": [
     {
       "name": "Fill choice fields (Radio, Checkbox)",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "Choice accuracy was 91.3% on case-01 and 85.7% on case-05."
     },
     {
       "name": "Fill free text",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.5,
+      "note": "14/20 scored free-text answers matched by status and token overlap across case-01 and case-05."
     },
     {
       "name": "Sort photos into image slots",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.5,
+      "note": "Exact slot accuracy was 50.0% on case-01 and 66.7% on case-05. Both missed the indoor unit and exterior wall penetration photos."
     },
     {
       "name": "Evidence for every answer",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.4,
+      "note": "Langfuse shows 85 cited quotes verified verbatim across two cases."
     },
     {
       "name": "Flag gaps (missing photos and information)",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.2,
+      "note": "The case-01 missing-photo flag did not meet the reference keyword overlap threshold."
     },
     {
       "name": "Flag conflicts (photo vs. conversation)",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.5,
+      "note": "Case-05 matched the hot-water conflict, selected the photo-supported storage tank, and raised the corresponding flag."
     },
     {
       "name": "Flag overlooked risks (meter cabinet, asbestos)",
@@ -38,8 +38,8 @@
     },
     {
       "name": "User can correct a field or add a photo",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.5,
+      "note": "REST integration tests verify photo upload and locked edits across an incremental run, including edits made during the run."
     },
     {
       "name": "Own generated test cases",
@@ -48,105 +48,105 @@
     },
     {
       "name": "End-to-end demo",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.5,
+      "note": "REST lifecycle passed with H2, local storage and stubbed AI. Two live AI evaluations completed and exported full Langfuse traces and scores."
     }
   ],
   "items": {
     "6c27d96c-a094-4a04-a792-66b929c22029": {
       "label": "PV: Basic customer information › Desired system size in kWp",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "b5e75f13-f2fc-4213-8877-e749616d3f8e": {
       "label": "PV: Basic customer information › Does the customer want smart energy management?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "9e6950c6-70b7-4121-acb7-f4a348826585": {
       "label": "PV: Basic customer information › When should the project be carried out?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
       "label": "PV: Basic customer information › Competing offer received?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "3a610b58-00e9-4a9f-8250-dfde30075803": {
       "label": "PV: Basic customer information › Other customer wishes",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
       "label": "PV: Building and scaffolding › Is the building listed (heritage protection)?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "f2e029d6-2700-460b-b79b-1c1789c52e39": {
       "label": "PV: Building and scaffolding › Ownership",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
       "label": "PV: Building and scaffolding › Can scaffolding be put up?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
       "label": "PV: Building and scaffolding › Scaffolding area",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/1 measured answers matched on status and value (case-01)."
     },
     "c492d8da-7a50-4054-b0ee-6a3420847abf": {
       "label": "PV: Building and scaffolding › More information about the building",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/1 measured answers matched on status and value (case-01)."
     },
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "label": "PV: Roof planning › Photos of the roof surfaces",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/1 measured answers matched on status and value (case-01)."
     },
     "faf31360-166e-49e0-b2e1-0448c2138fc5": {
       "label": "PV: Roof planning › Roof pitch",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/1 measured answers matched on status and value (case-01)."
     },
     "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
       "label": "PV: Roof planning › Tile type",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "8386b490-4831-4fd2-b8b1-2b2029872d15": {
       "label": "PV: Roof planning › Photo of a roof tile",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
       "label": "PV: Meter cabinet › Photos of the meter cabinet",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/1 measured answers matched on status and value (case-01)."
     },
     "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
       "label": "PV: Meter cabinet › Meter cabinet replacement",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
       "label": "PV: Meter cabinet › Meter cabinet number",
       "confidence": 0,
-      "note": ""
+      "note": "case-01 expected missing and got filled."
     },
     "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
       "label": "HP: Basic planning information › How is hot water supplied?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "1de0a7b5-efbc-484b-8b99-b7894753754a": {
       "label": "HP: Basic planning information › Is there a solar thermal system?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "4a8e978c-35ba-49ef-b311-dc0b423a03d7": {
       "label": "HP: Basic planning information › Photos of the solar thermal system",
@@ -155,23 +155,23 @@
     },
     "aeea755f-d220-41f8-9175-f22d35fbc349": {
       "label": "HP: Basic planning information › More information about the hot water",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.3,
+      "note": "1/2 measured answers matched on status and value (case-01, case-05)."
     },
     "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0": {
       "label": "HP: Indoor technical feasibility › Photos of the current heating system",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "4de79312-09c1-4786-af04-56ff91d32a12": {
       "label": "HP: Indoor technical feasibility › What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "7715652d-e2de-475b-9653-781ce74620f3": {
       "label": "HP: Indoor technical feasibility › Location of the new heat pump's indoor unit",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/2 measured answers matched on status and value (case-01, case-05)."
     },
     "409f7ad8-414c-4014-9461-a28450eae8d7": {
       "label": "HP: Indoor technical feasibility › Wall penetration, inside",
@@ -180,48 +180,48 @@
     },
     "f2efc498-c270-4a19-8943-9f390c5c98c6": {
       "label": "HP: Indoor technical feasibility › Anything else noticeable",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/2 measured answers matched on status and value (case-01, case-05)."
     },
     "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
       "label": "HP: Outdoor technical feasibility › Heat pump location outdoors",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "5dd345d5-89fc-4db5-a60c-31599a7fdf5c": {
       "label": "HP: Outdoor technical feasibility › Wall penetration, outside",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/2 measured answers matched on status and value (case-01, case-05)."
     },
     "a2aa5384-bca5-49f5-8528-3055955fa440": {
       "label": "HP: Outdoor technical feasibility › How far is the heat pump's location from neighbouring buildings?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0": {
       "label": "HP: Outdoor technical feasibility › More information about the outdoor area",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.3,
+      "note": "1/2 measured answers matched on status and value (case-01, case-05)."
     },
     "04111cdb-40ae-4417-a193-33ded8e28e7d": {
       "label": "PV system › Customer's date of birth",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
       "label": "PV system › Option for reduced grid fees (§ 14a EnWG)",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
       "label": "PV system › Connection to the control box",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "0c08e347-ba0f-481b-875a-622e45450818": {
       "label": "PV system › Existing PV system (incl. balcony solar)",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "f730f804-c238-4e42-aa2e-a58745297225": {
       "label": "PV system › Details of the existing system (kWp, inverter type, year installed)",
@@ -230,13 +230,13 @@
     },
     "02312763-1094-45f4-89a8-7df62a843f2e": {
       "label": "PV system › Meter number",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "28e68255-1c6f-4cec-93a1-f13444060f26": {
       "label": "PV system › Meter location",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "4e92c68d-178d-421d-bfe0-e730784e6feb": {
       "label": "PV system › If meters are merged: both meter numbers",
@@ -245,28 +245,28 @@
     },
     "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
       "label": "PV system › Property type",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "bbb6898c-dffd-44d9-8e06-a42e5643d9de": {
       "label": "PV system › Meters need merging?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "c72e7218-9c14-4299-84a9-f85a80aee8dc": {
       "label": "PV system › Meter change needed?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "2541a74d-d6fb-4c29-b866-1a159bdac688": {
       "label": "PV system › Photo of meter 1.8.0 (readable meter number and reading)",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.45,
+      "note": "1/1 measured answers matched on status and value (case-01)."
     },
     "05b94107-b12a-45c5-9682-a538d7f8a6e4": {
       "label": "PV system › Photo of meter 2.8.0 (readable meter number and reading)",
       "confidence": 0,
-      "note": ""
+      "note": "case-01 expected not applicable and got missing."
     },
     "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287": {
       "label": "PV system › Photo of the service connection box",
@@ -280,43 +280,43 @@
     },
     "148134d0-069e-402e-8098-3799af32c279": {
       "label": "PV system › Photo quality check",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/1 measured answers matched on status and value (case-01)."
     },
     "6e3005da-1499-4a57-91de-79d6f15719b5": {
       "label": "Heat pump › Customer's date of birth",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "493519fa-c6eb-463f-bc3b-1585317f8716": {
       "label": "Heat pump › Option for reduced grid fees (§ 14a EnWG)",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "562091a5-de37-4c4a-93a9-500f85b53a52": {
       "label": "Heat pump › Connection to the control box",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": {
       "label": "Heat pump › Meter number",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "56a5c6e3-8b48-4181-9015-1ba7b54b6282": {
       "label": "Heat pump › Meter location",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "3f99f655-a4fe-4fc8-87d0-411c9d5083c7": {
       "label": "Heat pump › Apply for a meter?",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "8725cdfd-dd2a-4a6f-8de6-a927291132ab": {
       "label": "Heat pump › Photo of meter 1.8.0 (readable meter number and reading)",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.6,
+      "note": "2/2 measured answers matched on status and value (case-01, case-05)."
     },
     "ddae4772-80e2-452f-b0a7-d32d8fc084e9": {
       "label": "Heat pump › Photo or file of the power of attorney",
@@ -325,8 +325,8 @@
     },
     "025b3032-678d-4113-828c-ac733e37f1cf": {
       "label": "Heat pump › Photo quality check",
-      "confidence": 0,
-      "note": ""
+      "confidence": 0.0,
+      "note": "0/2 measured answers matched on status and value (case-01, case-05)."
     }
   }
 }

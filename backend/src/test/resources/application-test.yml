@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: 'jdbc:h2:mem:sitevisit;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;INIT=CREATE DOMAIN IF NOT EXISTS TIMESTAMPTZ AS TIMESTAMP WITH TIME ZONE'
+    username: sa
+    password:
+  cache:
+    type: simple
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+app:
+  content-storage:
+    mode: local
+    local-dir: ${java.io.tmpdir}/site-visit-copilot-test
+  langfuse:
+    enabled: false

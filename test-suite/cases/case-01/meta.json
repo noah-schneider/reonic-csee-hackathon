@@ -9,6 +9,11 @@
     "minor missing photo slots only"
   ],
   "visit_date": "2026-11-14",
+  "appointment": {
+    "start": "10:30",
+    "end": "12:00",
+    "address": "Lindenbogen 12, 59423 Unna"
+  },
   "people": [
     "consultant Jonas Reuter from Hellweg Energietechnik",
     "homeowner Markus Brandt"

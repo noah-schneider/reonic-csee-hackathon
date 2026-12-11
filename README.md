@@ -2,6 +2,20 @@
 
 Challenge materials for the Reonic track of the 2026 CSEE × OpenAI Hackathon. Build a copilot that fills an installer's checklist from site visit photos and a transcript, shows the evidence for each answer, and flags gaps and conflicts.
 
+## Backend & evaluation
+
+The Java 21 / Spring Boot 3.5 backend lives in [backend/](backend/) (see [backend/README.md](backend/README.md) for server setup, API endpoints, and all evaluation options).
+
+Docker Compose is the preferred way to run evaluations. It uses PostgreSQL, a Redis stage cache, temporary local file storage, and keys from `.env`. The held-out photos and transcripts stay outside the container.
+
+```sh
+cd backend
+docker compose --profile eval run --rm --build eval \
+  --cases=case-01,case-05 --label=docker-smoke
+```
+
+Omit `--cases=...` to evaluate all 30 visits in `test-suite/cases/`.
+
 ## What to read
 
 1. **Start here.** The one-pager covers the task and minimum deliverable. [Challenge one-pager](docs/site-visit-copilot-one-pager.pdf)

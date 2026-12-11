@@ -426,6 +426,7 @@ def finish_case(spec):
     meta = {
         'id': spec['id'], 'title': spec['title'], 'category': spec['category'], 'scope': spec['scope'],
         'edge_cases': spec['edge_cases'], 'visit_date': spec['date'],
+        **({'appointment': spec['appointment']} if 'appointment' in spec else {}),
         'people': spec['speakers'], 'speakers': tr.get('speakers', []),
         'extra_sources': sorted('extra/' + f for f in spec.get('extra', {})),
         'photos': {names[p['k']]: {
