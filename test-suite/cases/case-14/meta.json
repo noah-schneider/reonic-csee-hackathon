@@ -1,0 +1,139 @@
+{
+  "id": "case-14",
+  "title": "Transport path too narrow and too low",
+  "category": "hazard",
+  "scope": "hp",
+  "edge_cases": [
+    "68 cm doorway",
+    "1.76 m beam",
+    "steep winding cellar stairs",
+    "indoor unit cannot be carried in"
+  ],
+  "visit_date": "2026-11-17",
+  "people": [
+    "consultant Ole Jansen from Trave Heiztechnik",
+    "homeowner Susanne Krüger"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Ole Jansen from Trave Heiztechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Susanne Krüger"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "PXL_20261117_144226608.jpg": {
+      "key": "stairs",
+      "role": "site",
+      "slots": [],
+      "shows": "a steep, narrow, winding cellar staircase seen from the top",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo looking down a steep, narrow, winding cellar staircase with wooden steps and white walls, with no readable text visible."
+      }
+    },
+    "PXL_20261117_144453630.jpg": {
+      "key": "door",
+      "role": "site",
+      "slots": [],
+      "shows": "a narrow doorway being measured with a folding rule or tape measure",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows a narrow wooden doorway at the top of a stairwell being measured horizontally with a yellow folding rule/tape measure, with no visible caption overlay or watermark."
+      }
+    },
+    "PXL_20261117_144713292.jpg": {
+      "key": "beam",
+      "role": "site",
+      "slots": [],
+      "shows": "a low beam over a cellar passage with a folding rule measuring the height",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a cellar stair passage with a low dark wooden beam overhead and a yellow folding rule standing vertically to measure the clearance; no readable text or model names are visible."
+      }
+    },
+    "PXL_20261117_145110912.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "shows": "an older boiler and tank in a cramped cellar room",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows an older boiler and a large white tank packed into a cramped cellar utility room, with no legible model text visible."
+      }
+    },
+    "PXL_20261117_145343711.jpg": {
+      "key": "outdoor",
+      "role": "site",
+      "slots": [
+        "outdoor_ph",
+        "wall_out_ph"
+      ],
+      "shows": "a small back yard with a rear house wall",
+      "qa": {
+        "ok": true,
+        "observed": "A small paved backyard is shown with the rear wall of a house, windows, a drainpipe, and trash bins, with no readable text visible."
+      }
+    },
+    "PXL_20261117_145439084.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1ISK0079201146 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a digital electricity meter labeled ISKRAEMECO MT681 shows the legible number 1ISK0079201146."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "passage",
+        "item_id": "4de79312-09c1-4786-af04-56ff91d32a12",
+        "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+        "status": "filled",
+        "value": "Narrowest point is the cellar door at 68 cm; lowest point is a beam at 1.76 m at the bottom of the steep, winding cellar stairs."
+      }
+    ],
+    "flags_any_of": [
+      [
+        "transport",
+        "passage",
+        "stairs",
+        "68",
+        "1.76",
+        "access",
+        "doorway",
+        "narrow"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Transport path critical: 68 cm cellar door, steep winding stairs and a 1.76 m beam. A standard indoor unit and storage tank will not fit; plan a compact or split solution or another installation room."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

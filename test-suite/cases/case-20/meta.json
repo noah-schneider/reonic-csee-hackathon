@@ -1,0 +1,166 @@
+{
+  "id": "case-20",
+  "title": "Existing PV with bidirectional meter; 2.8.0 photo missing",
+  "category": "metering",
+  "scope": "pv",
+  "edge_cases": [
+    "existing PV system extension",
+    "inverter type only on nameplate photo",
+    "meter number only on photo (OCR)",
+    "2.8.0 feed-in photo missing"
+  ],
+  "visit_date": "2026-11-12",
+  "people": [
+    "consultant Carina Schubert from Mainfranken Solar",
+    "homeowner Wolfgang Becker"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Carina Schubert from Mainfranken Solar"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Wolfgang Becker"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0806.jpg": {
+      "key": "roof_s",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "shows": "a house roof already covered with photovoltaic modules",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a house roof covered with rows of blue photovoltaic solar panels, with no readable text visible."
+      }
+    },
+    "DJI_0807.jpg": {
+      "key": "roof_e",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a tiled roof side that is mostly free of solar modules",
+      "qa": {
+        "ok": true,
+        "observed": "A real aerial photo of a house with a mostly bare tiled roof and a single skylight, with no readable text visible."
+      }
+    },
+    "IMG_8461.jpg": {
+      "key": "inv",
+      "role": "site",
+      "slots": [],
+      "shows": "a red wall-mounted solar inverter in a cellar",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a red wall-mounted SMA Sunny Boy solar inverter installed in a cellar, with no visible watermark or caption overlay."
+      }
+    },
+    "IMG_8463.jpg": {
+      "key": "inv_plate",
+      "role": "site",
+      "slots": [],
+      "shows": "an inverter type label with the text SUNNY BOY 5000TL-21 readable",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a red SMA inverter shows a readable label with the model text \"SUNNY BOY 5000TL-21\" and related specifications including \"SB 5000TL-21\" and serial number \"2117E20059\"."
+      }
+    },
+    "IMG_8464.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1EMH0052207918 legible and the LCD showing register 1.8.0",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a real ISKRA emh1 digital electricity meter with the LCD displaying 1.8.0 and the serial number 1EMH0052207918 visible on the face."
+      }
+    },
+    "IMG_8466.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open meter cabinet with a digital meter and breakers",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows an open electrical meter cabinet with a digital eBZ meter and several circuit breakers, including a yellow label reading \"PV-Anlage\"."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "existing_pv",
+        "item_id": "0c08e347-ba0f-481b-875a-622e45450818",
+        "title": "Existing PV system (incl. balcony solar)",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "existing_details",
+        "item_id": "f730f804-c238-4e42-aa2e-a58745297225",
+        "title": "Details of the existing system (kWp, inverter type, year installed)",
+        "status": "filled",
+        "value": "5.4 kWp (24 modules), inverter SMA Sunny Boy 5000TL-21, installed 2012, still under feed-in tariff"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1EMH0052207918"
+      },
+      {
+        "key": "m280",
+        "item_id": "05b94107-b12a-45c5-9682-a538d7f8a6e4",
+        "title": "Photo of meter 2.8.0 (readable meter number and reading)",
+        "status": "missing",
+        "value": {}
+      }
+    ],
+    "flags_any_of": [
+      [
+        "2.8.0",
+        "feed-in"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "Existing 5.4 kWp PV system from 2012 with feed-in tariff: the extension must be registered and metered so the old tariff is kept."
+      },
+      {
+        "level": "medium",
+        "text": "Photo of the 2.8.0 feed-in reading is missing."
+      },
+      {
+        "level": "low",
+        "text": "No close-up of a roof tile and no photo of the scaffolding area."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The transcript gives more information about the building: it is a single-family house from 1985."
+      ]
+    ],
+    "open_issues": []
+  }
+}

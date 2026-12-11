@@ -1,0 +1,94 @@
+{
+  "items": {
+    "6c27d96c-a094-4a04-a792-66b929c22029": {
+      "value": "7-10 kWp",
+      "status": "filled",
+      "confidence": 0.8,
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 12,
+          "quote": "something around eight, nine kilowatt peak"
+        }
+      ]
+    },
+    "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
+      "value": "5f14b66f-ab89-4d37-acaa-bddc0666d4fd",
+      "status": "filled",
+      "confidence": 0.95,
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 4,
+          "quote": "no, the house is not listed"
+        }
+      ]
+    },
+    "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+      "value": [
+        "Hot water storage tank"
+      ],
+      "status": "conflict",
+      "confidence": 0.5,
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 14,
+          "quote": "we just have a small heater under the sink"
+        },
+        {
+          "type": "photo",
+          "file": "boiler_with_tank.jpg"
+        }
+      ],
+      "note": "Homeowner mentions an instantaneous heater, but the photo shows a tank."
+    },
+    "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
+      "value": {
+        "842e9534-7f80-452a-b4af-4f8159b44e9a": [
+          "roof_south.jpg",
+          "roof_south_2.jpg"
+        ]
+      },
+      "status": "filled",
+      "confidence": 0.7,
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "roof_south.jpg"
+        }
+      ]
+    },
+    "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo of the open meter cabinet. Ask the consultant for one."
+    },
+    "3a610b58-00e9-4a9f-8250-dfde30075803": {
+      "value": "Wants a wallbox next year.",
+      "status": "filled",
+      "confidence": 0.6,
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 31,
+          "quote": "maybe a wallbox next year"
+        }
+      ]
+    },
+    "4a8e978c-35ba-49ef-b311-dc0b423a03d7": {
+      "status": "not_applicable",
+      "note": "No solar thermal system on the house."
+    }
+  },
+  "flags": [
+    {
+      "level": "high",
+      "text": "No meter cabinet photo: replacement need unknown."
+    },
+    {
+      "level": "medium",
+      "text": "Hot water setup unclear: transcript and photo disagree."
+    }
+  ]
+}

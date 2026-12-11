@@ -1,0 +1,200 @@
+{
+ "photos": {
+  "roof_s": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real aerial photo shows an unobstructed pitched tiled roof on a detached house seen from above, with no readable text or numbers."
+   }
+  },
+  "roof_n": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a house with a pitched roof, featuring a dormer and two skylights, with no visible text or watermark."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real close-up photo of weathered concrete roof tiles with a double-roll wavy profile (Frankfurt pan/double roman type), with no legible text visible."
+   }
+  },
+  "drive": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a white house facade with a large level paved driveway in front, with no readable text or numbers visible."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an open modern electrical meter cabinet with a digital meter, multiple DIN-rail breakers, and an empty free field on the upper right, with no visible watermark or caption."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a wall-hung Viessmann gas boiler next to a separate tall cylindrical hot water tank in a utility room, with no visible caption overlay or watermark."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a Landis+Gyr E450 digital electricity meter shows meter number 1EMH0048291734 and LCD register 1.8.0 with a reading of 004821.7 kWh."
+   }
+  },
+  "plate": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a Viessmann boiler nameplate sticker with the readable model text \"Vitodens 200-W,\" along with type B2HA, year 2009, and serial number 7248576601632107."
+   }
+  },
+  "out": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real outdoor photo shows a gravel strip along the wall of a house beside a garage, with a neighboring house visible in the distance."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 23,
+    "quote": "somewhere between 10 and 15 kWp"
+   },
+   "ems": {
+    "segment": 35,
+    "quote": "Yes, smart energy management is definitely wanted"
+   },
+   "timeline": {
+    "segment": 39,
+    "quote": "Ideally in two to three months"
+   },
+   "competitor": {
+    "segment": 37,
+    "quote": "We did receive another offer already, yes."
+   },
+   "wishes": {
+    "segment": 30,
+    "quote": "all-black modules, around 10 kWh storage, and an 11 kW wallbox"
+   },
+   "listed": {
+    "segment": 15,
+    "quote": "No, no heritage protection, nothing listed."
+   },
+   "ownership": {
+    "segment": 13,
+    "quote": "My wife and I own it, and this is our main home."
+   },
+   "scaffold": {
+    "segment": 21,
+    "quote": "scaffolding can be put up on the south side"
+   },
+   "building_info": {
+    "segment": 11,
+    "quote": "detached house, built in 1998, two storeys plus converted attic; the paved driveway on the south side"
+   },
+   "pitch": {
+    "segment": 17,
+    "quote": "Roof pitch is about 38 degrees"
+   },
+   "tile": {
+    "segment": 19,
+    "quote": "The tiles are Frankfurt pan tiles."
+   },
+   "cab_replace": {
+    "segment": 52,
+    "quote": "we can plan without replacing the meter cabinet"
+   },
+   "hotwater": {
+    "segment": 66,
+    "quote": "Hot water comes from this storage tank."
+   },
+   "solarthermal": {
+    "segment": 70,
+    "quote": "No solar thermal system, no tubes"
+   },
+   "hw_info": {
+    "segment": 68,
+    "quote": "It's a 160 l Viessmann Vitocell tank next to the gas boiler, and four people use it."
+   },
+   "passage": {
+    "segment": 61,
+    "quote": "narrowest point is the cellar door at 88 cm; lowest point is 1.98 m under the stair landing"
+   },
+   "boiler_notes": {
+    "segment": 63,
+    "quote": "boiler room is dry, there is a floor drain, and the gas condensing boiler is a Viessmann Vitodens 200-W from 2009"
+   },
+   "distance": {
+    "segment": 76,
+    "quote": "The neighbouring buildings are roughly 10 to 20 m away"
+   },
+   "outdoor_info": {
+    "segment": 74,
+    "quote": "east side next to the garage, on gravel; about 4 m pipe run to the boiler room"
+   },
+   "dob": {
+    "segment": 80,
+    "quote": "My date of birth is 14.03.1981, if you need it."
+   },
+   "p14a": {
+    "segment": 55,
+    "quote": "Please go with Module 1, the reduced grid fee option."
+   },
+   "ctrl": {
+    "segment": 57,
+    "quote": "EEBUS, digital, if the devices support it."
+   },
+   "existing_pv": {
+    "segment": 33,
+    "quote": "No, no existing PV, and no balcony solar either."
+   },
+   "meter_no": {
+    "segment": 44,
+    "quote": "Let me read the meter number: 1EMH0048291734."
+   },
+   "meter_loc": {
+    "segment": 43,
+    "quote": "Meter cabinet is in the cellar corridor, on the left wall."
+   },
+   "property": {
+    "segment": 11,
+    "quote": "it's a detached house, built in 1998"
+   },
+   "merge": {
+    "segment": 47,
+    "quote": "No, nothing to merge."
+   },
+   "meter_change": {
+    "segment": 51,
+    "quote": "No meter change needed, that's clear."
+   },
+   "apply_meter": {
+    "segment": 49,
+    "quote": "No, please do not apply for another meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Jonas Reuter from Hellweg Energietechnik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Markus Brandt"
+   }
+  ]
+ }
+}

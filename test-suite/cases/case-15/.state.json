@@ -1,0 +1,146 @@
+{
+ "photos": {
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a red tiled house roof with a lightning conductor wire running along the ridge and a large tree growing very close beside the roof."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of old curved clay roof tiles covered in heavy moss and lichen, with visible cracks and broken tiles."
+   }
+  },
+  "oak": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a house with a large tree casting shadows over a substantial part of the roof, with no readable text or numbers visible."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open electrical meter cabinet with a digital kWh meter and multiple circuit breakers is shown, and no readable model name or number is clear from the meter display."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an EMH metering digital electricity meter labeled 1EBZ0103364570, showing a kWh reading of 03369.5."
+   }
+  },
+  "side": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a white house facade with several windows and a free lawn in front, viewed from the yard gate."
+   }
+  },
+  "conductor": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a house wall shows a metal lightning protection down conductor running vertically down the exterior wall beside a window."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 27,
+    "quote": "I was thinking of 7-10 kWp, somewhere in that range."
+   },
+   "ems": {
+    "segment": 31,
+    "quote": "No, I don't want smart energy management."
+   },
+   "timeline": {
+    "segment": 37,
+    "quote": "In 4-6 months would be good."
+   },
+   "competitor": {
+    "segment": 35,
+    "quote": "No, I have not received a competing offer."
+   },
+   "wishes": {
+    "segment": 23,
+    "quote": "The oak stays, no argument, and I want to charge an e-bike and later maybe a car."
+   },
+   "listed": {
+    "segment": 11,
+    "quote": "No, the building is not listed."
+   },
+   "ownership": {
+    "segment": 9,
+    "quote": "Yes, I own it, and I live here myself."
+   },
+   "scaffold": {
+    "segment": 59,
+    "quote": "Yes, scaffolding can be put up."
+   },
+   "building_info": {
+    "segment": 13,
+    "quote": "So, 1961 house, roof never redone; father put that lightning rod thing on the roof; big old oak stands in the south-west garden corner."
+   },
+   "pitch": {
+    "segment": 17,
+    "quote": "the roof pitch is about 42 degrees."
+   },
+   "tile": {
+    "segment": 17,
+    "quote": "Pantile, and the roof pitch is about 42 degrees."
+   },
+   "cab_replace": {
+    "segment": 53,
+    "quote": "No meter cabinet replacement."
+   },
+   "dob": {
+    "segment": 57,
+    "quote": "My date of birth is 06.06.1957."
+   },
+   "existing_pv": {
+    "segment": 49,
+    "quote": "No existing PV system, and no balcony solar either."
+   },
+   "meter_no": {
+    "segment": 47,
+    "quote": "The meter number is 1EBZ0103364570."
+   },
+   "meter_loc": {
+    "segment": 43,
+    "quote": "The meter is in the cellar, next to the stairs."
+   },
+   "property": {
+    "segment": 9,
+    "quote": "It is a single-family house."
+   },
+   "merge": {
+    "segment": 51,
+    "quote": "No, there are no meters to merge."
+   },
+   "meter_change": {
+    "segment": 55,
+    "quote": "No meter change needed."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Jana Vogt from Münsterland Solar"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Reinhard Sommer"
+   }
+  ]
+ }
+}

@@ -1,0 +1,157 @@
+{
+  "id": "case-25",
+  "title": "Mixed roof types plus follow-up email with missing data",
+  "category": "novel",
+  "scope": "pv",
+  "edge_cases": [
+    "beaver tail main roof to cover",
+    "flat garage roof not to cover",
+    "date of birth and meter number only in a follow-up email",
+    "extra source"
+  ],
+  "visit_date": "2026-11-25",
+  "people": [
+    "consultant Sebastian Kessler from Kessler Solartechnik",
+    "homeowner Martina Winkler"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Sebastian Kessler from Kessler Solartechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Martina Winkler, homeowner"
+    }
+  ],
+  "extra_sources": [
+    "extra/email_followup.txt"
+  ],
+  "photos": {
+    "DJI_0117.jpg": {
+      "key": "over",
+      "role": "site",
+      "slots": [],
+      "shows": "a house with a steep tiled main roof and an attached flat-roofed garage from above",
+      "qa": {
+        "ok": true,
+        "observed": "An aerial real photograph shows a house with a steep red tiled main roof and an attached flat-roofed garage, with no legible text visible."
+      }
+    },
+    "DJI_0118.jpg": {
+      "key": "south",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a steep tiled roof side with mostly free surface",
+      "qa": {
+        "ok": true,
+        "observed": "A real aerial photo shows a steep orange tiled house roof side with mostly free surface, including two roof windows and a chimney, with no readable text."
+      }
+    },
+    "DJI_0119.jpg": {
+      "key": "garage",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "shows": "a flat garage roof with bitumen covering from above",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a real overhead view of a flat garage roof with dark bitumen covering and gravel on top, with no legible text visible."
+      }
+    },
+    "IMG_8509.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "flat roof tiles with rounded lower edges (beaver tail) in close-up",
+      "qa": {
+        "ok": true,
+        "observed": "A real close-up photo of a steep roof covered with reddish-brown flat beaver-tail tiles with rounded lower edges, with no readable text visible."
+      }
+    },
+    "IMG_8511.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "a house facade with a path along the wall",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a house facade with a narrow gravel path running along the wall beside a garden, with no readable text visible."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "dob",
+        "item_id": "04111cdb-40ae-4417-a193-33ded8e28e7d",
+        "title": "Customer's date of birth",
+        "status": "filled",
+        "value": "18.05.1972"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1ESY1162408853"
+      },
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Beaver tail"
+      },
+      {
+        "key": "cab_replace",
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "key": "cab_ph",
+        "item_id": "9b1143a1-f60c-4c6a-8344-c20a9f6817ee",
+        "title": "Photos of the meter cabinet",
+        "status": "missing",
+        "value": {}
+      }
+    ],
+    "flags_any_of": [
+      [
+        "cabinet",
+        "meter"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "Meter cabinet not accessible during the visit (tenant's cellar compartment): no cabinet or meter photos; meter number only from the customer's email."
+      },
+      {
+        "level": "low",
+        "text": "Garage flat roof and north side must not be covered."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

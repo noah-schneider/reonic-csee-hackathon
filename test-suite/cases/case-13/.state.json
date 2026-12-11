@@ -1,0 +1,122 @@
+{
+ "photos": {
+  "plate": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a worn Viessmann boiler nameplate for a Vitola-biferral Ölheizkessel, with legible details including Baujahr 1994, Nenn-Wärmeleistung 27 kW, Öldurchsatz 2,1 kg/h, zul. Betriebsüberdruck 3 bar, and Herstell-Nummer 7545541."
+   }
+  },
+  "tank": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph shows a large old steel heating oil tank filling a narrow cellar room, with no legible text or model numbers visible."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of an old floor-standing blue Viessmann oil boiler with a red oil burner attached, shown in a basement/boiler room with no visible caption overlay or watermark."
+   }
+  },
+  "pipes": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows old ceiling pipes wrapped in cloth with crumbling white fibrous insulation exposed at a damaged joint, and no readable text, caption, or watermark is visible."
+   }
+  },
+  "indoor": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a basement/cellar utility room shows an empty corner by an exterior wall with a small barred window, pipes, and a boiler."
+   }
+  },
+  "outdoor": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of the side of a house with a sloped outside cellar/basement entrance and a neighboring house visible in the distance."
+   }
+  },
+  "meter": {
+   "attempts": 2,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a digital electricity meter labeled EasyMeter shows the legible number 1ESY1158830267."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 26,
+    "quote": "Hot water is from a storage tank."
+   },
+   "solarthermal": {
+    "segment": 28,
+    "quote": "No, no solar thermal."
+   },
+   "hw_info": {
+    "segment": 30,
+    "quote": "It's integrated under the oil boiler, roughly 150 l, and there are two of us in the household."
+   },
+   "passage": {
+    "segment": 39,
+    "quote": "The cellar door is 84 cm wide, ceiling height is 2.00 m, and the stairs are straight."
+   },
+   "boiler_notes": {
+    "segment": 22,
+    "quote": "oil boiler, and next door is the welded steel oil tank, 4,000 litres, from 1967"
+   },
+   "distance": {
+    "segment": 54,
+    "quote": "The neighbouring buildings are in the 10-20 m range"
+   },
+   "outdoor_info": {
+    "segment": 52,
+    "quote": "beside the cellar entrance, here on the west side"
+   },
+   "dob": {
+    "segment": 70,
+    "quote": "21.10.1949."
+   },
+   "p14a": {
+    "segment": 73,
+    "quote": "For your application we will use Module 1"
+   },
+   "ctrl": {
+    "segment": 75,
+    "quote": "the control connection would be via relay contact."
+   },
+   "meter_no": {
+    "segment": 65,
+    "quote": "I have the meter number as 1ESY1158830267."
+   },
+   "meter_loc": {
+    "segment": 67,
+    "quote": "meter location, cellar corridor opposite the boiler room."
+   },
+   "apply_meter": {
+    "segment": 78,
+    "quote": "No, do not apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Verena Kraft from Rhönwärme"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Gerhard Baumann"
+   }
+  ]
+ }
+}

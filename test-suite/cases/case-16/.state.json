@@ -1,0 +1,142 @@
+{
+ "photos": {
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real ground-level photograph of a house with a steep tiled roof, with a streetlamp and front yard visible."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real close-up photo of a roof covered in brown double-roll wave profile tiles, with no visible text or watermark."
+   }
+  },
+  "m_blur": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows an ISKRA electricity meter in a cabinet, labeled \"Drehstromzähler MT681\" with meter number \"1 ISK00 7166 2287\" and display reading \"000018\"."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an open electrical meter cabinet with circuit breakers, partly covered by a large finger in the foreground; no clear readable text or model numbers are legible."
+   }
+  },
+  "m_glare": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an ISKRA electricity meter labeled MT175-D1A52, with a bright flash glare washing out the display so the reading cannot be read; other visible text includes “Made in EU 2011”."
+   }
+  },
+  "side": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph shows the facade of a house with a paved driveway beside it, with no readable text visible."
+   }
+  },
+  "hak": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a closed gray electrical connection box mounted on a rough cellar wall, with no readable text visible."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The transcript gives additional building information: the house is from 1988."
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 7,
+    "quote": "I was thinking 5-7 kWp, nothing enormous."
+   },
+   "ems": {
+    "segment": 28,
+    "quote": "No, I don't want smart energy management. Please keep it simple."
+   },
+   "timeline": {
+    "segment": 31,
+    "quote": "If it works, in 2-3 months would be good."
+   },
+   "competitor": {
+    "segment": 13,
+    "quote": "I did get another offer already, so I have something to compare with."
+   },
+   "wishes": {
+    "segment": 75,
+    "quote": "small battery and roughly ten years payback"
+   },
+   "listed": {
+    "segment": 24,
+    "quote": "No, no heritage protection or anything like that."
+   },
+   "ownership": {
+    "segment": 20,
+    "quote": "Yes, I'm the owner and this is my primary residence."
+   },
+   "scaffold": {
+    "segment": 42,
+    "quote": "Yes, scaffolding can be put up."
+   },
+   "pitch": {
+    "segment": 35,
+    "quote": "The paperwork says 38 degrees."
+   },
+   "tile": {
+    "segment": 37,
+    "quote": "Frankfurt pan tile."
+   },
+   "cab_replace": {
+    "segment": 64,
+    "quote": "No, the meter cabinet does not need replacing."
+   },
+   "dob": {
+    "segment": 73,
+    "quote": "29.01.1966."
+   },
+   "existing_pv": {
+    "segment": 26,
+    "quote": "No, no existing PV, and no balcony solar either."
+   },
+   "meter_loc": {
+    "segment": 54,
+    "quote": "Yes, cellar, laundry room."
+   },
+   "property": {
+    "segment": 22,
+    "quote": "Yes, single-family house."
+   },
+   "merge": {
+    "segment": 68,
+    "quote": "there are no meters to merge."
+   },
+   "meter_change": {
+    "segment": 66,
+    "quote": "no meter change is needed"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Marvin Roth from Saarpfalz Solar"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Birgit Engel"
+   }
+  ]
+ }
+}

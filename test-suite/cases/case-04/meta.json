@@ -1,0 +1,208 @@
+{
+  "id": "case-04",
+  "title": "Multi-family house, landlord with partial information",
+  "category": "core",
+  "scope": "both",
+  "edge_cases": [
+    "owner only",
+    "multi-family",
+    "many genuinely missing items",
+    "no boiler room access",
+    "tile type only from photo"
+  ],
+  "visit_date": "2026-11-19",
+  "people": [
+    "consultant Nils Ackermann from Ruhrstrom Energie",
+    "owner Dragan Kovačević"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Nils Ackermann from Ruhrstrom Energie"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "owner Dragan Kovačević"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "WhatsApp_Image_2026-11-19_at_16.33.46.jpg": {
+      "key": "front",
+      "role": "site",
+      "slots": [
+        "roof_cover",
+        "scaffold_ph"
+      ],
+      "shows": "a multi-storey apartment house standing directly at the pavement with a tiled gable roof",
+      "qa": {
+        "ok": true,
+        "observed": "A real street photograph shows a three-storey apartment house standing directly at the pavement with a tiled gable roof, with parked cars in front."
+      }
+    },
+    "WhatsApp_Image_2026-11-19_at_16.37.22.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "S-shaped curved clay pantiles (single wave profile)",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a house roof covered with S-shaped curved clay pantiles (single wave profile), with a dormer window, gutters, and a chimney pipe visible."
+      }
+    },
+    "WhatsApp_Image_2026-11-19_at_16.39.38.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open meter cabinet with three electricity meters",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows an open gray meter cabinet with three electricity meters labeled roughly “1.OG”, “2.OG”, and “DG”, with meter numbers that appear to read about 0320711, 0337701, and 0502901."
+      }
+    },
+    "WhatsApp_Image_2026-11-19_at_16.42.50.jpg": {
+      "key": "yard",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "shows": "a narrow rear courtyard with a neighbouring building wall only a few metres away",
+      "qa": {
+        "ok": true,
+        "observed": "A real-looking narrow rear courtyard is shown with a neighboring brick building wall just a few metres away, along with a white building facade, bins, and a bicycle."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "ownership",
+        "item_id": "f2e029d6-2700-460b-b79b-1c1789c52e39",
+        "title": "Ownership",
+        "status": "filled",
+        "value": "Owner only"
+      },
+      {
+        "key": "property",
+        "item_id": "95a7efc3-2acd-4307-a42a-d973f618f6bc",
+        "title": "Property type",
+        "status": "filled",
+        "value": "Multi-family house"
+      },
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "meter_no",
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Pantile"
+      },
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "filled",
+        "value": "< 5 m"
+      },
+      {
+        "key": "ems",
+        "item_id": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+        "title": "Does the customer want smart energy management?",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "key": "competitor",
+        "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+        "title": "Competing offer received?",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "key": "passage",
+        "item_id": "4de79312-09c1-4786-af04-56ff91d32a12",
+        "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "key": "dob",
+        "item_id": "04111cdb-40ae-4417-a193-33ded8e28e7d",
+        "title": "Customer's date of birth",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "key": "dob",
+        "item_id": "6e3005da-1499-4a57-91de-79d6f15719b5",
+        "title": "Customer's date of birth",
+        "status": "missing",
+        "value": null
+      }
+    ],
+    "flags_any_of": [
+      [
+        "boiler room",
+        "no access",
+        "heating"
+      ],
+      [
+        "meter"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "No access to the boiler room: current heating system, hot water supply and transport path undocumented. Second visit with the caretaker needed."
+      },
+      {
+        "level": "medium",
+        "text": "Three meters in the cabinet, common meter not identified; meter concept for tenant electricity must be clarified."
+      },
+      {
+        "level": "medium",
+        "text": "Outdoor unit location in the courtyard is less than 5 m from the neighbouring building: noise assessment needed."
+      },
+      {
+        "level": "low",
+        "text": "Scaffolding on the public pavement needs a permit."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

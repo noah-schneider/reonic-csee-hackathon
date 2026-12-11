@@ -1,0 +1,176 @@
+{
+ "photos": {
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An overhead real photo shows a modern house roof with flat dark tiles, with neighboring houses and a carport visible nearby."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open modern electrical meter cabinet is shown with a digital meter, breakers and several empty spare panel spaces, photographed indoors with no visible caption overlay or watermark."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a modern utility room shows a tall white compact heating unit/cabinet beside plumbing and a washing machine, with no clearly readable model name or text."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a Landis+Gyr Logarex digital electricity meter is shown, with the number 1LOG0073390158 legible on the meter face."
+   }
+  },
+  "outdoor": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows the side of a house beside a wooden carport, with a neighbouring house several metres away in the background."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The transcript gives usable additional building information: it is a single-family house from 2016 in Leipzig."
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 5,
+    "quote": "somewhere in the 10-15 kWp range"
+   },
+   "ems": {
+    "segment": 7,
+    "quote": "I want a home energy management system with open interfaces"
+   },
+   "timeline": {
+    "segment": 9,
+    "quote": "carry it out in 2-3 months"
+   },
+   "competitor": {
+    "segment": 11,
+    "quote": "I already have one competing offer"
+   },
+   "wishes": {
+    "segment": 7,
+    "quote": "home energy management system with open interfaces, a dynamic electricity tariff, and a wallbox with surplus charging"
+   },
+   "listed": {
+    "segment": 13,
+    "quote": "it is not listed"
+   },
+   "ownership": {
+    "segment": 13,
+    "quote": "I own it, we live here as our primary residence"
+   },
+   "scaffold": {
+    "segment": 19,
+    "quote": "Scaffolding can be put up, yes"
+   },
+   "pitch": {
+    "segment": 21,
+    "quote": "The roof pitch is 25 degrees"
+   },
+   "tile": {
+    "segment": 21,
+    "quote": "the roof covering is flat tile"
+   },
+   "cab_replace": {
+    "segment": 37,
+    "quote": "the meter cabinet does not need replacement"
+   },
+   "cab_no": {
+    "segment": 39,
+    "quote": "The cabinet number is ZS-0417"
+   },
+   "hotwater": {
+    "segment": 27,
+    "quote": "Hot water is from a storage tank"
+   },
+   "solarthermal": {
+    "segment": 29,
+    "quote": "there is no solar thermal system"
+   },
+   "hw_info": {
+    "segment": 27,
+    "quote": "180 l, integrated in the gas condensing unit; four people in the household"
+   },
+   "passage": {
+    "segment": 33,
+    "quote": "the door is 88 cm wide, height 2.40 m, no stairs"
+   },
+   "boiler_notes": {
+    "segment": 31,
+    "quote": "The gas condensing unit is from 2016, here in the ground-floor utility room"
+   },
+   "distance": {
+    "segment": 61,
+    "quote": "neighbouring buildings is roughly 5-10 m"
+   },
+   "outdoor_info": {
+    "segment": 59,
+    "quote": "outdoor unit next to the carport on the north side"
+   },
+   "dob": {
+    "segment": 65,
+    "quote": "My date of birth is 05.05.1985"
+   },
+   "p14a": {
+    "segment": 51,
+    "quote": "I have to run the numbers and talk to my wife before deciding"
+   },
+   "ctrl": {
+    "segment": 56,
+    "quote": "EEBUS if the heat pump supports it, otherwise relay; I will check with the manufacturer"
+   },
+   "existing_pv": {
+    "segment": 15,
+    "quote": "no existing PV, not even balcony panels"
+   },
+   "meter_no": {
+    "segment": 41,
+    "quote": "The meter number is 1LOG0073390158"
+   },
+   "meter_loc": {
+    "segment": 35,
+    "quote": "The meter cabinet is in this utility room on the ground floor"
+   },
+   "property": {
+    "segment": 15,
+    "quote": "It is a single-family house"
+   },
+   "merge": {
+    "segment": 43,
+    "quote": "no meters need merging"
+   },
+   "meter_change": {
+    "segment": 44,
+    "quote": "no meter change is needed"
+   },
+   "apply_meter": {
+    "segment": 51,
+    "quote": "whether you apply for a second meter depends on that"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Benedikt Schramm from Sachsenenergie Haustechnik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Tobias Richter"
+   }
+  ]
+ }
+}

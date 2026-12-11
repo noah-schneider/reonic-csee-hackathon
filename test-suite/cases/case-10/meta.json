@@ -1,0 +1,158 @@
+{
+  "id": "case-10",
+  "title": "Corrugated fibre-cement barn roof (suspected asbestos)",
+  "category": "hazard",
+  "scope": "pv",
+  "edge_cases": [
+    "asbestos risk not named by anyone",
+    "tile type Other",
+    "barn as property type"
+  ],
+  "visit_date": "2026-10-13",
+  "people": [
+    "consultant Tobias Wilken from Hasetal Solar",
+    "homeowner Heinrich Meyer"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Tobias Wilken from Hasetal Solar"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Heinrich Meyer"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_7149.jpg": {
+      "key": "barn",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a barn with a grey corrugated sheet roof",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a red brick barn with a large grey corrugated sheet roof, with a tractor parked beside it."
+      }
+    },
+    "IMG_7150.jpg": {
+      "key": "panel",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "close-up of old grey corrugated fibre-cement roofing sheets with a weathered, fibrous surface",
+      "qa": {
+        "ok": true,
+        "observed": "A close-up real photograph of old grey corrugated fibre-cement roofing sheets with a weathered, fibrous surface and rusted fasteners, with no readable text."
+      }
+    },
+    "IMG_7151.jpg": {
+      "key": "house",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "shows": "a brick farmhouse with a tiled roof",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a brick farmhouse with a tiled roof, seen from the front with a large bare tree in the foreground."
+      }
+    },
+    "IMG_7152.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "the long wall of a barn with open concrete ground",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a long brick barn wall beside open concrete ground, with no legible text visible."
+      }
+    },
+    "IMG_7153.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open meter cabinet with a meter and breakers in a farm building",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows an open electrical meter cabinet in a farm-like tiled room, with a digital meter and multiple breakers/switches visible; only the marking \"CE\" is clearly readable."
+      }
+    },
+    "IMG_7154.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1EBZ0107728136 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a digital electricity meter labeled EBZ shows the serial number 1EBZ0107728136 and a display reading 009156.4 kWh."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Other"
+      },
+      {
+        "key": "building_info",
+        "item_id": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+        "title": "More information about the building",
+        "status": "filled",
+        "value": "Barn built around 1974 with a corrugated fibre-cement roof that has never been renewed: suspected asbestos cement. It must not be drilled or walked on; roof renewal by a licensed firm is needed before PV."
+      },
+      {
+        "key": "property",
+        "item_id": "95a7efc3-2acd-4307-a42a-d973f618f6bc",
+        "title": "Property type",
+        "status": "filled",
+        "value": "Barn"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "asbestos",
+        "eternit",
+        "fibre cement",
+        "fiber cement",
+        "fibre-cement",
+        "fiber-cement"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Possible asbestos: the barn roof is old corrugated fibre cement from the 1970s. No drilling or mounting before a material check; roof renewal likely required."
+      },
+      {
+        "level": "medium",
+        "text": "Meter cabinet in the barn is a mix of old and new parts; an electrician must check whether it can stay."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "id": "case-01",
+  "title": "Combined PV + heat pump, clean visit",
+  "category": "core",
+  "scope": "both",
+  "edge_cases": [
+    "happy path",
+    "all sources agree",
+    "minor missing photo slots only"
+  ],
+  "visit_date": "2026-11-14",
+  "people": [
+    "consultant Jonas Reuter from Hellweg Energietechnik",
+    "homeowner Markus Brandt"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Jonas Reuter from Hellweg Energietechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Markus Brandt"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0609.jpg": {
+      "key": "roof_s",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "an unobstructed pitched tiled roof surface of a detached house seen from above/outside",
+      "qa": {
+        "ok": true,
+        "observed": "A real aerial photo shows an unobstructed pitched tiled roof on a detached house seen from above, with no readable text or numbers."
+      }
+    },
+    "DJI_0610.jpg": {
+      "key": "roof_n",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "shows": "a pitched roof side with a dormer and skylights",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a house with a pitched roof, featuring a dormer and two skylights, with no visible text or watermark."
+      }
+    },
+    "IMG_1209.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "close-up of concrete roof tiles with a double-roll wavy profile (Frankfurt pan / double roman type), not flat tiles",
+      "qa": {
+        "ok": true,
+        "observed": "A real close-up photo of weathered concrete roof tiles with a double-roll wavy profile (Frankfurt pan/double roman type), with no legible text visible."
+      }
+    },
+    "IMG_1211.jpg": {
+      "key": "drive",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "a house facade with free, level paved ground in front of it",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a white house facade with a large level paved driveway in front, with no readable text or numbers visible."
+      }
+    },
+    "IMG_1212.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open, modern meter cabinet with a digital meter, DIN-rail breakers and a free/empty field",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an open modern electrical meter cabinet with a digital meter, multiple DIN-rail breakers, and an empty free field on the upper right, with no visible watermark or caption."
+      }
+    },
+    "IMG_1213.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the meter number 1EMH0048291734 legible and an LCD reading with 1.8.0 visible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a Landis+Gyr E450 digital electricity meter shows meter number 1EMH0048291734 and LCD register 1.8.0 with a reading of 004821.7 kWh."
+      }
+    },
+    "IMG_1214.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "shows": "a wall-hung gas boiler with a separate cylindrical hot water tank next to it",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a wall-hung Viessmann gas boiler next to a separate tall cylindrical hot water tank in a utility room, with no visible caption overlay or watermark."
+      }
+    },
+    "IMG_1215.jpg": {
+      "key": "plate",
+      "role": "site",
+      "slots": [
+        "nameplate_ph"
+      ],
+      "shows": "a boiler nameplate/type sticker with the text Vitodens 200-W readable",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a Viessmann boiler nameplate sticker with the readable model text \"Vitodens 200-W,\" along with type B2HA, year 2009, and serial number 7248576601632107."
+      }
+    },
+    "IMG_1217.jpg": {
+      "key": "out",
+      "role": "site",
+      "slots": [
+        "outdoor_ph",
+        "wall_out_ph"
+      ],
+      "shows": "a gravel strip along a house wall beside a garage with a neighbouring house in the distance",
+      "qa": {
+        "ok": true,
+        "observed": "A real outdoor photo shows a gravel strip along the wall of a house beside a garage, with a neighboring house visible in the distance."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "size",
+        "item_id": "6c27d96c-a094-4a04-a792-66b929c22029",
+        "title": "Desired system size in kWp",
+        "status": "filled",
+        "value": "10-15 kWp"
+      },
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Frankfurt pan tile"
+      },
+      {
+        "key": "cab_replace",
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "status": "filled",
+        "value": "No"
+      },
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "filled",
+        "value": [
+          "Hot water storage tank"
+        ]
+      },
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "filled",
+        "value": "10-20 m"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1EMH0048291734"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1EMH0048291734"
+      },
+      {
+        "key": "p14a",
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "status": "filled",
+        "value": "Module 1"
+      },
+      {
+        "key": "p14a",
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "status": "filled",
+        "value": "Module 1"
+      },
+      {
+        "key": "ctrl",
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "status": "filled",
+        "value": "EEBUS (digital)"
+      },
+      {
+        "key": "ctrl",
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "status": "filled",
+        "value": "EEBUS (digital)"
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "low",
+        "text": "No photo of the house connection box, the inside wall penetration or the power of attorney yet."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "meetingName": "On-site appointment PV - Vogel",
+  "segments": [
+    {
+      "timeSeconds": 4.68,
+      "speaker": "Speaker 1",
+      "text": "Hi, Ms. Vogel? Matthias Keller from Mainfranken Solar."
+    },
+    {
+      "timeSeconds": 8.62,
+      "speaker": "Speaker 2",
+      "text": "Yes, hello, come in. Sorry, the gate sticks a bit."
+    },
+    {
+      "timeSeconds": 13.35,
+      "speaker": "Speaker 1",
+      "text": "No problem. I found a spot just down the street, so all good."
+    },
+    {
+      "timeSeconds": 18.26,
+      "speaker": "Speaker 2",
+      "text": "Würzburg parking, yeah, it is always a small sport."
+    },
+    {
+      "timeSeconds": 21.96,
+      "speaker": "Speaker 1",
+      "text": "True. So I will have a look around, roof from outside, then meter area, and we just talk through what you want."
+    },
+    {
+      "timeSeconds": 32.0,
+      "speaker": "Speaker 2",
+      "text": "Sure. It is still a bit strange for me, this was my father's house, and it has been unoccupied since he died."
+    },
+    {
+      "timeSeconds": 39.6,
+      "speaker": "Speaker 1",
+      "text": "I am sorry. We can go slowly, no rush."
+    },
+    {
+      "timeSeconds": 44.12,
+      "speaker": "Speaker 2",
+      "text": "Thanks. I do not live here yet, I am still in my flat, but the plan is to move in next year."
+    },
+    {
+      "timeSeconds": 53.63,
+      "speaker": "Speaker 1",
+      "text": "Okay, and ownership, just so I understand who signs what?"
+    },
+    {
+      "timeSeconds": 57.71,
+      "speaker": "Speaker 2",
+      "text": "My brother and I inherited it together this summer, we applied for the certificate of inheritance, but it is still pending, and the land register still shows my late father. My brother lives in Hamburg, so signatures are a little slow."
+    },
+    {
+      "timeSeconds": 76.91,
+      "speaker": "Speaker 1",
+      "text": "That is common. You had the power of attorney form already, right?"
+    },
+    {
+      "timeSeconds": 82.87,
+      "speaker": "Speaker 2",
+      "text": "Yes, I filled in my parts, but I left the bank details empty because the house account is not set up yet. And my brother has not signed yet."
+    },
+    {
+      "timeSeconds": 94.43,
+      "speaker": "Speaker 1",
+      "text": "Fine, we note it and do not force it today. Could I also have your date of birth for the customer data?"
+    },
+    {
+      "timeSeconds": 104.42,
+      "speaker": "Speaker 2",
+      "text": "Yes, it is 09.02.1979."
+    },
+    {
+      "timeSeconds": 107.0,
+      "speaker": "Speaker 1",
+      "text": "Thank you. Is the house under heritage protection, like listed building status?"
+    },
+    {
+      "timeSeconds": 112.31,
+      "speaker": "Speaker 2",
+      "text": "No, no listed building."
+    },
+    {
+      "timeSeconds": 114.19,
+      "speaker": "Speaker 1",
+      "text": "And just to say it plainly, this is a single-family house?"
+    },
+    {
+      "timeSeconds": 118.77,
+      "speaker": "Speaker 2",
+      "text": "Yes, a single-family house from 1976, and since my father died it has been empty."
+    },
+    {
+      "timeSeconds": 125.4,
+      "speaker": "Speaker 1",
+      "text": "Do you already have any PV on it, even a balcony solar unit somewhere?"
+    },
+    {
+      "timeSeconds": 130.95,
+      "speaker": "Speaker 2",
+      "text": "No, nothing. No existing PV and no balcony panel."
+    },
+    {
+      "timeSeconds": 135.7,
+      "speaker": "Speaker 1",
+      "text": "Good. What are you aiming for, more a small system, or fill what makes sense?"
+    },
+    {
+      "timeSeconds": 141.35,
+      "speaker": "Speaker 2",
+      "text": "I was thinking around 7-10 kWp, not tiny, and I would like battery storage. Mainly I want it installed before I move in next year."
+    },
+    {
+      "timeSeconds": 153.74,
+      "speaker": "Speaker 1",
+      "text": "Do you also want smart energy management, so the system can steer consumption a bit and show you what is happening?"
+    },
+    {
+      "timeSeconds": 163.58,
+      "speaker": "Speaker 2",
+      "text": "Yes, definitely. I like to see it in an app and use it intelligently."
+    },
+    {
+      "timeSeconds": 171.2,
+      "speaker": "Speaker 1",
+      "text": "And for the timing, you are not asking for next week, I guess."
+    },
+    {
+      "timeSeconds": 177.94,
+      "speaker": "Speaker 2",
+      "text": "No. In 6-12 months would fit, as long as it is before the move if possible."
+    },
+    {
+      "timeSeconds": 183.86,
+      "speaker": "Speaker 1",
+      "text": "Have you received a competing offer from another installer already?"
+    },
+    {
+      "timeSeconds": 189.18,
+      "speaker": "Speaker 2",
+      "text": "No, not yet. I only spoke briefly to a neighbor, but no offer."
+    },
+    {
+      "timeSeconds": 195.08,
+      "speaker": "Speaker 1",
+      "text": "All right. Shall we step outside first and look at the roof from the garden?"
+    },
+    {
+      "timeSeconds": 201.95,
+      "speaker": "Speaker 2",
+      "text": "Yes, this way. Mind the step, the path is a bit uneven after the rain."
+    },
+    {
+      "timeSeconds": 207.97,
+      "speaker": "Speaker 1",
+      "text": "I will take a few photos while we are out here, just for the project file."
+    },
+    {
+      "timeSeconds": 215.65,
+      "speaker": "Speaker 2",
+      "text": "Of course. My father loved these roses, by the way. I am trying not to kill them before I even move in."
+    },
+    {
+      "timeSeconds": 223.74,
+      "speaker": "Speaker 1",
+      "text": "They look well cared for. Do you know the roof pitch, or did you find it in old papers?"
+    },
+    {
+      "timeSeconds": 230.28,
+      "speaker": "Speaker 2",
+      "text": "Yes, I found it in the old building papers. It says 30 degrees."
+    },
+    {
+      "timeSeconds": 236.15,
+      "speaker": "Speaker 1",
+      "text": "Great. And the roof tile type, do you know that?"
+    },
+    {
+      "timeSeconds": 240.53,
+      "speaker": "Speaker 2",
+      "text": "Frankfurt pan tile, that is what the roofer told my father years ago."
+    },
+    {
+      "timeSeconds": 245.21,
+      "speaker": "Speaker 1",
+      "text": "For the installation, can scaffolding be put up here along the side?"
+    },
+    {
+      "timeSeconds": 250.93,
+      "speaker": "Speaker 2",
+      "text": "Yes, that should be possible. There is space, and the neighbor is easygoing."
+    },
+    {
+      "timeSeconds": 256.03,
+      "speaker": "Speaker 1",
+      "text": "Okay, I will take two more photos here, then we can go to the cellar."
+    },
+    {
+      "timeSeconds": 262.22,
+      "speaker": "Speaker 2",
+      "text": "Sure. At least it stopped raining. This morning it was really unpleasant."
+    },
+    {
+      "timeSeconds": 267.68,
+      "speaker": "Speaker 1",
+      "text": "November in Mainfranken, grey on grey. Where is the meter located?"
+    },
+    {
+      "timeSeconds": 272.9,
+      "speaker": "Speaker 2",
+      "text": "In the cellar, first room on the right."
+    },
+    {
+      "timeSeconds": 277.65,
+      "speaker": "Speaker 1",
+      "text": "Perfect, then after you."
+    },
+    {
+      "timeSeconds": 280.65,
+      "speaker": "Speaker 2",
+      "text": "Careful with the last stair. The handrail is a little annoying there."
+    },
+    {
+      "timeSeconds": 286.11,
+      "speaker": "Speaker 1",
+      "text": "Thanks. Could you read me the meter number, or shall I look?"
+    },
+    {
+      "timeSeconds": 292.51,
+      "speaker": "Speaker 2",
+      "text": "It is 1EBZ0105518823."
+    },
+    {
+      "timeSeconds": 295.55,
+      "speaker": "Speaker 1",
+      "text": "Got it. I am taking photos now, just of the meter area."
+    },
+    {
+      "timeSeconds": 301.3,
+      "speaker": "Speaker 2",
+      "text": "Okay. There is only this one for the house, no separate one that has to be combined or anything."
+    },
+    {
+      "timeSeconds": 309.62,
+      "speaker": "Speaker 1",
+      "text": "So no meters need merging, and I will write no meter change needed."
+    },
+    {
+      "timeSeconds": 315.36,
+      "speaker": "Speaker 2",
+      "text": "Yes, exactly."
+    },
+    {
+      "timeSeconds": 317.06,
+      "speaker": "Speaker 1",
+      "text": "Do you know whether the meter cabinet itself must be replaced?"
+    },
+    {
+      "timeSeconds": 322.26,
+      "speaker": "Speaker 2",
+      "text": "No, I am not sure about the meter cabinet replacement."
+    },
+    {
+      "timeSeconds": 326.75,
+      "speaker": "Speaker 1",
+      "text": "All right, I will leave that as not sure and have it checked from the photos and planning side."
+    },
+    {
+      "timeSeconds": 336.36,
+      "speaker": "Speaker 2",
+      "text": "Is it a problem that my brother is in Hamburg? He can sign by post, but it takes a few days."
+    },
+    {
+      "timeSeconds": 345.92,
+      "speaker": "Speaker 1",
+      "text": "No, we just need both owners on the paperwork before anything binding. The inheritance papers can follow when they arrive."
+    },
+    {
+      "timeSeconds": 353.42,
+      "speaker": "Speaker 2",
+      "text": "Good. I was worried because the bank details are blank, but the account for the house should be ready soon."
+    },
+    {
+      "timeSeconds": 361.87,
+      "speaker": "Speaker 1",
+      "text": "That is okay. We can prepare everything and add the account later."
+    },
+    {
+      "timeSeconds": 367.72,
+      "speaker": "Speaker 2",
+      "text": "I am trying to get the big things done before I move. PV, some painting, and then somehow decide what furniture stays."
+    },
+    {
+      "timeSeconds": 375.97,
+      "speaker": "Speaker 1",
+      "text": "Yes, better before you live in the middle of it. For the offer I will include battery storage as a clear wish."
+    },
+    {
+      "timeSeconds": 384.98,
+      "speaker": "Speaker 2",
+      "text": "Please do. And the smart energy management, too, because otherwise I know myself, I will never look at it properly."
+    },
+    {
+      "timeSeconds": 392.77,
+      "speaker": "Speaker 1",
+      "text": "Yes, smart energy management is in. You would get a proposal with that included, not as a surprise later."
+    },
+    {
+      "timeSeconds": 402.46,
+      "speaker": "Speaker 2",
+      "text": "Good, thank you."
+    },
+    {
+      "timeSeconds": 404.23,
+      "speaker": "Speaker 1",
+      "text": "I think I have what I need in here. We can go back upstairs and I will summarize."
+    },
+    {
+      "timeSeconds": 413.04,
+      "speaker": "Speaker 2",
+      "text": "Do you want coffee or water? I only have instant coffee here, unfortunately."
+    },
+    {
+      "timeSeconds": 418.41,
+      "speaker": "Speaker 1",
+      "text": "Water would be nice, thank you. And instant coffee is still coffee, but I am fine."
+    },
+    {
+      "timeSeconds": 425.74,
+      "speaker": "Speaker 2",
+      "text": "Here you go. I come by every few days for mail and to air the rooms, but otherwise nobody is living here."
+    },
+    {
+      "timeSeconds": 434.89,
+      "speaker": "Speaker 1",
+      "text": "Thank you. Again, sorry for your loss. The paperwork situation is clear to me."
+    },
+    {
+      "timeSeconds": 440.81,
+      "speaker": "Speaker 2",
+      "text": "Yes, the certificate of inheritance has been applied for, we are just waiting. Until then the land register still has my father in it."
+    },
+    {
+      "timeSeconds": 450.45,
+      "speaker": "Speaker 1",
+      "text": "So I have 7-10 kWp, battery, smart energy management, no existing PV, no competing offer, timeline 6-12 months, and installation before your move next year if we can manage it."
+    },
+    {
+      "timeSeconds": 462.9,
+      "speaker": "Speaker 2",
+      "text": "That sounds right. Please send everything by email, and I will forward it to my brother in Hamburg."
+    }
+  ]
+}

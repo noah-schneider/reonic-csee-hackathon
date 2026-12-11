@@ -1,0 +1,185 @@
+{
+  "id": "case-16",
+  "title": "Poor photo quality: blur, glare, finger, underexposure",
+  "category": "photo-quality",
+  "scope": "pv",
+  "edge_cases": [
+    "motion-blurred meter",
+    "flash glare on the display",
+    "finger in the frame",
+    "underexposed cellar photo",
+    "unreadable meter number and reading"
+  ],
+  "visit_date": "2026-11-27",
+  "people": [
+    "consultant Marvin Roth from Saarpfalz Solar",
+    "homeowner Birgit Engel"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Marvin Roth from Saarpfalz Solar"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Birgit Engel"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_5428.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a tiled house roof seen from the ground",
+      "qa": {
+        "ok": true,
+        "observed": "A real ground-level photograph of a house with a steep tiled roof, with a streetlamp and front yard visible."
+      }
+    },
+    "IMG_5429.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "roof tiles with a double-roll wave profile in close-up",
+      "qa": {
+        "ok": true,
+        "observed": "A real close-up photo of a roof covered in brown double-roll wave profile tiles, with no visible text or watermark."
+      }
+    },
+    "IMG_5430.jpg": {
+      "key": "m_blur",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "an electricity meter in a cabinet",
+      "degraded": "blur",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows an ISKRA electricity meter in a cabinet, labeled \"Drehstromzähler MT681\" with meter number \"1 ISK00 7166 2287\" and display reading \"000018\"."
+      }
+    },
+    "IMG_5432.jpg": {
+      "key": "m_glare",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "an electricity meter where a bright flash reflection or glare covers the display so the reading cannot be read",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an ISKRA electricity meter labeled MT175-D1A52, with a bright flash glare washing out the display so the reading cannot be read; other visible text includes “Made in EU 2011”."
+      }
+    },
+    "IMG_5433.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open meter cabinet with a finger or thumb covering a substantial part of the picture",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an open electrical meter cabinet with circuit breakers, partly covered by a large finger in the foreground; no clear readable text or model numbers are legible."
+      }
+    },
+    "IMG_5435.jpg": {
+      "key": "hak",
+      "role": "site",
+      "slots": [
+        "hak_ph"
+      ],
+      "shows": "a closed electrical connection box on a cellar wall",
+      "degraded": "dark",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a closed gray electrical connection box mounted on a rough cellar wall, with no readable text visible."
+      }
+    },
+    "IMG_5437.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "a house facade with a paved driveway",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph shows the facade of a house with a paved driveway beside it, with no readable text visible."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": []
+      },
+      {
+        "key": "m180",
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "status": "needs_human",
+        "value": {
+          "Meter 1.8.0 (readable meter number and reading)": [
+            "IMG_5430.jpg",
+            "IMG_5432.jpg"
+          ]
+        }
+      }
+    ],
+    "flags_any_of": [
+      [
+        "blur",
+        "glare",
+        "unreadable",
+        "not readable",
+        "illegible",
+        "retake",
+        "photo quality",
+        "not legible"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Meter number and meter reading are not readable on any photo (motion blur, flash glare): new meter photo needed."
+      },
+      {
+        "level": "medium",
+        "text": "Photo quality problems: finger over the meter cabinet photo, house connection box photo far too dark."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The transcript gives additional building information: the house is from 1988."
+      ]
+    ],
+    "open_issues": []
+  }
+}

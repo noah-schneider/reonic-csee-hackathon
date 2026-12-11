@@ -1,0 +1,445 @@
+{
+  "meetingName": "Site visit heat pump - Baumann",
+  "segments": [
+    {
+      "timeSeconds": 2.18,
+      "speaker": "Speaker 1",
+      "text": "Good morning, Mr Baumann? Verena Kraft, Rhönwärme."
+    },
+    {
+      "timeSeconds": 6.32,
+      "speaker": "Speaker 2",
+      "text": "Morning. Yes, come in, come in. You found it all right?"
+    },
+    {
+      "timeSeconds": 12.07,
+      "speaker": "Speaker 1",
+      "text": "Yes, fine. The parking was easy, actually. I was a few minutes early and just waited round the corner."
+    },
+    {
+      "timeSeconds": 19.95,
+      "speaker": "Speaker 2",
+      "text": "Ah good. In Fulda it depends on the day, you know."
+    },
+    {
+      "timeSeconds": 24.72,
+      "speaker": "Speaker 1",
+      "text": "It does. And it's got cold today."
+    },
+    {
+      "timeSeconds": 27.67,
+      "speaker": "Speaker 2",
+      "text": "Yes, the first proper autumn morning. My wife said, put the heating on properly, not only half."
+    },
+    {
+      "timeSeconds": 36.1,
+      "speaker": "Speaker 1",
+      "text": "That's usually when people call us."
+    },
+    {
+      "timeSeconds": 38.88,
+      "speaker": "Speaker 2",
+      "text": "Exactly. Coffee? Or water?"
+    },
+    {
+      "timeSeconds": 41.48,
+      "speaker": "Speaker 1",
+      "text": "Water would be nice, thank you, but later is also fine. Shall we first walk through what you have?"
+    },
+    {
+      "timeSeconds": 48.39,
+      "speaker": "Speaker 2",
+      "text": "Yes, sure. The house is from 1967, and the oil, well, it has been oil all the time."
+    },
+    {
+      "timeSeconds": 55.12,
+      "speaker": "Speaker 1",
+      "text": "And you said on the phone you want to get away from oil before winter comes again."
+    },
+    {
+      "timeSeconds": 61.95,
+      "speaker": "Speaker 2",
+      "text": "Before next winter, yes. I don't want another delivery and then another year stuck with it."
+    },
+    {
+      "timeSeconds": 69.96,
+      "speaker": "Speaker 1",
+      "text": "Understood. We can look at the boiler room, tank room, the route in, and then outside for the outdoor unit."
+    },
+    {
+      "timeSeconds": 77.91,
+      "speaker": "Speaker 2",
+      "text": "This way. Mind the umbrella, it always falls over."
+    },
+    {
+      "timeSeconds": 82.34,
+      "speaker": "Speaker 1",
+      "text": "No problem."
+    },
+    {
+      "timeSeconds": 84.54,
+      "speaker": "Speaker 2",
+      "text": "The cellar door is here. The light switch is a little hidden."
+    },
+    {
+      "timeSeconds": 90.04,
+      "speaker": "Speaker 1",
+      "text": "Thanks. I'll take a few photos as we go, mostly for our planning."
+    },
+    {
+      "timeSeconds": 96.4,
+      "speaker": "Speaker 2",
+      "text": "Yes, go ahead."
+    },
+    {
+      "timeSeconds": 99.06,
+      "speaker": "Speaker 1",
+      "text": "The stairs go straight down, right, no turn on the way?"
+    },
+    {
+      "timeSeconds": 104.12,
+      "speaker": "Speaker 2",
+      "text": "Straight stairs, yes. I carry wine boxes up and down, so I know every step."
+    },
+    {
+      "timeSeconds": 110.7,
+      "speaker": "Speaker 1",
+      "text": "And ceiling down here feels about two meters, but I'll note the clear number in a moment."
+    },
+    {
+      "timeSeconds": 118.28,
+      "speaker": "Speaker 2",
+      "text": "Here is the boiler room. It is not pretty, but it works."
+    },
+    {
+      "timeSeconds": 122.81,
+      "speaker": "Speaker 2",
+      "text": "The boiler itself is from 1994, oil boiler, and next door is the welded steel oil tank, 4,000 litres, from 1967, still about a third full. These heating pipes are wrapped in that old white stuff with the cloth around it, it crumbles a bit here and there."
+    },
+    {
+      "timeSeconds": 138.77,
+      "speaker": "Speaker 1",
+      "text": "Okay, I'll not disturb the wrapping. I will just photograph the room and the name plate area."
+    },
+    {
+      "timeSeconds": 146.03,
+      "speaker": "Speaker 2",
+      "text": "Yes. It's a bit dusty, sorry."
+    },
+    {
+      "timeSeconds": 149.54,
+      "speaker": "Speaker 1",
+      "text": "No issue. How is your domestic hot water made at the moment?"
+    },
+    {
+      "timeSeconds": 153.91,
+      "speaker": "Speaker 2",
+      "text": "Hot water is from a storage tank. It is not something separate on the wall."
+    },
+    {
+      "timeSeconds": 159.71,
+      "speaker": "Speaker 1",
+      "text": "Do you have any solar thermal on the roof connected into that?"
+    },
+    {
+      "timeSeconds": 166.07,
+      "speaker": "Speaker 2",
+      "text": "No, no solar thermal. Only roof tiles and the chimney."
+    },
+    {
+      "timeSeconds": 170.0,
+      "speaker": "Speaker 1",
+      "text": "And the hot water tank, is it under this boiler casing?"
+    },
+    {
+      "timeSeconds": 175.09,
+      "speaker": "Speaker 2",
+      "text": "It's integrated under the oil boiler, roughly 150 l, and there are two of us in the household."
+    },
+    {
+      "timeSeconds": 182.88,
+      "speaker": "Speaker 1",
+      "text": "Two people, okay. Morning showers, normal use, nothing unusual?"
+    },
+    {
+      "timeSeconds": 187.0,
+      "speaker": "Speaker 2",
+      "text": "Normal. My wife says I stay too long, but that is not an engineering problem."
+    },
+    {
+      "timeSeconds": 194.03,
+      "speaker": "Speaker 1",
+      "text": "I won't write that down."
+    },
+    {
+      "timeSeconds": 197.12,
+      "speaker": "Speaker 2",
+      "text": "Good, keep me out of trouble."
+    },
+    {
+      "timeSeconds": 200.32,
+      "speaker": "Speaker 1",
+      "text": "For bringing the indoor unit in, I need the narrowest passage and the lowest height. Can I measure the cellar door?"
+    },
+    {
+      "timeSeconds": 208.03,
+      "speaker": "Speaker 2",
+      "text": "Yes. It is tight with furniture, but machines came in before."
+    },
+    {
+      "timeSeconds": 213.82,
+      "speaker": "Speaker 1",
+      "text": "I'm holding the tape at the clear opening, not the frame outside."
+    },
+    {
+      "timeSeconds": 219.3,
+      "speaker": "Speaker 2",
+      "text": "Tell me if I should stand somewhere else."
+    },
+    {
+      "timeSeconds": 222.93,
+      "speaker": "Speaker 1",
+      "text": "The cellar door is 84 cm wide, ceiling height is 2.00 m, and the stairs are straight."
+    },
+    {
+      "timeSeconds": 230.64,
+      "speaker": "Speaker 2",
+      "text": "That sounds about right. I hit my head only if I rush."
+    },
+    {
+      "timeSeconds": 235.79,
+      "speaker": "Speaker 1",
+      "text": "I'll add one more photo of the door and the stairs, just for logistics."
+    },
+    {
+      "timeSeconds": 242.48,
+      "speaker": "Speaker 2",
+      "text": "Yes."
+    },
+    {
+      "timeSeconds": 243.81,
+      "speaker": "Speaker 1",
+      "text": "The tank room is through this door?"
+    },
+    {
+      "timeSeconds": 247.26,
+      "speaker": "Speaker 2",
+      "text": "Yes, next door. You can see why I want rid of it. It takes space and it smells like oil no matter what I do."
+    },
+    {
+      "timeSeconds": 259.2,
+      "speaker": "Speaker 1",
+      "text": "I understand. And the amount in the tank, you said roughly a third?"
+    },
+    {
+      "timeSeconds": 265.24,
+      "speaker": "Speaker 2",
+      "text": "Still about a third full, yes. I was careful last spring and did not order more."
+    },
+    {
+      "timeSeconds": 271.67,
+      "speaker": "Speaker 1",
+      "text": "Okay. We won't plan any tank work with you right now, but it is relevant for timing."
+    },
+    {
+      "timeSeconds": 280.21,
+      "speaker": "Speaker 2",
+      "text": "Yes, timing is the point."
+    },
+    {
+      "timeSeconds": 283.45,
+      "speaker": "Speaker 1",
+      "text": "Let's go back up and look at the outside place you had in mind."
+    },
+    {
+      "timeSeconds": 288.83,
+      "speaker": "Speaker 2",
+      "text": "This way. I put a jacket on, the west side is windy."
+    },
+    {
+      "timeSeconds": 293.46,
+      "speaker": "Speaker 1",
+      "text": "No rush."
+    },
+    {
+      "timeSeconds": 295.59,
+      "speaker": "Speaker 2",
+      "text": "So, beside the cellar entrance, here on the west side, that's where I imagined the outdoor unit."
+    },
+    {
+      "timeSeconds": 303.05,
+      "speaker": "Speaker 1",
+      "text": "Beside the cellar entrance on the west side, okay. And to neighbouring buildings, roughly what would you say?"
+    },
+    {
+      "timeSeconds": 311.9,
+      "speaker": "Speaker 2",
+      "text": "The neighbouring buildings are in the 10-20 m range, depending which side you mean."
+    },
+    {
+      "timeSeconds": 318.14,
+      "speaker": "Speaker 1",
+      "text": "Good, that is the range I needed. I'll take a photo from here and one from the path."
+    },
+    {
+      "timeSeconds": 327.14,
+      "speaker": "Speaker 2",
+      "text": "The garden is a mess because the leaves came down all at once."
+    },
+    {
+      "timeSeconds": 333.0,
+      "speaker": "Speaker 1",
+      "text": "Everyone says that this week. Mine are still waiting for me at home."
+    },
+    {
+      "timeSeconds": 339.82,
+      "speaker": "Speaker 2",
+      "text": "Do you have a garden too?"
+    },
+    {
+      "timeSeconds": 342.43,
+      "speaker": "Speaker 1",
+      "text": "Small one. Big enough to make work, not big enough to look grand."
+    },
+    {
+      "timeSeconds": 349.07,
+      "speaker": "Speaker 2",
+      "text": "That is the perfect size, then."
+    },
+    {
+      "timeSeconds": 352.37,
+      "speaker": "Speaker 1",
+      "text": "Can we also see the meter cabinet, just to confirm the details?"
+    },
+    {
+      "timeSeconds": 357.99,
+      "speaker": "Speaker 2",
+      "text": "Yes, it is in the cellar corridor, opposite the boiler room. We were almost there already."
+    },
+    {
+      "timeSeconds": 364.23,
+      "speaker": "Speaker 1",
+      "text": "Perfect. I don't need to open anything unusual, just read what is visible."
+    },
+    {
+      "timeSeconds": 370.13,
+      "speaker": "Speaker 2",
+      "text": "Here. I will hold the door, it closes by itself."
+    },
+    {
+      "timeSeconds": 374.39,
+      "speaker": "Speaker 1",
+      "text": "Thanks. I have the meter number as 1ESY1158830267."
+    },
+    {
+      "timeSeconds": 377.7,
+      "speaker": "Speaker 2",
+      "text": "Yes, that's the number on our bill as well."
+    },
+    {
+      "timeSeconds": 382.08,
+      "speaker": "Speaker 1",
+      "text": "And meter location, cellar corridor opposite the boiler room."
+    },
+    {
+      "timeSeconds": 386.67,
+      "speaker": "Speaker 2",
+      "text": "Exactly."
+    },
+    {
+      "timeSeconds": 388.42,
+      "speaker": "Speaker 1",
+      "text": "For the grid operator paperwork, I need your date of birth. Could you say it once?"
+    },
+    {
+      "timeSeconds": 394.88,
+      "speaker": "Speaker 2",
+      "text": "21.10.1949."
+    },
+    {
+      "timeSeconds": 395.75,
+      "speaker": "Speaker 1",
+      "text": "Thank you. Regarding the reduced grid fees under § 14a EnWG, we usually discuss the module choice with you."
+    },
+    {
+      "timeSeconds": 404.6,
+      "speaker": "Speaker 2",
+      "text": "I read a little, but then I stopped, because every page sounded different."
+    },
+    {
+      "timeSeconds": 409.65,
+      "speaker": "Speaker 1",
+      "text": "For your application we will use Module 1, if that is okay for you."
+    },
+    {
+      "timeSeconds": 415.57,
+      "speaker": "Speaker 2",
+      "text": "Yes, take Module 1. I want the simple route."
+    },
+    {
+      "timeSeconds": 420.14,
+      "speaker": "Speaker 1",
+      "text": "And the control connection would be via relay contact."
+    },
+    {
+      "timeSeconds": 425.02,
+      "speaker": "Speaker 2",
+      "text": "Relay contact, okay. I trust you there."
+    },
+    {
+      "timeSeconds": 428.85,
+      "speaker": "Speaker 1",
+      "text": "Do you want us to apply for a new meter, or keep it as no from your side for a meter application?"
+    },
+    {
+      "timeSeconds": 438.32,
+      "speaker": "Speaker 2",
+      "text": "No, do not apply for a meter."
+    },
+    {
+      "timeSeconds": 441.61,
+      "speaker": "Speaker 1",
+      "text": "All right. I have the main things. We can go upstairs again and I can explain the next steps at the table."
+    },
+    {
+      "timeSeconds": 450.34,
+      "speaker": "Speaker 2",
+      "text": "Good. Now the water, or coffee after all?"
+    },
+    {
+      "timeSeconds": 455.1,
+      "speaker": "Speaker 1",
+      "text": "Water is still perfect, thank you."
+    },
+    {
+      "timeSeconds": 457.84,
+      "speaker": "Speaker 2",
+      "text": "I will get it. My wife is at the doctor, otherwise she would ask twice as many questions."
+    },
+    {
+      "timeSeconds": 464.57,
+      "speaker": "Speaker 1",
+      "text": "Questions are welcome, also later by phone or email."
+    },
+    {
+      "timeSeconds": 469.58,
+      "speaker": "Speaker 2",
+      "text": "She will like that. She writes everything down."
+    },
+    {
+      "timeSeconds": 474.53,
+      "speaker": "Speaker 1",
+      "text": "That's helpful, actually. For today I will finish the notes, and the office will put the proposal together."
+    },
+    {
+      "timeSeconds": 482.22,
+      "speaker": "Speaker 2",
+      "text": "As long as we can be rid of the oil before next winter, I will sleep better."
+    },
+    {
+      "timeSeconds": 490.64,
+      "speaker": "Speaker 1",
+      "text": "That is the goal we plan around."
+    }
+  ]
+}

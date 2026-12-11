@@ -1,0 +1,122 @@
+{
+ "photos": {
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real basement utility-room photo shows a wall-hung Vaillant gas boiler with a Vaillant hot water tank directly below it, with no visible model number or caption overlay."
+   }
+  },
+  "plate": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a Vaillant boiler type plate is shown, and the model text \"ecoTEC plus VC 206/3-5\" is readable along with \"2008\" and a serial number."
+   }
+  },
+  "indoor": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of an empty basement/cellar corner beside an exterior wall with a small window, with a measuring stick leaning in the corner and no visible caption or watermark."
+   }
+  },
+  "wall": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an exterior brick wall near ground level with a white chalk-like vertical mark and circle on the bricks beside a small window, with no readable text or model numbers."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a digital electricity meter labeled EBZ/SGM-D4-A with the number 1EBZ0100457391 clearly visible."
+   }
+  },
+  "poa": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows a filled-in and signed German form titled \"Vollmacht\" with handwritten details including \"Müller, Thomas\", \"Bahnhofstr. 12\", \"83607 Holzkirchen\", date \"14.03.1976\", phone \"08024 / 12345\", IBAN \"DE12 7005 4306 0011 2233 44\", BIC \"BYLADEM1WOR\", and bank \"Sparkasse Holzkirchen\"."
+   }
+  },
+  "outdoor": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real outdoor photo shows the rear wall of a brick house with a paved strip along it and a neighboring garage several metres away across a lawn."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 52,
+    "quote": "hot water comes from a hot water storage tank."
+   },
+   "solarthermal": {
+    "segment": 58,
+    "quote": "there is no solar thermal system."
+   },
+   "hw_info": {
+    "segment": 54,
+    "quote": "It is a 120 l Vaillant tank under the wall-hung boiler; one person in the household, and I use the bathtub regularly."
+   },
+   "passage": {
+    "segment": 43,
+    "quote": "narrowest point is the boiler room door at 80 cm; lowest point is 1.95 m under the heating pipes in the cellar corridor."
+   },
+   "boiler_notes": {
+    "segment": 49,
+    "quote": "Vaillant ecoTEC plus gas boiler from 2008, radiators throughout, no underfloor heating, and the room is dry."
+   },
+   "distance": {
+    "segment": 67,
+    "quote": "distance from the place to neighbouring buildings is in the 5-10 m range."
+   },
+   "outdoor_info": {
+    "segment": 66,
+    "quote": "behind the house on the garden side under the kitchen window; the neighbour's garage is the closest building."
+   },
+   "dob": {
+    "segment": 15,
+    "quote": "03.11.1954. So, yes, today I turn seventy-two."
+   },
+   "p14a": {
+    "segment": 36,
+    "quote": "Then choose Module 2."
+   },
+   "ctrl": {
+    "segment": 37,
+    "quote": "connection to the control box, for this we will plan relay contact."
+   },
+   "meter_no": {
+    "segment": 30,
+    "quote": "The meter number is 1EBZ0100457391"
+   },
+   "meter_loc": {
+    "segment": 26,
+    "quote": "In the cellar, at the bottom of the stairs on the right."
+   },
+   "apply_meter": {
+    "segment": 21,
+    "quote": "Yes, please apply for it through Nordwärme."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Lars Thomsen from Nordwärme Haustechnik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Helga Petersen"
+   }
+  ]
+ }
+}

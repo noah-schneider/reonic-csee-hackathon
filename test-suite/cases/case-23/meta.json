@@ -1,0 +1,175 @@
+{
+  "id": "case-23",
+  "title": "§ 14a module and control box connection left undecided",
+  "category": "novel",
+  "scope": "both",
+  "edge_cases": [
+    "Module 1 vs Module 2 undecided",
+    "EEBUS vs relay undecided",
+    "dynamic tariff and HEMS discussion",
+    "needs human on several registration items"
+  ],
+  "visit_date": "2026-12-01",
+  "people": [
+    "consultant Benedikt Schramm from Sachsenenergie Haustechnik",
+    "homeowner Tobias Richter"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Benedikt Schramm from Sachsenenergie Haustechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Tobias Richter"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0777.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a modern house roof with flat dark tiles from above",
+      "qa": {
+        "ok": true,
+        "observed": "An overhead real photo shows a modern house roof with flat dark tiles, with neighboring houses and a carport visible nearby."
+      }
+    },
+    "PXL_20261201_174154076.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open modern meter cabinet with a digital meter and spare space",
+      "qa": {
+        "ok": true,
+        "observed": "An open modern electrical meter cabinet is shown with a digital meter, breakers and several empty spare panel spaces, photographed indoors with no visible caption overlay or watermark."
+      }
+    },
+    "PXL_20261201_174324621.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1LOG0073390158 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a Landis+Gyr Logarex digital electricity meter is shown, with the number 1LOG0073390158 legible on the meter face."
+      }
+    },
+    "PXL_20261201_174411424.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "shows": "a tall white compact heating unit in a modern utility room",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a modern utility room shows a tall white compact heating unit/cabinet beside plumbing and a washing machine, with no clearly readable model name or text."
+      }
+    },
+    "PXL_20261201_174456925.jpg": {
+      "key": "outdoor",
+      "role": "site",
+      "slots": [
+        "outdoor_ph",
+        "wall_out_ph"
+      ],
+      "shows": "a house side beside a carport with a neighbouring house several metres away",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows the side of a house beside a wooden carport, with a neighbouring house several metres away in the background."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "p14a",
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "p14a",
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "ctrl",
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "ctrl",
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "apply_meter",
+        "item_id": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+        "title": "Apply for a meter?",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "ems",
+        "item_id": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+        "title": "Does the customer want smart energy management?",
+        "status": "filled",
+        "value": "Yes"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "14a",
+        "module"
+      ],
+      [
+        "eebus",
+        "relay",
+        "control box"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "§ 14a choice open: customer undecided between Module 1 and Module 2; application for a second meter depends on it."
+      },
+      {
+        "level": "medium",
+        "text": "Control box connection open: EEBUS only if the heat pump supports it; consultant to check with the manufacturer."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The transcript gives usable additional building information: it is a single-family house from 2016 in Leipzig."
+      ]
+    ],
+    "open_issues": []
+  }
+}

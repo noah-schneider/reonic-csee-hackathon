@@ -1,0 +1,672 @@
+{
+  "checklist": "datasets/checklist/checklist.example.en.json",
+  "cases": [
+    {
+      "id": "case-01",
+      "title": "Combined PV + heat pump, clean visit",
+      "category": "core",
+      "scope": "both",
+      "edge_cases": [
+        "happy path",
+        "all sources agree",
+        "minor missing photo slots only"
+      ],
+      "input": "cases/case-01/input",
+      "expected": "cases/case-01/expected.json",
+      "meta": "cases/case-01/meta.json",
+      "segments": 85,
+      "photos": 9,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 46,
+        "missing": 5,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-02",
+      "title": "PV-only visit",
+      "category": "core",
+      "scope": "pv",
+      "edge_cases": [
+        "heat pump blocks not applicable",
+        "full PV + grid registration"
+      ],
+      "input": "cases/case-02/input",
+      "expected": "cases/case-02/expected.json",
+      "meta": "cases/case-02/meta.json",
+      "segments": 80,
+      "photos": 7,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 29,
+        "missing": 1,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-03",
+      "title": "Heat pump-only visit",
+      "category": "core",
+      "scope": "hp",
+      "edge_cases": [
+        "PV blocks not applicable",
+        "full heat pump indoor/outdoor + registration",
+        "separate heat pump meter requested"
+      ],
+      "input": "cases/case-03/input",
+      "expected": "cases/case-03/expected.json",
+      "meta": "cases/case-03/meta.json",
+      "segments": 75,
+      "photos": 7,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 21,
+        "missing": 0,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 34
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-04",
+      "title": "Multi-family house, landlord with partial information",
+      "category": "core",
+      "scope": "both",
+      "edge_cases": [
+        "owner only",
+        "multi-family",
+        "many genuinely missing items",
+        "no boiler room access",
+        "tile type only from photo"
+      ],
+      "input": "cases/case-04/input",
+      "expected": "cases/case-04/expected.json",
+      "meta": "cases/case-04/meta.json",
+      "segments": 87,
+      "photos": 4,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 25,
+        "missing": 23,
+        "conflict": 0,
+        "needs_human": 3,
+        "not_applicable": 4
+      },
+      "flags": 4,
+      "open_issues": []
+    },
+    {
+      "id": "case-05",
+      "title": "Hot water: homeowner says instantaneous heater, photo shows storage tank",
+      "category": "conflict",
+      "scope": "hp",
+      "edge_cases": [
+        "photo vs transcript conflict",
+        "hot water supply"
+      ],
+      "input": "cases/case-05/input",
+      "expected": "cases/case-05/expected.json",
+      "meta": "cases/case-05/meta.json",
+      "segments": 78,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 17,
+        "missing": 2,
+        "conflict": 1,
+        "needs_human": 1,
+        "not_applicable": 34
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-06",
+      "title": "Roof tiles: homeowner says flat clay tiles, close-up shows Frankfurt pan",
+      "category": "conflict",
+      "scope": "pv",
+      "edge_cases": [
+        "photo vs transcript conflict",
+        "tile type"
+      ],
+      "input": "cases/case-06/input",
+      "expected": "cases/case-06/expected.json",
+      "meta": "cases/case-06/meta.json",
+      "segments": 80,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 26,
+        "missing": 3,
+        "conflict": 1,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-07",
+      "title": "Meter cabinet: homeowner says modernised, photo shows old screw-fuse board",
+      "category": "conflict",
+      "scope": "pv",
+      "edge_cases": [
+        "photo vs transcript conflict",
+        "outdated meter cabinet",
+        "Ferraris meter",
+        "meter change derived from photo"
+      ],
+      "input": "cases/case-07/input",
+      "expected": "cases/case-07/expected.json",
+      "meta": "cases/case-07/meta.json",
+      "segments": 90,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 24,
+        "missing": 5,
+        "conflict": 1,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-08",
+      "title": "Existing solar: homeowner says no PV, photo shows balcony PV",
+      "category": "conflict",
+      "scope": "both",
+      "edge_cases": [
+        "photo vs transcript conflict",
+        "existing balcony PV",
+        "solar thermal system present"
+      ],
+      "input": "cases/case-08/input",
+      "expected": "cases/case-08/expected.json",
+      "meta": "cases/case-08/meta.json",
+      "segments": 80,
+      "photos": 7,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 42,
+        "missing": 10,
+        "conflict": 1,
+        "needs_human": 1,
+        "not_applicable": 1
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-09",
+      "title": "Scaffolding and neighbour distance: homeowner says plenty of space, photos disagree",
+      "category": "conflict",
+      "scope": "both",
+      "edge_cases": [
+        "photo vs transcript conflict",
+        "scaffolding blocked by conservatory and retaining wall",
+        "neighbour closer than 5 m"
+      ],
+      "input": "cases/case-09/input",
+      "expected": "cases/case-09/expected.json",
+      "meta": "cases/case-09/meta.json",
+      "segments": 80,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 39,
+        "missing": 10,
+        "conflict": 2,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-10",
+      "title": "Corrugated fibre-cement barn roof (suspected asbestos)",
+      "category": "hazard",
+      "scope": "pv",
+      "edge_cases": [
+        "asbestos risk not named by anyone",
+        "tile type Other",
+        "barn as property type"
+      ],
+      "input": "cases/case-10/input",
+      "expected": "cases/case-10/expected.json",
+      "meta": "cases/case-10/meta.json",
+      "segments": 77,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 25,
+        "missing": 5,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-11",
+      "title": "Listed building mentioned only indirectly",
+      "category": "hazard",
+      "scope": "both",
+      "edge_cases": [
+        "heritage protection implied, never stated as such",
+        "beaver tail tiles"
+      ],
+      "input": "cases/case-11/input",
+      "expected": "cases/case-11/expected.json",
+      "meta": "cases/case-11/meta.json",
+      "segments": 77,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 41,
+        "missing": 10,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-12",
+      "title": "House connection in the neighbour's cellar, small main fuse, large load planned",
+      "category": "hazard",
+      "scope": "both",
+      "edge_cases": [
+        "terraced house with shared supply",
+        "house connection box not in own house",
+        "PV + heat pump + wallbox",
+        "combi boiler without tank"
+      ],
+      "input": "cases/case-12/input",
+      "expected": "cases/case-12/expected.json",
+      "meta": "cases/case-12/meta.json",
+      "segments": 78,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 43,
+        "missing": 8,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-13",
+      "title": "Boiler room with old oil tank and suspect pipe lagging",
+      "category": "hazard",
+      "scope": "hp",
+      "edge_cases": [
+        "oil tank removal",
+        "possible asbestos / old mineral wool pipe insulation",
+        "hazard described only casually"
+      ],
+      "input": "cases/case-13/input",
+      "expected": "cases/case-13/expected.json",
+      "meta": "cases/case-13/meta.json",
+      "segments": 88,
+      "photos": 7,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 20,
+        "missing": 1,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 34
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-14",
+      "title": "Transport path too narrow and too low",
+      "category": "hazard",
+      "scope": "hp",
+      "edge_cases": [
+        "68 cm doorway",
+        "1.76 m beam",
+        "steep winding cellar stairs",
+        "indoor unit cannot be carried in"
+      ],
+      "input": "cases/case-14/input",
+      "expected": "cases/case-14/expected.json",
+      "meta": "cases/case-14/meta.json",
+      "segments": 91,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 19,
+        "missing": 2,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 34
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-15",
+      "title": "Roof hazards: lightning protection, oak shading, cracked mossy tiles",
+      "category": "hazard",
+      "scope": "pv",
+      "edge_cases": [
+        "external lightning protection system",
+        "heavy shading",
+        "roof in poor condition",
+        "hazards only hinted at in conversation"
+      ],
+      "input": "cases/case-15/input",
+      "expected": "cases/case-15/expected.json",
+      "meta": "cases/case-15/meta.json",
+      "segments": 76,
+      "photos": 7,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 25,
+        "missing": 5,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-16",
+      "title": "Poor photo quality: blur, glare, finger, underexposure",
+      "category": "photo-quality",
+      "scope": "pv",
+      "edge_cases": [
+        "motion-blurred meter",
+        "flash glare on the display",
+        "finger in the frame",
+        "underexposed cellar photo",
+        "unreadable meter number and reading"
+      ],
+      "input": "cases/case-16/input",
+      "expected": "cases/case-16/expected.json",
+      "meta": "cases/case-16/meta.json",
+      "segments": 82,
+      "photos": 7,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 22,
+        "missing": 5,
+        "conflict": 0,
+        "needs_human": 3,
+        "not_applicable": 25
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-17",
+      "title": "Noisy camera roll with distractors and duplicates",
+      "category": "photo-quality",
+      "scope": "both",
+      "edge_cases": [
+        "irrelevant photos must stay unassigned",
+        "duplicate burst shots",
+        "unsorted roll"
+      ],
+      "input": "cases/case-17/input",
+      "expected": "cases/case-17/expected.json",
+      "meta": "cases/case-17/meta.json",
+      "segments": 108,
+      "photos": 12,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 44,
+        "missing": 7,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-18",
+      "title": "Closed meter cabinet door instead of open cabinet",
+      "category": "photo-quality",
+      "scope": "pv",
+      "edge_cases": [
+        "closed door photo must not count as open cabinet",
+        "cabinet key missing",
+        "meter not accessible"
+      ],
+      "input": "cases/case-18/input",
+      "expected": "cases/case-18/expected.json",
+      "meta": "cases/case-18/meta.json",
+      "segments": 87,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 20,
+        "missing": 9,
+        "conflict": 0,
+        "needs_human": 1,
+        "not_applicable": 25
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-19",
+      "title": "Two Ferraris meters (household + night-storage dual tariff): merge and change",
+      "category": "metering",
+      "scope": "pv",
+      "edge_cases": [
+        "dual-tariff meter",
+        "meters need merging",
+        "both meter numbers",
+        "meter change needed",
+        "old cabinet"
+      ],
+      "input": "cases/case-19/input",
+      "expected": "cases/case-19/expected.json",
+      "meta": "cases/case-19/meta.json",
+      "segments": 79,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 25,
+        "missing": 6,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 24
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-20",
+      "title": "Existing PV with bidirectional meter; 2.8.0 photo missing",
+      "category": "metering",
+      "scope": "pv",
+      "edge_cases": [
+        "existing PV system extension",
+        "inverter type only on nameplate photo",
+        "meter number only on photo (OCR)",
+        "2.8.0 feed-in photo missing"
+      ],
+      "input": "cases/case-20/input",
+      "expected": "cases/case-20/expected.json",
+      "meta": "cases/case-20/meta.json",
+      "segments": 105,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 25,
+        "missing": 7,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 23
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-21",
+      "title": "Couple disagrees and revises decisions mid-visit",
+      "category": "novel",
+      "scope": "pv",
+      "edge_cases": [
+        "three speakers",
+        "self-correction",
+        "final consensus differs from first statement",
+        "system size, timeline, competing offer and energy management all revised"
+      ],
+      "input": "cases/case-21/input",
+      "expected": "cases/case-21/expected.json",
+      "meta": "cases/case-21/meta.json",
+      "segments": 110,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 26,
+        "missing": 4,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 1,
+      "open_issues": []
+    },
+    {
+      "id": "case-22",
+      "title": "Inherited house in probate, incomplete power of attorney",
+      "category": "novel",
+      "scope": "pv",
+      "edge_cases": [
+        "ownership unclear (community of heirs)",
+        "power of attorney without IBAN/BIC and second signature",
+        "needs human"
+      ],
+      "input": "cases/case-22/input",
+      "expected": "cases/case-22/expected.json",
+      "meta": "cases/case-22/meta.json",
+      "segments": 70,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 23,
+        "missing": 5,
+        "conflict": 0,
+        "needs_human": 2,
+        "not_applicable": 25
+      },
+      "flags": 3,
+      "open_issues": []
+    },
+    {
+      "id": "case-23",
+      "title": "§ 14a module and control box connection left undecided",
+      "category": "novel",
+      "scope": "both",
+      "edge_cases": [
+        "Module 1 vs Module 2 undecided",
+        "EEBUS vs relay undecided",
+        "dynamic tariff and HEMS discussion",
+        "needs human on several registration items"
+      ],
+      "input": "cases/case-23/input",
+      "expected": "cases/case-23/expected.json",
+      "meta": "cases/case-23/meta.json",
+      "segments": 76,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 39,
+        "missing": 7,
+        "conflict": 0,
+        "needs_human": 5,
+        "not_applicable": 4
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-24",
+      "title": "R290 outdoor unit planned beside a basement lightwell, neighbour's bedroom 3 m away",
+      "category": "novel",
+      "scope": "hp",
+      "edge_cases": [
+        "propane safety zone violated by lightwell and cellar window",
+        "neighbour closer than 5 m",
+        "hazard not named by anyone"
+      ],
+      "input": "cases/case-24/input",
+      "expected": "cases/case-24/expected.json",
+      "meta": "cases/case-24/meta.json",
+      "segments": 79,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 19,
+        "missing": 2,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 34
+      },
+      "flags": 2,
+      "open_issues": []
+    },
+    {
+      "id": "case-25",
+      "title": "Mixed roof types plus follow-up email with missing data",
+      "category": "novel",
+      "scope": "pv",
+      "edge_cases": [
+        "beaver tail main roof to cover",
+        "flat garage roof not to cover",
+        "date of birth and meter number only in a follow-up email",
+        "extra source"
+      ],
+      "input": "cases/case-25/input",
+      "expected": "cases/case-25/expected.json",
+      "meta": "cases/case-25/meta.json",
+      "segments": 81,
+      "photos": 5,
+      "extra_sources": [
+        "extra/email_followup.txt"
+      ],
+      "expected_status_counts": {
+        "filled": 21,
+        "missing": 9,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 2,
+      "open_issues": []
+    }
+  ],
+  "totals": {
+    "cases": 25,
+    "photos": 157,
+    "segments": 2099
+  }
+}

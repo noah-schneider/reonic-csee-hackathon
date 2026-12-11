@@ -1,0 +1,167 @@
+{
+ "photos": {
+  "west": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a very narrow gravel strip between a house wall and a steep mossy retaining wall with a fence above it."
+   }
+  },
+  "out": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real outdoor photo shows a small paved courtyard beside a house, with a wooden fence and a neighbouring house wall very close behind it, plus two potted shrubs and no visible text."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph showing a wall-hung Vaillant gas boiler above a cylindrical hot water tank in a utility room, with no visible caption overlay or watermark."
+   }
+  },
+  "south": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a house with a long glass conservatory attached along the facade, with no free ground visible at the wall."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an open modern meter cabinet showing a digital ISKRA meter with the serial 1ISK0083915527, the year 2022, and a display reading 18.0 kWh."
+   }
+  },
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An aerial real photograph shows a house with a low-pitched tiled roof viewed from above, with no legible text or watermark visible."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 9,
+    "quote": "I was thinking 10-15 kWp, if the roof allows it."
+   },
+   "ems": {
+    "segment": 11,
+    "quote": "please with smart energy management; I do not want a dumb setup."
+   },
+   "timeline": {
+    "segment": 13,
+    "quote": "In 2-3 months would be ideal, not next year."
+   },
+   "competitor": {
+    "segment": 15,
+    "quote": "Yes, I have a competing offer, but it felt rushed."
+   },
+   "wishes": {
+    "segment": 7,
+    "quote": "I want to become as independent as possible from the utilities, so PV with battery storage, and a wallbox for two cars later."
+   },
+   "listed": {
+    "segment": 19,
+    "quote": "No, not listed, no Denkmalschutz."
+   },
+   "ownership": {
+    "segment": 17,
+    "quote": "I am the owner. It is my primary residence."
+   },
+   "scaffold": {
+    "segment": 25,
+    "quote": "Scaffolding is no problem at all; there is plenty of space all the way round"
+   },
+   "pitch": {
+    "segment": 23,
+    "quote": "The pitch is 30 degrees, and the tile type is flat tile."
+   },
+   "tile": {
+    "segment": 23,
+    "quote": "the tile type is flat tile."
+   },
+   "cab_replace": {
+    "segment": 50,
+    "quote": "no meter cabinet replacement is needed."
+   },
+   "hotwater": {
+    "segment": 31,
+    "quote": "Hot water is via a hot water storage tank."
+   },
+   "solarthermal": {
+    "segment": 33,
+    "quote": "No solar thermal system."
+   },
+   "hw_info": {
+    "segment": 37,
+    "quote": "it is a 150 l tank beside the gas boiler, and we are two people"
+   },
+   "passage": {
+    "segment": 41,
+    "quote": "Access is at ground level through the garage, door 90 cm wide, height 2.00 m."
+   },
+   "distance": {
+    "segment": 27,
+    "quote": "The neighbours are far away, nobody anywhere near."
+   },
+   "dob": {
+    "segment": 65,
+    "quote": "My date of birth is 08.12.1974."
+   },
+   "p14a": {
+    "segment": 60,
+    "quote": "For § 14a, I would set it up as Module 1."
+   },
+   "ctrl": {
+    "segment": 62,
+    "quote": "For connection to the control box, we plan EEBUS, digital."
+   },
+   "existing_pv": {
+    "segment": 21,
+    "quote": "No, no existing PV and no balcony solar."
+   },
+   "meter_no": {
+    "segment": 49,
+    "quote": "The meter number is 1ISK0083915527."
+   },
+   "meter_loc": {
+    "segment": 47,
+    "quote": "The meter is in the garage, on the wall to the house."
+   },
+   "property": {
+    "segment": 17,
+    "quote": "The house is a single-family house"
+   },
+   "merge": {
+    "segment": 56,
+    "quote": "There are no meters to merge here, so no merging."
+   },
+   "meter_change": {
+    "segment": 52,
+    "quote": "no meter change needed for this plan."
+   },
+   "apply_meter": {
+    "segment": 54,
+    "quote": "no additional meter application from our side."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Simon Krauß from Neckartal Energiesysteme"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Dr. Friederike Albrecht"
+   }
+  ]
+ }
+}

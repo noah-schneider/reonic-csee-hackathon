@@ -1,0 +1,121 @@
+{
+ "photos": {
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a house roof covered with S-shaped curved clay pantiles (single wave profile), with a dormer window, gutters, and a chimney pipe visible."
+   }
+  },
+  "front": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real street photograph shows a three-storey apartment house standing directly at the pavement with a tiled gable roof, with parked cars in front."
+   }
+  },
+  "yard": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real-looking narrow rear courtyard is shown with a neighboring brick building wall just a few metres away, along with a white building facade, bins, and a bicycle."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows an open gray meter cabinet with three electricity meters labeled roughly “1.OG”, “2.OG”, and “DG”, with meter numbers that appear to read about 0320711, 0337701, and 0502901."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 21,
+    "quote": "as much as possible. If the roof allows it, fill it"
+   },
+   "timeline": {
+    "segment": 23,
+    "quote": "in six to twelve months"
+   },
+   "wishes": {
+    "segment": 27,
+    "quote": "interested in a Mieterstrom model, if it keeps the costs low for the tenants"
+   },
+   "listed": {
+    "segment": 13,
+    "quote": "No, no Denkmalschutz"
+   },
+   "ownership": {
+    "segment": 11,
+    "quote": "only me as owner, no owners' association"
+   },
+   "scaffold": {
+    "segment": 17,
+    "quote": "It can be put up, yes"
+   },
+   "building_info": {
+    "segment": 16,
+    "quote": "three-flat house from 1962, front facade right on the public pavement, scaffolding there needs a city permit"
+   },
+   "cab_replace": {
+    "segment": 72,
+    "quote": "cabinet with the three meters looks dated; an electrician has to look at whether it can stay"
+   },
+   "hotwater": {
+    "segment": 57,
+    "quote": "the flats have electric instantaneous heaters, but the ground floor maybe has a tank"
+   },
+   "solarthermal": {
+    "segment": 33,
+    "quote": "No solar thermal"
+   },
+   "boiler_notes": {
+    "segment": 53,
+    "quote": "The caretaker has the key and he is not there, so we don't get into the boiler room"
+   },
+   "distance": {
+    "segment": 46,
+    "quote": "less than five metres to the neighbouring building"
+   },
+   "outdoor_info": {
+    "segment": 48,
+    "quote": "only possible spot is the rear courtyard, with the neighbouring building roughly three metres away"
+   },
+   "existing_pv": {
+    "segment": 29,
+    "quote": "There is no PV on it, and no balcony solar either"
+   },
+   "meter_no": {
+    "segment": 69,
+    "quote": "There are three meters and I don't want to guess"
+   },
+   "meter_loc": {
+    "segment": 67,
+    "quote": "Yes, cellar hallway, shared cabinet"
+   },
+   "property": {
+    "segment": 10,
+    "quote": "so multi-family house"
+   },
+   "merge": {
+    "segment": 76,
+    "quote": "No merging of meters noted"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Nils Ackermann from Ruhrstrom Energie"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "owner Dragan Kovačević"
+   }
+  ]
+ }
+}

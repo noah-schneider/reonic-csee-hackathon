@@ -1,0 +1,440 @@
+{
+  "meetingName": "On-site appointment PV - Dietrich",
+  "segments": [
+    {
+      "timeSeconds": 3.25,
+      "speaker": "Speaker 1",
+      "text": "Good morning, Mrs Dietrich? Fabian Lorenz, Harzer Sonnenstrom. I found parking just down the street, so that worked out."
+    },
+    {
+      "timeSeconds": 12.72,
+      "speaker": "Speaker 2",
+      "text": "Yes, hello, come in. The bell sometimes sticks, so I was listening for it."
+    },
+    {
+      "timeSeconds": 20.32,
+      "speaker": "Speaker 1",
+      "text": "Thank you. Oh, it's really wet out there today."
+    },
+    {
+      "timeSeconds": 24.62,
+      "speaker": "Speaker 2",
+      "text": "It has been raining since six, I think. The dog refused to go out, so that says enough."
+    },
+    {
+      "timeSeconds": 32.11,
+      "speaker": "Speaker 1",
+      "text": "I can leave my shoes here if you like."
+    },
+    {
+      "timeSeconds": 36.68,
+      "speaker": "Speaker 2",
+      "text": "No, no, it's fine. Would you like coffee, or water?"
+    },
+    {
+      "timeSeconds": 41.5,
+      "speaker": "Speaker 1",
+      "text": "Maybe water later, thank you. We can first talk a little and then walk around."
+    },
+    {
+      "timeSeconds": 48.07,
+      "speaker": "Speaker 2",
+      "text": "My husband usually handles the technical bits, but he's away on a work trip this week."
+    },
+    {
+      "timeSeconds": 54.93,
+      "speaker": "Speaker 1",
+      "text": "No problem. I will keep it practical, and if something is missing, we can follow up."
+    },
+    {
+      "timeSeconds": 61.45,
+      "speaker": "Speaker 1",
+      "text": "First, just in your words, what are you hoping for with PV?"
+    },
+    {
+      "timeSeconds": 66.92,
+      "speaker": "Speaker 2",
+      "text": "We want something sensible, around 7-10 kWp, not the absolute maximum."
+    },
+    {
+      "timeSeconds": 71.89,
+      "speaker": "Speaker 1",
+      "text": "Okay, a medium sized system, not forcing every last module on the roof."
+    },
+    {
+      "timeSeconds": 77.19,
+      "speaker": "Speaker 2",
+      "text": "Battery storage is important for us, and a wallbox should be prepared for later, because the car is not here yet."
+    },
+    {
+      "timeSeconds": 86.63,
+      "speaker": "Speaker 1",
+      "text": "Understood. And for the controls, do you want smart energy management, so the consumption is steered a bit?"
+    },
+    {
+      "timeSeconds": 93.92,
+      "speaker": "Speaker 2",
+      "text": "Yes, if it can coordinate things automatically, I want smart energy management."
+    },
+    {
+      "timeSeconds": 100.03,
+      "speaker": "Speaker 1",
+      "text": "Good, then I include that in the planning."
+    },
+    {
+      "timeSeconds": 104.78,
+      "speaker": "Speaker 2",
+      "text": "But please don't make it too complicated in the app. I am not a person who wants twenty menus."
+    },
+    {
+      "timeSeconds": 113.0,
+      "speaker": "Speaker 1",
+      "text": "I hear that a lot. It should help, not become a hobby."
+    },
+    {
+      "timeSeconds": 118.66,
+      "speaker": "Speaker 1",
+      "text": "Have you already received an offer from another installer?"
+    },
+    {
+      "timeSeconds": 122.09,
+      "speaker": "Speaker 2",
+      "text": "No, no competing offer. You are the first one who actually came here."
+    },
+    {
+      "timeSeconds": 127.09,
+      "speaker": "Speaker 1",
+      "text": "All right, then you have nothing to compare yet, but I will still make it readable."
+    },
+    {
+      "timeSeconds": 134.06,
+      "speaker": "Speaker 1",
+      "text": "And timing, what would feel good for you?"
+    },
+    {
+      "timeSeconds": 138.16,
+      "speaker": "Speaker 2",
+      "text": "In 2-3 months would be ideal, if the planning and the paperwork fit."
+    },
+    {
+      "timeSeconds": 144.34,
+      "speaker": "Speaker 1",
+      "text": "That is realistic to aim for. I cannot promise the exact week today, but that is the window."
+    },
+    {
+      "timeSeconds": 152.63,
+      "speaker": "Speaker 1",
+      "text": "Just to note the formal side, this is your own place and you live here, yes?"
+    },
+    {
+      "timeSeconds": 159.19,
+      "speaker": "Speaker 2",
+      "text": "Yes, I am the owner, and it is our primary residence."
+    },
+    {
+      "timeSeconds": 163.93,
+      "speaker": "Speaker 1",
+      "text": "Thanks. And property type is just a single-family house, not shared with tenants?"
+    },
+    {
+      "timeSeconds": 169.59,
+      "speaker": "Speaker 2",
+      "text": "Yes, it is a single-family house."
+    },
+    {
+      "timeSeconds": 172.38,
+      "speaker": "Speaker 1",
+      "text": "Is there any heritage protection, Denkmalschutz, anything like that?"
+    },
+    {
+      "timeSeconds": 176.89,
+      "speaker": "Speaker 2",
+      "text": "No, nothing listed at all."
+    },
+    {
+      "timeSeconds": 179.39,
+      "speaker": "Speaker 1",
+      "text": "Any PV already on the roof, or a balcony panel plugged in somewhere?"
+    },
+    {
+      "timeSeconds": 185.11,
+      "speaker": "Speaker 2",
+      "text": "No, no existing PV and no balcony solar either."
+    },
+    {
+      "timeSeconds": 189.01,
+      "speaker": "Speaker 1",
+      "text": "Perfect. Then we start from zero on that side."
+    },
+    {
+      "timeSeconds": 194.52,
+      "speaker": "Speaker 2",
+      "text": "The garden is a bit muddy, sorry. I was going to sweep the path, and then the rain came again."
+    },
+    {
+      "timeSeconds": 203.22,
+      "speaker": "Speaker 1",
+      "text": "That's fine, I have the right shoes. Shall we go outside for the roof view?"
+    },
+    {
+      "timeSeconds": 210.04,
+      "speaker": "Speaker 2",
+      "text": "Sure, this way. Mind the little step, it is easy to miss."
+    },
+    {
+      "timeSeconds": 214.26,
+      "speaker": "Speaker 1",
+      "text": "From here I can see the roof area well enough for the first impression. I will take a few photos as we talk."
+    },
+    {
+      "timeSeconds": 224.5,
+      "speaker": "Speaker 2",
+      "text": "Of course, go ahead."
+    },
+    {
+      "timeSeconds": 226.15,
+      "speaker": "Speaker 1",
+      "text": "Do you know the pitch, by any chance?"
+    },
+    {
+      "timeSeconds": 230.56,
+      "speaker": "Speaker 2",
+      "text": "The roof pitch is 45 degrees. I remember that from the old papers."
+    },
+    {
+      "timeSeconds": 236.81,
+      "speaker": "Speaker 1",
+      "text": "Great, that helps. And those are beaver tail tiles, right?"
+    },
+    {
+      "timeSeconds": 241.02,
+      "speaker": "Speaker 2",
+      "text": "Yes, beaver tail. The roofer called them Biberschwanz, I think."
+    },
+    {
+      "timeSeconds": 246.3,
+      "speaker": "Speaker 1",
+      "text": "Exactly, same thing. I will make a note of that."
+    },
+    {
+      "timeSeconds": 251.41,
+      "speaker": "Speaker 2",
+      "text": "Can the modules go only on that side, or also there? I mean, I don't know what makes sense."
+    },
+    {
+      "timeSeconds": 260.85,
+      "speaker": "Speaker 1",
+      "text": "I will work that out later from the measurements and photos. Today I mainly collect the basics."
+    },
+    {
+      "timeSeconds": 268.63,
+      "speaker": "Speaker 1",
+      "text": "For scaffolding, would there be room along the house when the team comes?"
+    },
+    {
+      "timeSeconds": 274.9,
+      "speaker": "Speaker 2",
+      "text": "Yes, scaffolding can be put up. We can move the pots and the bench."
+    },
+    {
+      "timeSeconds": 281.78,
+      "speaker": "Speaker 1",
+      "text": "Good, that keeps it straightforward."
+    },
+    {
+      "timeSeconds": 284.92,
+      "speaker": "Speaker 2",
+      "text": "The neighbor will ask what is happening. He notices everything, but in a friendly way."
+    },
+    {
+      "timeSeconds": 292.2,
+      "speaker": "Speaker 1",
+      "text": "We can give advance notice before the work starts, so nobody is surprised by a truck."
+    },
+    {
+      "timeSeconds": 299.65,
+      "speaker": "Speaker 2",
+      "text": "That's fine."
+    },
+    {
+      "timeSeconds": 301.02,
+      "speaker": "Speaker 1",
+      "text": "Shall we look at the meter cabinet now?"
+    },
+    {
+      "timeSeconds": 305.76,
+      "speaker": "Speaker 2",
+      "text": "Yes, it's in the ground floor hallway, in the built-in cabinet beside the cellar door."
+    },
+    {
+      "timeSeconds": 312.76,
+      "speaker": "Speaker 1",
+      "text": "Ah yes, I see the door."
+    },
+    {
+      "timeSeconds": 315.77,
+      "speaker": "Speaker 2",
+      "text": "And now comes the annoying part. It is locked, and I cannot find the key."
+    },
+    {
+      "timeSeconds": 321.84,
+      "speaker": "Speaker 1",
+      "text": "Okay."
+    },
+    {
+      "timeSeconds": 323.38,
+      "speaker": "Speaker 2",
+      "text": "My husband put it somewhere, I think, and he is away on a work trip, so I honestly don't know where it is."
+    },
+    {
+      "timeSeconds": 333.02,
+      "speaker": "Speaker 1",
+      "text": "No worries, happens often enough. We just cannot look inside during the visit then."
+    },
+    {
+      "timeSeconds": 339.06,
+      "speaker": "Speaker 2",
+      "text": "Exactly, I don't know what it looks like inside either."
+    },
+    {
+      "timeSeconds": 344.04,
+      "speaker": "Speaker 1",
+      "text": "Because it is locked and the key is missing, I will take a photo of the closed cabinet door for now, and when the key turns up, please send me a photo of the inside."
+    },
+    {
+      "timeSeconds": 360.4,
+      "speaker": "Speaker 2",
+      "text": "Yes, because it is locked today, I will send a picture of the inside later as soon as we open it."
+    },
+    {
+      "timeSeconds": 370.61,
+      "speaker": "Speaker 1",
+      "text": "Perfect. I won't make any assumptions from the outside."
+    },
+    {
+      "timeSeconds": 375.15,
+      "speaker": "Speaker 2",
+      "text": "Good, because I would just be guessing."
+    },
+    {
+      "timeSeconds": 378.66,
+      "speaker": "Speaker 1",
+      "text": "Do you have separate meters that need to be combined, like an old second one?"
+    },
+    {
+      "timeSeconds": 384.33,
+      "speaker": "Speaker 2",
+      "text": "No, no meters need merging."
+    },
+    {
+      "timeSeconds": 387.09,
+      "speaker": "Speaker 1",
+      "text": "Okay, I note that only as your information, and the inside photo follows."
+    },
+    {
+      "timeSeconds": 392.65,
+      "speaker": "Speaker 2",
+      "text": "Yes."
+    },
+    {
+      "timeSeconds": 394.05,
+      "speaker": "Speaker 1",
+      "text": "For the grid registration I also need your date of birth."
+    },
+    {
+      "timeSeconds": 398.31,
+      "speaker": "Speaker 2",
+      "text": "It is 13.03.1973."
+    },
+    {
+      "timeSeconds": 400.28,
+      "speaker": "Speaker 1",
+      "text": "Thank you. I will write that carefully."
+    },
+    {
+      "timeSeconds": 403.64,
+      "speaker": "Speaker 2",
+      "text": "Do you need to see the cellar?"
+    },
+    {
+      "timeSeconds": 406.52,
+      "speaker": "Speaker 1",
+      "text": "Not for much today, since the cabinet is closed. Maybe just the route where we walked, and I will take another general photo here."
+    },
+    {
+      "timeSeconds": 418.62,
+      "speaker": "Speaker 2",
+      "text": "Okay."
+    },
+    {
+      "timeSeconds": 420.69,
+      "speaker": "Speaker 1",
+      "text": "Any strong preference on battery size, or should I propose something matching the 7-10 kWp idea?"
+    },
+    {
+      "timeSeconds": 428.52,
+      "speaker": "Speaker 2",
+      "text": "Please propose it. I don't have a number in mind, I just want storage included."
+    },
+    {
+      "timeSeconds": 434.85,
+      "speaker": "Speaker 1",
+      "text": "Fine. And the wallbox, you said later, so I will plan preparation rather than installation now."
+    },
+    {
+      "timeSeconds": 441.19,
+      "speaker": "Speaker 2",
+      "text": "Yes, prepare it for later, that is enough."
+    },
+    {
+      "timeSeconds": 445.85,
+      "speaker": "Speaker 1",
+      "text": "All right. Did I miss anything important from your side?"
+    },
+    {
+      "timeSeconds": 450.58,
+      "speaker": "Speaker 2",
+      "text": "No, I think that was it. Sorry again about the key."
+    },
+    {
+      "timeSeconds": 456.36,
+      "speaker": "Speaker 1",
+      "text": "Really not a problem. Just send the inside photo when it appears, and I can finish that part."
+    },
+    {
+      "timeSeconds": 463.95,
+      "speaker": "Speaker 2",
+      "text": "I will ask my husband tonight."
+    },
+    {
+      "timeSeconds": 467.86,
+      "speaker": "Speaker 1",
+      "text": "Great. I will put together the proposal, and if I have a question I call or email."
+    },
+    {
+      "timeSeconds": 475.54,
+      "speaker": "Speaker 2",
+      "text": "Email is best, but phone is okay too."
+    },
+    {
+      "timeSeconds": 478.76,
+      "speaker": "Speaker 1",
+      "text": "Good. Thank you for the time and for showing me around."
+    },
+    {
+      "timeSeconds": 483.52,
+      "speaker": "Speaker 2",
+      "text": "Thank you for coming. Have a safe drive, the street is slippery."
+    },
+    {
+      "timeSeconds": 489.91,
+      "speaker": "Speaker 1",
+      "text": "I noticed. Have a good day, Mrs Dietrich."
+    },
+    {
+      "timeSeconds": 493.3,
+      "speaker": "Speaker 2",
+      "text": "You too, Mr Lorenz. Bye."
+    }
+  ]
+}

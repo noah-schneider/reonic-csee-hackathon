@@ -1,0 +1,167 @@
+{
+  "id": "case-11",
+  "title": "Listed building mentioned only indirectly",
+  "category": "hazard",
+  "scope": "both",
+  "edge_cases": [
+    "heritage protection implied, never stated as such",
+    "beaver tail tiles"
+  ],
+  "visit_date": "2026-11-09",
+  "people": [
+    "consultant Philipp Seidel from Regnitz Energietechnik",
+    "homeowner Claudia Hofmann"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Philipp Seidel from Regnitz Energietechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Claudia Hofmann"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "PXL_20261109_171351764.jpg": {
+      "key": "street",
+      "role": "site",
+      "slots": [],
+      "shows": "a historic half-timbered town house in an old-town street",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a historic half-timbered town house on a narrow old-town street, with no readable text visible."
+      }
+    },
+    "PXL_20261109_171447164.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover",
+        "scaffold_ph"
+      ],
+      "shows": "a steep roof with flat round-ended tiles seen from a courtyard",
+      "qa": {
+        "ok": true,
+        "observed": "A real courtyard photo showing a steep red roof covered with flat round-ended tiles on a house, with no visible text or watermark."
+      }
+    },
+    "PXL_20261109_171802054.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "flat roof tiles with rounded lower edges laid like fish scales (beaver tail)",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a steep roof covered with flat rounded beaver-tail tiles laid in overlapping fish-scale rows, with nearby houses in the background."
+      }
+    },
+    "PXL_20261109_171959271.jpg": {
+      "key": "yard",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "shows": "a narrow inner courtyard enclosed by neighbouring building walls",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a narrow cobblestone inner courtyard enclosed by the walls of neighboring buildings, with an arched wooden gate, bicycles, and trash bins visible."
+      }
+    },
+    "PXL_20261109_172229423.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "shows": "a boiler and hot water tank in a vaulted cellar",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a vaulted stone cellar showing a wall-mounted boiler and a large white hot water tank, with no readable text visible."
+      }
+    },
+    "PXL_20261109_172623752.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph",
+        "m180"
+      ],
+      "shows": "an open modern meter cabinet with a digital meter",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph shows an open modern meter cabinet with a digital meter labeled “Logarex,” and the meter display shows “1.8.8” and “11.000070846291.”"
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "listed",
+        "item_id": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+        "title": "Is the building listed (heritage protection)?",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Beaver tail"
+      },
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "filled",
+        "value": "< 5 m"
+      },
+      {
+        "key": "passage",
+        "item_id": "4de79312-09c1-4786-af04-56ff91d32a12",
+        "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+        "status": "filled",
+        "value": "Vaulted cellar: the door is 74 cm wide and the vault is 1.85 m high at the apex."
+      }
+    ],
+    "flags_any_of": [
+      [
+        "heritage",
+        "listed",
+        "denkmal",
+        "protected"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Building appears to be heritage-protected (heritage office conditions on windows and roof): PV and outdoor unit need approval from the heritage authority."
+      },
+      {
+        "level": "medium",
+        "text": "Outdoor unit only possible in an enclosed courtyard less than 5 m from neighbouring buildings: noise critical."
+      },
+      {
+        "level": "medium",
+        "text": "Transport path through the vaulted cellar is tight (74 cm door, 1.85 m height)."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

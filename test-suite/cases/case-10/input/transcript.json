@@ -1,0 +1,390 @@
+{
+  "meetingName": "On-site appointment PV - Hof Meyer",
+  "segments": [
+    {
+      "timeSeconds": 5.75,
+      "speaker": "Speaker 1",
+      "text": "Good morning, Mr Meyer? Tobias Wilken from Hasetal Solar."
+    },
+    {
+      "timeSeconds": 10.62,
+      "speaker": "Speaker 2",
+      "text": "Morning, yes, Heinrich Meyer. Come in, come in. Bit damp out there, huh?"
+    },
+    {
+      "timeSeconds": 16.11,
+      "speaker": "Speaker 1",
+      "text": "Very damp. I parked by the gate, I hope I'm not blocking anything."
+    },
+    {
+      "timeSeconds": 22.22,
+      "speaker": "Speaker 2",
+      "text": "No, no, there's nothing moving there anymore. The cows are gone, so the yard is quiet now."
+    },
+    {
+      "timeSeconds": 30.08,
+      "speaker": "Speaker 1",
+      "text": "I saw the old track in. Nice place. Shall we first talk for two minutes and then go to the barn roof?"
+    },
+    {
+      "timeSeconds": 39.04,
+      "speaker": "Speaker 2",
+      "text": "Sure. You want coffee? My wife just made one, but she ran to Cloppenburg already."
+    },
+    {
+      "timeSeconds": 45.74,
+      "speaker": "Speaker 1",
+      "text": "Maybe afterwards, thank you. If I drink coffee at every appointment, I shake by lunchtime."
+    },
+    {
+      "timeSeconds": 52.08,
+      "speaker": "Speaker 2",
+      "text": "Ha, yes. Well, it's the barn I want to use, not the house."
+    },
+    {
+      "timeSeconds": 58.03,
+      "speaker": "Speaker 1",
+      "text": "The big south side I saw when I drove in?"
+    },
+    {
+      "timeSeconds": 63.78,
+      "speaker": "Speaker 2",
+      "text": "Exactly, the big south roof of the barn. The farmhouse roof I don't want covered."
+    },
+    {
+      "timeSeconds": 69.96,
+      "speaker": "Speaker 1",
+      "text": "And when you say covered, are you thinking a certain size in kWp, or simply fill it?"
+    },
+    {
+      "timeSeconds": 77.33,
+      "speaker": "Speaker 2",
+      "text": "For the kWp, honestly as much as possible. If the roof can take it, make it full."
+    },
+    {
+      "timeSeconds": 84.96,
+      "speaker": "Speaker 1",
+      "text": "Okay. More for feed-in, or do you have loads here that should run in the day?"
+    },
+    {
+      "timeSeconds": 93.37,
+      "speaker": "Speaker 2",
+      "text": "I want to feed in as much as possible, and when the grain dryer runs, it should run on solar power as far as it can."
+    },
+    {
+      "timeSeconds": 105.15,
+      "speaker": "Speaker 1",
+      "text": "Right, the dryer is the big one in season."
+    },
+    {
+      "timeSeconds": 109.01,
+      "speaker": "Speaker 2",
+      "text": "Yes, when that thing is running, you hear it and you see it on the bill."
+    },
+    {
+      "timeSeconds": 116.38,
+      "speaker": "Speaker 1",
+      "text": "Do you want smart energy management, with switching, app rules and all that?"
+    },
+    {
+      "timeSeconds": 122.32,
+      "speaker": "Speaker 2",
+      "text": "No, no smart energy management. I don't want a second hobby with an app."
+    },
+    {
+      "timeSeconds": 127.55,
+      "speaker": "Speaker 1",
+      "text": "Understood. Any existing PV here, even a small balcony unit somewhere?"
+    },
+    {
+      "timeSeconds": 131.96,
+      "speaker": "Speaker 2",
+      "text": "No, no existing PV. Nothing on the balcony either, we never started with that."
+    },
+    {
+      "timeSeconds": 138.21,
+      "speaker": "Speaker 1",
+      "text": "Have you already received another offer, so I know what you compare us with?"
+    },
+    {
+      "timeSeconds": 144.49,
+      "speaker": "Speaker 2",
+      "text": "Yes, one competing offer came in last week, but it was a bit thin on explanation."
+    },
+    {
+      "timeSeconds": 151.41,
+      "speaker": "Speaker 1",
+      "text": "And timing, are you aiming for this year, or is it more relaxed?"
+    },
+    {
+      "timeSeconds": 157.28,
+      "speaker": "Speaker 2",
+      "text": "If it works, in two or three months. I don't need it tomorrow, but not next summer either."
+    },
+    {
+      "timeSeconds": 165.29,
+      "speaker": "Speaker 1",
+      "text": "For the paperwork, you own the property, and there is no heritage protection here?"
+    },
+    {
+      "timeSeconds": 172.33,
+      "speaker": "Speaker 2",
+      "text": "I own it, and I live in the farmhouse here as my primary residence. And no, it's not listed."
+    },
+    {
+      "timeSeconds": 179.37,
+      "speaker": "Speaker 1",
+      "text": "Thanks. I also need your date of birth for the grid application later."
+    },
+    {
+      "timeSeconds": 184.98,
+      "speaker": "Speaker 2",
+      "text": "That's 02.02.1963."
+    },
+    {
+      "timeSeconds": 187.04,
+      "speaker": "Speaker 1",
+      "text": "Perfect. Let's go outside before the next shower comes through."
+    },
+    {
+      "timeSeconds": 192.03,
+      "speaker": "Speaker 2",
+      "text": "Watch the leaves there, they get slippery. October, eh, always the same."
+    },
+    {
+      "timeSeconds": 196.97,
+      "speaker": "Speaker 1",
+      "text": "Yes. I'll take a few photos as we go, just for the file."
+    },
+    {
+      "timeSeconds": 203.76,
+      "speaker": "Speaker 2",
+      "text": "There, that side. The barn was put up around seventy-four, and those are the old grey corrugated panels."
+    },
+    {
+      "timeSeconds": 211.2,
+      "speaker": "Speaker 1",
+      "text": "So the roof covering is still the original one?"
+    },
+    {
+      "timeSeconds": 214.85,
+      "speaker": "Speaker 2",
+      "text": "Yes, barn built around 1974, roof is original, old grey corrugated panels, never renewed."
+    },
+    {
+      "timeSeconds": 221.01,
+      "speaker": "Speaker 1",
+      "text": "Okay, not tiles then."
+    },
+    {
+      "timeSeconds": 223.14,
+      "speaker": "Speaker 2",
+      "text": "No tiles, just those old grey corrugated panels from the seventies, still tight, never had to touch them."
+    },
+    {
+      "timeSeconds": 231.7,
+      "speaker": "Speaker 1",
+      "text": "What pitch would you say that roof has, roughly?"
+    },
+    {
+      "timeSeconds": 235.96,
+      "speaker": "Speaker 2",
+      "text": "About 20 degrees. That's what the builder said years ago, and it looks about right."
+    },
+    {
+      "timeSeconds": 242.55,
+      "speaker": "Speaker 1",
+      "text": "If the installers need scaffolding on this side, is there room and permission from you?"
+    },
+    {
+      "timeSeconds": 248.5,
+      "speaker": "Speaker 2",
+      "text": "Yes, scaffolding can be put up. They can use the yard side here."
+    },
+    {
+      "timeSeconds": 254.78,
+      "speaker": "Speaker 1",
+      "text": "And just to be clear, the farmhouse stays out of the plan."
+    },
+    {
+      "timeSeconds": 260.8,
+      "speaker": "Speaker 2",
+      "text": "Yes, leave the farmhouse roof alone. The barn is the project."
+    },
+    {
+      "timeSeconds": 266.06,
+      "speaker": "Speaker 1",
+      "text": "You mentioned on the phone the barn still has its own grid connection?"
+    },
+    {
+      "timeSeconds": 270.96,
+      "speaker": "Speaker 2",
+      "text": "Yes, from the dairy days. It has its own grid connection and its own meter."
+    },
+    {
+      "timeSeconds": 277.83,
+      "speaker": "Speaker 1",
+      "text": "Where is that meter located?"
+    },
+    {
+      "timeSeconds": 281.24,
+      "speaker": "Speaker 2",
+      "text": "In the barn, in the former milk room. I can show you, it's through here."
+    },
+    {
+      "timeSeconds": 288.53,
+      "speaker": "Speaker 1",
+      "text": "Great, after you."
+    },
+    {
+      "timeSeconds": 290.91,
+      "speaker": "Speaker 2",
+      "text": "The door sticks a bit. Since the cows left, I only open it when I need something."
+    },
+    {
+      "timeSeconds": 297.63,
+      "speaker": "Speaker 1",
+      "text": "No problem. I'll take a photo of the cabinet area now."
+    },
+    {
+      "timeSeconds": 302.76,
+      "speaker": "Speaker 2",
+      "text": "This room used to be busy every morning. Now it's mostly buckets and old memories."
+    },
+    {
+      "timeSeconds": 309.78,
+      "speaker": "Speaker 1",
+      "text": "Can you read the meter number from there, or shall I step closer?"
+    },
+    {
+      "timeSeconds": 315.36,
+      "speaker": "Speaker 2",
+      "text": "I can read it. Meter number is 1EBZ0107728136."
+    },
+    {
+      "timeSeconds": 320.15,
+      "speaker": "Speaker 1",
+      "text": "Thank you. Do you want the barn meter merged with the house meter in any way?"
+    },
+    {
+      "timeSeconds": 326.44,
+      "speaker": "Speaker 2",
+      "text": "No, no merging. The barn meter should stay separate."
+    },
+    {
+      "timeSeconds": 331.5,
+      "speaker": "Speaker 1",
+      "text": "And has anyone told you a meter change is needed?"
+    },
+    {
+      "timeSeconds": 336.05,
+      "speaker": "Speaker 2",
+      "text": "No meter change needed, that's what I was told. The barn meter stays."
+    },
+    {
+      "timeSeconds": 342.23,
+      "speaker": "Speaker 1",
+      "text": "About the meter cabinet itself, replacement yes, no, or unclear from your side?"
+    },
+    {
+      "timeSeconds": 348.2,
+      "speaker": "Speaker 2",
+      "text": "Not sure about meter cabinet replacement. I can't say that, you have to look at the rules."
+    },
+    {
+      "timeSeconds": 356.61,
+      "speaker": "Speaker 1",
+      "text": "Okay, I mark that as unclear and don't decide it here in the room."
+    },
+    {
+      "timeSeconds": 362.07,
+      "speaker": "Speaker 2",
+      "text": "Good. I don't want to promise something and then the electrician laughs at me."
+    },
+    {
+      "timeSeconds": 367.96,
+      "speaker": "Speaker 1",
+      "text": "Fair. I'll take one more photo here and then we can go back out."
+    },
+    {
+      "timeSeconds": 374.46,
+      "speaker": "Speaker 2",
+      "text": "Careful with the step. My grandson always jumps it, and I tell him he'll break a leg one day."
+    },
+    {
+      "timeSeconds": 382.31,
+      "speaker": "Speaker 1",
+      "text": "Kids believe in good luck until the first plaster cast."
+    },
+    {
+      "timeSeconds": 386.91,
+      "speaker": "Speaker 2",
+      "text": "Exactly. He wants the tractor, not the phone, so that's something."
+    },
+    {
+      "timeSeconds": 393.16,
+      "speaker": "Speaker 1",
+      "text": "Back to the roof, the south side is the area you want filled, as much as possible."
+    },
+    {
+      "timeSeconds": 401.38,
+      "speaker": "Speaker 2",
+      "text": "Yes. Full south roof, feed in a lot, and help the grain dryer when it's running."
+    },
+    {
+      "timeSeconds": 408.65,
+      "speaker": "Speaker 1",
+      "text": "I won't put in energy management then, only the normal monitoring that comes with the inverter offer."
+    },
+    {
+      "timeSeconds": 417.68,
+      "speaker": "Speaker 2",
+      "text": "Yes, keep it simple. No clever switching, no app games."
+    },
+    {
+      "timeSeconds": 421.63,
+      "speaker": "Speaker 1",
+      "text": "Did the other company say anything that is important for me to know?"
+    },
+    {
+      "timeSeconds": 427.11,
+      "speaker": "Speaker 2",
+      "text": "Only that they could make an offer for the barn. I didn't get much more out of the man."
+    },
+    {
+      "timeSeconds": 434.68,
+      "speaker": "Speaker 1",
+      "text": "All right. The weather may slow the photo set a little, but I have the main points."
+    },
+    {
+      "timeSeconds": 442.02,
+      "speaker": "Speaker 2",
+      "text": "It'll rain by noon. You can feel it in the wind from the west."
+    },
+    {
+      "timeSeconds": 448.91,
+      "speaker": "Speaker 1",
+      "text": "Then I should not stand here chatting forever."
+    },
+    {
+      "timeSeconds": 452.98,
+      "speaker": "Speaker 2",
+      "text": "Ah, with no cows to milk, I chat too much now."
+    },
+    {
+      "timeSeconds": 457.51,
+      "speaker": "Speaker 1",
+      "text": "I'll prepare the offer with the barn roof filled as far as we can plan it."
+    },
+    {
+      "timeSeconds": 464.26,
+      "speaker": "Speaker 2",
+      "text": "Good. And now you take that coffee, otherwise I get in trouble for sending you away dry."
+    },
+    {
+      "timeSeconds": 470.99,
+      "speaker": "Speaker 1",
+      "text": "All right, one coffee I can manage."
+    }
+  ]
+}

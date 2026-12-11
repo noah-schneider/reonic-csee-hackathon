@@ -1,0 +1,155 @@
+{
+  "id": "case-07",
+  "title": "Meter cabinet: homeowner says modernised, photo shows old screw-fuse board",
+  "category": "conflict",
+  "scope": "pv",
+  "edge_cases": [
+    "photo vs transcript conflict",
+    "outdated meter cabinet",
+    "Ferraris meter",
+    "meter change derived from photo"
+  ],
+  "visit_date": "2026-11-11",
+  "people": [
+    "consultant Kevin Marx from Emscher Solar",
+    "homeowner Erwin Schuster"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Kevin Marx from Emscher Solar"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Erwin Schuster"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_3191.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an old meter board with screw-in fuses and an old disc meter, no modern circuit breakers",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of an old electrical meter board with ceramic screw-in fuses and an old disc meter, showing the readable text “Kilowattstunden,” “Drehstromzähler,” and “Form C1580.”"
+      }
+    },
+    "IMG_3192.jpg": {
+      "key": "fuses",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "close-up of old porcelain screw-in fuses",
+      "qa": {
+        "ok": true,
+        "observed": "A close-up real photograph of an old electrical fuse panel with several white porcelain screw-in fuses, with no legible numbers or model names visible."
+      }
+    },
+    "IMG_3193.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "an old electromechanical electricity meter with a spinning disc and mechanical counter",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a real old Ferraris electromechanical electricity meter with a mechanical counter reading 084291 kWh, model Form C14 U, and serial number 28417536."
+      }
+    },
+    "IMG_3195.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a steep tiled roof of an older house with a chimney",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a white older house with a steep red tiled roof and a chimney, with dormer windows and a garage."
+      }
+    },
+    "IMG_3197.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "S-shaped clay pantiles in close-up",
+      "qa": {
+        "ok": true,
+        "observed": "A real close-up photograph of weathered red S-shaped clay pantiles on a sloped roof, with no readable text or overlays."
+      }
+    },
+    "IMG_3198.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "a house side with a path along the wall",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph shows the side of a house with a concrete path running along the wall beside a garden and garage."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "cab_replace",
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "status": "conflict",
+        "value": "Yes"
+      },
+      {
+        "key": "meter_change",
+        "item_id": "c72e7218-9c14-4299-84a9-f85a80aee8dc",
+        "title": "Meter change needed?",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "28417536"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "cabinet",
+        "fuse"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Meter cabinet is outdated (screw-in fuses, Ferraris meter, no free space) although the homeowner calls it modernised: full cabinet replacement needed before PV and wallbox."
+      },
+      {
+        "level": "medium",
+        "text": "Ferraris meter must be replaced by a bidirectional meter."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

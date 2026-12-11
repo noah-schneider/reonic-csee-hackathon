@@ -1,0 +1,140 @@
+{
+ "photos": {
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real close-up photo of a gray roof covered with flat smooth roof tiles, with no readable text or numbers visible."
+   }
+  },
+  "side": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a house facade with a terrace and a lawn in the foreground, with no readable text visible."
+   }
+  },
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An aerial real-photo view of a house with a large dark flat-tile roof seen from above, with no readable text."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open modern electrical meter cabinet is shown with a digital meter installed on the left and several circuit breakers and switches around it, with no legible model text visible."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a real EasyMeter Q3A digital electricity meter, and the number 1ESY1163317745 is clearly legible on the front label and barcode area."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 103,
+    "quote": "Yes, let us go with about twelve kWp."
+   },
+   "ems": {
+    "segment": 84,
+    "quote": "We do want the energy manager for surplus charging."
+   },
+   "timeline": {
+    "segment": 92,
+    "quote": "Yes, about five months from now. I can live with that."
+   },
+   "competitor": {
+    "segment": 95,
+    "quote": "the Stadtwerke sent a written offer last month. I concede."
+   },
+   "wishes": {
+    "segment": 20,
+    "quote": "wallbox for the electric car that arrives next year, and if possible surplus charging."
+   },
+   "listed": {
+    "segment": 24,
+    "quote": "No, not listed."
+   },
+   "ownership": {
+    "segment": 26,
+    "quote": "Yes, owner and primary residence."
+   },
+   "scaffold": {
+    "segment": 38,
+    "quote": "Scaffolding is no problem, yes."
+   },
+   "pitch": {
+    "segment": 42,
+    "quote": "Right, 35 degrees. I rounded badly."
+   },
+   "tile": {
+    "segment": 44,
+    "quote": "Flat tile."
+   },
+   "cab_replace": {
+    "segment": 61,
+    "quote": "no meter cabinet replacement."
+   },
+   "dob": {
+    "segment": 75,
+    "quote": "Use mine, 23.11.1975."
+   },
+   "p14a": {
+    "segment": 68,
+    "quote": "We would apply Module 1"
+   },
+   "ctrl": {
+    "segment": 70,
+    "quote": "EEBUS, digital, not a relay solution."
+   },
+   "existing_pv": {
+    "segment": 73,
+    "quote": "No existing PV, no balcony solar, nothing."
+   },
+   "meter_no": {
+    "segment": 60,
+    "quote": "It is 1ESY1163317745."
+   },
+   "meter_loc": {
+    "segment": 55,
+    "quote": "Yes, utility room next to the garage."
+   },
+   "property": {
+    "segment": 29,
+    "quote": "Yes, single-family house."
+   },
+   "merge": {
+    "segment": 63,
+    "quote": "no meters need merging."
+   },
+   "meter_change": {
+    "segment": 63,
+    "quote": "No meter change needed either"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "homeowner Bernd Fischer"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "consultant Julia Brenner from Lahn-Dill Solar"
+   },
+   {
+    "speaker": "Speaker 3",
+    "person": "homeowner Katrin Fischer"
+   }
+  ]
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "photos": {
+  "roof_s": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a house roof covered with rows of blue photovoltaic solar panels, with no readable text visible."
+   }
+  },
+  "inv": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a red wall-mounted SMA Sunny Boy solar inverter installed in a cellar, with no visible watermark or caption overlay."
+   }
+  },
+  "inv_plate": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a red SMA inverter shows a readable label with the model text \"SUNNY BOY 5000TL-21\" and related specifications including \"SB 5000TL-21\" and serial number \"2117E20059\"."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows an open electrical meter cabinet with a digital eBZ meter and several circuit breakers, including a yellow label reading \"PV-Anlage\"."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a real ISKRA emh1 digital electricity meter with the LCD displaying 1.8.0 and the serial number 1EMH0052207918 visible on the face."
+   }
+  },
+  "roof_e": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real aerial photo of a house with a mostly bare tiled roof and a single skylight, with no readable text visible."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The transcript gives more information about the building: it is a single-family house from 1985."
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 23,
+    "quote": "5-7 kWp would be the window"
+   },
+   "ems": {
+    "segment": 27,
+    "quote": "Yes, definitely. I want smart energy management"
+   },
+   "timeline": {
+    "segment": 39,
+    "quote": "In 2-3 months would be ideal"
+   },
+   "competitor": {
+    "segment": 37,
+    "quote": "Yes, I have one competing offer"
+   },
+   "wishes": {
+    "segment": 15,
+    "quote": "Additional modules on the east roof and a battery"
+   },
+   "listed": {
+    "segment": 33,
+    "quote": "No, not listed. Nothing like that."
+   },
+   "ownership": {
+    "segment": 31,
+    "quote": "I am the owner, and it is my primary residence"
+   },
+   "scaffold": {
+    "segment": 51,
+    "quote": "Yes, scaffolding can be put up here"
+   },
+   "pitch": {
+    "segment": 47,
+    "quote": "the roof pitch is 32 degrees"
+   },
+   "tile": {
+    "segment": 49,
+    "quote": "Frankfurt pan tile. The roofer said that last time."
+   },
+   "cab_replace": {
+    "segment": 72,
+    "quote": "no meter cabinet replacement needed for this project"
+   },
+   "dob": {
+    "segment": 81,
+    "quote": "31.08.1960."
+   },
+   "p14a": {
+    "segment": 77,
+    "quote": "Yes, Module 1, please."
+   },
+   "ctrl": {
+    "segment": 79,
+    "quote": "Yes, relay contact is okay."
+   },
+   "existing_pv": {
+    "segment": 11,
+    "quote": "Existing PV, yes, on the south roof since 2012."
+   },
+   "existing_details": {
+    "segment": 17,
+    "quote": "It has 5.4 kWp, 24 modules, installed in 2012."
+   },
+   "meter_loc": {
+    "segment": 62,
+    "quote": "the meter location is cellar, next to the inverter"
+   },
+   "property": {
+    "segment": 35,
+    "quote": "Yes, single-family house."
+   },
+   "merge": {
+    "segment": 68,
+    "quote": "no meter merging needed"
+   },
+   "meter_change": {
+    "segment": 70,
+    "quote": "no meter change needed for the offer planning"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Carina Schubert from Mainfranken Solar"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Wolfgang Becker"
+   }
+  ]
+ }
+}

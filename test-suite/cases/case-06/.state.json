@@ -1,0 +1,147 @@
+{
+ "photos": {
+  "tile2": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A hand is holding a red double-roll wave roof tile above a tiled roof, with no visible text, caption, or watermark."
+   }
+  },
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real aerial photo shows the pitched brown-tiled roof of a semi-detached house from above, with no visible text, caption, or watermark."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real close-up photo of reddish concrete roof tiles with a pronounced double-roll wave profile, with no visible caption, watermark, or readable text."
+   }
+  },
+  "side": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a house’s garden-facing facade with an open grassy yard and patio area is shown, with no readable text or model names visible."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open beige electrical meter cabinet is shown with a digital ISKRA meter and rows of DIN-rail breakers labeled F1 through F15, with no visible watermark or caption overlay."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of an EasyMeter Q3DA1004 digital electricity meter showing the serial number 1ESY1160294415 and a display reading of 017332.5 kWh."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 13,
+    "quote": "somewhere between 7 and 10 kWp"
+   },
+   "ems": {
+    "segment": 21,
+    "quote": "Yes, smart energy management, yes"
+   },
+   "timeline": {
+    "segment": 23,
+    "quote": "carried out in 4 to 6 months"
+   },
+   "competitor": {
+    "segment": 3,
+    "quote": "I already have one proposal from another company"
+   },
+   "wishes": {
+    "segment": 72,
+    "quote": "PV only on the garden side, around 7 to 10 kWp if it fits cleanly, battery only if the numbers make sense, app view"
+   },
+   "listed": {
+    "segment": 11,
+    "quote": "It is not listed"
+   },
+   "ownership": {
+    "segment": 7,
+    "quote": "Owner and primary residence"
+   },
+   "scaffold": {
+    "segment": 67,
+    "quote": "Yes, scaffolding can be put up"
+   },
+   "building_info": {
+    "segment": 9,
+    "quote": "semi-detached house, built in 1979. The shared party wall is on the east side"
+   },
+   "pitch": {
+    "segment": 31,
+    "quote": "About 40 degrees"
+   },
+   "tile": {
+    "segment": 33,
+    "quote": "Flat clay tiles. The roofer told me in 2004"
+   },
+   "cab_replace": {
+    "segment": 55,
+    "quote": "meter cabinet replacement, no"
+   },
+   "dob": {
+    "segment": 65,
+    "quote": "11.01.1976"
+   },
+   "p14a": {
+    "segment": 59,
+    "quote": "For § 14a EnWG I would choose Module 1"
+   },
+   "ctrl": {
+    "segment": 61,
+    "quote": "Yes, relay contact"
+   },
+   "existing_pv": {
+    "segment": 45,
+    "quote": "No, no existing PV system and no balcony solar"
+   },
+   "meter_no": {
+    "segment": 51,
+    "quote": "1ESY1160294415"
+   },
+   "meter_loc": {
+    "segment": 47,
+    "quote": "Cellar, first room on the left"
+   },
+   "property": {
+    "segment": 9,
+    "quote": "semi-detached house"
+   },
+   "merge": {
+    "segment": 53,
+    "quote": "No, no merging of meters"
+   },
+   "meter_change": {
+    "segment": 57,
+    "quote": "meter change needed, no"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Daniel Hartmann from Kurpfalz Solar"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Emre Yılmaz"
+   }
+  ]
+ }
+}

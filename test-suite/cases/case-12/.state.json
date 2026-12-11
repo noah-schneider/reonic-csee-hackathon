@@ -1,0 +1,179 @@
+{
+ "photos": {
+  "front": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real street-level photo of a row of brick terraced houses with a parked Audi car in front, with no visible caption overlay or watermark."
+   }
+  },
+  "hak": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of an old sealed electrical connection box on a cellar wall with a cable entering through the wall, labeled \"35 A\"."
+   }
+  },
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An aerial real photograph shows the continuous roof of a row of terraced houses with back gardens below and no readable text."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a digital electricity meter labeled EMH/eHZ-Zähler, with the number 1EMH0057309981 legible."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real kitchen photo shows a compact wall-hung Vaillant ecoTEC pro gas boiler mounted above the floor with no hot water tank visible."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open older meter cabinet is shown with a digital meter in the lower center and multiple rows of breakers and fuses above it; no legible model text is clearly readable."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 17,
+    "quote": "seven to ten kWp in mind"
+   },
+   "ems": {
+    "segment": 21,
+    "quote": "I want smart energy management with it"
+   },
+   "timeline": {
+    "segment": 7,
+    "quote": "More like in 4-6 months"
+   },
+   "competitor": {
+    "segment": 9,
+    "quote": "No, no competing offer received"
+   },
+   "wishes": {
+    "segment": 5,
+    "quote": "PV, heat pump, and the wallbox, all in one project"
+   },
+   "listed": {
+    "segment": 11,
+    "quote": "it is not listed, no heritage protection"
+   },
+   "ownership": {
+    "segment": 11,
+    "quote": "Yes, owner and primary residence"
+   },
+   "scaffold": {
+    "segment": 23,
+    "quote": "Yes, scaffolding can be put up"
+   },
+   "building_info": {
+    "segment": 33,
+    "quote": "All four houses hang on that one supply"
+   },
+   "pitch": {
+    "segment": 25,
+    "quote": "The pitch is 35 degrees"
+   },
+   "tile": {
+    "segment": 25,
+    "quote": "the tiles are Frankfurt pan tile"
+   },
+   "cab_replace": {
+    "segment": 41,
+    "quote": "Not sure. That is one of the things"
+   },
+   "hotwater": {
+    "segment": 49,
+    "quote": "it works as an instantaneous water heater"
+   },
+   "solarthermal": {
+    "segment": 51,
+    "quote": "no solar thermal system either"
+   },
+   "hw_info": {
+    "segment": 53,
+    "quote": "a new tank is needed with the heat pump"
+   },
+   "passage": {
+    "segment": 57,
+    "quote": "The cellar stairs are 80 cm wide with a quarter turn"
+   },
+   "boiler_notes": {
+    "segment": 61,
+    "quote": "Boiler in the kitchen niche, indoor unit in the cellar laundry room"
+   },
+   "distance": {
+    "segment": 65,
+    "quote": "About 5-10 m"
+   },
+   "outdoor_info": {
+    "segment": 63,
+    "quote": "Only in the small rear garden, really"
+   },
+   "dob": {
+    "segment": 43,
+    "quote": "16.04.1987"
+   },
+   "p14a": {
+    "segment": 45,
+    "quote": "Yes, Module 1 is fine"
+   },
+   "ctrl": {
+    "segment": 47,
+    "quote": "Relay contact, yes"
+   },
+   "existing_pv": {
+    "segment": 19,
+    "quote": "No existing PV, and no balcony solar either"
+   },
+   "meter_no": {
+    "segment": 37,
+    "quote": "The meter number is 1EMH0057309981"
+   },
+   "meter_loc": {
+    "segment": 37,
+    "quote": "The meter is in the cellar, under the stairs"
+   },
+   "property": {
+    "segment": 13,
+    "quote": "It is a mid-terrace single-family house"
+   },
+   "merge": {
+    "segment": 39,
+    "quote": "No merging, no meter change"
+   },
+   "meter_change": {
+    "segment": 39,
+    "quote": "no meter change"
+   },
+   "apply_meter": {
+    "segment": 39,
+    "quote": "please do not apply for a meter"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Hauke Brandes from Weserstrom Technik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Jan Oltmanns"
+   }
+  ]
+ }
+}

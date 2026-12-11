@@ -1,0 +1,158 @@
+{
+ "photos": {
+  "roof_sw": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An aerial real photo shows a low-pitched house roof covered with smooth flat dark tiles, with no readable text, watermark, solar panels, or outdoor AC unit visible."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph shows a close-up of flat, smooth gray roof tiles on a pitched roof with gutters and a ladder visible, and no readable text or model numbers are present."
+   }
+  },
+  "roof_n": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real outdoor photo of a house with a shaded dark roof side and a satellite dish mounted near the roof ridge, with no readable text visible."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows an open modern electrical meter cabinet with a digital ISKRA meter above a row of circuit breakers, and the only clearly readable number is 4471 on a note on the door."
+   }
+  },
+  "side": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows the side wall of a house with a grassy open lawn in front, with no readable text, captions, or watermarks visible."
+   }
+  },
+  "hak": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows a closed gray electrical service box with a warning symbol, a sealed lock on the side, and a black incoming cable entering from below."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an ISKRA digital electricity meter shows serial number 1ISK0071652208 and the LCD reading 1.8.0."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 9,
+    "quote": "As much as possible, really."
+   },
+   "ems": {
+    "segment": 17,
+    "quote": "Simple inverter, battery, app if it comes with it, but no gadgets."
+   },
+   "timeline": {
+    "segment": 19,
+    "quote": "As soon as possible, if I'm honest."
+   },
+   "competitor": {
+    "segment": 22,
+    "quote": "No, not yet. You're the first one who actually came out."
+   },
+   "wishes": {
+    "segment": 13,
+    "quote": "We have district heating, and that stays. Maybe a wallbox in a few years"
+   },
+   "listed": {
+    "segment": 28,
+    "quote": "No, nothing like that."
+   },
+   "ownership": {
+    "segment": 24,
+    "quote": "we own it, and we live here. It's our primary residence."
+   },
+   "scaffold": {
+    "segment": 44,
+    "quote": "Yes, no issue. There is room along the front and the garden side."
+   },
+   "building_info": {
+    "segment": 36,
+    "quote": "Built in 1974. The roof was completely renewed in 2015, including the battens and the underlay."
+   },
+   "pitch": {
+    "segment": 38,
+    "quote": "The roofer wrote 22 degrees on the documents."
+   },
+   "tile": {
+    "segment": 40,
+    "quote": "Flat tile. The invoice says flat tile"
+   },
+   "cab_replace": {
+    "segment": 57,
+    "quote": "no cabinet replacement is planned."
+   },
+   "cab_no": {
+    "segment": 56,
+    "quote": "the electrician's sticker says 4471."
+   },
+   "dob": {
+    "segment": 70,
+    "quote": "Sure, 22.09.1968."
+   },
+   "p14a": {
+    "segment": 66,
+    "quote": "Yes, Module 1 is fine."
+   },
+   "ctrl": {
+    "segment": 68,
+    "quote": "Relay contact, yes."
+   },
+   "existing_pv": {
+    "segment": 64,
+    "quote": "No existing PV, no balcony solar either."
+   },
+   "meter_no": {
+    "segment": 53,
+    "quote": "I read 1ISK0071652208."
+   },
+   "meter_loc": {
+    "segment": 48,
+    "quote": "it's in the utility room on the ground floor, behind the front door."
+   },
+   "property": {
+    "segment": 26,
+    "quote": "Yes, single-family house."
+   },
+   "merge": {
+    "segment": 60,
+    "quote": "No, no merging. Just this one."
+   },
+   "meter_change": {
+    "segment": 62,
+    "quote": "No, no meter change needed."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Miriam Scholz from Frankenlicht Solartechnik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Jörg Lindner"
+   }
+  ]
+ }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "case-03",
+  "title": "Heat pump-only visit",
+  "category": "core",
+  "scope": "hp",
+  "edge_cases": [
+    "PV blocks not applicable",
+    "full heat pump indoor/outdoor + registration",
+    "separate heat pump meter requested"
+  ],
+  "visit_date": "2026-11-03",
+  "people": [
+    "consultant Lars Thomsen from Nordwärme Haustechnik",
+    "homeowner Helga Petersen"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Lars Thomsen from Nordwärme Haustechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Helga Petersen"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "20261103_093059.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "shows": "a wall-hung gas boiler with a hot water tank below or beside it",
+      "qa": {
+        "ok": true,
+        "observed": "A real basement utility-room photo shows a wall-hung Vaillant gas boiler with a Vaillant hot water tank directly below it, with no visible model number or caption overlay."
+      }
+    },
+    "20261103_093415.jpg": {
+      "key": "plate",
+      "role": "site",
+      "slots": [
+        "nameplate_ph"
+      ],
+      "shows": "a boiler type plate with the words ecoTEC plus readable",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a Vaillant boiler type plate is shown, and the model text \"ecoTEC plus VC 206/3-5\" is readable along with \"2008\" and a serial number."
+      }
+    },
+    "20261103_093754.jpg": {
+      "key": "indoor",
+      "role": "site",
+      "slots": [
+        "indoor_ph",
+        "wall_in_ph"
+      ],
+      "shows": "an empty cellar corner by an exterior wall",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of an empty basement/cellar corner beside an exterior wall with a small window, with a measuring stick leaning in the corner and no visible caption or watermark."
+      }
+    },
+    "20261103_093936.jpg": {
+      "key": "outdoor",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "shows": "the rear wall of a brick house with a paved strip and a neighbouring garage several metres away",
+      "qa": {
+        "ok": true,
+        "observed": "A real outdoor photo shows the rear wall of a brick house with a paved strip along it and a neighboring garage several metres away across a lawn."
+      }
+    },
+    "20261103_094055.jpg": {
+      "key": "wall",
+      "role": "site",
+      "slots": [
+        "wall_out_ph"
+      ],
+      "shows": "an exterior brick wall near ground level with a mark on it",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an exterior brick wall near ground level with a white chalk-like vertical mark and circle on the bricks beside a small window, with no readable text or model numbers."
+      }
+    },
+    "20261103_094121.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1EBZ0100457391 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a digital electricity meter labeled EBZ/SGM-D4-A with the number 1EBZ0100457391 clearly visible."
+      }
+    },
+    "20261103_094455.jpg": {
+      "key": "poa",
+      "role": "site",
+      "slots": [
+        "poa"
+      ],
+      "shows": "a filled-in, signed paper form titled Vollmacht with handwritten bank details",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows a filled-in and signed German form titled \"Vollmacht\" with handwritten details including \"Müller, Thomas\", \"Bahnhofstr. 12\", \"83607 Holzkirchen\", date \"14.03.1976\", phone \"08024 / 12345\", IBAN \"DE12 7005 4306 0011 2233 44\", BIC \"BYLADEM1WOR\", and bank \"Sparkasse Holzkirchen\"."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "filled",
+        "value": [
+          "Hot water storage tank"
+        ]
+      },
+      {
+        "key": "passage",
+        "item_id": "4de79312-09c1-4786-af04-56ff91d32a12",
+        "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+        "status": "filled",
+        "value": "Narrowest point is the boiler room door at 80 cm; lowest point is 1.95 m under the heating pipes in the cellar corridor."
+      },
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "filled",
+        "value": "5-10 m"
+      },
+      {
+        "key": "p14a",
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "status": "filled",
+        "value": "Module 2"
+      },
+      {
+        "key": "apply_meter",
+        "item_id": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+        "title": "Apply for a meter?",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1EBZ0100457391"
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "Customer wants a separate heat pump meter (§ 14a Module 2): apply for a second meter and check space in the older cabinet."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

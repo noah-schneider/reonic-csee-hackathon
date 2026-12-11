@@ -1,0 +1,217 @@
+{
+  "id": "case-17",
+  "title": "Noisy camera roll with distractors and duplicates",
+  "category": "photo-quality",
+  "scope": "both",
+  "edge_cases": [
+    "irrelevant photos must stay unassigned",
+    "duplicate burst shots",
+    "unsorted roll"
+  ],
+  "visit_date": "2026-11-21",
+  "people": [
+    "consultant Leonie Fuchs from Allgäu Energiehaus",
+    "homeowner Andreas Maier"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Leonie Fuchs from Allgäu Energiehaus"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Andreas Maier"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_5955.jpg": {
+      "key": "car",
+      "role": "distractor",
+      "slots": [],
+      "shows": "a car as the main subject",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a dark green Volvo station wagon parked in a driveway between houses with mountains in the background."
+      }
+    },
+    "IMG_5956.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a house roof with flat dark tiles seen from the garden",
+      "qa": {
+        "ok": true,
+        "observed": "A real garden-view photo of a house with a roof covered in flat dark tiles, with no readable text or model names visible."
+      }
+    },
+    "IMG_5957.jpg": {
+      "key": "roof_b",
+      "role": "duplicate",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "second shot of IMG_5956.jpg",
+      "duplicate_of": "IMG_5956.jpg"
+    },
+    "IMG_5959.jpg": {
+      "key": "dog",
+      "role": "distractor",
+      "slots": [],
+      "shows": "a dog as the main subject",
+      "qa": {
+        "ok": true,
+        "observed": "A real outdoor photo shows a happy Bernese mountain dog sitting on grass beside a house and fence, with no readable text visible."
+      }
+    },
+    "IMG_5960.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "flat smooth roof tiles in close-up",
+      "qa": {
+        "ok": true,
+        "observed": "A close-up real photograph of flat, smooth dark roof tiles on a pitched roof, with no readable text or numbers visible."
+      }
+    },
+    "IMG_5962.jpg": {
+      "key": "mug",
+      "role": "distractor",
+      "slots": [],
+      "shows": "a coffee mug on a table as the main subject",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph shows a blue coffee mug on a wooden table as the main subject, with a plate of cake, a brochure, and keys nearby in a kitchen."
+      }
+    },
+    "IMG_5964.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open meter cabinet with a digital meter and breakers",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows an open electrical meter cabinet with a digital meter and multiple breakers, with circuit numbers visible and the label \"2003\" on the panel."
+      }
+    },
+    "IMG_5965.jpg": {
+      "key": "cab_b",
+      "role": "duplicate",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "second shot of IMG_5964.jpg",
+      "duplicate_of": "IMG_5964.jpg"
+    },
+    "IMG_5967.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1LOG0068852013 legible",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a real Logarex digital electricity meter (LXE300) with the serial number 1LOG0068852013 legible and no visible caption overlay or watermark."
+      }
+    },
+    "IMG_5968.jpg": {
+      "key": "pocket",
+      "role": "distractor",
+      "slots": [],
+      "shows": "Accidental phone photo: mostly dark with a strip of cellar floor tiles and part of a shoe and trouser leg at a steep angle, nothing recognisable in focus.",
+      "degraded": "blur"
+    },
+    "IMG_5970.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "shows": "a floor-standing boiler with a hot water tank beside it",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a boiler room showing a floor-standing boiler beside a tall hot water tank, with no readable model text visible."
+      }
+    },
+    "IMG_5972.jpg": {
+      "key": "outdoor",
+      "role": "site",
+      "slots": [
+        "outdoor_ph",
+        "wall_out_ph"
+      ],
+      "shows": "a gravel area behind a garage with open land beyond",
+      "qa": {
+        "ok": true,
+        "observed": "A real outdoor photo shows a gravel strip beside a house and garage-like building with open grassy land and distant hills beyond."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Flat tile"
+      },
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "filled",
+        "value": "20-50 m"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1LOG0068852013"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1LOG0068852013"
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [
+      "IMG_5955.jpg",
+      "IMG_5959.jpg",
+      "IMG_5962.jpg",
+      "IMG_5968.jpg"
+    ],
+    "optional_duplicates": [
+      "IMG_5957.jpg",
+      "IMG_5965.jpg"
+    ],
+    "expected_flags": [
+      {
+        "level": "low",
+        "text": "Camera roll contains irrelevant photos (car, dog, coffee table, accidental shot) and duplicate shots of the roof and the cabinet; they were left out of the checklist."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

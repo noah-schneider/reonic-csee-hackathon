@@ -1,0 +1,115 @@
+{
+ "photos": {
+  "passage": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a narrow paved passage between two houses, showing a basement lightwell with a metal grating beside the left wall and the neighbouring house just a few metres away."
+   }
+  },
+  "shaft": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows a basement lightwell with a metal grating in front of a cellar window at the foot of a house wall."
+   }
+  },
+  "window": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a narrow gap between two houses shows a neighbouring house wall with a window just a few metres away, with no visible text or watermark."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real cellar photo shows a boiler with a large hot water tank beside it, and no visible caption overlay or watermark; the small badge on the boiler appears to read Buderus."
+   }
+  },
+  "plate": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a Buderus Heiztechnik boiler type plate for a Logano G124, showing Herstell-Nr. 2101525124, Baujahr 2001, and ratings such as 20 kW and 22,5 kW."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a real EMH digital electricity meter with the legible number 1EMH0059946603 and a display reading of 036129.3 kWh."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 31,
+    "quote": "Hot water is through a hot water storage tank."
+   },
+   "solarthermal": {
+    "segment": 35,
+    "quote": "No, no solar thermal system."
+   },
+   "hw_info": {
+    "segment": 33,
+    "quote": "It is a 160 l tank beside the gas boiler"
+   },
+   "passage": {
+    "segment": 25,
+    "quote": "Outside cellar stairs, door 90 cm wide, height 2.00 m."
+   },
+   "boiler_notes": {
+    "segment": 37,
+    "quote": "The gas boiler is from 2001; radiators, partly replaced in 2015."
+   },
+   "distance": {
+    "segment": 14,
+    "quote": "distance to the neighbouring building is under five metres."
+   },
+   "outdoor_info": {
+    "segment": 69,
+    "quote": "Planned spot is the narrow side passage, right there beside the light shaft"
+   },
+   "dob": {
+    "segment": 59,
+    "quote": "20.02.1977."
+   },
+   "p14a": {
+    "segment": 55,
+    "quote": "Then take Module 1."
+   },
+   "ctrl": {
+    "segment": 57,
+    "quote": "Yes, EEBUS, digital."
+   },
+   "meter_no": {
+    "segment": 48,
+    "quote": "meter number 1EMH0059946603."
+   },
+   "meter_loc": {
+    "segment": 44,
+    "quote": "meter location is cellar, hobby room."
+   },
+   "apply_meter": {
+    "segment": 51,
+    "quote": "No, please do not apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Dominik Hermes from Rheinwärme Technik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Petra Schmitz"
+   }
+  ]
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "photos": {
+  "barn": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a red brick barn with a large grey corrugated sheet roof, with a tractor parked beside it."
+   }
+  },
+  "panel": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A close-up real photograph of old grey corrugated fibre-cement roofing sheets with a weathered, fibrous surface and rusted fasteners, with no readable text."
+   }
+  },
+  "house": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a brick farmhouse with a tiled roof, seen from the front with a large bare tree in the foreground."
+   }
+  },
+  "side": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a long brick barn wall beside open concrete ground, with no legible text visible."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a digital electricity meter labeled EBZ shows the serial number 1EBZ0107728136 and a display reading 009156.4 kWh."
+   }
+  },
+  "cab": {
+   "attempts": 2,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows an open electrical meter cabinet in a farm-like tiled room, with a digital meter and multiple breakers/switches visible; only the marking \"CE\" is clearly readable."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 11,
+    "quote": "For the kWp, honestly as much as possible"
+   },
+   "ems": {
+    "segment": 17,
+    "quote": "No, no smart energy management"
+   },
+   "timeline": {
+    "segment": 23,
+    "quote": "in two or three months"
+   },
+   "competitor": {
+    "segment": 21,
+    "quote": "Yes, one competing offer came in last week"
+   },
+   "wishes": {
+    "segment": 13,
+    "quote": "I want to feed in as much as possible, and when the grain dryer runs"
+   },
+   "listed": {
+    "segment": 25,
+    "quote": "And no, it's not listed."
+   },
+   "ownership": {
+    "segment": 25,
+    "quote": "I own it, and I live in the farmhouse here as my primary residence."
+   },
+   "scaffold": {
+    "segment": 39,
+    "quote": "Yes, scaffolding can be put up."
+   },
+   "building_info": {
+    "segment": 33,
+    "quote": "barn built around 1974, roof is original, old grey corrugated panels, never renewed"
+   },
+   "pitch": {
+    "segment": 37,
+    "quote": "About 20 degrees."
+   },
+   "tile": {
+    "segment": 35,
+    "quote": "No tiles, just those old grey corrugated panels from the seventies"
+   },
+   "cab_replace": {
+    "segment": 57,
+    "quote": "Not sure about meter cabinet replacement."
+   },
+   "dob": {
+    "segment": 27,
+    "quote": "That's 02.02.1963."
+   },
+   "existing_pv": {
+    "segment": 19,
+    "quote": "No, no existing PV."
+   },
+   "meter_no": {
+    "segment": 51,
+    "quote": "Meter number is 1EBZ0107728136."
+   },
+   "meter_loc": {
+    "segment": 45,
+    "quote": "In the barn, in the former milk room."
+   },
+   "property": {
+    "segment": 7,
+    "quote": "it's the barn I want to use"
+   },
+   "merge": {
+    "segment": 53,
+    "quote": "No, no merging. The barn meter should stay separate."
+   },
+   "meter_change": {
+    "segment": 55,
+    "quote": "No meter change needed"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Tobias Wilken from Hasetal Solar"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Heinrich Meyer"
+   }
+  ]
+ }
+}

@@ -1,0 +1,588 @@
+{
+  "items": {
+    "6c27d96c-a094-4a04-a792-66b929c22029": {
+      "status": "filled",
+      "value": "868861be-1ddf-42f9-94f6-cdf56288e0ba",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 17,
+          "quote": "5-7 kWp feels about right"
+        }
+      ]
+    },
+    "b5e75f13-f2fc-4213-8877-e749616d3f8e": {
+      "status": "filled",
+      "value": "5658cef7-0066-4811-9465-6be36adc046a",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 19,
+          "quote": "Yes, smart energy management is something we want."
+        }
+      ]
+    },
+    "9e6950c6-70b7-4121-acb7-f4a348826585": {
+      "status": "filled",
+      "value": "703659f7-a411-414d-aa77-d3861a39a194",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 15,
+          "quote": "in 6-12 months would suit us"
+        }
+      ]
+    },
+    "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
+      "status": "filled",
+      "value": "8955ab23-434a-4b0c-a7dd-402f6f300529",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 13,
+          "quote": "No, we do not have a competing offer."
+        }
+      ]
+    },
+    "3a610b58-00e9-4a9f-8250-dfde30075803": {
+      "status": "filled",
+      "value": "Modules should be as invisible as possible, only on the courtyard side; a quiet heat pump because of the narrow courtyard.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 23,
+          "quote": "Modules as invisible as possible, only on the courtyard side, and a quiet heat pump because of the narrow courtyard."
+        }
+      ]
+    },
+    "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
+      "status": "filled",
+      "value": "b6059c47-9dd4-471a-9147-57167d690e28",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 25,
+          "quote": "we could not change the facade windows because of the heritage office, and the roof colour was prescribed too"
+        }
+      ],
+      "note": "Not stated directly; the heritage office imposing conditions on windows and roof means the building is protected."
+    },
+    "f2e029d6-2700-460b-b79b-1c1789c52e39": {
+      "status": "filled",
+      "value": "bb8e651a-8ac4-492d-8c14-71aaee98c515",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 9,
+          "quote": "we own it. It is our primary residence"
+        }
+      ]
+    },
+    "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
+      "status": "filled",
+      "value": "72cf61ad-64b0-4b5b-bdcb-c8d599cfcc67",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 29,
+          "quote": "Yes, scaffolding can be put up."
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261109_171447164.jpg"
+        }
+      ]
+    },
+    "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
+      "value": {
+        "806a352f-7026-44bc-9101-d8dc8f9bd449": [
+          "PXL_20261109_171447164.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_171447164.jpg"
+        }
+      ]
+    },
+    "c492d8da-7a50-4054-b0ee-6a3420847abf": {
+      "status": "filled",
+      "value": "Half-timbered town house from around 1780, renovated since 2012; access to the courtyard only through the gateway.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 7,
+          "quote": "half-timbered town house from around 1780, and we have renovated since 2012. The courtyard is only through the gateway"
+        }
+      ]
+    },
+    "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
+      "value": {
+        "842e9534-7f80-452a-b4af-4f8159b44e9a": [
+          "PXL_20261109_171447164.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_171447164.jpg"
+        }
+      ],
+      "note": "No photo for: Roof surfaces not to cover."
+    },
+    "faf31360-166e-49e0-b2e1-0448c2138fc5": {
+      "status": "filled",
+      "value": "48 degrees",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 33,
+          "quote": "the roof pitch is 48 degrees"
+        }
+      ]
+    },
+    "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
+      "status": "filled",
+      "value": "1b6d6905-c58b-4505-88e7-330c4eeaa753",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 35,
+          "quote": "It is Beaver tail"
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261109_171802054.jpg"
+        }
+      ]
+    },
+    "8386b490-4831-4fd2-b8b1-2b2029872d15": {
+      "value": {
+        "a21f5534-2048-4635-9a47-4786677b58da": [
+          "PXL_20261109_171802054.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_171802054.jpg"
+        }
+      ]
+    },
+    "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
+      "value": {
+        "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5": [
+          "PXL_20261109_172623752.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172623752.jpg"
+        }
+      ]
+    },
+    "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
+      "status": "filled",
+      "value": "bdde3552-a080-4c8b-a9b9-3a5f892b9e06",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 43,
+          "quote": "No, the meter cabinet does not need replacement."
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172623752.jpg"
+        }
+      ]
+    },
+    "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
+      "status": "missing",
+      "note": "Not covered during the visit."
+    },
+    "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+      "status": "filled",
+      "value": [
+        "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+      ],
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 57,
+          "quote": "Hot water is via a storage tank"
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172229423.jpg"
+        }
+      ]
+    },
+    "1de0a7b5-efbc-484b-8b99-b7894753754a": {
+      "status": "filled",
+      "value": "7c454444-86a4-4995-8aac-2abdaa94133a",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 59,
+          "quote": "No, no solar thermal system."
+        }
+      ]
+    },
+    "4a8e978c-35ba-49ef-b311-dc0b423a03d7": {
+      "value": {},
+      "status": "not_applicable",
+      "note": "Nothing to photograph: not present."
+    },
+    "aeea755f-d220-41f8-9175-f22d35fbc349": {
+      "status": "filled",
+      "value": "200 l tank from the 2012 renovation; three people in the household.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 57,
+          "quote": "Hot water is via a storage tank, 200 l from the 2012 renovation, and we are three people in the household."
+        }
+      ]
+    },
+    "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0": {
+      "value": {
+        "a154952f-5a94-4b6b-b528-904b8e5683f7": [
+          "PXL_20261109_172229423.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172229423.jpg"
+        }
+      ],
+      "note": "No photo for: Nameplate of the current heating system."
+    },
+    "4de79312-09c1-4786-af04-56ff91d32a12": {
+      "status": "filled",
+      "value": "Vaulted cellar: the door is 74 cm wide and the vault is 1.85 m high at the apex.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 51,
+          "quote": "In the vaulted cellar, the door is 74 cm wide and the vault is 1.85 m high at the apex."
+        }
+      ]
+    },
+    "7715652d-e2de-475b-9653-781ce74620f3": {
+      "value": {
+        "30ec4aa4-f3d4-4958-adc6-c342358069c9": [
+          "PXL_20261109_172229423.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172229423.jpg"
+        }
+      ]
+    },
+    "409f7ad8-414c-4014-9461-a28450eae8d7": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Wall penetration, inside."
+    },
+    "f2efc498-c270-4a19-8943-9f390c5c98c6": {
+      "status": "filled",
+      "value": "Gas condensing boiler from 2012 in a vaulted cellar; slightly damp sandstone walls.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 53,
+          "quote": "the gas condensing boiler is from 2012 in this vaulted cellar, and the sandstone walls are slightly damp"
+        }
+      ]
+    },
+    "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
+      "value": {
+        "1d850399-40ad-4972-ac1e-cdada9ff973c": [
+          "PXL_20261109_171959271.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_171959271.jpg"
+        }
+      ]
+    },
+    "5dd345d5-89fc-4db5-a60c-31599a7fdf5c": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Wall penetration, outside."
+    },
+    "a2aa5384-bca5-49f5-8528-3055955fa440": {
+      "status": "filled",
+      "value": "4039a434-bbc9-4785-9ec3-6a8913f91df2",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 63,
+          "quote": "It is less than 5 m to the neighbouring buildings, definitely < 5 m."
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261109_171959271.jpg"
+        }
+      ]
+    },
+    "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0": {
+      "status": "filled",
+      "value": "Only the inner courtyard is possible; it is enclosed by neighbouring buildings on three sides.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 61,
+          "quote": "Only the inner courtyard is possible. It is enclosed by neighbouring buildings on three sides."
+        }
+      ]
+    },
+    "04111cdb-40ae-4417-a193-33ded8e28e7d": {
+      "status": "filled",
+      "value": "25.07.1980",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 67,
+          "quote": "my date of birth is 25.07.1980."
+        }
+      ]
+    },
+    "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
+      "status": "missing",
+      "note": "Not covered during the visit."
+    },
+    "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
+      "status": "missing",
+      "note": "Not covered during the visit."
+    },
+    "0c08e347-ba0f-481b-875a-622e45450818": {
+      "status": "filled",
+      "value": "92e943e4-8bda-4f45-8e41-292590318975",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 21,
+          "quote": "No existing PV, no balcony solar."
+        }
+      ]
+    },
+    "f730f804-c238-4e42-aa2e-a58745297225": {
+      "status": "not_applicable",
+      "note": "Does not apply to this property."
+    },
+    "02312763-1094-45f4-89a8-7df62a843f2e": {
+      "status": "filled",
+      "value": "1LOG0070046291",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 41,
+          "quote": "The meter number is 1LOG0070046291."
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172623752.jpg"
+        }
+      ]
+    },
+    "28e68255-1c6f-4cec-93a1-f13444060f26": {
+      "status": "filled",
+      "value": "Ground floor hallway, in a niche behind the front door",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 39,
+          "quote": "ground floor hallway, in this niche behind the front door"
+        }
+      ]
+    },
+    "4e92c68d-178d-421d-bfe0-e730784e6feb": {
+      "status": "not_applicable",
+      "note": "Does not apply to this property."
+    },
+    "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
+      "status": "filled",
+      "value": "a26318e2-382e-40e9-a795-680e89ef7f04",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 9,
+          "quote": "Yes, a single-family house"
+        }
+      ]
+    },
+    "bbb6898c-dffd-44d9-8e06-a42e5643d9de": {
+      "status": "filled",
+      "value": "7a6cd366-e365-4625-8d57-0d5083ed54fd",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 45,
+          "quote": "No, nothing to merge here."
+        }
+      ]
+    },
+    "c72e7218-9c14-4299-84a9-f85a80aee8dc": {
+      "status": "filled",
+      "value": "97a6ed5b-9310-45e7-adcd-2d22728acfac",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 47,
+          "quote": "No meter change needed"
+        }
+      ]
+    },
+    "2541a74d-d6fb-4c29-b866-1a159bdac688": {
+      "value": {
+        "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f": [
+          "PXL_20261109_172623752.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172623752.jpg"
+        }
+      ]
+    },
+    "05b94107-b12a-45c5-9682-a538d7f8a6e4": {
+      "value": {},
+      "status": "not_applicable",
+      "note": "Nothing to photograph: not present."
+    },
+    "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Service connection box."
+    },
+    "c53e0089-f574-4d16-87e6-12e4046ac946": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Power of attorney."
+    },
+    "148134d0-069e-402e-8098-3799af32c279": {
+      "status": "filled",
+      "value": [
+        "9fa05e6f-ab61-4f8f-9e70-1aede7b1439a",
+        "35835be6-be60-4433-9ec5-3ddcecf98151",
+        "3e7dea0b-fe56-4e28-ade2-544ad842e264",
+        "5285d876-f281-4c9c-b3be-25b1d48851c6"
+      ]
+    },
+    "6e3005da-1499-4a57-91de-79d6f15719b5": {
+      "status": "filled",
+      "value": "25.07.1980",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 67,
+          "quote": "my date of birth is 25.07.1980."
+        }
+      ]
+    },
+    "493519fa-c6eb-463f-bc3b-1585317f8716": {
+      "status": "missing",
+      "note": "Not covered during the visit."
+    },
+    "562091a5-de37-4c4a-93a9-500f85b53a52": {
+      "status": "missing",
+      "note": "Not covered during the visit."
+    },
+    "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": {
+      "status": "filled",
+      "value": "1LOG0070046291",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 41,
+          "quote": "The meter number is 1LOG0070046291."
+        },
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172623752.jpg"
+        }
+      ]
+    },
+    "56a5c6e3-8b48-4181-9015-1ba7b54b6282": {
+      "status": "filled",
+      "value": "Ground floor hallway, in a niche behind the front door",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 39,
+          "quote": "ground floor hallway, in this niche behind the front door"
+        }
+      ]
+    },
+    "3f99f655-a4fe-4fc8-87d0-411c9d5083c7": {
+      "status": "filled",
+      "value": "5770760e-0531-43c7-93b8-356842e7e52e",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 47,
+          "quote": "please do not apply for a meter"
+        }
+      ]
+    },
+    "8725cdfd-dd2a-4a6f-8de6-a927291132ab": {
+      "value": {
+        "c2cc9f8f-e808-45d9-aae5-762d7e284408": [
+          "PXL_20261109_172623752.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "PXL_20261109_172623752.jpg"
+        }
+      ]
+    },
+    "ddae4772-80e2-452f-b0a7-d32d8fc084e9": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Power of attorney."
+    },
+    "025b3032-678d-4113-828c-ac733e37f1cf": {
+      "status": "filled",
+      "value": [
+        "8e265141-9379-4d7f-9483-1a8643034c63",
+        "8ed0718b-6f99-4a57-8aec-2f66ed9cc929",
+        "8e5ad284-dca6-4635-8efe-b923d2448222",
+        "8f369a04-5f66-48b9-8057-c1a2df69dd73"
+      ]
+    }
+  },
+  "flags": [
+    {
+      "level": "high",
+      "text": "Building appears to be heritage-protected (heritage office conditions on windows and roof): PV and outdoor unit need approval from the heritage authority."
+    },
+    {
+      "level": "medium",
+      "text": "Outdoor unit only possible in an enclosed courtyard less than 5 m from neighbouring buildings: noise critical."
+    },
+    {
+      "level": "medium",
+      "text": "Transport path through the vaulted cellar is tight (74 cm door, 1.85 m height)."
+    }
+  ]
+}

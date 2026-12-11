@@ -1,0 +1,200 @@
+{
+ "photos": {
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real garden-view photo of a house with a roof covered in flat dark tiles, with no readable text or model names visible."
+   }
+  },
+  "car": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a dark green Volvo station wagon parked in a driveway between houses with mountains in the background."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A close-up real photograph of flat, smooth dark roof tiles on a pitched roof, with no readable text or numbers visible."
+   }
+  },
+  "dog": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real outdoor photo shows a happy Bernese mountain dog sitting on grass beside a house and fence, with no readable text visible."
+   }
+  },
+  "pocket": {
+   "attempts": 1,
+   "qa": null
+  },
+  "mug": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph shows a blue coffee mug on a wooden table as the main subject, with a plate of cake, a brochure, and keys nearby in a kitchen."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows an open electrical meter cabinet with a digital meter and multiple breakers, with circuit numbers visible and the label \"2003\" on the panel."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a real Logarex digital electricity meter (LXE300) with the serial number 1LOG0068852013 legible and no visible caption overlay or watermark."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a boiler room showing a floor-standing boiler beside a tall hot water tank, with no readable model text visible."
+   }
+  },
+  "outdoor": {
+   "attempts": 3,
+   "qa": {
+    "ok": true,
+    "observed": "A real outdoor photo shows a gravel strip beside a house and garage-like building with open grassy land and distant hills beyond."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 17,
+    "quote": "I was thinking 10-15 kWp"
+   },
+   "ems": {
+    "segment": 27,
+    "quote": "Yes, I want smart energy management"
+   },
+   "timeline": {
+    "segment": 29,
+    "quote": "If it works, in 2-3 months"
+   },
+   "competitor": {
+    "segment": 21,
+    "quote": "No competing offer received"
+   },
+   "wishes": {
+    "segment": 23,
+    "quote": "Battery storage, definitely. And an emergency power function for the freezer would be nice"
+   },
+   "listed": {
+    "segment": 15,
+    "quote": "No, not listed"
+   },
+   "ownership": {
+    "segment": 11,
+    "quote": "it is our main home, so owner and primary residence"
+   },
+   "scaffold": {
+    "segment": 49,
+    "quote": "Yes, scaffolding can be put up"
+   },
+   "pitch": {
+    "segment": 43,
+    "quote": "Yes, 28 degrees"
+   },
+   "tile": {
+    "segment": 45,
+    "quote": "Flat tile"
+   },
+   "cab_replace": {
+    "segment": 75,
+    "quote": "Meter cabinet replacement, no"
+   },
+   "hotwater": {
+    "segment": 83,
+    "quote": "Hot water storage tank, beside the boiler"
+   },
+   "solarthermal": {
+    "segment": 87,
+    "quote": "No solar thermal system"
+   },
+   "hw_info": {
+    "segment": 85,
+    "quote": "It is a 200 l tank beside the oil condensing boiler, and we are five people in the household"
+   },
+   "passage": {
+    "segment": 61,
+    "quote": "cellar stairs 95 cm wide, door 88 cm, height 2.15 m"
+   },
+   "boiler_notes": {
+    "segment": 79,
+    "quote": "oil condensing boiler from 2003 with three plastic oil tanks in the next room"
+   },
+   "distance": {
+    "segment": 53,
+    "quote": "roughly 20-50 m to neighbouring buildings"
+   },
+   "outdoor_info": {
+    "segment": 51,
+    "quote": "Behind the garage, out of sight from the terrace"
+   },
+   "dob": {
+    "segment": 39,
+    "quote": "17.07.1978"
+   },
+   "p14a": {
+    "segment": 31,
+    "quote": "Yes, Module 1 is okay"
+   },
+   "ctrl": {
+    "segment": 33,
+    "quote": "EEBUS digital is fine with me"
+   },
+   "existing_pv": {
+    "segment": 19,
+    "quote": "No existing PV, no balcony solar either"
+   },
+   "meter_no": {
+    "segment": 67,
+    "quote": "It says 1LOG0068852013"
+   },
+   "meter_loc": {
+    "segment": 63,
+    "quote": "meter location is cellar, technical room"
+   },
+   "property": {
+    "segment": 13,
+    "quote": "Single-family house, yes"
+   },
+   "merge": {
+    "segment": 69,
+    "quote": "No, meters need merging, no"
+   },
+   "meter_change": {
+    "segment": 73,
+    "quote": "Meter change needed, no"
+   },
+   "apply_meter": {
+    "segment": 71,
+    "quote": "Apply for a meter, no"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Leonie Fuchs from Allgäu Energiehaus"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Andreas Maier"
+   }
+  ]
+ }
+}

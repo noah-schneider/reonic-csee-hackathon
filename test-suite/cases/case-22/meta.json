@@ -1,0 +1,157 @@
+{
+  "id": "case-22",
+  "title": "Inherited house in probate, incomplete power of attorney",
+  "category": "novel",
+  "scope": "pv",
+  "edge_cases": [
+    "ownership unclear (community of heirs)",
+    "power of attorney without IBAN/BIC and second signature",
+    "needs human"
+  ],
+  "visit_date": "2026-11-05",
+  "people": [
+    "consultant Matthias Keller from Mainfranken Solar",
+    "Katharina Vogel"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Matthias Keller from Mainfranken Solar"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Katharina Vogel"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "WhatsApp_Image_2026-11-05_at_13.54.38.jpg": {
+      "key": "poa",
+      "role": "site",
+      "slots": [
+        "poa"
+      ],
+      "shows": "a paper form titled Vollmacht where the bank detail lines (IBAN/BIC) are left empty",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows a paper form titled \"Vollmacht\" with the IBAN and BIC lines left blank, filled with handwritten details including \"Meyer, Hans,\" \"Blumenweg 24,\" \"26160 Bad Zwischenahn,\" phone \"0472 / 123 4567,\" and date \"23.05.2024.\""
+      }
+    },
+    "WhatsApp_Image_2026-11-05_at_13.55.13.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a tiled house roof seen from the garden",
+      "qa": {
+        "ok": true,
+        "observed": "A real outdoor photograph shows a white house with a dark tiled roof viewed from a garden with bushes and trees in the foreground."
+      }
+    },
+    "WhatsApp_Image_2026-11-05_at_13.58.17.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "roof tiles with a double-roll wave profile in close-up",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph shows a close-up of brown roof tiles with a double-roll wave profile on a house roof, with no readable text visible."
+      }
+    },
+    "WhatsApp_Image_2026-11-05_at_14.00.24.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open older meter cabinet with a digital meter",
+      "qa": {
+        "ok": true,
+        "observed": "An open older electrical meter cabinet is shown in a real photograph, with a digital ISKRA meter visible along with labels such as “I-ON” and several handwritten circuit labels."
+      }
+    },
+    "WhatsApp_Image_2026-11-05_at_14.03.27.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1EBZ0105518823 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a Landis+Gyr E650 digital electricity meter showing the legible ID number 1EBZ0105518823."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "ownership",
+        "item_id": "f2e029d6-2700-460b-b79b-1c1789c52e39",
+        "title": "Ownership",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "poa",
+        "item_id": "c53e0089-f574-4d16-87e6-12e4046ac946",
+        "title": "Photo or file of the power of attorney",
+        "status": "needs_human",
+        "value": {
+          "Power of attorney": [
+            "WhatsApp_Image_2026-11-05_at_13.54.38.jpg"
+          ]
+        }
+      },
+      {
+        "key": "dob",
+        "item_id": "04111cdb-40ae-4417-a193-33ded8e28e7d",
+        "title": "Customer's date of birth",
+        "status": "filled",
+        "value": "09.02.1979"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "owner",
+        "heir",
+        "inherit",
+        "probate"
+      ],
+      [
+        "power of attorney",
+        "iban",
+        "bic"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Ownership not settled: community of heirs, certificate of inheritance pending, land register still in the late father's name. No contract or grid registration before this is clarified."
+      },
+      {
+        "level": "high",
+        "text": "Power of attorney incomplete: IBAN/BIC missing and the co-heir has not signed."
+      },
+      {
+        "level": "medium",
+        "text": "1970s meter cabinet with mixed old and new parts: have an electrician check it."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

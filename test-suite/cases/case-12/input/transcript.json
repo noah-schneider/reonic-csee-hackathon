@@ -1,0 +1,395 @@
+{
+  "meetingName": "First appointment - heat pump, PV and wallbox - Oltmanns",
+  "segments": [
+    {
+      "timeSeconds": 4.91,
+      "speaker": "Speaker 1",
+      "text": "Good evening, Mr Oltmanns? Hauke Brandes, Weserstrom Technik."
+    },
+    {
+      "timeSeconds": 9.75,
+      "speaker": "Speaker 2",
+      "text": "Hi, yes, Jan Oltmanns. Come in, come in, sorry, the hallway is a bit full."
+    },
+    {
+      "timeSeconds": 16.14,
+      "speaker": "Speaker 1",
+      "text": "No problem at all. I found a space two streets over. It is proper Bremen drizzle today."
+    },
+    {
+      "timeSeconds": 23.32,
+      "speaker": "Speaker 2",
+      "text": "Yeah, it has not stopped since lunch. Do you want coffee, or water?"
+    },
+    {
+      "timeSeconds": 29.78,
+      "speaker": "Speaker 1",
+      "text": "Water would be great, thank you. I will try not to take too much of your evening."
+    },
+    {
+      "timeSeconds": 37.98,
+      "speaker": "Speaker 2",
+      "text": "No rush. We, uh, we want everything at once, really. PV, heat pump, and the wallbox, all in one project if possible."
+    },
+    {
+      "timeSeconds": 46.15,
+      "speaker": "Speaker 1",
+      "text": "Okay, good, so not just a roof offer. When would you like it carried out, roughly?"
+    },
+    {
+      "timeSeconds": 52.99,
+      "speaker": "Speaker 2",
+      "text": "Not tomorrow. More like in 4-6 months, if that is realistic."
+    },
+    {
+      "timeSeconds": 58.24,
+      "speaker": "Speaker 1",
+      "text": "That is the kind of window I needed. Have you already received a competing offer from someone else?"
+    },
+    {
+      "timeSeconds": 65.85,
+      "speaker": "Speaker 2",
+      "text": "No, no competing offer received. We talked to neighbours, but no company has quoted us."
+    },
+    {
+      "timeSeconds": 72.42,
+      "speaker": "Speaker 1",
+      "text": "And you are the owner here, and you live here yourself?"
+    },
+    {
+      "timeSeconds": 77.17,
+      "speaker": "Speaker 2",
+      "text": "Yes, owner and primary residence. And it is not listed, no heritage protection or anything."
+    },
+    {
+      "timeSeconds": 85.05,
+      "speaker": "Speaker 1",
+      "text": "Good. Just so I write it right, what type of house is it?"
+    },
+    {
+      "timeSeconds": 91.29,
+      "speaker": "Speaker 2",
+      "text": "It is a mid-terrace single-family house, built in 1964."
+    },
+    {
+      "timeSeconds": 95.85,
+      "speaker": "Speaker 1",
+      "text": "All right. Maybe we start outside with the roof while there is still a little light."
+    },
+    {
+      "timeSeconds": 103.44,
+      "speaker": "Speaker 2",
+      "text": "Sure, shoes on again. The garden gate sticks, by the way, so I will do that."
+    },
+    {
+      "timeSeconds": 110.27,
+      "speaker": "Speaker 1",
+      "text": "For the PV, what size are you thinking about? Some people say as much as fits, some have a number."
+    },
+    {
+      "timeSeconds": 118.58,
+      "speaker": "Speaker 2",
+      "text": "I had seven to ten kWp in mind. Something in that range, not a tiny system."
+    },
+    {
+      "timeSeconds": 124.31,
+      "speaker": "Speaker 1",
+      "text": "Do you have any existing PV already, including a balcony solar unit?"
+    },
+    {
+      "timeSeconds": 129.95,
+      "speaker": "Speaker 2",
+      "text": "No existing PV, and no balcony solar either."
+    },
+    {
+      "timeSeconds": 133.15,
+      "speaker": "Speaker 1",
+      "text": "Would you want smart energy management, so PV, heat pump and wallbox communicate and prioritise sensibly?"
+    },
+    {
+      "timeSeconds": 140.88,
+      "speaker": "Speaker 2",
+      "text": "Yes, definitely. If we do it, I want smart energy management with it."
+    },
+    {
+      "timeSeconds": 146.51,
+      "speaker": "Speaker 1",
+      "text": "Can scaffolding be put up at the front and rear if the roofer needs it?"
+    },
+    {
+      "timeSeconds": 153.25,
+      "speaker": "Speaker 2",
+      "text": "Yes, scaffolding can be put up. The front pavement is narrow, but it is possible."
+    },
+    {
+      "timeSeconds": 159.9,
+      "speaker": "Speaker 1",
+      "text": "Do you know the roof pitch and the tile type, or did someone mention it before?"
+    },
+    {
+      "timeSeconds": 166.01,
+      "speaker": "Speaker 2",
+      "text": "The pitch is 35 degrees, and the tiles are Frankfurt pan tile."
+    },
+    {
+      "timeSeconds": 171.92,
+      "speaker": "Speaker 1",
+      "text": "I will take a couple of photos now for the planning file."
+    },
+    {
+      "timeSeconds": 178.15,
+      "speaker": "Speaker 2",
+      "text": "Fine. Watch out, the neighbour's cat thinks every visitor is here for her."
+    },
+    {
+      "timeSeconds": 183.41,
+      "speaker": "Speaker 1",
+      "text": "And the wallbox, you mentioned parking in front of the house?"
+    },
+    {
+      "timeSeconds": 189.47,
+      "speaker": "Speaker 2",
+      "text": "Yes, an 11 kW wallbox at the parking space in front of the house. That is important for us."
+    },
+    {
+      "timeSeconds": 196.99,
+      "speaker": "Speaker 1",
+      "text": "Okay. We will look at cable routing when we are inside. These terrace rows can be a bit special."
+    },
+    {
+      "timeSeconds": 205.46,
+      "speaker": "Speaker 2",
+      "text": "Special is the polite word, yes. The electrics are, well, old Bremen style."
+    },
+    {
+      "timeSeconds": 211.79,
+      "speaker": "Speaker 1",
+      "text": "Where is the house connection box here?"
+    },
+    {
+      "timeSeconds": 216.24,
+      "speaker": "Speaker 2",
+      "text": "That is the awkward bit. The main connection box is in the cellar of the Hinrichs family at number 14, at the end of the row. From there the cable comes through the party wall into our cellar, into an old sealed box with a 35 amp label. All four houses hang on that one supply."
+    },
+    {
+      "timeSeconds": 236.63,
+      "speaker": "Speaker 1",
+      "text": "Right, so shared supply through the row. I will note that we have to coordinate that carefully with the grid operator."
+    },
+    {
+      "timeSeconds": 245.08,
+      "speaker": "Speaker 2",
+      "text": "Exactly. Mr Hinrichs is nice, but I would rather not surprise him with electricians in his cellar."
+    },
+    {
+      "timeSeconds": 253.66,
+      "speaker": "Speaker 1",
+      "text": "Where is your meter located?"
+    },
+    {
+      "timeSeconds": 256.56,
+      "speaker": "Speaker 2",
+      "text": "The meter is in the cellar, under the stairs. The meter number is 1EMH0057309981."
+    },
+    {
+      "timeSeconds": 263.05,
+      "speaker": "Speaker 1",
+      "text": "And for the new setup, do you expect separate meters, merging, a change, anything like that?"
+    },
+    {
+      "timeSeconds": 271.49,
+      "speaker": "Speaker 2",
+      "text": "No merging, no meter change, and please do not apply for a meter. Keep it simple if the Netzbetreiber allows it."
+    },
+    {
+      "timeSeconds": 279.27,
+      "speaker": "Speaker 1",
+      "text": "Do you already know whether the meter cabinet has to be replaced?"
+    },
+    {
+      "timeSeconds": 284.59,
+      "speaker": "Speaker 2",
+      "text": "Not sure. That is one of the things I wanted you to look at."
+    },
+    {
+      "timeSeconds": 291.02,
+      "speaker": "Speaker 1",
+      "text": "For the registration data, I also need your date of birth."
+    },
+    {
+      "timeSeconds": 296.32,
+      "speaker": "Speaker 2",
+      "text": "Sure, 16.04.1987."
+    },
+    {
+      "timeSeconds": 298.26,
+      "speaker": "Speaker 1",
+      "text": "For reduced grid fees under § 14a EnWG, we usually discuss the module. Would Module 1 be your choice?"
+    },
+    {
+      "timeSeconds": 305.81,
+      "speaker": "Speaker 2",
+      "text": "Yes, Module 1 is fine."
+    },
+    {
+      "timeSeconds": 308.49,
+      "speaker": "Speaker 1",
+      "text": "And for connection to the control box, I would note relay contact."
+    },
+    {
+      "timeSeconds": 313.85,
+      "speaker": "Speaker 2",
+      "text": "Relay contact, yes. I remember that from the information sheet you sent."
+    },
+    {
+      "timeSeconds": 320.03,
+      "speaker": "Speaker 1",
+      "text": "Can we look at the current heating and hot water now?"
+    },
+    {
+      "timeSeconds": 325.51,
+      "speaker": "Speaker 2",
+      "text": "Yes, it is in the kitchen, actually. The Vaillant gas combi boiler hangs in a kitchen niche, not in the cellar, and it works as an instantaneous water heater, hot water on demand."
+    },
+    {
+      "timeSeconds": 337.82,
+      "speaker": "Speaker 1",
+      "text": "So there is no domestic hot water tank hidden somewhere else?"
+    },
+    {
+      "timeSeconds": 342.93,
+      "speaker": "Speaker 2",
+      "text": "No tank in the house. And no solar thermal system either."
+    },
+    {
+      "timeSeconds": 347.82,
+      "speaker": "Speaker 1",
+      "text": "With a heat pump you would need a new tank for the hot water."
+    },
+    {
+      "timeSeconds": 354.59,
+      "speaker": "Speaker 2",
+      "text": "Yes, a new tank is needed with the heat pump. We assumed that."
+    },
+    {
+      "timeSeconds": 359.86,
+      "speaker": "Speaker 1",
+      "text": "Where could the indoor unit stand? You mentioned the cellar on the phone."
+    },
+    {
+      "timeSeconds": 365.14,
+      "speaker": "Speaker 2",
+      "text": "The indoor unit would go into the cellar laundry room. That is the only sensible place."
+    },
+    {
+      "timeSeconds": 371.49,
+      "speaker": "Speaker 1",
+      "text": "Let us check the route down there. What is the narrowest part, roughly?"
+    },
+    {
+      "timeSeconds": 378.08,
+      "speaker": "Speaker 2",
+      "text": "The cellar stairs are 80 cm wide with a quarter turn. Then the door is 76 cm, and the height there is 1.92 m."
+    },
+    {
+      "timeSeconds": 387.22,
+      "speaker": "Speaker 1",
+      "text": "I will take photos of the stairs and the doorway as well."
+    },
+    {
+      "timeSeconds": 392.72,
+      "speaker": "Speaker 2",
+      "text": "Yes, go ahead. Mind the laundry basket, my daughter built a tower with it."
+    },
+    {
+      "timeSeconds": 398.71,
+      "speaker": "Speaker 1",
+      "text": "So, just to avoid me mixing it up later, the boiler stays noted as kitchen, not cellar."
+    },
+    {
+      "timeSeconds": 406.32,
+      "speaker": "Speaker 2",
+      "text": "Correct. Boiler in the kitchen niche, indoor unit in the cellar laundry room."
+    },
+    {
+      "timeSeconds": 412.44,
+      "speaker": "Speaker 1",
+      "text": "Now the outdoor unit. Where could it stand outside?"
+    },
+    {
+      "timeSeconds": 416.05,
+      "speaker": "Speaker 2",
+      "text": "Only in the small rear garden, really. The neighbours' gardens adjoin on both sides, so we do not have a side passage."
+    },
+    {
+      "timeSeconds": 424.2,
+      "speaker": "Speaker 1",
+      "text": "How far would that be from neighbouring buildings, roughly?"
+    },
+    {
+      "timeSeconds": 427.6,
+      "speaker": "Speaker 2",
+      "text": "About 5-10 m, depending where exactly it stands in the garden."
+    },
+    {
+      "timeSeconds": 432.8,
+      "speaker": "Speaker 1",
+      "text": "Okay. We will have the planner look at clearances and sound rules before we promise a position."
+    },
+    {
+      "timeSeconds": 439.89,
+      "speaker": "Speaker 2",
+      "text": "That is my main worry, to be honest. I do not want trouble over a humming box."
+    },
+    {
+      "timeSeconds": 447.04,
+      "speaker": "Speaker 1",
+      "text": "Understandable. I will take photos of the rear garden now, just for placement planning."
+    },
+    {
+      "timeSeconds": 452.45,
+      "speaker": "Speaker 2",
+      "text": "Fine. The lawn looks terrible, but that is not part of your offer, I hope."
+    },
+    {
+      "timeSeconds": 459.29,
+      "speaker": "Speaker 1",
+      "text": "No garden advice from me today."
+    },
+    {
+      "timeSeconds": 462.85,
+      "speaker": "Speaker 2",
+      "text": "Good. My son already says I should pave all of it so he can play basketball."
+    },
+    {
+      "timeSeconds": 470.07,
+      "speaker": "Speaker 1",
+      "text": "Let me recap before I pack up: you want PV in the seven to ten kWp range, heat pump, and the 11 kW wallbox together."
+    },
+    {
+      "timeSeconds": 480.69,
+      "speaker": "Speaker 2",
+      "text": "Yes, PV, heat pump and wallbox all in one project. That is the goal."
+    },
+    {
+      "timeSeconds": 486.1,
+      "speaker": "Speaker 1",
+      "text": "I will take the notes back to our planning team. The shared house connection is the big point to clarify."
+    },
+    {
+      "timeSeconds": 494.74,
+      "speaker": "Speaker 2",
+      "text": "Makes sense. If you need access to number 14 later, tell me early and I will speak with Hinrichs."
+    },
+    {
+      "timeSeconds": 501.67,
+      "speaker": "Speaker 1",
+      "text": "Great. I think I have what I need for the first planning step."
+    },
+    {
+      "timeSeconds": 507.47,
+      "speaker": "Speaker 2",
+      "text": "Thanks for coming by this late. I will walk you out before the gate wins again."
+    }
+  ]
+}

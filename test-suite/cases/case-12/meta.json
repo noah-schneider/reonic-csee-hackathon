@@ -1,0 +1,165 @@
+{
+  "id": "case-12",
+  "title": "House connection in the neighbour's cellar, small main fuse, large load planned",
+  "category": "hazard",
+  "scope": "both",
+  "edge_cases": [
+    "terraced house with shared supply",
+    "house connection box not in own house",
+    "PV + heat pump + wallbox",
+    "combi boiler without tank"
+  ],
+  "visit_date": "2026-12-02",
+  "people": [
+    "consultant Hauke Brandes from Weserstrom Technik",
+    "homeowner Jan Oltmanns"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Hauke Brandes from Weserstrom Technik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Jan Oltmanns"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "20261202_182243.jpg": {
+      "key": "front",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "a row of terraced houses seen from the street",
+      "qa": {
+        "ok": true,
+        "observed": "A real street-level photo of a row of brick terraced houses with a parked Audi car in front, with no visible caption overlay or watermark."
+      }
+    },
+    "DJI_0414.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "the continuous roof of a row of terraced houses from above",
+      "qa": {
+        "ok": true,
+        "observed": "An aerial real photograph shows the continuous roof of a row of terraced houses with back gardens below and no readable text."
+      }
+    },
+    "20261202_182836.jpg": {
+      "key": "hak",
+      "role": "site",
+      "slots": [
+        "hak_ph"
+      ],
+      "shows": "an old sealed electrical connection box on a cellar wall with a cable coming through the wall",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of an old sealed electrical connection box on a cellar wall with a cable entering through the wall, labeled \"35 A\"."
+      }
+    },
+    "20261202_183227.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open older meter cabinet with a digital meter and rows of breakers",
+      "qa": {
+        "ok": true,
+        "observed": "An open older meter cabinet is shown with a digital meter in the lower center and multiple rows of breakers and fuses above it; no legible model text is clearly readable."
+      }
+    },
+    "20261202_183359.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1EMH0057309981 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a digital electricity meter labeled EMH/eHZ-Zähler, with the number 1EMH0057309981 legible."
+      }
+    },
+    "20261202_183519.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "shows": "a compact wall-hung gas boiler in a kitchen without any hot water tank",
+      "qa": {
+        "ok": true,
+        "observed": "A real kitchen photo shows a compact wall-hung Vaillant ecoTEC pro gas boiler mounted above the floor with no hot water tank visible."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "filled",
+        "value": [
+          "Instantaneous water heater"
+        ]
+      },
+      {
+        "key": "building_info",
+        "item_id": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+        "title": "More information about the building",
+        "status": "filled",
+        "value": "Mid-terrace house from 1964. The house connection box is in the cellar of the end-terrace neighbour at no. 14; the supply is looped through the party wall into an old sealed box labelled 35 A, shared by four houses."
+      },
+      {
+        "key": "cab_replace",
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "status": "filled",
+        "value": "Not sure"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "house connection",
+        "connection box",
+        "main fuse",
+        "35 a",
+        "hak",
+        "service connection"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "House connection is shared via the neighbour's cellar (no. 14) and labelled 35 A: PV + heat pump + 11 kW wallbox need a grid operator check and probably a connection upgrade or an own house connection."
+      },
+      {
+        "level": "medium",
+        "text": "No hot water tank (gas combi boiler): the heat pump needs a new tank and space for it."
+      },
+      {
+        "level": "medium",
+        "text": "Meter cabinet is full; replacement or extension likely."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

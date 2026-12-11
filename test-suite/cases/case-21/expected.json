@@ -1,0 +1,445 @@
+{
+  "items": {
+    "6c27d96c-a094-4a04-a792-66b929c22029": {
+      "status": "filled",
+      "value": "9004bed8-4ef4-4be8-923c-41f18601075c",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 103,
+          "quote": "Yes, let us go with about twelve kWp."
+        }
+      ]
+    },
+    "b5e75f13-f2fc-4213-8877-e749616d3f8e": {
+      "status": "filled",
+      "value": "5658cef7-0066-4811-9465-6be36adc046a",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 84,
+          "quote": "We do want the energy manager for surplus charging."
+        }
+      ]
+    },
+    "9e6950c6-70b7-4121-acb7-f4a348826585": {
+      "status": "filled",
+      "value": "74500378-6d1d-4d7c-bfe3-ca2e3b15da79",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 92,
+          "quote": "Yes, about five months from now. I can live with that."
+        }
+      ]
+    },
+    "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
+      "status": "filled",
+      "value": "c780a948-ab37-458a-91f4-1f64c5536bdb",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 95,
+          "quote": "the Stadtwerke sent a written offer last month. I concede."
+        }
+      ]
+    },
+    "3a610b58-00e9-4a9f-8250-dfde30075803": {
+      "status": "filled",
+      "value": "Wallbox for the electric car that arrives next year; surplus charging.",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 20,
+          "quote": "wallbox for the electric car that arrives next year, and if possible surplus charging."
+        }
+      ]
+    },
+    "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
+      "status": "filled",
+      "value": "5f14b66f-ab89-4d37-acaa-bddc0666d4fd",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 24,
+          "quote": "No, not listed."
+        }
+      ]
+    },
+    "f2e029d6-2700-460b-b79b-1c1789c52e39": {
+      "status": "filled",
+      "value": "bb8e651a-8ac4-492d-8c14-71aaee98c515",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 26,
+          "quote": "Yes, owner and primary residence."
+        }
+      ]
+    },
+    "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
+      "status": "filled",
+      "value": "72cf61ad-64b0-4b5b-bdcb-c8d599cfcc67",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 38,
+          "quote": "Scaffolding is no problem, yes."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_8495.jpg"
+        }
+      ]
+    },
+    "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
+      "value": {
+        "806a352f-7026-44bc-9101-d8dc8f9bd449": [
+          "IMG_8495.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_8495.jpg"
+        }
+      ]
+    },
+    "c492d8da-7a50-4054-b0ee-6a3420847abf": {
+      "status": "missing",
+      "note": "Not covered during the visit."
+    },
+    "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
+      "value": {
+        "842e9534-7f80-452a-b4af-4f8159b44e9a": [
+          "DJI_0427.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "DJI_0427.jpg"
+        }
+      ],
+      "note": "No photo for: Roof surfaces not to cover."
+    },
+    "faf31360-166e-49e0-b2e1-0448c2138fc5": {
+      "status": "filled",
+      "value": "35 degrees",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 42,
+          "quote": "Right, 35 degrees. I rounded badly."
+        }
+      ]
+    },
+    "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
+      "status": "filled",
+      "value": "ea5661bf-9d8d-4c3f-b413-17b628a47bdf",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 44,
+          "quote": "Flat tile."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_8494.jpg"
+        }
+      ]
+    },
+    "8386b490-4831-4fd2-b8b1-2b2029872d15": {
+      "value": {
+        "a21f5534-2048-4635-9a47-4786677b58da": [
+          "IMG_8494.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_8494.jpg"
+        }
+      ]
+    },
+    "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
+      "value": {
+        "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5": [
+          "IMG_8497.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_8497.jpg"
+        }
+      ]
+    },
+    "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
+      "status": "filled",
+      "value": "bdde3552-a080-4c8b-a9b9-3a5f892b9e06",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 61,
+          "quote": "no meter cabinet replacement."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_8497.jpg"
+        }
+      ]
+    },
+    "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
+      "status": "missing",
+      "note": "Not covered during the visit."
+    },
+    "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "1de0a7b5-efbc-484b-8b99-b7894753754a": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "4a8e978c-35ba-49ef-b311-dc0b423a03d7": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "aeea755f-d220-41f8-9175-f22d35fbc349": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "4de79312-09c1-4786-af04-56ff91d32a12": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "7715652d-e2de-475b-9653-781ce74620f3": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "409f7ad8-414c-4014-9461-a28450eae8d7": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "f2efc498-c270-4a19-8943-9f390c5c98c6": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "5dd345d5-89fc-4db5-a60c-31599a7fdf5c": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "a2aa5384-bca5-49f5-8528-3055955fa440": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "04111cdb-40ae-4417-a193-33ded8e28e7d": {
+      "status": "filled",
+      "value": "23.11.1975",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 75,
+          "quote": "Use mine, 23.11.1975."
+        }
+      ]
+    },
+    "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
+      "status": "filled",
+      "value": "38985898-169d-44b2-8b58-20e571e8765e",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 68,
+          "quote": "We would apply Module 1"
+        }
+      ]
+    },
+    "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
+      "status": "filled",
+      "value": "a2bdbdd8-31aa-43d3-9d95-1c9412c535f2",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 70,
+          "quote": "EEBUS, digital, not a relay solution."
+        }
+      ]
+    },
+    "0c08e347-ba0f-481b-875a-622e45450818": {
+      "status": "filled",
+      "value": "92e943e4-8bda-4f45-8e41-292590318975",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 73,
+          "quote": "No existing PV, no balcony solar, nothing."
+        }
+      ]
+    },
+    "f730f804-c238-4e42-aa2e-a58745297225": {
+      "status": "not_applicable",
+      "note": "Does not apply to this property."
+    },
+    "02312763-1094-45f4-89a8-7df62a843f2e": {
+      "status": "filled",
+      "value": "1ESY1163317745",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 60,
+          "quote": "It is 1ESY1163317745."
+        },
+        {
+          "type": "photo",
+          "file": "IMG_8499.jpg"
+        }
+      ]
+    },
+    "28e68255-1c6f-4cec-93a1-f13444060f26": {
+      "status": "filled",
+      "value": "Utility room next to the garage",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 55,
+          "quote": "Yes, utility room next to the garage."
+        }
+      ]
+    },
+    "4e92c68d-178d-421d-bfe0-e730784e6feb": {
+      "status": "not_applicable",
+      "note": "Does not apply to this property."
+    },
+    "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
+      "status": "filled",
+      "value": "a26318e2-382e-40e9-a795-680e89ef7f04",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 29,
+          "quote": "Yes, single-family house."
+        }
+      ]
+    },
+    "bbb6898c-dffd-44d9-8e06-a42e5643d9de": {
+      "status": "filled",
+      "value": "7a6cd366-e365-4625-8d57-0d5083ed54fd",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 63,
+          "quote": "no meters need merging."
+        }
+      ]
+    },
+    "c72e7218-9c14-4299-84a9-f85a80aee8dc": {
+      "status": "filled",
+      "value": "97a6ed5b-9310-45e7-adcd-2d22728acfac",
+      "evidence": [
+        {
+          "type": "transcript",
+          "segment": 63,
+          "quote": "No meter change needed either"
+        }
+      ]
+    },
+    "2541a74d-d6fb-4c29-b866-1a159bdac688": {
+      "value": {
+        "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f": [
+          "IMG_8499.jpg"
+        ]
+      },
+      "status": "filled",
+      "evidence": [
+        {
+          "type": "photo",
+          "file": "IMG_8499.jpg"
+        }
+      ]
+    },
+    "05b94107-b12a-45c5-9682-a538d7f8a6e4": {
+      "value": {},
+      "status": "not_applicable",
+      "note": "Nothing to photograph: not present."
+    },
+    "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Service connection box."
+    },
+    "c53e0089-f574-4d16-87e6-12e4046ac946": {
+      "value": {},
+      "status": "missing",
+      "note": "No photo for: Power of attorney."
+    },
+    "148134d0-069e-402e-8098-3799af32c279": {
+      "status": "filled",
+      "value": [
+        "9fa05e6f-ab61-4f8f-9e70-1aede7b1439a",
+        "35835be6-be60-4433-9ec5-3ddcecf98151",
+        "3e7dea0b-fe56-4e28-ade2-544ad842e264",
+        "5285d876-f281-4c9c-b3be-25b1d48851c6"
+      ]
+    },
+    "6e3005da-1499-4a57-91de-79d6f15719b5": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "493519fa-c6eb-463f-bc3b-1585317f8716": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "562091a5-de37-4c4a-93a9-500f85b53a52": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "56a5c6e3-8b48-4181-9015-1ba7b54b6282": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "3f99f655-a4fe-4fc8-87d0-411c9d5083c7": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "8725cdfd-dd2a-4a6f-8de6-a927291132ab": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "ddae4772-80e2-452f-b0a7-d32d8fc084e9": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    },
+    "025b3032-678d-4113-828c-ac733e37f1cf": {
+      "status": "not_applicable",
+      "note": "Heat pump is not part of this visit."
+    }
+  },
+  "flags": [
+    {
+      "level": "low",
+      "text": "The couple revised system size, timeline, competing offer and energy management during the visit; the final agreements were recorded."
+    }
+  ]
+}

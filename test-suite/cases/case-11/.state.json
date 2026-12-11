@@ -1,0 +1,171 @@
+{
+ "photos": {
+  "street": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a historic half-timbered town house on a narrow old-town street, with no readable text visible."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a steep roof covered with flat rounded beaver-tail tiles laid in overlapping fish-scale rows, with nearby houses in the background."
+   }
+  },
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real courtyard photo showing a steep red roof covered with flat round-ended tiles on a house, with no visible text or watermark."
+   }
+  },
+  "yard": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a narrow cobblestone inner courtyard enclosed by the walls of neighboring buildings, with an arched wooden gate, bicycles, and trash bins visible."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a vaulted stone cellar showing a wall-mounted boiler and a large white hot water tank, with no readable text visible."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph shows an open modern meter cabinet with a digital meter labeled “Logarex,” and the meter display shows “1.8.8” and “11.000070846291.”"
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 17,
+    "quote": "5-7 kWp feels about right"
+   },
+   "ems": {
+    "segment": 19,
+    "quote": "Yes, smart energy management is something we want."
+   },
+   "timeline": {
+    "segment": 15,
+    "quote": "in 6-12 months would suit us"
+   },
+   "competitor": {
+    "segment": 13,
+    "quote": "No, we do not have a competing offer."
+   },
+   "wishes": {
+    "segment": 23,
+    "quote": "Modules as invisible as possible, only on the courtyard side, and a quiet heat pump because of the narrow courtyard."
+   },
+   "listed": {
+    "segment": 25,
+    "quote": "we could not change the facade windows because of the heritage office, and the roof colour was prescribed too"
+   },
+   "ownership": {
+    "segment": 9,
+    "quote": "we own it. It is our primary residence"
+   },
+   "scaffold": {
+    "segment": 29,
+    "quote": "Yes, scaffolding can be put up."
+   },
+   "building_info": {
+    "segment": 7,
+    "quote": "half-timbered town house from around 1780, and we have renovated since 2012. The courtyard is only through the gateway"
+   },
+   "pitch": {
+    "segment": 33,
+    "quote": "the roof pitch is 48 degrees"
+   },
+   "tile": {
+    "segment": 35,
+    "quote": "It is Beaver tail"
+   },
+   "cab_replace": {
+    "segment": 43,
+    "quote": "No, the meter cabinet does not need replacement."
+   },
+   "hotwater": {
+    "segment": 57,
+    "quote": "Hot water is via a storage tank"
+   },
+   "solarthermal": {
+    "segment": 59,
+    "quote": "No, no solar thermal system."
+   },
+   "hw_info": {
+    "segment": 57,
+    "quote": "Hot water is via a storage tank, 200 l from the 2012 renovation, and we are three people in the household."
+   },
+   "passage": {
+    "segment": 51,
+    "quote": "In the vaulted cellar, the door is 74 cm wide and the vault is 1.85 m high at the apex."
+   },
+   "boiler_notes": {
+    "segment": 53,
+    "quote": "the gas condensing boiler is from 2012 in this vaulted cellar, and the sandstone walls are slightly damp"
+   },
+   "distance": {
+    "segment": 63,
+    "quote": "It is less than 5 m to the neighbouring buildings, definitely < 5 m."
+   },
+   "outdoor_info": {
+    "segment": 61,
+    "quote": "Only the inner courtyard is possible. It is enclosed by neighbouring buildings on three sides."
+   },
+   "dob": {
+    "segment": 67,
+    "quote": "my date of birth is 25.07.1980."
+   },
+   "existing_pv": {
+    "segment": 21,
+    "quote": "No existing PV, no balcony solar."
+   },
+   "meter_no": {
+    "segment": 41,
+    "quote": "The meter number is 1LOG0070046291."
+   },
+   "meter_loc": {
+    "segment": 39,
+    "quote": "ground floor hallway, in this niche behind the front door"
+   },
+   "property": {
+    "segment": 9,
+    "quote": "Yes, a single-family house"
+   },
+   "merge": {
+    "segment": 45,
+    "quote": "No, nothing to merge here."
+   },
+   "meter_change": {
+    "segment": 47,
+    "quote": "No meter change needed"
+   },
+   "apply_meter": {
+    "segment": 47,
+    "quote": "please do not apply for a meter"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Philipp Seidel from Regnitz Energietechnik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Claudia Hofmann"
+   }
+  ]
+ }
+}

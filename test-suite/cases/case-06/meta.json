@@ -1,0 +1,148 @@
+{
+  "id": "case-06",
+  "title": "Roof tiles: homeowner says flat clay tiles, close-up shows Frankfurt pan",
+  "category": "conflict",
+  "scope": "pv",
+  "edge_cases": [
+    "photo vs transcript conflict",
+    "tile type"
+  ],
+  "visit_date": "2026-11-06",
+  "people": [
+    "consultant Daniel Hartmann from Kurpfalz Solar",
+    "homeowner Emre Yılmaz"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Daniel Hartmann from Kurpfalz Solar"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Emre Yılmaz"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0735.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "the pitched roof of a semi-detached house from above",
+      "qa": {
+        "ok": true,
+        "observed": "A real aerial photo shows the pitched brown-tiled roof of a semi-detached house from above, with no visible text, caption, or watermark."
+      }
+    },
+    "PXL_20261106_160000537.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "close-up of roof tiles with a pronounced double-roll wave profile made of concrete, clearly not flat tiles",
+      "qa": {
+        "ok": true,
+        "observed": "A real close-up photo of reddish concrete roof tiles with a pronounced double-roll wave profile, with no visible caption, watermark, or readable text."
+      }
+    },
+    "PXL_20261106_160040493.jpg": {
+      "key": "tile2",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "a roof tile with a double-roll wave profile held in a hand",
+      "qa": {
+        "ok": true,
+        "observed": "A hand is holding a red double-roll wave roof tile above a tiled roof, with no visible text, caption, or watermark."
+      }
+    },
+    "PXL_20261106_160115645.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "the garden facade of a house with free ground",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a house’s garden-facing facade with an open grassy yard and patio area is shown, with no readable text or model names visible."
+      }
+    },
+    "PXL_20261106_160246081.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open meter cabinet with a digital meter and DIN-rail breakers",
+      "qa": {
+        "ok": true,
+        "observed": "An open beige electrical meter cabinet is shown with a digital ISKRA meter and rows of DIN-rail breakers labeled F1 through F15, with no visible watermark or caption overlay."
+      }
+    },
+    "PXL_20261106_160436522.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1ESY1160294415 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of an EasyMeter Q3DA1004 digital electricity meter showing the serial number 1ESY1160294415 and a display reading of 017332.5 kWh."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "conflict",
+        "value": "Frankfurt pan tile"
+      },
+      {
+        "key": "property",
+        "item_id": "95a7efc3-2acd-4307-a42a-d973f618f6bc",
+        "title": "Property type",
+        "status": "filled",
+        "value": "Semi-detached house"
+      },
+      {
+        "key": "competitor",
+        "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+        "title": "Competing offer received?",
+        "status": "filled",
+        "value": "Yes"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "tile"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "Tile type conflict: homeowner says flat clay tiles, photos show Frankfurt pan tiles. Plan roof hooks for Frankfurt pan and confirm."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "case-05",
+  "title": "Hot water: homeowner says instantaneous heater, photo shows storage tank",
+  "category": "conflict",
+  "scope": "hp",
+  "edge_cases": [
+    "photo vs transcript conflict",
+    "hot water supply"
+  ],
+  "visit_date": "2026-10-29",
+  "people": [
+    "consultant Annika Busch from Fuldatal Wärmetechnik",
+    "homeowner Thomas Wagner"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Annika Busch, consultant from Fuldatal Wärmetechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Thomas Wagner, homeowner"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_3633.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "shows": "a large cylindrical hot water storage tank standing next to a wall-hung boiler and connected to it with pipes",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a wall-hung Buderus boiler connected by pipes to a large blue cylindrical hot water storage tank, with no visible watermark or caption overlay."
+      }
+    },
+    "IMG_3635.jpg": {
+      "key": "tank",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "shows": "a large blue hot water storage tank with pipes attached",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a large blue Buderus Logalux SU200 hot water storage tank with attached pipes, in a utility room."
+      }
+    },
+    "IMG_3636.jpg": {
+      "key": "plate",
+      "role": "site",
+      "slots": [
+        "nameplate_ph"
+      ],
+      "shows": "a boiler type plate with Logamax plus readable",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a Buderus boiler type plate showing \"Logamax plus GB162-25\" with details including BN 0432, 24,0 kW, 25,6 kW, 22,1 kW, 23,7 kW, 3 bar, 90 °C, IP X4D, 20 mbar, and BJ 2006."
+      }
+    },
+    "IMG_3638.jpg": {
+      "key": "outdoor",
+      "role": "site",
+      "slots": [
+        "outdoor_ph",
+        "wall_out_ph"
+      ],
+      "shows": "the back wall of a house beside a terrace with garden",
+      "qa": {
+        "ok": true,
+        "observed": "A real outdoor photo shows the back wall of a house beside a stone terrace and a narrow garden path with hedges."
+      }
+    },
+    "IMG_3640.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1LOG0065118842 legible",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a real Logarex digital electricity meter, and the number 1LOG0065118842 is legible on the meter."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "conflict",
+        "value": [
+          "Hot water storage tank"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "hot water",
+        "tank"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Hot water conflict: homeowner reports only an under-sink instantaneous heater, photos show a large storage tank at the boiler. Verify before sizing the heat pump tank."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

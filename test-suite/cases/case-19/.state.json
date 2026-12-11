@@ -1,0 +1,143 @@
+{
+ "photos": {
+  "heater": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real indoor photograph shows an old cream-colored electric night-storage heater beneath a window in a wood-paneled room, with no readable model text visible."
+   }
+  },
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a house with a tiled roof and an attached extension, with no visible text, model names, watermarks, solar panels, or outdoor HVAC units."
+   }
+  },
+  "m_a": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an old Ferraris disc electricity meter with a single mechanical counter showing 061844 kWh, labeled Nr. 7384291 and 10(60)A 220V 50 Hz 375 U/kWh, with 1987 printed below."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an old electrical meter board with two side-by-side electromechanical disc meters; the left meter appears to read 000669 kWh and the right meter’s main register appears to read 000899 kWh, with no visible watermark or caption overlay."
+   }
+  },
+  "m_b": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of an old AEG Drehstromzähler electricity meter with two counter rows labeled HT and NT, showing readings around 05945 and 03616, model C14U, Nr. 6120775."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real close-up photo of dark roof tiles with a double-roll wave profile on a pitched roof, with no readable text."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 21,
+    "quote": "I was thinking 7-10 kWp, not tiny"
+   },
+   "ems": {
+    "segment": 23,
+    "quote": "No, I don't want smart energy management"
+   },
+   "timeline": {
+    "segment": 27,
+    "quote": "I would like it in 4-6 months"
+   },
+   "competitor": {
+    "segment": 25,
+    "quote": "No, I have no competing offer"
+   },
+   "wishes": {
+    "segment": 59,
+    "quote": "I want to get rid of the night-storage tariff, and later maybe infrared panels in the extension"
+   },
+   "listed": {
+    "segment": 13,
+    "quote": "No, not listed, nothing like that."
+   },
+   "ownership": {
+    "segment": 11,
+    "quote": "I am the owner, and this is my primary residence."
+   },
+   "scaffold": {
+    "segment": 37,
+    "quote": "Yes, scaffolding can be put up."
+   },
+   "building_info": {
+    "segment": 15,
+    "quote": "The house is from 1971, with an extension from 1979 that is heated with night-storage heaters."
+   },
+   "pitch": {
+    "segment": 33,
+    "quote": "It is 30 degrees."
+   },
+   "tile": {
+    "segment": 35,
+    "quote": "Frankfurt pan tile, yes."
+   },
+   "cab_replace": {
+    "segment": 58,
+    "quote": "The old cabinet has to be replaced for that."
+   },
+   "dob": {
+    "segment": 65,
+    "quote": "My date of birth is 04.04.1952."
+   },
+   "existing_pv": {
+    "segment": 17,
+    "quote": "No, no existing PV and no balcony solar."
+   },
+   "meter_no": {
+    "segment": 49,
+    "quote": "The household meter number is 7384291."
+   },
+   "meter_loc": {
+    "segment": 45,
+    "quote": "The meters are in the cellar, on the old meter board in the corridor."
+   },
+   "merged_nos": {
+    "segment": 52,
+    "quote": "7384291 as household and 6120775 as the night-storage dual tariff meter"
+   },
+   "property": {
+    "segment": 9,
+    "quote": "Yes, it is a single-family house."
+   },
+   "merge": {
+    "segment": 54,
+    "quote": "the two meters will be merged into one new bidirectional meter"
+   },
+   "meter_change": {
+    "segment": 56,
+    "quote": "the meter change is needed because the new meter must measure both directions"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Robert Engelhardt from Pfälzer Solarbau"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Ursula Zimmermann"
+   }
+  ]
+ }
+}

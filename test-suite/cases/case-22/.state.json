@@ -1,0 +1,132 @@
+{
+ "photos": {
+  "poa": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows a paper form titled \"Vollmacht\" with the IBAN and BIC lines left blank, filled with handwritten details including \"Meyer, Hans,\" \"Blumenweg 24,\" \"26160 Bad Zwischenahn,\" phone \"0472 / 123 4567,\" and date \"23.05.2024.\""
+   }
+  },
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real outdoor photograph shows a white house with a dark tiled roof viewed from a garden with bushes and trees in the foreground."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph shows a close-up of brown roof tiles with a double-roll wave profile on a house roof, with no readable text visible."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a Landis+Gyr E650 digital electricity meter showing the legible ID number 1EBZ0105518823."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open older electrical meter cabinet is shown in a real photograph, with a digital ISKRA meter visible along with labels such as “I-ON” and several handwritten circuit labels."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 21,
+    "quote": "I was thinking around 7-10 kWp"
+   },
+   "ems": {
+    "segment": 23,
+    "quote": "Yes, definitely. I like to see it in an app and use it intelligently."
+   },
+   "timeline": {
+    "segment": 25,
+    "quote": "In 6-12 months would fit"
+   },
+   "competitor": {
+    "segment": 27,
+    "quote": "No, not yet. I only spoke briefly to a neighbor, but no offer."
+   },
+   "wishes": {
+    "segment": 21,
+    "quote": "I would like battery storage. Mainly I want it installed before I move in next year."
+   },
+   "listed": {
+    "segment": 15,
+    "quote": "No, no listed building."
+   },
+   "ownership": {
+    "segment": 9,
+    "quote": "My brother and I inherited it together this summer, we applied for the certificate of inheritance, but it is still pending"
+   },
+   "scaffold": {
+    "segment": 37,
+    "quote": "Yes, that should be possible."
+   },
+   "building_info": {
+    "segment": 17,
+    "quote": "Yes, a single-family house from 1976, and since my father died it has been empty."
+   },
+   "pitch": {
+    "segment": 33,
+    "quote": "It says 30 degrees."
+   },
+   "tile": {
+    "segment": 35,
+    "quote": "Frankfurt pan tile, that is what the roofer told my father years ago."
+   },
+   "cab_replace": {
+    "segment": 51,
+    "quote": "No, I am not sure about the meter cabinet replacement."
+   },
+   "dob": {
+    "segment": 13,
+    "quote": "Yes, it is 09.02.1979."
+   },
+   "existing_pv": {
+    "segment": 19,
+    "quote": "No, nothing. No existing PV and no balcony panel."
+   },
+   "meter_no": {
+    "segment": 45,
+    "quote": "It is 1EBZ0105518823."
+   },
+   "meter_loc": {
+    "segment": 41,
+    "quote": "In the cellar, first room on the right."
+   },
+   "property": {
+    "segment": 17,
+    "quote": "Yes, a single-family house from 1976"
+   },
+   "merge": {
+    "segment": 48,
+    "quote": "So no meters need merging"
+   },
+   "meter_change": {
+    "segment": 48,
+    "quote": "I will write no meter change needed."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Matthias Keller from Mainfranken Solar"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Katharina Vogel"
+   }
+  ]
+ }
+}

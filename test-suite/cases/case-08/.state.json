@@ -1,0 +1,186 @@
+{
+ "photos": {
+  "roof": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real aerial photo of a red tiled roof with two dark flat-plate solar thermal collectors mounted side by side, with no legible text visible."
+   }
+  },
+  "balcony": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photograph of a house balcony railing with two photovoltaic modules mounted side by side and no visible text, watermark, or caption overlay."
+   }
+  },
+  "tile": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real close-up photo of weathered reddish roof tiles with a double-roll wave profile on a sloped roof, with gutter leaves and a ladder visible."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a boiler room showing a WOLF wall-hung boiler beside a tall WOLF hot water tank and a central solar pump station/manifold, with no visible caption overlay or watermark."
+   }
+  },
+  "plate": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a real boiler type plate sticker from WOLF, model CGB-20, with readable details including Baujahr 2008, 230 V AC, 50 Hz, 125 W, and Ident.-Nr. 8616201."
+   }
+  },
+  "cab": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open electrical meter cabinet with a digital meter and multiple breakers is shown in a real photograph, and I can make out a meter reading of about 006807 with no visible watermark or caption overlay."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a Landis+Gyr E450 digital electricity meter showing the legible number 1EMH0061730452 and a display reading 030218.6 kWh."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The transcript gives usable building information: the house is from 1996 and located in Cottbus."
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 17,
+    "quote": "I was thinking 7-10 kWp."
+   },
+   "ems": {
+    "segment": 73,
+    "quote": "smart energy management should bring all together"
+   },
+   "timeline": {
+    "segment": 23,
+    "quote": "In 4-6 months would be good."
+   },
+   "competitor": {
+    "segment": 21,
+    "quote": "No competing offer received."
+   },
+   "wishes": {
+    "segment": 15,
+    "quote": "keep the solar thermal collectors if possible, and battery storage wanted"
+   },
+   "listed": {
+    "segment": 27,
+    "quote": "No, not listed."
+   },
+   "ownership": {
+    "segment": 25,
+    "quote": "owner and primary residence"
+   },
+   "scaffold": {
+    "segment": 39,
+    "quote": "Yes, scaffolding can be put up."
+   },
+   "pitch": {
+    "segment": 35,
+    "quote": "35 degrees"
+   },
+   "tile": {
+    "segment": 37,
+    "quote": "Frankfurt pan tile."
+   },
+   "cab_replace": {
+    "segment": 65,
+    "quote": "no meter cabinet replacement"
+   },
+   "hotwater": {
+    "segment": 13,
+    "quote": "Yes, hot water storage tank."
+   },
+   "solarthermal": {
+    "segment": 11,
+    "quote": "Yes, solar thermal."
+   },
+   "hw_info": {
+    "segment": 11,
+    "quote": "Two flat-plate collectors on the south roof, installed in 2008, and they feed a 300 l bivalent solar tank."
+   },
+   "passage": {
+    "segment": 49,
+    "quote": "Cellar door 82 cm wide, ceiling height 2.10 m."
+   },
+   "boiler_notes": {
+    "segment": 53,
+    "quote": "Wolf gas boiler from 2008 with solar station on the wall."
+   },
+   "distance": {
+    "segment": 45,
+    "quote": "I would say 10-20 m"
+   },
+   "outdoor_info": {
+    "segment": 43,
+    "quote": "Outdoor unit planned on the north side by the cellar stairs."
+   },
+   "dob": {
+    "segment": 71,
+    "quote": "30.05.1971."
+   },
+   "p14a": {
+    "segment": 67,
+    "quote": "Let's take Module 1."
+   },
+   "ctrl": {
+    "segment": 69,
+    "quote": "EEBUS, digital."
+   },
+   "existing_pv": {
+    "segment": 9,
+    "quote": "No, we have never had PV, nothing that makes electricity."
+   },
+   "meter_no": {
+    "segment": 59,
+    "quote": "1EMH0061730452."
+   },
+   "meter_loc": {
+    "segment": 57,
+    "quote": "here in the cellar, on the boiler room wall"
+   },
+   "property": {
+    "segment": 29,
+    "quote": "Single-family house"
+   },
+   "merge": {
+    "segment": 63,
+    "quote": "no meters to merge"
+   },
+   "meter_change": {
+    "segment": 65,
+    "quote": "no meter change"
+   },
+   "apply_meter": {
+    "segment": 65,
+    "quote": "don't apply for a meter"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Franziska Lehmann from Spreewald Energie"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Piotr Nowak"
+   }
+  ]
+ }
+}

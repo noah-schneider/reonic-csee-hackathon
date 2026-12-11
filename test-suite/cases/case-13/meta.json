@@ -1,0 +1,168 @@
+{
+  "id": "case-13",
+  "title": "Boiler room with old oil tank and suspect pipe lagging",
+  "category": "hazard",
+  "scope": "hp",
+  "edge_cases": [
+    "oil tank removal",
+    "possible asbestos / old mineral wool pipe insulation",
+    "hazard described only casually"
+  ],
+  "visit_date": "2026-10-20",
+  "people": [
+    "consultant Verena Kraft from Rhönwärme",
+    "homeowner Gerhard Baumann"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Verena Kraft from Rhönwärme"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Gerhard Baumann"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_6012.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "shows": "an old floor-standing oil boiler with an oil burner",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of an old floor-standing blue Viessmann oil boiler with a red oil burner attached, shown in a basement/boiler room with no visible caption overlay or watermark."
+      }
+    },
+    "IMG_6014.jpg": {
+      "key": "plate",
+      "role": "site",
+      "slots": [
+        "nameplate_ph"
+      ],
+      "shows": "a worn boiler nameplate",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a worn Viessmann boiler nameplate for a Vitola-biferral Ölheizkessel, with legible details including Baujahr 1994, Nenn-Wärmeleistung 27 kW, Öldurchsatz 2,1 kg/h, zul. Betriebsüberdruck 3 bar, and Herstell-Nummer 7545541."
+      }
+    },
+    "IMG_6016.jpg": {
+      "key": "tank",
+      "role": "site",
+      "slots": [],
+      "shows": "a large old steel heating oil tank filling a cellar room",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph shows a large old steel heating oil tank filling a narrow cellar room, with no legible text or model numbers visible."
+      }
+    },
+    "IMG_6018.jpg": {
+      "key": "pipes",
+      "role": "site",
+      "slots": [],
+      "shows": "old pipes with crumbling white fibrous insulation wrapped in cloth",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows old ceiling pipes wrapped in cloth with crumbling white fibrous insulation exposed at a damaged joint, and no readable text, caption, or watermark is visible."
+      }
+    },
+    "IMG_6020.jpg": {
+      "key": "indoor",
+      "role": "site",
+      "slots": [
+        "indoor_ph",
+        "wall_in_ph"
+      ],
+      "shows": "a free corner in a cellar room by an exterior wall",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a basement/cellar utility room shows an empty corner by an exterior wall with a small barred window, pipes, and a boiler."
+      }
+    },
+    "IMG_6021.jpg": {
+      "key": "outdoor",
+      "role": "site",
+      "slots": [
+        "outdoor_ph",
+        "wall_out_ph"
+      ],
+      "shows": "a house side with an outside cellar entrance and a neighbouring house in the distance",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of the side of a house with a sloped outside cellar/basement entrance and a neighboring house visible in the distance."
+      }
+    },
+    "IMG_6023.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1ESY1158830267 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a digital electricity meter labeled EasyMeter shows the legible number 1ESY1158830267."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "boiler_notes",
+        "item_id": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+        "title": "Anything else noticeable",
+        "status": "filled",
+        "value": "Oil boiler from 1994. Welded 4,000 l steel oil tank from 1967 in the adjoining room, still about one third full: must be emptied, cleaned and removed by a certified specialist. Heating pipes have old white fibrous lagging wrapped in cloth that is crumbling: possible asbestos or old mineral wool, sample needed before any work."
+      },
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "filled",
+        "value": [
+          "Hot water storage tank"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "oil tank",
+        "tank"
+      ],
+      [
+        "asbestos",
+        "lagging",
+        "insulation",
+        "kmf",
+        "mineral wool",
+        "fibrous",
+        "fibre"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Pipe lagging in the boiler room is old, fibrous and crumbling: possible asbestos or old mineral wool. Have it sampled before dismantling."
+      },
+      {
+        "level": "high",
+        "text": "4,000 l steel oil tank, about a third full: decommissioning and removal by a certified specialist must be planned and priced."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

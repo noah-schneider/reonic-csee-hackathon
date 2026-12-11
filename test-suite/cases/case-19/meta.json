@@ -1,0 +1,170 @@
+{
+  "id": "case-19",
+  "title": "Two Ferraris meters (household + night-storage dual tariff): merge and change",
+  "category": "metering",
+  "scope": "pv",
+  "edge_cases": [
+    "dual-tariff meter",
+    "meters need merging",
+    "both meter numbers",
+    "meter change needed",
+    "old cabinet"
+  ],
+  "visit_date": "2026-10-15",
+  "people": [
+    "consultant Robert Engelhardt from Pfälzer Solarbau",
+    "homeowner Ursula Zimmermann"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Robert Engelhardt from Pfälzer Solarbau"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Ursula Zimmermann"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "20261015_131613.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an old meter board with two electromechanical disc meters side by side",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an old electrical meter board with two side-by-side electromechanical disc meters; the left meter appears to read 000669 kWh and the right meter’s main register appears to read 000899 kWh, with no visible watermark or caption overlay."
+      }
+    },
+    "20261015_131750.jpg": {
+      "key": "m_a",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "an old disc electricity meter with a single mechanical counter",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an old Ferraris disc electricity meter with a single mechanical counter showing 061844 kWh, labeled Nr. 7384291 and 10(60)A 220V 50 Hz 375 U/kWh, with 1987 printed below."
+      }
+    },
+    "20261015_132144.jpg": {
+      "key": "m_b",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "an old disc electricity meter with two counter rows (dual tariff)",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an old AEG Drehstromzähler electricity meter with two counter rows labeled HT and NT, showing readings around 05945 and 03616, model C14U, Nr. 6120775."
+      }
+    },
+    "20261015_132230.jpg": {
+      "key": "heater",
+      "role": "site",
+      "slots": [],
+      "shows": "an old electric night-storage heater in a room",
+      "qa": {
+        "ok": true,
+        "observed": "A real indoor photograph shows an old cream-colored electric night-storage heater beneath a window in a wood-paneled room, with no readable model text visible."
+      }
+    },
+    "20261015_132548.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a tiled house roof with an attached extension",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a house with a tiled roof and an attached extension, with no visible text, model names, watermarks, solar panels, or outdoor HVAC units."
+      }
+    },
+    "20261015_132759.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "roof tiles with a double-roll wave profile in close-up",
+      "qa": {
+        "ok": true,
+        "observed": "A real close-up photo of dark roof tiles with a double-roll wave profile on a pitched roof, with no readable text."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "merge",
+        "item_id": "bbb6898c-dffd-44d9-8e06-a42e5643d9de",
+        "title": "Meters need merging?",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "merged_nos",
+        "item_id": "4e92c68d-178d-421d-bfe0-e730784e6feb",
+        "title": "If meters are merged: both meter numbers",
+        "status": "filled",
+        "value": "7384291 (household) and 6120775 (night-storage, dual tariff)"
+      },
+      {
+        "key": "meter_change",
+        "item_id": "c72e7218-9c14-4299-84a9-f85a80aee8dc",
+        "title": "Meter change needed?",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "cab_replace",
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "7384291"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "merg",
+        "two meters",
+        "second meter",
+        "dual"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Two Ferraris meters (household and night-storage dual tariff) must be merged and replaced by one bidirectional meter; the old meter board needs replacing."
+      },
+      {
+        "level": "low",
+        "text": "No photo of the scaffolding area or the house connection box."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

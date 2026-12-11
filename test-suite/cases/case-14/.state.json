@@ -1,0 +1,115 @@
+{
+ "photos": {
+  "door": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows a narrow wooden doorway at the top of a stairwell being measured horizontally with a yellow folding rule/tape measure, with no visible caption overlay or watermark."
+   }
+  },
+  "stairs": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo looking down a steep, narrow, winding cellar staircase with wooden steps and white walls, with no readable text visible."
+   }
+  },
+  "beam": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a cellar stair passage with a low dark wooden beam overhead and a yellow folding rule standing vertically to measure the clearance; no readable text or model names are visible."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo shows an older boiler and a large white tank packed into a cramped cellar utility room, with no legible model text visible."
+   }
+  },
+  "outdoor": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A small paved backyard is shown with the rear wall of a house, windows, a drainpipe, and trash bins, with no readable text visible."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a digital electricity meter labeled ISKRAEMECO MT681 shows the legible number 1ISK0079201146."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 17,
+    "quote": "A hot water storage tank"
+   },
+   "solarthermal": {
+    "segment": 19,
+    "quote": "No, no solar thermal"
+   },
+   "hw_info": {
+    "segment": 21,
+    "quote": "old 130 l tank next to the boiler, and we are three people"
+   },
+   "passage": {
+    "segment": 36,
+    "quote": "narrowest is cellar door 68 cm; lowest is beam 1.76 m at bottom of steep, winding stairs"
+   },
+   "boiler_notes": {
+    "segment": 44,
+    "quote": "gas boiler from 1999, small low cellar room, ceiling height in the room itself 1.90 m"
+   },
+   "distance": {
+    "segment": 61,
+    "quote": "I would say 5-10 m"
+   },
+   "outdoor_info": {
+    "segment": 59,
+    "quote": "outdoor unit in the small back yard against the rear wall"
+   },
+   "dob": {
+    "segment": 11,
+    "quote": "my date of birth is 12.09.1970"
+   },
+   "p14a": {
+    "segment": 77,
+    "quote": "let us take Module 1 for § 14a EnWG"
+   },
+   "ctrl": {
+    "segment": 79,
+    "quote": "connection to the control box will be relay contact"
+   },
+   "meter_no": {
+    "segment": 71,
+    "quote": "Meter number is 1ISK0079201146"
+   },
+   "meter_loc": {
+    "segment": 69,
+    "quote": "hallway ground floor, this cupboard under the stairs"
+   },
+   "apply_meter": {
+    "segment": 81,
+    "quote": "I do not apply for a new meter here"
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Ole Jansen from Trave Heiztechnik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Susanne Krüger"
+   }
+  ]
+ }
+}

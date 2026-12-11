@@ -1,0 +1,390 @@
+{
+  "meetingName": "First appointment - heat pump and PV - Hofmann",
+  "segments": [
+    {
+      "timeSeconds": 5.72,
+      "speaker": "Speaker 1",
+      "text": "Good evening, Mrs Hofmann? Philipp Seidel from Regnitz Energietechnik."
+    },
+    {
+      "timeSeconds": 8.96,
+      "speaker": "Speaker 2",
+      "text": "Yes, hello, come in. Sorry, the hallway is always a bit of a shuffle with shoes and bags."
+    },
+    {
+      "timeSeconds": 15.6,
+      "speaker": "Speaker 1",
+      "text": "No problem at all. I found parking quicker than I expected for this part of Bamberg."
+    },
+    {
+      "timeSeconds": 22.03,
+      "speaker": "Speaker 2",
+      "text": "You were lucky. Five o'clock can be awful here, especially when someone stops in the gateway."
+    },
+    {
+      "timeSeconds": 28.38,
+      "speaker": "Speaker 1",
+      "text": "I can imagine. Do you want me to take my shoes off?"
+    },
+    {
+      "timeSeconds": 33.99,
+      "speaker": "Speaker 2",
+      "text": "No, no, it is fine. Would you like water or coffee before we start walking around?"
+    },
+    {
+      "timeSeconds": 40.71,
+      "speaker": "Speaker 1",
+      "text": "Water would be great, thank you. And then we can talk through what you have in mind."
+    },
+    {
+      "timeSeconds": 47.01,
+      "speaker": "Speaker 2",
+      "text": "It is a half-timbered town house from around 1780, and we have renovated since 2012. The courtyard is only through the gateway, so everything comes in that way."
+    },
+    {
+      "timeSeconds": 59.34,
+      "speaker": "Speaker 1",
+      "text": "Okay, and just so I understand the use, is it a single-family house?"
+    },
+    {
+      "timeSeconds": 65.51,
+      "speaker": "Speaker 2",
+      "text": "Yes, a single-family house, and we own it. It is our primary residence, not a rental or anything."
+    },
+    {
+      "timeSeconds": 72.66,
+      "speaker": "Speaker 1",
+      "text": "Good. You had asked about PV and a heat pump together, right?"
+    },
+    {
+      "timeSeconds": 78.11,
+      "speaker": "Speaker 2",
+      "text": "Yes. We have been talking about it for ages, then the winter bills came, and now we thought, okay, let someone look at the house properly."
+    },
+    {
+      "timeSeconds": 89.32,
+      "speaker": "Speaker 1",
+      "text": "Have you already got an offer from another company, or is this the first conversation on site?"
+    },
+    {
+      "timeSeconds": 96.83,
+      "speaker": "Speaker 2",
+      "text": "No, we do not have a competing offer. I phoned one other firm, but it never went further than that."
+    },
+    {
+      "timeSeconds": 105.33,
+      "speaker": "Speaker 1",
+      "text": "Understood. And are you thinking very soon, or more with some planning time?"
+    },
+    {
+      "timeSeconds": 111.53,
+      "speaker": "Speaker 2",
+      "text": "Not immediate, in 6-12 months would suit us. We still have a few things to finish inside."
+    },
+    {
+      "timeSeconds": 118.95,
+      "speaker": "Speaker 1",
+      "text": "For PV, did you have a size in your head, or should I come back with a proposal after measuring?"
+    },
+    {
+      "timeSeconds": 126.55,
+      "speaker": "Speaker 2",
+      "text": "I do not want the whole roof full. Something like 5-7 kWp feels about right, if that fits sensibly."
+    },
+    {
+      "timeSeconds": 134.86,
+      "speaker": "Speaker 1",
+      "text": "And would you want smart energy management, so the heat pump and PV use are coordinated?"
+    },
+    {
+      "timeSeconds": 141.87,
+      "speaker": "Speaker 2",
+      "text": "Yes, smart energy management is something we want. Otherwise I know we will never look at it."
+    },
+    {
+      "timeSeconds": 148.97,
+      "speaker": "Speaker 1",
+      "text": "Do you have any PV already, even a small balcony unit?"
+    },
+    {
+      "timeSeconds": 154.27,
+      "speaker": "Speaker 2",
+      "text": "No existing PV, no balcony solar. Nothing like that so far."
+    },
+    {
+      "timeSeconds": 159.36,
+      "speaker": "Speaker 1",
+      "text": "What is most important visually, if we go outside and look at the roof?"
+    },
+    {
+      "timeSeconds": 165.52,
+      "speaker": "Speaker 2",
+      "text": "Modules as invisible as possible, only on the courtyard side, and a quiet heat pump because of the narrow courtyard."
+    },
+    {
+      "timeSeconds": 174.28,
+      "speaker": "Speaker 1",
+      "text": "Okay, courtyard side. Let us go there first, and I will take a few photos on the way."
+    },
+    {
+      "timeSeconds": 181.87,
+      "speaker": "Speaker 2",
+      "text": "When we renovated, we could not change the facade windows because of the heritage office, and the roof colour was prescribed too, so we are a bit careful with how things look."
+    },
+    {
+      "timeSeconds": 193.83,
+      "speaker": "Speaker 1",
+      "text": "Right, I will keep the courtyard side in mind and then we can see what can be done neatly."
+    },
+    {
+      "timeSeconds": 202.42,
+      "speaker": "Speaker 2",
+      "text": "Through here. The bins are normally not there, my son forgot them after collection."
+    },
+    {
+      "timeSeconds": 208.86,
+      "speaker": "Speaker 1",
+      "text": "Can scaffolding be put up here if the roof work happens?"
+    },
+    {
+      "timeSeconds": 213.4,
+      "speaker": "Speaker 2",
+      "text": "Yes, scaffolding can be put up. It has been done before during the renovation."
+    },
+    {
+      "timeSeconds": 218.9,
+      "speaker": "Speaker 1",
+      "text": "I will take a photo of the access and the gateway, just for the planning file."
+    },
+    {
+      "timeSeconds": 226.22,
+      "speaker": "Speaker 2",
+      "text": "Sure. The roses are not precious, by the way, if someone needs space there."
+    },
+    {
+      "timeSeconds": 232.65,
+      "speaker": "Speaker 1",
+      "text": "Do you know the roof pitch from the old renovation papers?"
+    },
+    {
+      "timeSeconds": 237.07,
+      "speaker": "Speaker 2",
+      "text": "Yes, the roof pitch is 48 degrees. My husband checked it yesterday because he knew you would ask."
+    },
+    {
+      "timeSeconds": 243.96,
+      "speaker": "Speaker 1",
+      "text": "Perfect. And the tile type?"
+    },
+    {
+      "timeSeconds": 246.36,
+      "speaker": "Speaker 2",
+      "text": "It is Beaver tail, the old style flat tiles."
+    },
+    {
+      "timeSeconds": 251.06,
+      "speaker": "Speaker 1",
+      "text": "Thanks. I am taking two photos now, roof and courtyard, and then we can go to the meter."
+    },
+    {
+      "timeSeconds": 258.35,
+      "speaker": "Speaker 2",
+      "text": "This way. Mind the little step, everyone misses it the first time."
+    },
+    {
+      "timeSeconds": 262.9,
+      "speaker": "Speaker 1",
+      "text": "Where is the electricity meter located?"
+    },
+    {
+      "timeSeconds": 265.85,
+      "speaker": "Speaker 2",
+      "text": "The meter is in the ground floor hallway, in this niche behind the front door."
+    },
+    {
+      "timeSeconds": 273.16,
+      "speaker": "Speaker 1",
+      "text": "I will photograph the meter area. Could you read me the meter number, please?"
+    },
+    {
+      "timeSeconds": 280.65,
+      "speaker": "Speaker 2",
+      "text": "The meter number is 1LOG0070046291."
+    },
+    {
+      "timeSeconds": 283.35,
+      "speaker": "Speaker 1",
+      "text": "Do you already know if the meter cabinet would have to be replaced?"
+    },
+    {
+      "timeSeconds": 289.01,
+      "speaker": "Speaker 2",
+      "text": "No, the meter cabinet does not need replacement."
+    },
+    {
+      "timeSeconds": 292.27,
+      "speaker": "Speaker 1",
+      "text": "Is there another meter somewhere that would have to be merged with this one?"
+    },
+    {
+      "timeSeconds": 298.17,
+      "speaker": "Speaker 2",
+      "text": "No, nothing to merge here."
+    },
+    {
+      "timeSeconds": 301.09,
+      "speaker": "Speaker 1",
+      "text": "And from your side, should we plan any meter change or apply for a new meter?"
+    },
+    {
+      "timeSeconds": 308.23,
+      "speaker": "Speaker 2",
+      "text": "No meter change needed, and please do not apply for a meter."
+    },
+    {
+      "timeSeconds": 313.93,
+      "speaker": "Speaker 1",
+      "text": "Good. Then let us go down to the boiler room if that is okay."
+    },
+    {
+      "timeSeconds": 319.03,
+      "speaker": "Speaker 2",
+      "text": "Of course. It gets a little tight here, so I will go first."
+    },
+    {
+      "timeSeconds": 325.65,
+      "speaker": "Speaker 1",
+      "text": "This is the route the indoor unit would take, so do you know the narrowest door and lowest height?"
+    },
+    {
+      "timeSeconds": 334.17,
+      "speaker": "Speaker 2",
+      "text": "In the vaulted cellar, the door is 74 cm wide and the vault is 1.85 m high at the apex."
+    },
+    {
+      "timeSeconds": 341.34,
+      "speaker": "Speaker 1",
+      "text": "Thank you, that is useful. And the current heating is here?"
+    },
+    {
+      "timeSeconds": 347.13,
+      "speaker": "Speaker 2",
+      "text": "Yes, the gas condensing boiler is from 2012 in this vaulted cellar, and the sandstone walls are slightly damp."
+    },
+    {
+      "timeSeconds": 355.33,
+      "speaker": "Speaker 1",
+      "text": "I will take photos of the boiler and the room, nothing more dramatic than that."
+    },
+    {
+      "timeSeconds": 361.39,
+      "speaker": "Speaker 2",
+      "text": "Careful with your head there."
+    },
+    {
+      "timeSeconds": 363.79,
+      "speaker": "Speaker 1",
+      "text": "How is the hot water supplied at the moment?"
+    },
+    {
+      "timeSeconds": 367.42,
+      "speaker": "Speaker 2",
+      "text": "Hot water is via a storage tank, 200 l from the 2012 renovation, and we are three people in the household."
+    },
+    {
+      "timeSeconds": 376.69,
+      "speaker": "Speaker 1",
+      "text": "Is there any solar thermal system on the roof or connected here?"
+    },
+    {
+      "timeSeconds": 381.87,
+      "speaker": "Speaker 2",
+      "text": "No, no solar thermal system."
+    },
+    {
+      "timeSeconds": 384.54,
+      "speaker": "Speaker 1",
+      "text": "All right. For the heat pump outside, shall we look again at the courtyard?"
+    },
+    {
+      "timeSeconds": 390.88,
+      "speaker": "Speaker 2",
+      "text": "Only the inner courtyard is possible. It is enclosed by neighbouring buildings on three sides."
+    },
+    {
+      "timeSeconds": 397.27,
+      "speaker": "Speaker 1",
+      "text": "How close are those neighbouring buildings from the spot you have in mind?"
+    },
+    {
+      "timeSeconds": 403.22,
+      "speaker": "Speaker 2",
+      "text": "It is less than 5 m to the neighbouring buildings, definitely < 5 m."
+    },
+    {
+      "timeSeconds": 410.5,
+      "speaker": "Speaker 1",
+      "text": "Then noise will be a point in the selection, especially with the stone around here."
+    },
+    {
+      "timeSeconds": 417.46,
+      "speaker": "Speaker 2",
+      "text": "Yes, exactly. We sit outside in summer, and the neighbours are close, so quiet really matters."
+    },
+    {
+      "timeSeconds": 423.47,
+      "speaker": "Speaker 1",
+      "text": "I have the main technical points. For the offer data, can I note your date of birth?"
+    },
+    {
+      "timeSeconds": 430.94,
+      "speaker": "Speaker 2",
+      "text": "Sure, my date of birth is 25.07.1980."
+    },
+    {
+      "timeSeconds": 434.48,
+      "speaker": "Speaker 1",
+      "text": "Thank you. I will summarise: courtyard-side PV, roughly 5-7 kWp, and a quiet heat pump solution for this courtyard."
+    },
+    {
+      "timeSeconds": 441.8,
+      "speaker": "Speaker 2",
+      "text": "That sounds right. And please no shiny roof circus if it can be avoided."
+    },
+    {
+      "timeSeconds": 447.89,
+      "speaker": "Speaker 1",
+      "text": "Understood. I will prepare the calculation and come back with questions if something is unclear from the photos."
+    },
+    {
+      "timeSeconds": 455.55,
+      "speaker": "Speaker 2",
+      "text": "Fine. My husband will also want to see it, but I am the one who is usually here for appointments."
+    },
+    {
+      "timeSeconds": 464.14,
+      "speaker": "Speaker 1",
+      "text": "No problem. I will send everything by email, and then we can talk through it together."
+    },
+    {
+      "timeSeconds": 470.58,
+      "speaker": "Speaker 2",
+      "text": "Do you want that coffee after all before you go?"
+    },
+    {
+      "timeSeconds": 475.69,
+      "speaker": "Speaker 1",
+      "text": "Very kind, but I should get moving before the rain starts again."
+    },
+    {
+      "timeSeconds": 481.05,
+      "speaker": "Speaker 2",
+      "text": "Then I will show you out through the gateway. Thanks for coming so late."
+    },
+    {
+      "timeSeconds": 488.25,
+      "speaker": "Speaker 1",
+      "text": "Thank you, Mrs Hofmann. Have a nice evening."
+    }
+  ]
+}

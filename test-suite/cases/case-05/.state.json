@@ -1,0 +1,104 @@
+{
+ "photos": {
+  "tank": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a large blue Buderus Logalux SU200 hot water storage tank with attached pipes, in a utility room."
+   }
+  },
+  "boiler": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a wall-hung Buderus boiler connected by pipes to a large blue cylindrical hot water storage tank, with no visible watermark or caption overlay."
+   }
+  },
+  "plate": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real photo of a Buderus boiler type plate showing \"Logamax plus GB162-25\" with details including BN 0432, 24,0 kW, 25,6 kW, 22,1 kW, 23,7 kW, 3 bar, 90 °C, IP X4D, 20 mbar, and BJ 2006."
+   }
+  },
+  "outdoor": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A real outdoor photo shows the back wall of a house beside a stone terrace and a narrow garden path with hedges."
+   }
+  },
+  "meter": {
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows a real Logarex digital electricity meter, and the number 1LOG0065118842 is legible on the meter."
+   }
+  }
+ },
+ "transcript": {
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 16,
+    "quote": "only from the small electric instantaneous heater under the kitchen sink, no tank anywhere in the house"
+   },
+   "solarthermal": {
+    "segment": 20,
+    "quote": "No, no solar thermal."
+   },
+   "passage": {
+    "segment": 37,
+    "quote": "Cellar stairs 85 cm wide, boiler room door 78 cm; ceiling height 2.05 m throughout."
+   },
+   "boiler_notes": {
+    "segment": 42,
+    "quote": "Buderus gas condensing boiler from 2006; the boiler room doubles as a laundry room."
+   },
+   "distance": {
+    "segment": 54,
+    "quote": "about 10-20 m to the neighbouring buildings"
+   },
+   "outdoor_info": {
+    "segment": 50,
+    "quote": "Outdoor unit at the back next to the terrace; I want it hidden behind a hedge."
+   },
+   "dob": {
+    "segment": 13,
+    "quote": "My date of birth is 27.06.1959."
+   },
+   "p14a": {
+    "segment": 31,
+    "quote": "Module 1, that is the one we want."
+   },
+   "ctrl": {
+    "segment": 33,
+    "quote": "Yes, EEBUS (digital), write that."
+   },
+   "meter_no": {
+    "segment": 25,
+    "quote": "I have meter number 1LOG0065118842."
+   },
+   "meter_loc": {
+    "segment": 22,
+    "quote": "That's in the cellar, in the room under the stairs."
+   },
+   "apply_meter": {
+    "segment": 29,
+    "quote": "No, please don't apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Annika Busch, consultant from Fuldatal Wärmetechnik"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Thomas Wagner, homeowner"
+   }
+  ]
+ }
+}

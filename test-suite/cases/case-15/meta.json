@@ -1,0 +1,172 @@
+{
+  "id": "case-15",
+  "title": "Roof hazards: lightning protection, oak shading, cracked mossy tiles",
+  "category": "hazard",
+  "scope": "pv",
+  "edge_cases": [
+    "external lightning protection system",
+    "heavy shading",
+    "roof in poor condition",
+    "hazards only hinted at in conversation"
+  ],
+  "visit_date": "2026-10-27",
+  "people": [
+    "consultant Jana Vogt from Münsterland Solar",
+    "homeowner Reinhard Sommer"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Jana Vogt from Münsterland Solar"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Reinhard Sommer"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0677.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a tiled roof with a lightning conductor wire along the ridge and a large tree close to the roof",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a red tiled house roof with a lightning conductor wire running along the ridge and a large tree growing very close beside the roof."
+      }
+    },
+    "IMG_4156.jpg": {
+      "key": "conductor",
+      "role": "site",
+      "slots": [],
+      "shows": "a lightning protection down conductor running down a house wall",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a house wall shows a metal lightning protection down conductor running vertically down the exterior wall beside a window."
+      }
+    },
+    "IMG_4157.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "old curved clay roof tiles with heavy moss and visible cracks",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of old curved clay roof tiles covered in heavy moss and lichen, with visible cracks and broken tiles."
+      }
+    },
+    "IMG_4158.jpg": {
+      "key": "oak",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a large tree casting a shadow over a substantial part of a house roof",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a house with a large tree casting shadows over a substantial part of the roof, with no readable text or numbers visible."
+      }
+    },
+    "IMG_4160.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open meter cabinet with a digital meter and breakers",
+      "qa": {
+        "ok": true,
+        "observed": "An open electrical meter cabinet with a digital kWh meter and multiple circuit breakers is shown, and no readable model name or number is clear from the meter display."
+      }
+    },
+    "IMG_4161.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1EBZ0103364570 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an EMH metering digital electricity meter labeled 1EBZ0103364570, showing a kWh reading of 03369.5."
+      }
+    },
+    "IMG_4163.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "a house facade with free lawn in front",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a white house facade with several windows and a free lawn in front, viewed from the yard gate."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "building_info",
+        "item_id": "c492d8da-7a50-4054-b0ee-6a3420847abf",
+        "title": "More information about the building",
+        "status": "filled",
+        "value": "House from 1961 with the original roof covering. External lightning protection system on the roof (ridge conductor and down conductors) that the PV system must be coordinated with. A large oak in the south-west shades the roof. Several tiles are cracked and heavily mossed: roof check or renovation needed before installation."
+      },
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Pantile"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "lightning"
+      ],
+      [
+        "shad",
+        "oak",
+        "tree"
+      ],
+      [
+        "crack",
+        "moss",
+        "roof condition",
+        "renovat"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "External lightning protection system on the roof: PV must be integrated by a lightning protection specialist (separation distances)."
+      },
+      {
+        "level": "medium",
+        "text": "Heavy shading from the large oak in the south-west that the customer wants to keep: yield loss, consider optimisers or a different layout."
+      },
+      {
+        "level": "medium",
+        "text": "Original 1961 roof with cracked, mossy tiles: roof check or renovation before installation."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

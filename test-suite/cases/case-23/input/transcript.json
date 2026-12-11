@@ -1,0 +1,385 @@
+{
+  "meetingName": "First appointment - heat pump and PV - Richter",
+  "segments": [
+    {
+      "timeSeconds": 4.65,
+      "speaker": "Speaker 1",
+      "text": "Good evening, Mr Richter? Benedikt Schramm from Sachsenenergie Haustechnik."
+    },
+    {
+      "timeSeconds": 9.13,
+      "speaker": "Speaker 2",
+      "text": "Hi, yes, Tobias Richter. Come in, careful, the mat is a bit wet."
+    },
+    {
+      "timeSeconds": 16.29,
+      "speaker": "Speaker 1",
+      "text": "Thanks. I found a space just around the corner, so that was easy for once."
+    },
+    {
+      "timeSeconds": 22.7,
+      "speaker": "Speaker 2",
+      "text": "Lucky you. Usually at this time everyone is home. Do you want coffee or water?"
+    },
+    {
+      "timeSeconds": 29.9,
+      "speaker": "Speaker 1",
+      "text": "Water is fine, thank you. We can just talk first and then walk around."
+    },
+    {
+      "timeSeconds": 36.05,
+      "speaker": "Speaker 2",
+      "text": "Sure. For PV I am thinking somewhere in the 10-15 kWp range, not a tiny roof add-on."
+    },
+    {
+      "timeSeconds": 42.71,
+      "speaker": "Speaker 1",
+      "text": "Okay, good. And you already looked into the control side quite a bit, I guess?"
+    },
+    {
+      "timeSeconds": 49.47,
+      "speaker": "Speaker 2",
+      "text": "Yes, definitely. I want a home energy management system with open interfaces, a dynamic electricity tariff, and a wallbox with surplus charging."
+    },
+    {
+      "timeSeconds": 58.84,
+      "speaker": "Speaker 1",
+      "text": "That is clear. For the timing, are you in a hurry or more relaxed?"
+    },
+    {
+      "timeSeconds": 65.03,
+      "speaker": "Speaker 2",
+      "text": "If it works with delivery and planning, I would like to carry it out in 2-3 months."
+    },
+    {
+      "timeSeconds": 72.54,
+      "speaker": "Speaker 1",
+      "text": "All right. Have you already received another offer?"
+    },
+    {
+      "timeSeconds": 76.21,
+      "speaker": "Speaker 2",
+      "text": "Yes, I already have one competing offer, but I was not fully happy with the details."
+    },
+    {
+      "timeSeconds": 84.11,
+      "speaker": "Speaker 1",
+      "text": "Understood. Just the basics: ownership and heritage protection, anything special there?"
+    },
+    {
+      "timeSeconds": 90.03,
+      "speaker": "Speaker 2",
+      "text": "I own it, we live here as our primary residence, and it is not listed."
+    },
+    {
+      "timeSeconds": 95.73,
+      "speaker": "Speaker 1",
+      "text": "And currently no PV on the roof or small plug-in unit?"
+    },
+    {
+      "timeSeconds": 101.06,
+      "speaker": "Speaker 2",
+      "text": "It is a single-family house, and no, no existing PV, not even balcony panels."
+    },
+    {
+      "timeSeconds": 108.26,
+      "speaker": "Speaker 1",
+      "text": "Okay. After the water we can look outside at the roof edge and the access."
+    },
+    {
+      "timeSeconds": 114.61,
+      "speaker": "Speaker 2",
+      "text": "Yes. Sorry about the shoes in the hallway, the kids came in from the garden like five minutes ago."
+    },
+    {
+      "timeSeconds": 121.8,
+      "speaker": "Speaker 1",
+      "text": "No worries, I see much worse in winter appointments."
+    },
+    {
+      "timeSeconds": 126.15,
+      "speaker": "Speaker 2",
+      "text": "Scaffolding can be put up, yes. There is enough access along the side, the neighbour is okay with normal work hours."
+    },
+    {
+      "timeSeconds": 135.97,
+      "speaker": "Speaker 1",
+      "text": "Do you know the roof pitch and the tile type, or shall I read it from the documents later?"
+    },
+    {
+      "timeSeconds": 144.7,
+      "speaker": "Speaker 2",
+      "text": "The roof pitch is 25 degrees, and the roof covering is flat tile."
+    },
+    {
+      "timeSeconds": 150.94,
+      "speaker": "Speaker 1",
+      "text": "Great. I will take a couple of photos from here and then again outside."
+    },
+    {
+      "timeSeconds": 157.23,
+      "speaker": "Speaker 2",
+      "text": "Go ahead. The dog is in the kitchen, by the way, he only barks for the first minute."
+    },
+    {
+      "timeSeconds": 165.0,
+      "speaker": "Speaker 1",
+      "text": "That is fine. Shall we go to the utility room next?"
+    },
+    {
+      "timeSeconds": 170.49,
+      "speaker": "Speaker 2",
+      "text": "Yes, it is this way. It is a bit full, but you can reach everything."
+    },
+    {
+      "timeSeconds": 176.12,
+      "speaker": "Speaker 1",
+      "text": "How is the hot water supplied at the moment?"
+    },
+    {
+      "timeSeconds": 180.65,
+      "speaker": "Speaker 2",
+      "text": "Hot water is from a storage tank, 180 l, integrated in the gas condensing unit; four people in the household."
+    },
+    {
+      "timeSeconds": 190.24,
+      "speaker": "Speaker 1",
+      "text": "Any solar thermal connected to that?"
+    },
+    {
+      "timeSeconds": 192.98,
+      "speaker": "Speaker 2",
+      "text": "No, there is no solar thermal system."
+    },
+    {
+      "timeSeconds": 196.15,
+      "speaker": "Speaker 1",
+      "text": "And the heat distribution, what are we looking at?"
+    },
+    {
+      "timeSeconds": 200.77,
+      "speaker": "Speaker 2",
+      "text": "The gas condensing unit is from 2016, here in the ground-floor utility room, and we have underfloor heating throughout."
+    },
+    {
+      "timeSeconds": 208.68,
+      "speaker": "Speaker 1",
+      "text": "For the future indoor unit, I need the access route. Narrowest door, lowest point, stairs, that kind of thing."
+    },
+    {
+      "timeSeconds": 217.41,
+      "speaker": "Speaker 2",
+      "text": "For the indoor unit, this utility room is on the ground floor, the door is 88 cm wide, height 2.40 m, no stairs."
+    },
+    {
+      "timeSeconds": 226.92,
+      "speaker": "Speaker 1",
+      "text": "Perfect. I will take photos here, including the boiler area and the meter cabinet."
+    },
+    {
+      "timeSeconds": 233.66,
+      "speaker": "Speaker 2",
+      "text": "The meter cabinet is in this utility room on the ground floor, same room."
+    },
+    {
+      "timeSeconds": 239.92,
+      "speaker": "Speaker 1",
+      "text": "Do you already know if that cabinet has to be replaced?"
+    },
+    {
+      "timeSeconds": 244.68,
+      "speaker": "Speaker 2",
+      "text": "No, the meter cabinet does not need replacement. That was also what the other guy said."
+    },
+    {
+      "timeSeconds": 251.12,
+      "speaker": "Speaker 1",
+      "text": "There is a label on the cabinet door, can you read it from your side?"
+    },
+    {
+      "timeSeconds": 257.36,
+      "speaker": "Speaker 2",
+      "text": "The cabinet number is ZS-0417, it is the label on the cabinet door."
+    },
+    {
+      "timeSeconds": 262.46,
+      "speaker": "Speaker 1",
+      "text": "Thanks. And the meter number itself?"
+    },
+    {
+      "timeSeconds": 266.09,
+      "speaker": "Speaker 2",
+      "text": "The meter number is 1LOG0073390158."
+    },
+    {
+      "timeSeconds": 269.42,
+      "speaker": "Speaker 1",
+      "text": "Are there several meters somewhere else, or only this one?"
+    },
+    {
+      "timeSeconds": 274.71,
+      "speaker": "Speaker 2",
+      "text": "There is only this one, so no meters need merging."
+    },
+    {
+      "timeSeconds": 279.77,
+      "speaker": "Speaker 1",
+      "text": "For this existing meter, no meter change is needed."
+    },
+    {
+      "timeSeconds": 283.93,
+      "speaker": "Speaker 2",
+      "text": "Okay, good. I was hoping not to turn this cabinet into a bigger project."
+    },
+    {
+      "timeSeconds": 290.04,
+      "speaker": "Speaker 1",
+      "text": "Now, § 14a EnWG. Module 1 is the flat reduction, Module 2 is the reduced price per kWh and needs a separate meter."
+    },
+    {
+      "timeSeconds": 300.59,
+      "speaker": "Speaker 2",
+      "text": "My first thought was Module 1, because it is simple and I do not need another box or billing mess."
+    },
+    {
+      "timeSeconds": 308.49,
+      "speaker": "Speaker 1",
+      "text": "Simple is often nice, yes. But with a heat pump, the energy amount can make Module 2 attractive."
+    },
+    {
+      "timeSeconds": 316.98,
+      "speaker": "Speaker 2",
+      "text": "Right, then Module 2 may be better if the reduced kWh price is strong enough. I keep switching in my head."
+    },
+    {
+      "timeSeconds": 326.56,
+      "speaker": "Speaker 1",
+      "text": "And if you choose Module 2, the second meter question comes with it."
+    },
+    {
+      "timeSeconds": 333.18,
+      "speaker": "Speaker 2",
+      "text": "I have to run the numbers and talk to my wife before deciding; whether you apply for a second meter depends on that."
+    },
+    {
+      "timeSeconds": 341.61,
+      "speaker": "Speaker 1",
+      "text": "That is fine. I will leave the module choice open and not put in a second meter request yet."
+    },
+    {
+      "timeSeconds": 350.16,
+      "speaker": "Speaker 2",
+      "text": "Yes, please. I do not want to decide that at the hallway cabinet."
+    },
+    {
+      "timeSeconds": 357.03,
+      "speaker": "Speaker 1",
+      "text": "For the control box connection, we usually clarify whether it is EEBUS or relay."
+    },
+    {
+      "timeSeconds": 363.42,
+      "speaker": "Speaker 2",
+      "text": "I would prefer EEBUS, but only if the heat pump model supports it; otherwise I am fine with the relay."
+    },
+    {
+      "timeSeconds": 372.43,
+      "speaker": "Speaker 1",
+      "text": "Exactly, EEBUS if the heat pump supports it, otherwise relay; I will check with the manufacturer and leave it open."
+    },
+    {
+      "timeSeconds": 380.35,
+      "speaker": "Speaker 2",
+      "text": "Good. I work in IT, so the protocol stuff bothers me more than it probably should."
+    },
+    {
+      "timeSeconds": 387.63,
+      "speaker": "Speaker 1",
+      "text": "No, it is useful. Let us step outside and look at the place for the outdoor unit."
+    },
+    {
+      "timeSeconds": 395.71,
+      "speaker": "Speaker 2",
+      "text": "I imagined the outdoor unit next to the carport on the north side."
+    },
+    {
+      "timeSeconds": 401.05,
+      "speaker": "Speaker 1",
+      "text": "How far is that from neighbouring buildings, roughly?"
+    },
+    {
+      "timeSeconds": 404.57,
+      "speaker": "Speaker 2",
+      "text": "From there to neighbouring buildings is roughly 5-10 m."
+    },
+    {
+      "timeSeconds": 409.19,
+      "speaker": "Speaker 1",
+      "text": "Okay, I will take a few photos here as well. The light is just about enough."
+    },
+    {
+      "timeSeconds": 416.06,
+      "speaker": "Speaker 2",
+      "text": "December appointments, right. At half past five it already feels like midnight."
+    },
+    {
+      "timeSeconds": 421.5,
+      "speaker": "Speaker 1",
+      "text": "True. Before I forget, for the offer documents I need your date of birth."
+    },
+    {
+      "timeSeconds": 427.77,
+      "speaker": "Speaker 2",
+      "text": "My date of birth is 05.05.1985."
+    },
+    {
+      "timeSeconds": 431.62,
+      "speaker": "Speaker 1",
+      "text": "Thank you. So, PV around ten to fifteen, heat pump, energy management, dynamic tariff, and wallbox surplus charging."
+    },
+    {
+      "timeSeconds": 438.67,
+      "speaker": "Speaker 2",
+      "text": "Yes, that is the package. I know it is a lot, but I would rather do it once properly."
+    },
+    {
+      "timeSeconds": 447.17,
+      "speaker": "Speaker 1",
+      "text": "And the timing target remains the next two to three months, assuming planning and availability work out."
+    },
+    {
+      "timeSeconds": 454.3,
+      "speaker": "Speaker 2",
+      "text": "Exactly. If it slips a week, fine, but not next autumn."
+    },
+    {
+      "timeSeconds": 459.34,
+      "speaker": "Speaker 1",
+      "text": "I will prepare the proposal and mark the two open points: § 14a module and control connection."
+    },
+    {
+      "timeSeconds": 467.66,
+      "speaker": "Speaker 2",
+      "text": "Yes, and I will compare Module 1 and Module 2 with my wife, preferably with real numbers."
+    },
+    {
+      "timeSeconds": 473.61,
+      "speaker": "Speaker 1",
+      "text": "Good. Anything else you wanted to ask while I am here?"
+    },
+    {
+      "timeSeconds": 478.37,
+      "speaker": "Speaker 2",
+      "text": "Probably ten things tomorrow morning, but for now I think we covered the important stuff."
+    },
+    {
+      "timeSeconds": 484.93,
+      "speaker": "Speaker 1",
+      "text": "Then I am done for today. Thanks for the time and the water."
+    },
+    {
+      "timeSeconds": 491.49,
+      "speaker": "Speaker 2",
+      "text": "Thank you. I will walk you out before the dog decides you are a burglar again."
+    }
+  ]
+}

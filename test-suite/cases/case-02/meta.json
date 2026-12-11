@@ -1,0 +1,184 @@
+{
+  "id": "case-02",
+  "title": "PV-only visit",
+  "category": "core",
+  "scope": "pv",
+  "edge_cases": [
+    "heat pump blocks not applicable",
+    "full PV + grid registration"
+  ],
+  "visit_date": "2026-10-22",
+  "people": [
+    "consultant Miriam Scholz from Frankenlicht Solartechnik",
+    "homeowner Jörg Lindner"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Miriam Scholz from Frankenlicht Solartechnik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Jörg Lindner"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0436.jpg": {
+      "key": "roof_sw",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a low-pitched roof with smooth flat tiles seen from above",
+      "qa": {
+        "ok": true,
+        "observed": "An aerial real photo shows a low-pitched house roof covered with smooth flat dark tiles, with no readable text, watermark, solar panels, or outdoor AC unit visible."
+      }
+    },
+    "PXL_20261022_142029522.jpg": {
+      "key": "roof_n",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "shows": "a shaded roof side with a satellite dish",
+      "qa": {
+        "ok": true,
+        "observed": "A real outdoor photo of a house with a shaded dark roof side and a satellite dish mounted near the roof ridge, with no readable text visible."
+      }
+    },
+    "PXL_20261022_142240068.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "close-up of flat, smooth roof tiles without wave or roll profile",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph shows a close-up of flat, smooth gray roof tiles on a pitched roof with gutters and a ladder visible, and no readable text or model numbers are present."
+      }
+    },
+    "PXL_20261022_142518228.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "a house wall with open lawn in front",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows the side wall of a house with a grassy open lawn in front, with no readable text, captions, or watermarks visible."
+      }
+    },
+    "PXL_20261022_142810633.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open modern meter cabinet with a digital meter and circuit breakers",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows an open modern electrical meter cabinet with a digital ISKRA meter above a row of circuit breakers, and the only clearly readable number is 4471 on a note on the door."
+      }
+    },
+    "PXL_20261022_143137944.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1ISK0071652208 legible and a 1.8.0 reading on the LCD",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of an ISKRA digital electricity meter shows serial number 1ISK0071652208 and the LCD reading 1.8.0."
+      }
+    },
+    "PXL_20261022_143248939.jpg": {
+      "key": "hak",
+      "role": "site",
+      "slots": [
+        "hak_ph"
+      ],
+      "shows": "a closed, sealed house connection box (service fuse box) with an incoming cable",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows a closed gray electrical service box with a warning symbol, a sealed lock on the side, and a black incoming cable entering from below."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "size",
+        "item_id": "6c27d96c-a094-4a04-a792-66b929c22029",
+        "title": "Desired system size in kWp",
+        "status": "filled",
+        "value": "As much as possible"
+      },
+      {
+        "key": "ems",
+        "item_id": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+        "title": "Does the customer want smart energy management?",
+        "status": "filled",
+        "value": "No"
+      },
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Flat tile"
+      },
+      {
+        "key": "cab_replace",
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "status": "filled",
+        "value": "No"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1ISK0071652208"
+      },
+      {
+        "key": "p14a",
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "status": "filled",
+        "value": "Module 1"
+      },
+      {
+        "key": "ctrl",
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "status": "filled",
+        "value": "Relay contact"
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "low",
+        "text": "Power of attorney not photographed yet."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "id": "case-08",
+  "title": "Existing solar: homeowner says no PV, photo shows balcony PV",
+  "category": "conflict",
+  "scope": "both",
+  "edge_cases": [
+    "photo vs transcript conflict",
+    "existing balcony PV",
+    "solar thermal system present"
+  ],
+  "visit_date": "2026-10-17",
+  "people": [
+    "consultant Franziska Lehmann from Spreewald Energie",
+    "homeowner Piotr Nowak"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Franziska Lehmann from Spreewald Energie"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Piotr Nowak"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0836.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover",
+        "st_ph"
+      ],
+      "shows": "a tiled roof with two solar thermal flat-plate collectors on it",
+      "qa": {
+        "ok": true,
+        "observed": "A real aerial photo of a red tiled roof with two dark flat-plate solar thermal collectors mounted side by side, with no legible text visible."
+      }
+    },
+    "20261017_134432.jpg": {
+      "key": "balcony",
+      "role": "site",
+      "slots": [],
+      "shows": "two photovoltaic modules mounted on a balcony railing",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a house balcony railing with two photovoltaic modules mounted side by side and no visible text, watermark, or caption overlay."
+      }
+    },
+    "20261017_134501.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "roof tiles with a double-roll wave profile in close-up",
+      "qa": {
+        "ok": true,
+        "observed": "A real close-up photo of weathered reddish roof tiles with a double-roll wave profile on a sloped roof, with gutter leaves and a ladder visible."
+      }
+    },
+    "20261017_134819.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "shows": "a wall-hung boiler next to a tall hot water tank and a solar pump station",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a boiler room showing a WOLF wall-hung boiler beside a tall WOLF hot water tank and a central solar pump station/manifold, with no visible caption overlay or watermark."
+      }
+    },
+    "20261017_135025.jpg": {
+      "key": "plate",
+      "role": "site",
+      "slots": [
+        "nameplate_ph"
+      ],
+      "shows": "a boiler type plate sticker",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a real boiler type plate sticker from WOLF, model CGB-20, with readable details including Baujahr 2008, 230 V AC, 50 Hz, 125 W, and Ident.-Nr. 8616201."
+      }
+    },
+    "20261017_135117.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "shows": "an open meter cabinet with a digital meter and breakers",
+      "qa": {
+        "ok": true,
+        "observed": "An open electrical meter cabinet with a digital meter and multiple breakers is shown in a real photograph, and I can make out a meter reading of about 006807 with no visible watermark or caption overlay."
+      }
+    },
+    "20261017_135507.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1EMH0061730452 legible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a Landis+Gyr E450 digital electricity meter showing the legible number 1EMH0061730452 and a display reading 030218.6 kWh."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "existing_pv",
+        "item_id": "0c08e347-ba0f-481b-875a-622e45450818",
+        "title": "Existing PV system (incl. balcony solar)",
+        "status": "conflict",
+        "value": "Yes"
+      },
+      {
+        "key": "existing_details",
+        "item_id": "f730f804-c238-4e42-aa2e-a58745297225",
+        "title": "Details of the existing system (kWp, inverter type, year installed)",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "solarthermal",
+        "item_id": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+        "title": "Is there a solar thermal system?",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "filled",
+        "value": [
+          "Hot water storage tank"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "balcony",
+        "existing pv",
+        "existing solar",
+        "plug-in"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Existing PV conflict: homeowner says no PV, but a balcony PV system is visible. It must be declared in the grid registration."
+      },
+      {
+        "level": "medium",
+        "text": "Solar thermal collectors occupy part of the south roof; customer wants to keep them."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The transcript gives usable building information: the house is from 1996 and located in Cottbus."
+      ]
+    ],
+    "open_issues": []
+  }
+}

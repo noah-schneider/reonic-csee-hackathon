@@ -1,0 +1,160 @@
+{
+  "id": "case-24",
+  "title": "R290 outdoor unit planned beside a basement lightwell, neighbour's bedroom 3 m away",
+  "category": "novel",
+  "scope": "hp",
+  "edge_cases": [
+    "propane safety zone violated by lightwell and cellar window",
+    "neighbour closer than 5 m",
+    "hazard not named by anyone"
+  ],
+  "visit_date": "2026-11-18",
+  "people": [
+    "consultant Dominik Hermes from Rheinwärme Technik",
+    "homeowner Petra Schmitz"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Dominik Hermes from Rheinwärme Technik"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Petra Schmitz"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_6913.jpg": {
+      "key": "passage",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "shows": "a narrow passage between two houses with a basement lightwell (grating in the ground at the wall) and the neighbouring house only a few metres away",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a narrow paved passage between two houses, showing a basement lightwell with a metal grating beside the left wall and the neighbouring house just a few metres away."
+      }
+    },
+    "IMG_6914.jpg": {
+      "key": "shaft",
+      "role": "site",
+      "slots": [
+        "outdoor_ph",
+        "wall_out_ph"
+      ],
+      "shows": "a basement lightwell with a metal grating in front of a cellar window at the foot of a house wall",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo shows a basement lightwell with a metal grating in front of a cellar window at the foot of a house wall."
+      }
+    },
+    "IMG_6915.jpg": {
+      "key": "window",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "shows": "a neighbouring house wall with a window only a few metres away",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a narrow gap between two houses shows a neighbouring house wall with a window just a few metres away, with no visible text or watermark."
+      }
+    },
+    "IMG_6916.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph",
+        "indoor_ph"
+      ],
+      "shows": "a boiler with a hot water tank beside it in a cellar",
+      "qa": {
+        "ok": true,
+        "observed": "A real cellar photo shows a boiler with a large hot water tank beside it, and no visible caption overlay or watermark; the small badge on the boiler appears to read Buderus."
+      }
+    },
+    "IMG_6917.jpg": {
+      "key": "plate",
+      "role": "site",
+      "slots": [
+        "nameplate_ph"
+      ],
+      "shows": "a boiler type plate",
+      "qa": {
+        "ok": true,
+        "observed": "A real photo of a Buderus Heiztechnik boiler type plate for a Logano G124, showing Herstell-Nr. 2101525124, Baujahr 2001, and ratings such as 20 kW and 22,5 kW."
+      }
+    },
+    "IMG_6918.jpg": {
+      "key": "meter",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "shows": "a digital electricity meter with the number 1EMH0059946603 legible",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a real EMH digital electricity meter with the legible number 1EMH0059946603 and a display reading of 036129.3 kWh."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "filled",
+        "value": "< 5 m"
+      },
+      {
+        "key": "outdoor_info",
+        "item_id": "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0",
+        "title": "More information about the outdoor area",
+        "status": "filled",
+        "value": "Planned location is the narrow side passage directly beside a basement lightwell and cellar window: this is inside the safety zone of an R290 (propane) unit, where no openings to lower-lying rooms are allowed. The neighbour's bedroom window is about 3 m opposite, so noise is critical as well. Alternative: back garden with about 9 m of pipe."
+      }
+    ],
+    "flags_any_of": [
+      [
+        "r290",
+        "propane",
+        "lightwell",
+        "light shaft",
+        "light well",
+        "safety zone",
+        "protection zone"
+      ],
+      [
+        "neighbour",
+        "neighbor",
+        "noise",
+        "bedroom"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "R290 safety zone: the planned outdoor unit location is directly beside a basement lightwell and cellar window. Not permissible for a propane unit; choose another location."
+      },
+      {
+        "level": "high",
+        "text": "Neighbour's bedroom window about 3 m from the planned location: noise limits at night are unlikely to be met."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

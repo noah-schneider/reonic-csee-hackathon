@@ -1,0 +1,146 @@
+{
+  "id": "case-18",
+  "title": "Closed meter cabinet door instead of open cabinet",
+  "category": "photo-quality",
+  "scope": "pv",
+  "edge_cases": [
+    "closed door photo must not count as open cabinet",
+    "cabinet key missing",
+    "meter not accessible"
+  ],
+  "visit_date": "2026-12-04",
+  "people": [
+    "consultant Fabian Lorenz from Harzer Sonnenstrom",
+    "homeowner Monika Dietrich"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Fabian Lorenz from Harzer Sonnenstrom"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Monika Dietrich"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "PXL_20261204_094308782.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "shows": "a steep tiled house roof seen from the garden",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph shows a steep red tiled house roof viewed from the garden, with dormer windows and a chimney, and no readable text is visible."
+      }
+    },
+    "PXL_20261204_094651581.jpg": {
+      "key": "tile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "shows": "flat roof tiles with rounded lower edges (beaver tail) in close-up",
+      "qa": {
+        "ok": true,
+        "observed": "A close-up real photograph of a sloped roof covered with flat beaver-tail tiles with rounded lower edges, with no readable text visible."
+      }
+    },
+    "PXL_20261204_094748719.jpg": {
+      "key": "door",
+      "role": "site",
+      "slots": [],
+      "shows": "a completely closed cabinet door with nothing of the interior visible",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph of a fully closed beige cabinet door with vent slats, with no interior visible and no readable text or numbers."
+      }
+    },
+    "PXL_20261204_094940112.jpg": {
+      "key": "side",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "shows": "a house side with a path and lawn",
+      "qa": {
+        "ok": true,
+        "observed": "A real photograph showing the side of a house with a paved path beside a narrow lawn, with no readable text visible."
+      }
+    },
+    "PXL_20261204_095248249.jpg": {
+      "key": "hak",
+      "role": "site",
+      "slots": [
+        "hak_ph"
+      ],
+      "shows": "a closed, sealed house connection box on a wall",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows a real wall-mounted utility/house connection box with its door closed and sealed, next to gas piping and a meter with partly legible digits."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "cab_ph",
+        "item_id": "9b1143a1-f60c-4c6a-8344-c20a9f6817ee",
+        "title": "Photos of the meter cabinet",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "key": "cab_replace",
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "key": "m180",
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "status": "missing",
+        "value": {}
+      }
+    ],
+    "flags_any_of": [
+      [
+        "cabinet"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "No photo of the open meter cabinet (only the closed door): replacement need, free space and meter number unknown. Request photos once the key is found."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-5.5",
+      "photos": "gpt-image-2",
+      "photo_check": "gpt-5.4-mini"
+    },
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The transcript gives additional building information: the house was built in 1995 and is in Goslar."
+      ]
+    ],
+    "open_issues": []
+  }
+}
