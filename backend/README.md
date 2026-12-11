@@ -2,6 +2,25 @@
 
 Java 21 / Spring Boot 3.5 backend implementing the swappable 5-stage multimodal checklist-filling pipeline, REST + SSE API, S3/MinIO photo proxy, Langfuse OTLP tracing, and the 30-case evaluation runner.
 
+## Coolify production
+
+Use the repository root and `/compose.coolify.yaml` on branch `deploy/reonic-api`.
+Assign `https://reonic-api.pitpath.net` to `gateway` only. The public health
+check is `/actuator/health`. Swagger UI and `/api/v1` use HTTP Basic auth
+with username `reonic` and the runtime secret `API_PASSWORD`.
+
+Set `DB_PASSWORD`, `API_PASSWORD`, `OPENAI_API_KEY` and the optional Langfuse
+variables below as runtime variables. Keep the database password stable across
+deployments. Back up the PostgreSQL volume and the uploads volume.
+
+Uploads default to the persistent `/storage` volume. For an existing Cloudflare
+R2 bucket, set `CONTENT_STORAGE_MODE=s3`, `CONTENT_S3_REGION=auto`,
+`CONTENT_S3_ENDPOINT` (the account S3 URL without the bucket name),
+`CONTENT_S3_BUCKET`, `CONTENT_S3_ACCESS_KEY` and `CONTENT_S3_SECRET_KEY`.
+Use bucket-scoped object read/write credentials. Before switching, pause writes
+and copy any existing uploads with their relative paths preserved as object keys.
+Redeploy and verify a photo upload and download. Health alone does not check R2.
+
 ## Prerequisites
 
 - Java 21+ and Maven 3.9+
