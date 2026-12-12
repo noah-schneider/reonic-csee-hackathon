@@ -288,10 +288,23 @@ public class OpenAiClient {
             TraceContext traceCtx,
             String generationName
     ) {
+        return transcribeAudio(model, audioBytes, filename, contentType, traceCtx, generationName, true);
+    }
+
+    /** Transient input flows can opt out of persisting transcription content. */
+    public String transcribeAudio(
+            String model,
+            byte[] audioBytes,
+            String filename,
+            String contentType,
+            TraceContext traceCtx,
+            String generationName,
+            boolean cacheResponse
+    ) {
         Instant start = Instant.now();
-        String cacheKey = cache.computeKey("stt:" + model, filename, String.valueOf(audioBytes.length),
-                Integer.toHexString(Arrays.hashCode(audioBytes)));
-        Optional<String> cached = cache.get(cacheKey);
+        String cacheKey = cacheResponse ? cache.computeKey("stt:" + model, filename, String.valueOf(audioBytes.length),
+                Integer.toHexString(Arrays.hashCode(audioBytes))) : null;
+        Optional<String> cached = cacheResponse ? cache.get(cacheKey) : Optional.empty();
         if (cached.isPresent()) {
             tracer.recordGeneration(
                     traceCtx, generationName, model, Map.of("response_format", "json"),
@@ -327,7 +340,7 @@ public class OpenAiClient {
                     .body(String.class);
             JsonNode node = objectMapper.readTree(raw);
             String text = node.path("text").asText("");
-            cache.put(cacheKey, text);
+            if (cacheResponse) cache.put(cacheKey, text);
             tracer.recordGeneration(
                     traceCtx, generationName, model, Map.of("response_format", "json"),
                     Map.of("filename", filename, "bytes", audioBytes.length),

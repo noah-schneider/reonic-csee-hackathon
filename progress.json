@@ -49,7 +49,7 @@
     {
       "name": "End-to-end demo",
       "confidence": 0.68,
-      "note": "Docker completed and verified 55/55 visits. Matched 336/394 key checks and 1,224/1,364 applicable answers. Of 140 mismatches, 68 were filled, 35 needed review, 13 flagged a conflict and 24 were missing. The on-device capture workflow was not rerun. Both builds completed all 24 new visits. Fixed scores were 181/193 overall, but only 13/20 on the device questions with harder photos. The 16 replacement runs reuse the same visits."
+      "note": "Docker completed and verified 55/55 visits. Matched 336/394 key checks and 1,224/1,364 applicable answers. Of 140 mismatches, 68 were filled, 35 needed review, 13 flagged a conflict and 24 were missing. The on-device capture workflow was not rerun. Both builds completed all 24 new visits. Fixed scores were 181/193 overall, but only 13/20 on the device questions with harder photos. The 16 replacement runs reuse the same visits. A separate live test transcribed one synthetic German request and drafted two distinct photo slots, one text answer and one check-off task in order. The template list stayed unchanged until an explicit save. This single case does not change visit accuracy estimates."
     }
   ],
   "items": {

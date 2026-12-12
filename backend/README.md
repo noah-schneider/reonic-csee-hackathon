@@ -19,6 +19,16 @@ The importer defaults to cases 02, 08, 16 and 25, plus case 38 when present. To 
 
 The importer uses `VISIT_API_URL` (default `http://127.0.0.1:8080/api/v1`). It uploads original photos, transcript and text documents via the visit endpoints. Appointment and speaker labels are display metadata. No answer key is uploaded. Repeating the command matches visits by date and meeting title, resumes missing uploads, waits for active runs and checks existing completed results. It verifies photo bytes, source text, citations, exported answers and required-task counts using the visualizer rules.
 
+### Custom checklists
+
+Use `GET /checklists` to list the original and the templates for this schedule. Practice links use `/checklists/days/{day}` for list and create, with the template UUID appended for a single template. The same day must be used for `POST /visits/days/{day}`. The seeded original is available in every schedule. Schedule separation is for rehearsals and does not provide user authentication.
+
+- `POST /checklists/transcribe` takes one multipart field `file` with an audio recording up to 15 MiB and returns editable `text`.
+- `POST /checklists/draft` takes `{"prompt":"Two photos of the meter and a text field for its serial number"}` and returns a proposed name and up to 80 tasks. The text limit is 12,000 characters. These two endpoints send the recording or description to the configured model provider. They use no visit or template repository, response cache or content trace. Do not include customer information.
+- Save the reviewed template using `POST /checklists` with `name` and a validated `checklist`. This creates a separate template. Supply `summary.id` as `checklistTemplateId` when creating a visit, or omit it to use the original.
+
+### Appointment details
+
 `POST /visits` and `PUT /visits/{id}` accept optional `details` with `scope` (pv, hp or both), `start`, `end` (HH:mm) and a `speakers` map. Omit details to retain them on update. `PATCH /visits/{id}/items/{itemId}` keeps the original value and sources in `lockedOverrides`. `DELETE` on the same path restores that answer or clears an originally empty field. Overrides created before migration V2 have no original snapshot and cannot be restored automatically.
 
 The operator app passes `updateChecklist=true` to photo, audio, multipart document and transcript uploads. An accepted change queues an incremental run in the same transaction. Repeated uploads share one waiting run. A running analysis stops at a checkpoint and reports `SUPERSEDED` when a newer request exists. The visit lock prevents outdated answers from being published. Completed photo observations and audio transcripts are reusable. Bulk imports that omit the parameter retain explicit run control.
