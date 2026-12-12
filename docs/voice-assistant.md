@@ -35,6 +35,12 @@ On macOS with Node 24, `node backend/scripts/voice-smoke.mjs` runs a **billable*
 
 After deploying both services, run `node backend/scripts/voice-day.mjs --hosted` for a new three-stop schedule. Use `node backend/scripts/voice-smoke.mjs --hosted` instead to include a billable speech test on that new schedule. Open the printed link on your phone. To use the same appointments on an iOS simulator, copy the UUID after `?day=` into `VISIT_PRACTICE_DAY=<uuid> ./build-ios-simulator.sh` from `frontend/`, then install that build. The same setting works for the iPhone and Mac builds. Use the hosted API for both clients. Omit the day to return to the shared schedule. Each device remembers its own started, skipped and departed stops, so the next stop can differ even when the appointments match. The normal appointments, current visit and debrief stay separate. Each link has its own schedule on the public API. Anyone with the link can edit those visits. Use fictional information only.
 
+### Start between two visits
+
+Run `node backend/scripts/voice-day.mjs --hosted --between` to create a fresh handoff. The first appointment uses the photos, transcript and selected reference answers from fictional case 02. These preset answers are for the interaction exercise only and do not measure extraction accuracy. Four spoken questions remain open, including scaffolding and building notes. Say “Roof access is through the gate on the left” to save a route in Building notes. Answer scaffolding feasibility separately.
+
+Open the printed link or use the printed simulator build command. The previous visit is used only when there is no saved route for the isolated day. Starting, skipping or leaving later stops remains local to each device. The shared schedule is unchanged.
+
 ## Builds and limits
 
 iOS builds, including the simulator, default to the hosted API. To use the isolated local server, set `VISIT_API_URL=http://127.0.0.1:8187/api/v1`. Physical devices need a reachable HTTPS API with WebSocket upgrades enabled and the Flyway migrations applied.

@@ -108,3 +108,19 @@ test('day navigation survives reopening without starting a call',t=>{
   assert.equal(JSON.parse(day.saved).active,'current');
   assert.match(day.date,/^\d{4}-\d{2}-\d{2}$/);
 });
+
+test('a handoff only seeds a fresh isolated day and never replaces an active visit',t=>{
+  const id='20baf185-bb48-4fa2-bb64-144dc636dc79';
+  const day='f8136cce-a867-4578-b0c6-412a4e018ab8';
+  const stored=new Map();
+  globalThis.localStorage={getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)};
+  globalThis.location={search:'?previous='+id};
+  t.after(()=>{delete globalThis.localStorage;delete globalThis.location});
+  assert.equal(JSON.parse(localDay()).saved,'');
+  location.search+='&day='+day;
+  assert.equal(JSON.parse(JSON.parse(localDay()).saved).previous,id);
+  voiceAction('day','{"active":"current","previous":"last"}');
+  assert.deepEqual(JSON.parse(JSON.parse(localDay()).saved),{active:'current',previous:'last'});
+  location.search='?day='+id;
+  assert.equal(JSON.parse(localDay()).saved,'');
+});

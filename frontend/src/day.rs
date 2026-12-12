@@ -33,7 +33,12 @@ fn date_of(v: &VisitChoice) -> Option<Date> {
 impl Day {
     pub fn restore() -> Self {
         let (date, saved) = talk::local_day();
-        let route: Route = serde_json::from_str(&saved).unwrap_or_default();
+        let mut route: Route = serde_json::from_str(&saved).unwrap_or_default();
+        if saved.is_empty() && !api::PRACTICE_DAY.is_empty() {
+            route.previous = option_env!("VISIT_PREVIOUS")
+                .unwrap_or_default()
+                .to_ascii_lowercase();
+        }
         let mut day = Self {
             visible: true,
             route,
