@@ -197,7 +197,8 @@ impl Render for Landing {
                         && (self.checklist_state.review.is_some()
                             || (!wide
                                 && self.first_capture()
-                                && self.checklist_state.is_index())))));
+                                && self.checklist_state.is_index()
+                                && !self.inline_tasks())))));
         let dock_space = if self.talk.open && keyboard_open {
             keyboard_inset(window) - safe.bottom + px(60.)
         } else if keyboard_open {

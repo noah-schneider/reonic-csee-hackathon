@@ -175,6 +175,10 @@ pub(super) fn source_count(item: &Item) -> usize {
 }
 
 impl Landing {
+    pub(super) fn inline_tasks(&self) -> bool {
+        !self.nav.wide && self.checklist_state.is_index() && self.visit.single_task_list()
+    }
+
     /// Reposition once on focus/keyboard changes, never on every keystroke or scroll.
     pub(super) fn reveal_editor(&mut self, win: &mut gpui::Window, cx: &mut Context<Self>) {
         use gpui::Focusable;
@@ -182,7 +186,7 @@ impl Landing {
         let editing = if self.nav.pane == crate::Pane::Checklist
             && self.nav.source.is_none()
             && self.nav.find.is_none()
-            && !self.checklist_state.is_index()
+            && (!self.checklist_state.is_index() || self.inline_tasks())
         {
             self.visit.items.iter().position(|item| {
                 is_open(item.status)
@@ -205,7 +209,11 @@ impl Landing {
                     review.reveal_answer(win);
                     return;
                 }
-                let scroll = self.nav.scroll[crate::Pane::Checklist as usize].clone();
+                let scroll = if self.inline_tasks() {
+                    self.checklist_state.index_scroll.clone()
+                } else {
+                    self.nav.scroll[crate::Pane::Checklist as usize].clone()
+                };
                 let anchor = gpui::ScrollAnchor::for_handle(scroll);
                 self.checklist_state.target = Some((index, anchor.clone()));
                 crate::find::scroll_to_anchor(anchor, win);
@@ -281,7 +289,8 @@ impl Landing {
         window: &mut gpui::Window,
         cx: &mut Context<Self>,
     ) -> Div {
-        if self.checklist_state.is_index() {
+        let inline = self.inline_tasks();
+        if self.checklist_state.is_index() && !inline {
             return self.section_index(phone, cx);
         }
         self.ensure_field_inputs(window, cx);
@@ -291,7 +300,11 @@ impl Landing {
         if let Page::Departure(page) = &self.checklist_state.page {
             return self.departure_view(page, cx);
         }
-        let mut list = div().flex().flex_col();
+        let mut list = if inline {
+            self.section_index(phone, cx).pb_5()
+        } else {
+            div().flex().flex_col()
+        };
         let all = sections(&self.visit.items);
         let remaining = matches!(self.checklist_state.page, Page::Remaining(_));
         for (n, section) in all.iter().enumerate() {
@@ -299,7 +312,7 @@ impl Landing {
             let mut group = None;
             for index in section.range() {
                 let item = &self.visit.items[index];
-                if !self.checklist_state.page.includes(section, index) {
+                if !inline && !self.checklist_state.page.includes(section, index) {
                     continue;
                 }
                 let mut heading = false;
@@ -331,12 +344,15 @@ impl Landing {
                         })
                         .when(!compact, |s| s.py_3())
                         .when(highlight, |s| s.bg(rgb(TINT)))
+                        .when(item.optional_prompt(), |s| {
+                            s.child(label("Optional", 13., MUTED).line_height(px(18.)))
+                        })
                         .child(self.item_row(index, item, cx).anchor_scroll(target))
                         .children(self.project_for_field(index, cx)),
                 );
                 first = false;
             }
-            if !remaining && !first {
+            if !inline && !remaining && !first {
                 list = list.child(self.section_footer(&all, n, cx));
                 break;
             }

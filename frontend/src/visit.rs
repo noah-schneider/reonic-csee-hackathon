@@ -250,6 +250,14 @@ impl Reminder {
 }
 
 impl Item {
+    pub(super) fn custom_task(&self) -> bool {
+        self.id.starts_with("custom-")
+    }
+
+    pub(super) fn optional_prompt(&self) -> bool {
+        self.custom_task() && self.required == 0 && self.status == Status::Missing
+    }
+
     pub fn initial_status(&self) -> Status {
         self.original_status
     }
@@ -365,6 +373,17 @@ pub(super) fn device_filename(file: &str) -> bool {
 }
 
 impl Visit {
+    /// Only flatten the single section created by the task editor. A template
+    /// that also contains the original workbook keeps its trade directory.
+    pub(super) fn single_task_list(&self) -> bool {
+        self.template_name.is_some()
+            && self.items.first().is_some_and(|first| {
+                self.items.iter().all(|i| {
+                    i.custom_task() && i.trade == first.trade && i.section == first.section
+                })
+            })
+    }
+
     pub(super) fn refresh_gallery_order(&mut self) {
         self.gallery_order = (0..self.photos.len()).collect();
         // Keep capture order within each group, including after a retry clears a warning.

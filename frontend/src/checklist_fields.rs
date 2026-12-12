@@ -6,6 +6,9 @@ use crate::visit::{AnswerControl, Evidence, Item, Status};
 use crate::{BLUE, INK, LINE, Landing, MUTED, TINT, WHITE, button, icon, label};
 
 pub(super) fn detail_title(item: &Item) -> &str {
+    if item.custom_task() {
+        return &item.title;
+    }
     if let Some(title) = item.capture_title {
         return title;
     }

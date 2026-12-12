@@ -368,6 +368,35 @@ mod tests {
     }
 
     #[test]
+    fn only_a_single_set_of_custom_tasks_can_skip_the_directory() {
+        let mut draft = preset(0);
+        draft.tasks[0].required = false;
+        draft.tasks[0].title = "Photo of a roof tile".into();
+        let data = draft.payload(None, 17).unwrap();
+        let mut visit = crate::visit::Visit::default();
+        visit.apply_checklist(
+            serde_json::from_value(json!({"checklist":data["checklist"],"items":{},"flags":[]}))
+                .unwrap(),
+        );
+        assert!(!visit.single_task_list());
+        visit.template_name = Some(draft.name);
+        assert!(visit.single_task_list());
+        assert!(visit.items[0].optional_prompt());
+        assert!(!visit.items[1].optional_prompt());
+        assert_eq!(
+            crate::checklist_fields::detail_title(&visit.items[0]),
+            "Photo of a roof tile"
+        );
+        visit.items[0].status = crate::visit::Status::Filled;
+        assert!(!visit.items[0].optional_prompt());
+        visit.items[1].section = "Another section".into();
+        assert!(!visit.single_task_list());
+        visit.items[1].section = visit.items[0].section.clone();
+        visit.items[0].id = "original-item".into();
+        assert!(!visit.single_task_list());
+    }
+
+    #[test]
     fn report_the_field_that_needs_correction() {
         let mut task = Task::new(Kind::Radio, "");
         assert_eq!(task.validate().unwrap_err().0, TaskField::Title);

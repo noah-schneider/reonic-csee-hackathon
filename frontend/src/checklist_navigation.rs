@@ -470,7 +470,8 @@ impl Landing {
 
     pub(super) fn section_index(&self, phone: bool, cx: &mut Context<Self>) -> Div {
         let mut list = div().flex().flex_col();
-        if !self.nav.wide && self.first_capture() && crate::media::SUPPORTED {
+        let inline = self.inline_tasks();
+        if !inline && !self.nav.wide && self.first_capture() && crate::media::SUPPORTED {
             list = list.child(self.capture_intro(cx));
         } else {
             list = list.children(self.analysis_banner(false));
@@ -481,9 +482,21 @@ impl Landing {
             if !in_departure {
                 list = list.children(self.priority_link(cx));
             }
-            if self.has_results() && !in_departure {
+            if (inline || self.has_results()) && !in_departure {
                 list = list.child(self.departure_link(cx));
             }
+        }
+        if inline {
+            return list.child(
+                label(
+                    self.visit.template_name.clone().unwrap_or_default(),
+                    17.,
+                    INK,
+                )
+                .font_weight(FontWeight::SEMIBOLD)
+                .line_height(px(22.))
+                .pt_2(),
+            );
         }
         if self.has_results() {
             let open = self
