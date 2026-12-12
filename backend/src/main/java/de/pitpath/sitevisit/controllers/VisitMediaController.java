@@ -43,6 +43,12 @@ public class VisitMediaController {
         return photos.uploadPhoto(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(), updateChecklist);
     }
 
+    @PostMapping("/photos/{photoId}/quality")
+    @Operation(summary = "Retry a missing upload check using the stored original")
+    public VisitPhotoResponse retryQuality(@PathVariable UUID visitId, @PathVariable UUID photoId) {
+        return photos.retryQuality(visitId, photoId);
+    }
+
     @GetMapping("/photos/{photoId}/content")
     @Operation(summary = "Get original or thumbnail photo bytes")
     public ResponseEntity<byte[]> photoContent(@PathVariable UUID visitId, @PathVariable UUID photoId,

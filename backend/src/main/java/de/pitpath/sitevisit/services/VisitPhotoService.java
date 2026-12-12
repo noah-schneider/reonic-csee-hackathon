@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
+@lombok.extern.slf4j.Slf4j
 @RequiredArgsConstructor
 public class VisitPhotoService {
     private final VisitRepository visits;
@@ -61,18 +62,42 @@ public class VisitPhotoService {
         entity.setThumbnailKey(key + "-thumb");
         entity.setWidth(image.width());
         entity.setHeight(image.height());
-        PhotoInput input = new PhotoInput(null, safeName, mime, sha256, () -> bytes, null);
-        PixelStats stats = preProcessor.preProcess(List.of(input)).get(safeName);
-        if (stats != null) {
-            var match = photos.findFirstByVisitIdAndSha256OrderByCreatedAtAsc(id, sha256);
-            if (match.isPresent()) {
-                stats = new PixelStats(stats.width(), stats.height(), stats.sharpnessScore(), stats.meanBrightness(),
-                        stats.dHashHex(), stats.likelyBlurry(), stats.likelyDark(), match.get().getFilename(), true);
-            }
-            entity.setQualityJson(json.write(stats));
-        }
+        checkUpload(entity, bytes);
         if (updateChecklist) pipeline.queueAfterUpload(visit);
         return photoResponse(photos.save(entity));
+    }
+
+    /** Recheck a stored original independently of uploads, synthesis and operator edits. */
+    @Transactional
+    public VisitPhotoResponse retryQuality(UUID visitId, UUID photoId) {
+        visits.lock(visitId);
+        var photo = photos.findByIdAndVisitId(photoId, visitId)
+                .orElseThrow(() -> new ResourceNotFoundException("Visit photo not found"));
+        if (photo.getQualityJson() == null) {
+            checkUpload(photo, files.read(photo.getStorageKey()));
+        }
+        return photoResponse(photo);
+    }
+
+    private void checkUpload(VisitPhotoEntity photo, byte[] bytes) {
+        var input = new PhotoInput(photo.getId(), photo.getFilename(), photo.getContentType(),
+                photo.getSha256(), () -> bytes, null);
+        PixelStats stats;
+        try {
+            stats = preProcessor.preProcess(List.of(input)).get(input.filename());
+        } catch (RuntimeException e) {
+            // Keep the accepted file. A missing result is retryable, never a pass.
+            log.warn("Upload quality check failed ({})", e.getClass().getSimpleName());
+            return;
+        }
+        if (stats == null) return;
+        var match = photos.findFirstByVisitIdAndSha256OrderByCreatedAtAsc(photo.getVisitId(), photo.getSha256())
+                .filter(p -> !p.getFilename().equals(photo.getFilename()));
+        if (match.isPresent()) {
+            stats = new PixelStats(stats.width(), stats.height(), stats.sharpnessScore(), stats.meanBrightness(),
+                    stats.dHashHex(), stats.likelyBlurry(), stats.likelyDark(), match.get().getFilename(), true);
+        }
+        photo.setQualityJson(json.write(stats));
     }
 
     public List<VisitPhotoResponse> listPhotos(UUID id) {

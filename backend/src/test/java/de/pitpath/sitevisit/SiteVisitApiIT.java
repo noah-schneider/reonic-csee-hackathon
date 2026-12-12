@@ -423,6 +423,38 @@ class SiteVisitApiIT {
         mvc.perform(delete(path)).andExpect(status().isNoContent());
     }
 
+    @Test
+    void uploadChecks08RemainIndependentAndRetryUsesTheOriginalInTheSameVisit() throws Exception {
+        String path = newPhotoVisit();
+        for (String file : List.of("a.png", "b-retry-once.png", "c.png")) {
+            mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", file, "image/png", image())))
+                    .andExpect(status().isCreated());
+        }
+        var batch = body(mvc.perform(get(path + "/photos")).andExpect(status().isOk()).andReturn());
+        assertThat(batch.size()).isEqualTo(3);
+        assertThat(batch.get(0).path("quality").isObject()).isTrue();
+        assertThat(batch.get(1).hasNonNull("quality")).isFalse();
+        assertThat(batch.get(2).path("quality").path("exactDuplicate").asBoolean()).isTrue();
+        String retry = "/photos/" + batch.get(1).path("id").asText() + "/quality";
+        mvc.perform(post(newPhotoVisit() + retry)).andExpect(status().isNotFound());
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(post(path + retry)).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.quality.likelyDuplicateOf").value("a.png"))
+                    .andExpect(jsonPath("$.sha256").value(batch.get(1).path("sha256").asText()));
+        }
+        var saved = body(mvc.perform(get(path + "/photos")).andReturn());
+        assertThat(saved.size()).isEqualTo(3);
+        assertThat(saved.get(0)).isEqualTo(batch.get(0));
+        assertThat(saved.get(1).path("quality").isObject()).isTrue();
+        assertThat(saved.get(2)).isEqualTo(batch.get(2));
+    }
+
+    private String newPhotoVisit() throws Exception {
+        var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"title\":\"Photo inspection\"}")).andExpect(status().isCreated()).andReturn());
+        return API + "/visits/" + visit.path("id").asText();
+    }
+
     private String queue(String visitPath, boolean incremental) throws Exception {
         JsonNode queued = body(mvc.perform(post(visitPath + "/runs").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"incremental\":" + incremental + "}"))
@@ -469,6 +501,17 @@ class SiteVisitApiIT {
         @Bean
         StageStubs stageStubs() {
             return new StageStubs();
+        }
+
+        @Bean
+        @Primary
+        PhotoPreProcessor fixturePreprocessor(de.pitpath.sitevisit.pipeline.impl.DefaultPhotoPreProcessor delegate) {
+            var attempts = new AtomicInteger();
+            return inputs -> {
+                if (inputs.size() == 1 && inputs.getFirst().filename().equals("b-retry-once.png")
+                        && attempts.getAndIncrement() == 0) throw new IllegalStateException("Transient check failure");
+                return delegate.preProcess(inputs);
+            };
         }
 
         @Bean
