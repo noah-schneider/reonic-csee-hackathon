@@ -21,7 +21,6 @@ const WARN_TEXT: u32 = 0x7a5a0a;
 #[derive(Clone, Deserialize)]
 pub struct Localized {
     pub en: String,
-    pub de: Option<String>,
 }
 
 #[derive(Clone, Copy, Deserialize, PartialEq, Debug)]
@@ -87,7 +86,6 @@ pub struct Upsells {
     failed: bool,
     save_failed: bool,
     show_dismissed: bool,
-    copied: bool,
 }
 
 /// Changes whenever answers, citations or photos change, i.e. after every run or operator edit.
@@ -256,7 +254,6 @@ impl Landing {
             }
         };
         data.resummarize();
-        self.upsells.copied = false;
         self.upsells.save_failed = false;
         let id = self.visit.id.clone();
         cx.spawn(async move |entity, cx| {
@@ -279,41 +276,6 @@ impl Landing {
             });
         })
         .detach();
-        cx.notify();
-    }
-
-    fn copy_offer_summary(&mut self, cx: &mut Context<Self>) {
-        let Some(text) = self
-            .upsells
-            .data
-            .as_ref()
-            .and_then(|d| d.summary.text.as_ref())
-            .map(|t| t.de.clone().unwrap_or_else(|| t.en.clone()))
-        else {
-            return;
-        };
-        #[cfg(not(target_family = "wasm"))]
-        {
-            cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
-            self.upsells.copied = true;
-        }
-        #[cfg(target_family = "wasm")]
-        {
-            use wasm_bindgen::prelude::*;
-            #[wasm_bindgen(module = "/web/api.js")]
-            extern "C" {
-                #[wasm_bindgen(catch,js_name=copyDraft)]
-                async fn copy_draft(text: &str) -> Result<(), JsValue>;
-            }
-            cx.spawn(async move |entity, cx| {
-                let ok = copy_draft(&text).await.is_ok();
-                let _ = entity.update(cx, |this, cx| {
-                    this.upsells.copied = ok;
-                    cx.notify();
-                });
-            })
-            .detach();
-        }
         cx.notify();
     }
 
@@ -483,7 +445,7 @@ impl Landing {
                 .py_1(),
             );
         }
-        Some(section.child(self.offer_summary(data, cx)))
+        Some(section.child(self.offer_summary(data)))
     }
 
     fn offer_row(
@@ -712,7 +674,7 @@ impl Landing {
             )
     }
 
-    fn offer_summary(&self, data: &Offers, cx: &mut Context<Self>) -> Div {
+    fn offer_summary(&self, data: &Offers) -> Div {
         let summary = &data.summary;
         let frame = div()
             .mt_3()
@@ -785,35 +747,7 @@ impl Landing {
                 ));
             }
         }
-        let copied = self.upsells.copied;
-        frame.when(summary.text.is_some(), |s| {
-            s.child(
-                button("upsell-copy", "Copy German text for the customer")
-                    .self_start()
-                    .gap_2()
-                    .px_3()
-                    .rounded_full()
-                    .bg(rgb(INK))
-                    .child(icon(
-                        if copied {
-                            include_bytes!("../assets/icons/check.svg")
-                        } else {
-                            include_bytes!("../assets/icons/copy.svg")
-                        },
-                        15.,
-                        WHITE,
-                    ))
-                    .child(
-                        label(
-                            if copied { "Copied" } else { "Copy German text" },
-                            14.,
-                            WHITE,
-                        )
-                        .font_weight(FontWeight::MEDIUM),
-                    )
-                    .on_click(cx.listener(|this, _, _, cx| this.copy_offer_summary(cx))),
-            )
-        })
+        frame
     }
 }
 
