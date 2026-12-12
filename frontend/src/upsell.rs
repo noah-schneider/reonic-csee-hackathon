@@ -309,10 +309,12 @@ impl Landing {
         // Stays visible even when every offer is dismissed, so they can be restored.
         self.upsells.data.as_ref()?;
         let status = self.offer_status();
-        let selected = matches!(
-            self.checklist_state.page,
-            crate::checklist_navigation::Page::Offers
-        );
+        // A review opened from the index keeps the page underneath, so it counts as leaving.
+        let selected = self.checklist_state.review.is_none()
+            && matches!(
+                self.checklist_state.page,
+                crate::checklist_navigation::Page::Offers
+            );
         Some(
             div().border_t_1().border_color(rgb(LINE)).child(
                 button(
