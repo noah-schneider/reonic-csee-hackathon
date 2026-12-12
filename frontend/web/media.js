@@ -41,6 +41,7 @@ async function reload() {
     if (asset.kind === 'audio')
       state.clips.push({
         id: asset.id,
+        filename: clipFilename(asset),
         duration: asset.duration,
         created: new Date(Number(asset.id.split('-')[0]))
                      .toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'})
@@ -126,10 +127,13 @@ function pickDocument() {
   state.mode = 'picking';
   input.click();
 }
-function attachRecording(clip) {
+function clipFilename(clip) {
   const type = clip.original.type;
   const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
-  return attach(clip.original, clip.id + '.' + ext, clip.photo);
+  return clip.id + '.' + ext;
+}
+function attachRecording(clip) {
+  return attach(clip.original, clipFilename(clip), clip.photo);
 }
 let recordingExplained;
 async function record(photo, cachedOnly) {

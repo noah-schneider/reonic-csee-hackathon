@@ -132,7 +132,8 @@ impl Landing {
                         .object_fit(ObjectFit::Contain)
                         .rounded_lg(),
                 )
-                .child(label(self.visit.photo_label(&photo.file), 13., MUTED))
+                .child(div().flex().gap_2().items_center().child(photo.format_badge())
+                .child(label(self.visit.photo_label(&photo.file), 13., MUTED).min_w_0().truncate()))
                 .child(self.photo_check(photo, cx))
                 .when_some(reuse, |s, slot| s.child(label(
                     format!("Already used for “{slot}”. Only use it again if both views are clearly visible."),
@@ -260,6 +261,7 @@ impl Landing {
                                     .rounded_md()
                                     .object_fit(ObjectFit::Cover),
                             )
+                            .child(photo.format_tile())
                             .child(photo.photo_badge(false))
                             .on_click(cx.listener(move |this, _, win, cx| {
                                 if let Some(popup) = &mut this.nav.source {

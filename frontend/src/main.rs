@@ -16,6 +16,7 @@ mod departure;
 mod drafts;
 mod field_help;
 mod field_input;
+mod file_kind;
 mod find;
 mod follow_up;
 mod gallery;

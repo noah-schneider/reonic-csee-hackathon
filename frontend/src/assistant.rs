@@ -615,7 +615,10 @@ impl Landing {
                                             .flex()
                                             .justify_between()
                                             .gap_2()
-                                            .child(label(title, 15., INK).font_weight(FontWeight::SEMIBOLD))
+                                            .flex_wrap()
+                                            .child(div().flex().items_center().gap_2()
+                                                .child(crate::file_kind::file_badge(clip.filename.as_deref().unwrap_or(&clip.id)))
+                                                .child(label(title, 15., INK).font_weight(FontWeight::SEMIBOLD)))
                                             .child(label(clip.created.clone(), 12., MUTED)),
                                     )
                                     .child(

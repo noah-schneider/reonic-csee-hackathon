@@ -46,6 +46,8 @@ impl ImportedPhoto {
 #[derive(Deserialize, PartialEq)]
 pub struct Clip {
     #[serde(default)]
+    pub filename: Option<String>,
+    #[serde(default)]
     pub created: String,
     pub id: String,
     pub duration: u32,
