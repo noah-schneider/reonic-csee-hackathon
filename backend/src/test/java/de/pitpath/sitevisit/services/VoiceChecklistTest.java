@@ -124,6 +124,32 @@ class VoiceChecklistTest {
             assertThat(new VoiceCommands().append(phrase,0,500)).as(phrase).isEqualTo(VoiceCommands.Action.NONE);
     }
 
+    @Test void suppressesOnlyUnverifiedAssistantOutputWhileKeepingOperatorControlsLive() {
+        var playback = new LiveVoice.Playback();
+        var audio = mapper.createObjectNode().put("type", "session.output_audio.delta");
+        var caption = mapper.createObjectNode().put("type", "session.output_transcript.delta");
+        var user = mapper.createObjectNode().put("type", "session.input_transcript.delta").put("delta", "hang up");
+        var start = mapper.createObjectNode().put("type", "session.delegation.created");
+        var delegation = start.putObject("delegation").put("target", "responses").put("id", "first");
+        assertThat(playback.suppress(audio, 0)).isFalse();
+        assertThat(playback.suppress(start, 1)).isFalse();
+        assertThat(playback.suppress(user, 2)).isFalse();
+        assertThat(playback.suppress(audio, 3)).isTrue();
+        assertThat(playback.suppress(caption, 4)).isTrue();
+        assertThat(playback.suppress(mapper.createObjectNode().put("type", "response.event"), 5)).isFalse();
+
+        delegation.put("id", "second");
+        playback.suppress(start, 6);
+        playback.finished("first");
+        assertThat(playback.suppress(audio, 7)).isTrue();
+        playback.finished("second");
+        assertThat(playback.suppress(caption, 8)).isFalse();
+        assertThat(playback.suppress(audio, 9)).isFalse();
+
+        playback.suppress(start, 10);
+        assertThat(playback.suppress(audio, java.time.Duration.ofSeconds(13).toNanos())).isFalse();
+    }
+
     @Test void debriefPromptsStayBoundToOpenUnskippedFields() throws Exception {
         var tools = new LiveTools(voice, visits, mapper, e -> {},
                 mapper.valueToTree(Map.of("visit", id, "date", LocalDate.now())));
@@ -228,7 +254,7 @@ class VoiceChecklistTest {
         assertThat(tools.call("switch_visit",args).toString()).contains("Blair");
     }
 
-    @Test void reconnectReportsCurrentServerValuesWithoutReplayingTheWrite() throws Exception {
+    @Test void reconnectChecksServerStateWithoutReplayingOrReadingBackTheWrite() throws Exception {
         var events = new ArrayList<Map<String, ?>>();
         var start=mapper.valueToTree(Map.of("visit",id,"date",LocalDate.now()));
         var tools=new LiveTools(voice,visits,mapper,events::add,start);
@@ -237,10 +263,35 @@ class VoiceChecklistTest {
         assertThat(events.getFirst().get("type")).isEqualTo("pending");
         edits.override(id,energy,new ItemOverrideRequest("No",FillStatus.FILLED,null,"checked after disconnect"));
         var resume=mapper.valueToTree(Map.of("visit",id,"date",LocalDate.now(),"resume",true,"check",events.getFirst().get("fields")));
-        new LiveTools(voice,visits,mapper,events::add,resume).session("live","delegate",false);
+        var session = new LiveTools(voice,visits,mapper,events::add,resume).session("live","delegate",false);
         assertThat(events.getLast().get("type")).isEqualTo("checked");
-        assertThat(events.getLast().get("text").toString()).contains("= No");
+        assertThat(events.getLast().get("text")).isEqualTo("");
+        assertThat(session.get("input").toString()).doesNotContain("= No", "Checklist refreshed");
         assertThat(read.exportChecklist(id).items().get(energy).note()).isEqualTo("checked after disconnect");
+
+        var unresolved = mapper.valueToTree(Map.of("visit",id,"date",LocalDate.now(),"resume",true,
+                "check", List.of(energy,competing)));
+        new LiveTools(voice,visits,mapper,events::add,unresolved).session("live","delegate",false);
+        assertThat(events.getLast().get("text").toString()).contains("Competing offer").doesNotContain("smart energy");
+    }
+
+    @Test void editsAndUndoKeepValuesAvailableOnlyForRequestedReadback() throws Exception {
+        var tools = new LiveTools(voice, visits, mapper, e -> {},
+                mapper.valueToTree(Map.of("visit", id, "date", LocalDate.now())));
+        String notes = field("More information about the building");
+        for (String line : List.of("Roof access via the garden", "Roof access via the courtyard")) {
+            tools.heard(line);
+            var result = mapper.valueToTree(tools.call("save", mapper.valueToTree(Map.of("edits",
+                    List.of(new Edit(notes, List.of(line), line))))));
+            assertThat(result.path("ok").asBoolean()).isTrue();
+            assertThat(result.toString()).doesNotContain("garden", "courtyard", "Saved");
+            assertThat(read.exportChecklist(id).items().get(notes).value()).isEqualTo(line);
+        }
+        var undo = mapper.valueToTree(tools.call("undo", mapper.createObjectNode()));
+        assertThat(undo.path("ok").asBoolean()).isTrue();
+        assertThat(undo.toString()).doesNotContain("garden", "courtyard", "restored");
+        var readback = mapper.valueToTree(tools.call("work", mapper.createObjectNode()));
+        assertThat(readback.path("answered").get(0).path("answer").asText()).isEqualTo("Roof access via the garden");
     }
 
     @Test void routineAnswersRefreshQuietlyButPartialChangesStillWarn() throws Exception {
@@ -250,15 +301,18 @@ class VoiceChecklistTest {
         tools.heard("Yes");
         var answer = mapper.valueToTree(tools.call("save", mapper.valueToTree(Map.of("edits",
                 List.of(new Edit(energy, List.of("Yes"), "Yes"))))));
-        assertThat(answer.path("operation").asText()).isEqualTo("Saved");
+        assertThat(answer.path("ok").asBoolean()).isTrue();
         assertThat(answer.path("upNext").get(0).path("question").asText()).endsWith("?");
         assertThat(events).containsExactly(Map.of("type","pending","visit",id,"fields",List.of(energy)),
                 Map.of("type","change","visit",id));
 
         events.clear();
         tools.heard("Actually no");
-        tools.call("save", mapper.valueToTree(Map.of("edits", List.of(
-                new Edit(energy, List.of("No"), "no"), new Edit(competing, List.of("Yes"), "yes")))));
+        var partial = mapper.valueToTree(tools.call("save", mapper.valueToTree(Map.of("edits", List.of(
+                new Edit(energy, List.of("No"), "no"), new Edit(competing, List.of("Yes"), "yes"))))));
+        assertThat(partial.path("ok").asBoolean(true)).isFalse();
+        assertThat(partial.path("unchanged").get(0).asText()).isEqualTo(competing);
+        assertThat(partial.toString()).doesNotContain("smart energy");
         assertThat(events).extracting(e -> e.get("type").toString()).containsExactly("pending","change","notice");
         assertThat(read.exportChecklist(id).items().get(energy).value()).isEqualTo("No");
         assertThat(read.exportChecklist(id).items()).doesNotContainKey(competing);
@@ -274,7 +328,7 @@ class VoiceChecklistTest {
         assertThat(tools.call("save",args).toString()).contains("askForConfirmation");
         assertThat(read.exportChecklist(id).items().get(energy).value()).isEqualTo("Yes");
         tools.heard(" Yes, please.");
-        assertThat(tools.call("save",args).toString()).contains("Saved");
+        assertThat(mapper.valueToTree(tools.call("save",args)).path("ok").asBoolean()).isTrue();
         assertThat(read.exportChecklist(id).items().get(energy).value()).isEqualTo("No");
     }
 }
