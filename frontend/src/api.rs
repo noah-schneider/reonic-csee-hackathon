@@ -92,6 +92,8 @@ struct Details {
     start: Option<String>,
     end: Option<String>,
     speakers: Option<BTreeMap<String, String>>,
+    #[serde(rename = "siteAddress")]
+    site_address: Option<crate::address::Address>,
 }
 
 #[derive(Deserialize, Serialize)]
@@ -130,6 +132,7 @@ impl Summary {
                 .unwrap_or_else(|| "Unscheduled".into()),
             appointment: Appointment {
                 date: self.visit_date.clone(),
+                site_address: details.and_then(|d| d.site_address.clone()),
                 start: details.and_then(|d| d.start.clone()).unwrap_or_default(),
                 end: details.and_then(|d| d.end.clone()).unwrap_or_default(),
                 address: self.address.clone().unwrap_or_default(),
@@ -317,6 +320,7 @@ pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
         "address": a.address,
         "details": {
             "scope": new.scope.code(),
+            "siteAddress": a.site_address,
             "start": (!a.start.is_empty()).then_some(&a.start),
             "end": (!a.end.is_empty()).then_some(&a.end)
         }
@@ -331,6 +335,7 @@ pub async fn schedule(id: &str, appointment: Appointment) -> Result<VisitChoice>
     let details = current.details.get_or_insert_default();
     details.start = (!appointment.start.is_empty()).then_some(appointment.start);
     details.end = (!appointment.end.is_empty()).then_some(appointment.end);
+    details.site_address = appointment.site_address;
     current.visit_date = appointment.date;
     current.address = Some(appointment.address);
     let updated: Summary = json("PUT", &path, Some(json!(current))).await?;
