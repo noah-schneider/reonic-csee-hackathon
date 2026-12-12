@@ -677,20 +677,10 @@ impl Landing {
                         }
                     }
                     Err(error) if matches!(op, Operation::Detail(_)) => {
-                        if let Operation::Detail(edit) = &op
-                            && let Some(panel) =
-                                this.nav.source.as_mut().and_then(|p| p.detail.as_mut())
-                            && panel.version == edit.version
-                        {
-                            panel.error = Some(if error.len() <= 150 {
-                                error
-                            } else {
-                                "Detail not saved. Check the connection and try again.".into()
-                            });
-                        } else {
-                            this.connection.retry = Some(op);
+                        if error.len() <= 150 {
+                            this.connection.detail = Some(error);
                         }
-                        this.sync_visits(cx);
+                        this.connection.retry = Some(op);
                     }
                     Err(error) if matches!(op, Operation::Remove(..)) => {
                         if let Operation::Remove(photo, ..) = &op {
@@ -807,14 +797,10 @@ impl Landing {
             Response::Removed(id, checklist) => self.removed_photo(&id, checklist, cx),
             Response::Detail(version, details) => {
                 self.visit.photo_details = details;
-                if self
-                    .nav
-                    .source
-                    .as_ref()
-                    .and_then(|p| p.detail.as_ref())
-                    .is_some_and(|p| p.version == version)
+                if let Some(review) = &mut self.checklist_state.review
+                    && review.editor.as_ref().is_some_and(|e| e.version == version)
                 {
-                    self.nav.source = None;
+                    review.editor = None;
                 }
             }
             Response::Marked(id, annotations) => {
@@ -927,18 +913,37 @@ impl Landing {
             self.checklist_state.review = None;
             return;
         };
-        if reviewing && let Some(review) = &mut self.checklist_state.review {
-            review.index = index;
-            if !crate::review::needs_review(item)
+        // Keep multi-select edits open for the next toggle. Single-answer
+        // changes return to their starting point with Undo immediately available.
+        if self.nav.source.as_ref().is_some_and(|p| p.index == index)
+            && !matches!(item.control, crate::visit::AnswerControl::Checkboxes(_))
+        {
+            self.nav.source = None;
+        }
+        if let Some(review) = &mut self.checklist_state.review {
+            review.reconcile_editor(&self.visit);
+            if reviewing && !reminder && old.status != item.status {
+                review.reset_choice(item);
+            }
+        }
+        if reviewing
+            && self
+                .checklist_state
+                .review
+                .as_ref()
+                .is_some_and(|r| r.editor.is_none())
+            && (reminder || !self.visit.has_suggestions(item))
+            && !(old.status == crate::visit::Status::Filled
+                && matches!(item.control, crate::visit::AnswerControl::Checkboxes(_)))
+            && (!crate::review::needs_review(item)
                 || item
                     .reminder
                     .as_ref()
-                    .is_some_and(|r| r.reason != "CHECK_PHOTO")
-            {
-                self.nav.pane = review.origin;
-                self.checklist_state.review = None;
-            }
+                    .is_some_and(|r| r.reason != "CHECK_PHOTO"))
+        {
+            self.finish_review(cx);
         }
+        let item = &self.visit.items[index];
         if reminder
             || (item.entered_at.is_some()
                 && (checklist::is_open(old.status) || item.saved_answer != old.saved_answer))
@@ -1018,6 +1023,7 @@ impl Landing {
                     matches!(
                         op,
                         Operation::Source(_)
+                            | Operation::Detail(_)
                             | Operation::FinishVisit
                             | Operation::Check(_)
                             | Operation::Photos(_)
@@ -1028,6 +1034,9 @@ impl Landing {
                                 .px_2()
                                 .child(label("Dismiss", 14., WHITE))
                                 .on_click(cx.listener(|this, _, _, cx| {
+                                    if matches!(this.connection.retry, Some(Operation::Detail(_))) {
+                                        this.finish_review(cx);
+                                    }
                                     this.connection.retry = None;
                                     this.sync_visits(cx);
                                     cx.notify();

@@ -179,9 +179,9 @@ impl Render for Landing {
                 checklist_navigation::Page::initial_detail(&self.visit.items);
         }
         self.remember_step(split);
-        let gallery_width = if wide {
-            let available = work_width - directory_width;
-            (available * if split { 0.54 } else { 0.58 }).min(available - 396.)
+        let sidebar = self.gallery_in_sidebar();
+        let gallery_width = if sidebar {
+            (work_width * 0.58).min(work_width - 396.)
         } else {
             work_width
         };
@@ -194,11 +194,7 @@ impl Render for Landing {
                 ) || (self.nav.find.is_none()
                     && !self.follow_up.open
                     && !(self.nav.pane == Pane::Checklist
-                        && (self.checklist_state.review.is_some()
-                            || (!wide
-                                && self.first_capture()
-                                && self.checklist_state.is_index()
-                                && !self.inline_tasks())))));
+                        && self.checklist_state.review.is_some())));
         let dock_space = if self.talk.open && keyboard_open {
             keyboard_inset(window) - safe.bottom + px(60.)
         } else if keyboard_open {
@@ -230,8 +226,8 @@ impl Render for Landing {
             Some(self.find_bar(find, cx))
         } else {
             match pane {
-                Pane::Checklist => Some(self.checklist_bar(split, width, cx)),
-                Pane::Audio => Some(self.assistant_bar(cx)),
+                Pane::Checklist => self.checklist_bar(split, width, cx),
+                Pane::Conversation => Some(self.conversation_bar(cx)),
                 Pane::Visit if self.follow_up.open => Some(self.follow_up_bar(cx)),
                 Pane::Visit | Pane::Photos => None,
             }
@@ -242,6 +238,7 @@ impl Render for Landing {
             && self.gallery.enlarged.is_none()
             && !self.schedule.open
             && self.nav.source.is_none();
+        let mut decision = None;
         let body = div()
             .id(("work-scroll", pane as usize))
             .min_h_0()
@@ -281,11 +278,23 @@ impl Render for Landing {
                         .when(!wide, |s| {
                             s.child(self.gallery(gallery_width, gallery_height, phone, window, cx))
                         }),
-                    Pane::Audio => div().p_4().child(self.meeting_assistant(cx)),
-                    Pane::Checklist => div()
-                        .px(px(if phone { 16. } else { 24. }))
-                        .when(!self.checklist_state.is_index(), |s| s.pb_5())
-                        .child(self.render_checklist(phone, window, cx)),
+                    Pane::Conversation => div().p_4().child(self.conversation_page(cx)),
+                    Pane::Checklist => {
+                        let gutter = px(if phone { 16. } else { 24. });
+                        let (content, actions) = self.render_checklist(phone, window, cx);
+                        decision = actions.map(|bar| {
+                            bar.flex_shrink_0()
+                                .px(gutter)
+                                .py_3()
+                                .border_t_1()
+                                .border_color(rgb(LINE))
+                                .bg(rgb(WHITE))
+                        });
+                        div()
+                            .px(gutter)
+                            .when(!self.checklist_state.is_index(), |s| s.pb_5())
+                            .child(content)
+                    }
                 }
             })
             // The six-second Undo action floats above the dock. Give the
@@ -294,10 +303,22 @@ impl Render for Landing {
             .when(
                 !keyboard_open
                     && self.nav.find.is_none()
+                    && decision.is_none()
                     && matches!(pane, Pane::Checklist | Pane::Visit),
                 |s| s.child(div().h(px(52.)).flex_shrink_0()),
-            )
-            .mb(dock_space);
+            );
+        let fade = decision.is_none() && dock_space > px(0.) && !keyboard_open;
+        // A review's decision sits outside the scrolling evidence, above the keyboard,
+        // navigation and any transient notices. Nothing floats over a save target.
+        let mut bottom = dock_space;
+        if decision.is_some() && !keyboard_open {
+            if self.failed() || self.checklist_state.completed.is_some() {
+                bottom += px(64.);
+            }
+            if self.connection.transfer.is_some() || !self.media.message.is_empty() {
+                bottom += px(48.);
+            }
+        }
         div()
             .id("site-visits")
             .relative()
@@ -353,7 +374,6 @@ impl Render for Landing {
                             })
                             .when(rail, |s| s.child(self.navigation(true, cx)))
                             .when(split, |s| {
-                                // The directory and the open checklist both have a page title.
                                 s.child(
                                     self.directory_panel(directory_width, cx)
                                         .id("checklist-directory"),
@@ -393,9 +413,11 @@ impl Render for Landing {
                                                         .border_color(rgb(LINE)),
                                                 )
                                             })
-                                            .child(body),
+                                            .mb(bottom)
+                                            .child(body)
+                                            .children(decision),
                                     )
-                                    .when(dock_space > px(0.) && !keyboard_open, |s| {
+                                    .when(fade, |s| {
                                         s.child(
                                             div()
                                                 .absolute()
@@ -410,7 +432,7 @@ impl Render for Landing {
                                         )
                                     }),
                             )
-                            .when(wide, |s| {
+                            .when(sidebar, |s| {
                                 s.child(
                                     div()
                                         .id("gallery-scroll")
@@ -457,8 +479,7 @@ impl Render for Landing {
                                 self.checklist_state.completed.as_ref().filter(|_| {
                                     self.can_save()
                                         && self.media.message.is_empty()
-                                        && self.nav.find.is_none()
-                                        && matches!(self.nav.pane, Pane::Checklist | Pane::Visit)
+                                        && self.nav.source.is_none()
                                 }),
                                 |s, saved| {
                                     s.child(

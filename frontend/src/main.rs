@@ -37,7 +37,6 @@ mod shell;
 mod source_popup;
 mod talk;
 mod templates;
-mod terminology;
 mod trade;
 mod visit;
 mod visit_overview;
@@ -59,31 +58,8 @@ enum Pane {
     #[default]
     Checklist,
     Photos,
-    Audio,
+    Conversation,
     Visit,
-}
-
-impl Pane {
-    const DESTINATIONS: [(Pane, &'static str, &'static str, &'static [u8]); 3] = [
-        (
-            Pane::Visit,
-            "visit",
-            "Visit",
-            include_bytes!("../assets/icons/calendar-days.svg"),
-        ),
-        (
-            Pane::Checklist,
-            "checklist",
-            "Checklist",
-            include_bytes!("../assets/icons/clipboard-list.svg"),
-        ),
-        (
-            Pane::Audio,
-            "audio",
-            "Conversation",
-            include_bytes!("../assets/icons/messages-square.svg"),
-        ),
-    ];
 }
 
 fn timecode(seconds: u32) -> String {
@@ -97,6 +73,13 @@ const MUTED: u32 = 0x62626b;
 const LINE: u32 = 0xe4e4e7;
 const BLUE: u32 = 0x1c71ef;
 const TINT: u32 = 0xf1f5fd;
+
+// Field values remain readable without competing with actions or warnings.
+// BLUE and TINT mark focus and selection. ACTION is the darker text color.
+const VALUE: u32 = 0x52525b;
+const NEUTRAL: u32 = 0xf4f4f5;
+const ACTION: u32 = 0x2350c8;
+const ATTENTION: u32 = 0x7a5a0a;
 
 actions!(
     site_visits,
@@ -288,7 +271,10 @@ impl Landing {
         match self.nav.pane {
             Pane::Checklist if self.checklist_state.review.is_some() => self.leave_review(win, cx),
             Pane::Checklist if !self.checklist_state.is_index() => self.show_sections(win, cx),
-            Pane::Audio => self.leave_transcript(win, cx),
+            Pane::Conversation if self.assistant_state.in_detail() => {
+                self.leave_transcript(win, cx)
+            }
+            Pane::Conversation => self.set_pane(Pane::Visit, cx),
             Pane::Visit if self.follow_up.open => self.leave_follow_up(win, cx),
             _ => {}
         }

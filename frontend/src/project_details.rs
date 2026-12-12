@@ -1,20 +1,17 @@
 //! Photo-specific observations can qualify an answer such as "Other" without
 //! silently changing the checklist choice or its completion state.
 use crate::{
-    INK, LINE, Landing, MUTED, TINT, WHITE, button,
-    checklist_fields::detail_title,
+    INK, LINE, Landing, MUTED, TINT, button,
     field_input::{FieldInput, Submit},
-    icon, label,
-    visit::{Photo, Visit, operator_date},
+    label,
+    visit::{Item, Photo, Visit, operator_date},
 };
 use gpui::{
-    Context, Div, Entity, Focusable, FontWeight, ObjectFit, SharedString, Window, div, img,
+    Context, Div, Entity, Focusable, FontWeight, ScrollAnchor, SharedString, Window, div,
     prelude::*, px, rgb,
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
-
-const ACTION: u32 = 0x2350c8;
 
 #[derive(Clone, Copy, PartialEq, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
@@ -80,23 +77,72 @@ impl Decision {
 }
 
 #[derive(Clone)]
-pub(super) struct Panel {
+pub(super) struct Editor {
     pub version: String,
-    pub error: Option<String>,
-    input: Entity<FieldInput>,
+    pub input: Entity<FieldInput>,
+    anchor: ScrollAnchor,
 }
 
-impl Panel {
-    fn detail<'a>(&self, visit: &'a Visit, index: usize) -> Option<&'a Detail> {
-        let item = visit.items.get(index)?;
-        visit
-            .photo_details
-            .iter()
-            .find(|d| d.version == self.version && item.id == d.item_id)
+impl Detail {
+    fn decision(&self, value: Option<String>) -> Decision {
+        Decision {
+            photo_id: self.photo_id.clone(),
+            kind: self.kind.clone(),
+            version: self.version.clone(),
+            value,
+        }
     }
-    pub fn current(&self, visit: &Visit, index: usize) -> bool {
-        self.detail(visit, index)
-            .is_some_and(|d| visit.photos.iter().any(|p| p.id == d.photo_id))
+
+    pub fn dismissed(&self) -> bool {
+        self.state == State::Dismissed
+    }
+
+    pub fn suggested(&self) -> bool {
+        self.state == State::Suggested
+    }
+
+    pub fn summary(&self) -> String {
+        format!("{} · {}", self.caption(), self.value)
+    }
+}
+
+impl Visit {
+    // Older reviews can outlive a removed photo or a hidden field. Never offer
+    // a decision for an orphan or guess the target from its display name.
+    pub fn details_for<'a>(
+        &'a self,
+        item: &'a Item,
+    ) -> impl Iterator<Item = (&'a Detail, &'a Photo)> {
+        self.photo_details
+            .iter()
+            .filter(move |d| d.item_id == item.id)
+            .filter_map(|d| Some((d, self.photos.iter().find(|p| p.id == d.photo_id)?)))
+    }
+
+    pub fn photo_detail(&self, photo: &Photo, item: &Item) -> Option<&Detail> {
+        self.photo_details
+            .iter()
+            .find(|d| d.item_id == item.id && d.photo_id == photo.id)
+    }
+
+    pub fn has_details(&self, item: &Item) -> bool {
+        self.details_for(item).any(|(d, _)| !d.dismissed())
+    }
+
+    pub fn has_suggestions(&self, item: &Item) -> bool {
+        self.details_for(item).any(|(d, _)| d.suggested())
+    }
+}
+
+impl crate::review::Review {
+    pub fn reconcile_editor(&mut self, visit: &Visit) {
+        if let Some(editor) = &self.editor
+            && !visit
+                .details_for(&visit.items[self.index])
+                .any(|(d, _)| d.version == editor.version)
+        {
+            self.editor = None;
+        }
     }
 }
 
@@ -107,407 +153,322 @@ fn valid(value: &str) -> bool {
 }
 
 impl Landing {
-    pub(super) fn project_for_field(&self, index: usize, cx: &mut Context<Self>) -> Option<Div> {
-        let item = self.visit.items.get(index)?;
-        let mut rows = div().flex().flex_col();
-        let mut any = false;
-        for detail in self
+    fn edit_detail(&mut self, version: &str, win: &mut Window, cx: &mut Context<Self>) {
+        let Some(review) = self.checklist_state.review.as_mut() else {
+            return;
+        };
+        let Some((detail, _)) = self
             .visit
-            .photo_details
-            .iter()
-            .filter(|d| d.item_id == item.id && d.state != State::Dismissed)
-        {
-            if let Some(photo) = self.visit.photos.iter().find(|p| p.id == detail.photo_id) {
-                rows = rows.child(self.detail_link(index, detail, photo, false, cx));
-                any = true;
+            .details_for(&self.visit.items[review.index])
+            .find(|(d, _)| d.version == version)
+        else {
+            return;
+        };
+        let input = cx.new(|cx| {
+            FieldInput::new(
+                detail.title(),
+                "Describe what you see",
+                detail.value.clone(),
+                cx,
+            )
+        });
+        cx.observe(&input, |_, _, cx| cx.notify()).detach();
+        let expected = version.to_owned();
+        cx.subscribe_in(&input, win, move |this, _, Submit(value), win, cx| {
+            if this
+                .checklist_state
+                .review
+                .as_ref()
+                .and_then(|r| r.editor.as_ref())
+                .is_some_and(|e| e.version == expected)
+            {
+                this.save_detail(&expected, Some(value.clone()), win, cx);
             }
-        }
-        any.then_some(rows)
+        })
+        .detach();
+        let anchor = ScrollAnchor::for_handle(review.scroll.clone());
+        review.editor = Some(Editor {
+            version: version.to_owned(),
+            input: input.clone(),
+            anchor: anchor.clone(),
+        });
+        win.focus(&input.focus_handle(cx), cx);
+        win.request_virtual_keyboard();
+        crate::find::scroll_to_anchor(anchor, win);
+        cx.notify();
     }
 
-    pub(super) fn project_for_photo(&self, photo: &Photo, cx: &mut Context<Self>) -> Option<Div> {
-        let mut rows = div().flex().flex_col().pt_2();
-        let mut any = false;
-        let mut dismissed = 0;
-        for detail in self
+    fn save_detail(
+        &mut self,
+        version: &str,
+        value: Option<String>,
+        win: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if value.as_ref().is_some_and(|v| !valid(v)) || !self.can_save() || self.failed() {
+            return;
+        }
+        let Some(review) = &self.checklist_state.review else {
+            return;
+        };
+        let Some((detail, _)) = self
             .visit
-            .photo_details
-            .iter()
-            .filter(|d| d.photo_id == photo.id)
-        {
-            let Some(index) = self.visit.items.iter().position(|i| i.id == detail.item_id) else {
+            .details_for(&self.visit.items[review.index])
+            .find(|(d, _)| d.version == version)
+        else {
+            return;
+        };
+        let decision = detail.decision(value.map(|v| v.trim().to_owned()));
+        win.dismiss_virtual_keyboard();
+        win.focus(&self.focus.root, cx);
+        self.review_photo_detail(decision, cx);
+    }
+
+    /// The observation belongs to this photograph only. Its actions never call the
+    /// answer endpoint, even if the suggested text matches a checklist option.
+    pub(super) fn field_details(
+        &self,
+        review: &crate::review::Review,
+        cx: &mut Context<Self>,
+    ) -> Option<Div> {
+        let item = &self.visit.items[review.index];
+        let mut details = self.visit.details_for(item).collect::<Vec<_>>();
+        if details.is_empty() {
+            return None;
+        }
+        // Keep the photo that opened the review first, even after editing its detail.
+        details.sort_by_key(|(_, photo)| review.from_photo.as_ref() != Some(&photo.id));
+        let mut list = div()
+            .flex()
+            .flex_col()
+            .pt_3()
+            .border_t_1()
+            .border_color(rgb(LINE))
+            .child(label("Photo details", 15., INK).font_weight(FontWeight::SEMIBOLD))
+            .child(label("Saved with the photo only.", 13., MUTED).pt_1());
+        let dismissed = details.iter().filter(|(d, _)| d.dismissed()).count();
+        for (detail, photo) in details {
+            if detail.dismissed() && !review.show_dismissed {
                 continue;
-            };
-            if detail.state == State::Dismissed {
-                dismissed += 1;
-                if !self.gallery.dismissed_details {
-                    continue;
-                }
             }
-            if !any {
-                rows = rows.child(
-                    label("Photo details", 15., INK)
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .pb_1(),
+            let version = &detail.version;
+            let edit = review.editor.as_ref().filter(|e| e.version == *version);
+            let value = edit
+                .map(|e| e.input.read(cx).text().trim().to_owned())
+                .unwrap_or_else(|| detail.value.clone());
+            let ready =
+                self.can_save() && !self.failed() && (review.editor.is_none() || edit.is_some());
+            let confirmed = detail.state == State::Confirmed;
+            let name = detail.title();
+            let caption = if detail.suggested() {
+                name.to_owned()
+            } else if let Some(date) = &detail.reviewed_at {
+                format!("{name} · {} · {}", detail.caption(), operator_date(date))
+            } else {
+                format!("{name} · {}", detail.caption())
+            };
+            let action = |id, text: &'static str, color: u32, enabled: bool| {
+                button(id, format!("{text} · {name}, {}", detail.value))
+                    .px_2()
+                    .rounded_md()
+                    .justify_center()
+                    .when(enabled, |s| s.hover(|s| s.bg(rgb(TINT))))
+                    .when(!enabled, |s| {
+                        s.tab_stop(false).opacity(0.5).cursor_default()
+                    })
+                    .child(label(text, 14., color).font_weight(FontWeight::MEDIUM))
+            };
+            let mut row = div()
+                .id(SharedString::from(format!("photo-detail-{version}")))
+                .flex()
+                .flex_col()
+                .pt_3()
+                .pb_1()
+                .gap_1()
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap_3()
+                        .children(self.photo_answer_button(name, &photo.key, 64., cx))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_col()
+                                .flex_1()
+                                .min_w_0()
+                                .gap_1()
+                                .child(
+                                    div()
+                                        .flex()
+                                        .items_center()
+                                        .gap_1()
+                                        .when(detail.suggested(), |s| {
+                                            s.child(crate::review::suggestion_icon(crate::ACTION))
+                                        })
+                                        .child(
+                                            label(caption, 13., MUTED)
+                                                .min_w_0()
+                                                .line_height(px(18.)),
+                                        ),
+                                )
+                                .when(edit.is_none(), |s| {
+                                    s.child(
+                                        label(value.clone(), 16., INK)
+                                            .font_weight(FontWeight::MEDIUM)
+                                            .line_height(px(21.)),
+                                    )
+                                }),
+                        ),
+                );
+            if let Some(editor) = edit {
+                row = row
+                    .anchor_scroll(Some(editor.anchor.clone()))
+                    .child(editor.input.clone())
+                    .when(!valid(&value), |s| {
+                        s.child(label(
+                            "Enter 1 to 160 characters on one line.",
+                            14.,
+                            0x9b2518,
+                        ))
+                    });
+            } else if !detail.clue.trim().is_empty() {
+                row = row.child(label(detail.clue.clone(), 14., MUTED).line_height(px(20.)));
+            }
+            let mut controls = div().flex().items_center().gap_1().justify_end();
+            if edit.is_some() {
+                controls = controls.child(action("cancel-detail", "Cancel", MUTED, ready).when(
+                    ready,
+                    |s| {
+                        s.on_click(cx.listener(|this, _, win, cx| {
+                            if let Some(r) = &mut this.checklist_state.review {
+                                r.editor = None;
+                            }
+                            win.dismiss_virtual_keyboard();
+                            win.focus(&this.focus.root, cx);
+                            cx.notify();
+                        }))
+                    },
+                ));
+            } else {
+                if !detail.dismissed() {
+                    let id = version.clone();
+                    controls = controls.child(
+                        action(
+                            "dismiss-detail",
+                            if confirmed { "Remove" } else { "Dismiss" },
+                            MUTED,
+                            ready,
+                        )
+                        .when(ready, |s| {
+                            s.on_click(cx.listener(move |this, _, win, cx| {
+                                this.save_detail(&id, None, win, cx)
+                            }))
+                        }),
+                    );
+                }
+                let id = version.clone();
+                controls = controls.child(
+                    action("edit-detail", "Edit", crate::ACTION, ready).when(ready, |s| {
+                        s.on_click(
+                            cx.listener(move |this, _, win, cx| this.edit_detail(&id, win, cx)),
+                        )
+                    }),
                 );
             }
-            rows = rows.child(self.detail_link(index, detail, photo, true, cx));
-            any = true;
+            if !confirmed || edit.is_some() {
+                let id = version.clone();
+                let text = if edit.is_some() {
+                    "Save detail"
+                } else if detail.dismissed() {
+                    "Restore"
+                } else {
+                    "Keep detail"
+                };
+                let enabled = ready && valid(&value);
+                controls = controls.child(
+                    action("confirm-detail", text, crate::ACTION, enabled)
+                        .bg(rgb(TINT))
+                        .when(enabled, |s| {
+                            s.on_click(cx.listener(move |this, _, win, cx| {
+                                this.save_detail(&id, Some(value.clone()), win, cx)
+                            }))
+                        }),
+                );
+            }
+            list = list.child(row.child(controls));
         }
-        if dismissed > 0 {
-            let action = if self.gallery.dismissed_details {
+        if dismissed > 0 && review.editor.is_none() {
+            let action = if review.show_dismissed {
                 "Hide dismissed"
             } else {
                 "Show dismissed"
             };
-            rows = rows.child(
-                button("review-dismissed", action)
-                    .aria_expanded(self.gallery.dismissed_details)
-                    .child(label(format!("{action} ({dismissed})"), 14., ACTION))
+            list = list.child(
+                button("toggle-dismissed-details", action)
+                    .child(label(format!("{action} ({dismissed})"), 14., crate::ACTION))
                     .on_click(cx.listener(|this, _, _, cx| {
-                        this.gallery.dismissed_details = !this.gallery.dismissed_details;
-                        cx.notify();
+                        if let Some(review) = &mut this.checklist_state.review {
+                            review.show_dismissed = !review.show_dismissed;
+                            cx.notify();
+                        }
                     })),
             );
         }
-        (any || dismissed > 0).then_some(rows)
-    }
-
-    fn detail_link(
-        &self,
-        index: usize,
-        detail: &Detail,
-        photo: &Photo,
-        gallery: bool,
-        cx: &mut Context<Self>,
-    ) -> gpui::Stateful<Div> {
-        let title = detail.title();
-        let caption = detail.caption();
-        let context = match (gallery, detail.state) {
-            (true, _) => title,
-            (false, State::Confirmed) => "Photo detail",
-            _ => caption,
-        };
-        let version = detail.version.clone();
-        let input_value = detail.value.clone();
-        let label_text = if gallery {
-            format!("{} · {}", caption, detail.value)
-        } else {
-            detail.value.clone()
-        };
-        let id = SharedString::from(format!("detail-{gallery}-{version}"));
-        button(
-            id,
-            format!("{title}. {caption} {}. Review photo detail", detail.value),
-        )
-        .w_full()
-        .min_h(px(44.))
-        .gap_2()
-        .py_1()
-        .rounded_md()
-        .hover(|s| s.bg(rgb(TINT)))
-        .when(!gallery, |s| {
-            s.child(
-                img(photo.image.clone())
-                    .size(px(32.))
-                    .rounded_md()
-                    .object_fit(ObjectFit::Cover),
-            )
-        })
-        .child(
-            label(context, 14., MUTED)
-                .line_height(px(19.))
-                .flex_shrink_0(),
-        )
-        .child(
-            label(label_text, 14., ACTION)
-                .text_align(gpui::TextAlign::Right)
-                .line_height(px(20.))
-                .flex_1()
-                .min_w_0(),
-        )
-        .child(icon(
-            include_bytes!("../assets/icons/chevron-right.svg"),
-            14.,
-            MUTED,
-        ))
-        .on_click(cx.listener(move |this, event, win, cx| {
-            this.open_source(index, title.to_owned(), event, win, cx);
-            let input = cx
-                .new(|cx| FieldInput::new(title, "Describe what you see", input_value.clone(), cx));
-            cx.observe(&input, |_, _, cx| cx.notify()).detach();
-            let expected = version.clone();
-            cx.subscribe_in(&input, win, move |this, _, Submit(value), win, cx| {
-                if this.nav.source.as_ref().is_some_and(|p| {
-                    p.editing && p.detail.as_ref().is_some_and(|d| d.version == expected)
-                }) {
-                    this.submit_detail(Some(value.to_owned()), win, cx);
-                }
-            })
-            .detach();
-            if let Some(p) = this.nav.source.as_mut() {
-                p.detail = Some(Panel {
-                    version: version.clone(),
-                    input,
-                    error: None,
-                });
-            }
-            cx.notify();
-        }))
-    }
-
-    fn submit_detail(&mut self, value: Option<String>, win: &mut Window, cx: &mut Context<Self>) {
-        if value.as_ref().is_some_and(|v| !valid(v)) || !self.can_save() || self.failed() {
-            return;
-        }
-        let Some(p) = &self.nav.source else { return };
-        let Some(d) = p
-            .detail
-            .as_ref()
-            .and_then(|panel| panel.detail(&self.visit, p.index))
-        else {
-            return;
-        };
-        let decision = Decision {
-            photo_id: d.photo_id.clone(),
-            kind: d.kind.clone(),
-            version: d.version.clone(),
-            value: value.map(|v| v.trim().to_owned()),
-        };
-        win.dismiss_virtual_keyboard();
-        self.review_photo_detail(decision, cx);
-    }
-
-    pub(super) fn project_panel(
-        &self,
-        panel: &Panel,
-        index: usize,
-        editing: bool,
-        cx: &mut Context<Self>,
-    ) -> Div {
-        let missing = || {
-            label(
-                "This photo detail changed. Close and reopen it to see the latest version.",
-                15.,
-                MUTED,
-            )
-            .line_height(px(22.))
-        };
-        let Some(detail) = panel.detail(&self.visit, index) else {
-            return missing();
-        };
-        let Some((number, photo)) = self
-            .visit
-            .photos
-            .iter()
-            .enumerate()
-            .find(|(_, p)| p.id == detail.photo_id)
-        else {
-            return missing();
-        };
-        let item = &self.visit.items[index];
-        let value = if editing {
-            panel.input.read(cx).text().trim().to_owned()
-        } else {
-            detail.value.clone()
-        };
-        let ready = self.can_save() && !self.failed();
-        let confirmed = detail.state == State::Confirmed;
-        let action = if self.connection.saving {
-            "Saving…"
-        } else if editing {
-            "Save detail"
-        } else {
-            "Confirm"
-        };
-        let filename = self.visit.photo_label(&photo.file);
-        let mut body = div().flex().flex_col().gap_2();
-        if editing {
-            body = body
-                .child(label("Describe the photographed feature", 14., MUTED))
-                .child(panel.input.clone())
-                .when(!valid(&value), |s| {
-                    s.child(label(
-                        "Enter 1 to 160 characters on one line.",
-                        14.,
-                        0x9b2518,
-                    ))
-                });
-        } else {
-            let status = match detail.state {
-                State::Suggested => "Suggested from photo".to_owned(),
-                _ => detail
-                    .reviewed_at
-                    .as_deref()
-                    .map(|t| format!("{} · {}", detail.caption(), operator_date(t)))
-                    .unwrap_or_else(|| detail.caption().to_owned()),
-            };
-            body = body
-                .child(label(status, 13., MUTED).line_height(px(18.)))
-                .child(
-                    label(value.clone(), 18., INK)
-                        .line_height(px(24.))
-                        .font_weight(FontWeight::SEMIBOLD),
-                )
-                .child(label(detail.clue.clone(), 15., INK).line_height(px(21.)))
-                .child(
-                    button("project-photo", format!("Inspect {filename}"))
-                        .rounded_lg()
-                        .w_full()
-                        .flex_col()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(
-                            img(photo.image.clone())
-                                .w_full()
-                                .h(px(155.))
-                                .object_fit(ObjectFit::Contain)
-                                .rounded_md(),
-                        )
-                        .child(
-                            label(format!("View photo · {filename}"), 14., ACTION)
-                                .line_height(px(19.))
-                                .pt_1(),
-                        )
-                        .on_click(cx.listener(move |this, _, win, cx| {
-                            this.select_photo(number, cx);
-                            this.enlarge_photo(win, cx);
-                        })),
-                );
-        }
-        let can_confirm = ready && valid(&value);
-        let actions = div()
-            .flex()
-            .items_center()
-            .gap_2()
-            .pt_1()
-            .when(!editing && detail.state != State::Dismissed, |s| {
-                let name = if confirmed {
-                    "Remove detail"
-                } else {
-                    "Dismiss"
-                };
-                s.child(
-                    button("dismiss-detail", name)
-                        .px_1()
-                        .rounded_md()
-                        .child(label(name, 14., MUTED))
-                        .when(ready, |s| {
-                            s.on_click(
-                                cx.listener(|this, _, win, cx| this.submit_detail(None, win, cx)),
-                            )
-                        })
-                        .when(!ready, |s| s.opacity(0.5).tab_stop(false).cursor_default()),
-                )
-            })
-            .child({
-                let input = panel.input.clone();
-                let original = detail.value.clone();
-                let change = if editing {
-                    "Cancel edit"
-                } else if confirmed {
-                    "Edit detail"
-                } else {
-                    "Edit"
-                };
-                button("change-detail", change)
-                    .px_2()
-                    .justify_center()
-                    .rounded_md()
-                    .when(confirmed && !editing, |s| s.flex_1().bg(rgb(TINT)))
-                    .child(label(change, 14., ACTION))
-                    .when(!ready, |s| s.opacity(0.5).cursor_default().tab_stop(false))
-                    .when(ready, |s| {
-                        s.on_click(cx.listener(move |this, _, win, cx| {
-                            if let Some(p) = &mut this.nav.source {
-                                p.editing = !editing;
-                                if let Some(detail) = &mut p.detail {
-                                    detail.error = None;
-                                }
-                                p.scroll.set_offset(Default::default());
-                                if editing {
-                                    input.update(cx, |field, cx| {
-                                        field.set_text(original.clone(), cx)
-                                    });
-                                    win.dismiss_virtual_keyboard();
-                                    win.focus(&this.focus.modal, cx);
-                                } else {
-                                    win.focus(&input.focus_handle(cx), cx);
-                                    win.request_virtual_keyboard();
-                                }
-                                cx.notify();
-                            }
-                        }))
-                    })
-            })
-            .when(editing || !confirmed, |s| {
-                s.child(
-                    button("confirm-detail", action)
-                        .flex_1()
-                        .justify_center()
-                        .rounded_lg()
-                        .bg(rgb(if can_confirm { INK } else { LINE }))
-                        .child(
-                            label(action, 15., if can_confirm { WHITE } else { MUTED })
-                                .font_weight(FontWeight::MEDIUM),
-                        )
-                        .when(!can_confirm, |s| s.tab_stop(false).cursor_default())
-                        .when(can_confirm, |s| {
-                            s.on_click(cx.listener(move |this, _, win, cx| {
-                                this.submit_detail(Some(value.clone()), win, cx)
-                            }))
-                        }),
-                )
-            });
-        let question = detail_title(item).to_owned();
-        let answer = crate::checklist::answer(item);
-        let link = if answer.is_empty() || item.text_rows().is_some() || !item.slots.is_empty() {
-            question
-        } else {
-            format!("{question} · {answer}")
-        };
-        body.child(actions)
-            .when_some(panel.error.as_ref(), |s, error| {
-                s.child(label(error.clone(), 14., 0x9b2518).line_height(px(20.)))
-            })
-            .child(
-                label(
-                    "This detail applies only to the photo. The checklist answer stays unchanged.",
-                    13.,
-                    MUTED,
-                )
-                .line_height(px(18.)),
-            )
-            .when(!editing, |s| {
-                s.child(
-                    button("detail-field", format!("Open checklist field {link}"))
-                        .w_full()
-                        .gap_2()
-                        .mt_1()
-                        .border_t_1()
-                        .border_color(rgb(LINE))
-                        .child(
-                            label(link, 14., ACTION)
-                                .line_height(px(20.))
-                                .flex_1()
-                                .min_w_0(),
-                        )
-                        .child(icon(
-                            include_bytes!("../assets/icons/chevron-right.svg"),
-                            14.,
-                            MUTED,
-                        ))
-                        .on_click(cx.listener(move |this, _, win, cx| {
-                            this.close_source(win, cx);
-                            this.go_to_field(index, win, cx);
-                        })),
-                )
-            })
+        Some(list)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn multiple_observations_share_one_field_without_deciding_its_conflict() {
+        use crate::{review::FieldTarget, visit::Status};
+        let mut v = Visit::load(1);
+        let index = v
+            .items
+            .iter()
+            .position(|i| i.status == Status::Conflict)
+            .unwrap();
+        let id = v.items[index].id.clone();
+        let observation = |photo: &str, field: &str| {
+            serde_json::from_value::<Detail>(json!({
+                "photoId":photo,"itemId":field,"kind":"BUILDING","state":"SUGGESTED",
+                "clue":"Side view","value":"Garage","version":photo
+            }))
+            .unwrap()
+        };
+        v.photos[0].id = "front".into();
+        v.photos[1].id = "side".into();
+        v.photo_details = vec![
+            observation("front", &id),
+            observation("side", &id),
+            observation("removed", &id),
+            observation("front", "hidden"),
+        ];
+        let field = &v.items[index];
+        assert_eq!(v.details_for(field).count(), 2);
+        assert_eq!(v.field_target(field), FieldTarget::Review);
+        assert_eq!(v.review_label(field), Some("Resolve conflict"));
+        assert_eq!(v.field_preview(field), None);
+        v.photo_details[0].state = State::Confirmed;
+        assert_eq!(v.review_label(&v.items[index]), Some("Resolve conflict"));
+        v.items[index].status = Status::Filled;
+        v.items[index].missing_required = 0;
+        v.items[index].values = vec!["House".into()];
+        let field = &v.items[index];
+        assert_eq!(v.review_label(field), Some("Photo suggestion"));
+        assert_eq!(v.field_preview(field).as_deref(), Some("House"));
+        assert!(!crate::departure::outstanding(field));
+        v.photo_details[1].state = State::Dismissed;
+        assert!(!v.has_suggestions(field));
+        assert_eq!(v.review_label(field), Some("Photo details"));
+        v.photo_details[0].state = State::Dismissed;
+        assert_eq!(v.field_target(field), FieldTarget::Answer);
+        assert_eq!(field.values, ["House"]);
+    }
+
     #[test]
     fn project_16_links_a_separate_versioned_decision_to_its_own_photo() {
         let mut decision = Decision {

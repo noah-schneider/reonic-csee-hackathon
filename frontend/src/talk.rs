@@ -168,19 +168,22 @@ fn call_button(
 }
 
 impl Landing {
-    pub(super) fn talk_button(&self, cx: &mut Context<Self>) -> Stateful<Div> {
-        let enabled = self.media.mode == "idle" && self.can_save();
-        button("talk-visit", "Talk about this visit")
-            .gap_1()
-            .pr_2()
-            .rounded_md()
-            .child(avatar::assistant(36., Default::default()))
-            .child(label("Talk", 15., 0x2350c8).font_weight(FontWeight::MEDIUM))
+    pub(super) fn talk_button(&self, cx: &Context<Self>) -> Stateful<Div> {
+        let resume = self.talk.open && self.talk.compact;
+        let enabled = resume || (self.media.mode == "idle" && self.can_save());
+        let name = if resume {
+            "Return to AI assistant"
+        } else {
+            "Talk to the AI assistant about this visit"
+        };
+        button("talk-visit", name)
             .when(enabled, |s| {
                 s.hover(|s| s.bg(rgb(TINT)))
                     .on_click(cx.listener(|this, _, win, cx| this.start_talk(true, win, cx)))
             })
-            .when(!enabled, |s| s.opacity(0.45).tab_stop(false))
+            .when(!enabled, |s| {
+                s.opacity(0.45).cursor_default().tab_stop(false)
+            })
     }
     pub(super) fn start_talk(&mut self, in_visit: bool, win: &mut Window, cx: &mut Context<Self>) {
         if self.talk.open && self.talk.compact {

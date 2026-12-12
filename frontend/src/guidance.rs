@@ -11,17 +11,6 @@ impl Item {
         self.entered_at.is_some() && self.status == Status::Filled && self.missing_required == 0
     }
 
-    pub fn decision_name(&self) -> String {
-        match self.title.as_str() {
-            "Meter number" => "Check meter number".into(),
-            "Existing PV system (incl. balcony solar)" => "Check existing PV".into(),
-            _ if self.title.starts_with("Photo of meter ") => {
-                format!("Retake {}", crate::checklist_fields::detail_title(self))
-            }
-            _ => format!("Check {}", crate::checklist_fields::detail_title(self)),
-        }
-    }
-
     /// The proposed number is a shortcut only if the extraction explicitly
     /// attributes it to a photo. Other proposals still need a manual decision.
     pub fn photographed_number(&self) -> Option<&str> {

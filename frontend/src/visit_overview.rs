@@ -86,50 +86,13 @@ impl Landing {
                 }))
     }
 
-    pub(super) fn first_capture(&self) -> bool {
+    fn first_capture(&self) -> bool {
         !self.has_results()
             && !self.analysing()
             && self.visit.photos.is_empty()
             && self.visit.segments.is_empty()
             && self.visit.documents.is_empty()
             && self.media.clips.is_empty()
-    }
-
-    pub(super) fn capture_intro(&self, cx: &mut Context<Self>) -> Div {
-        let ready = self.media.mode == "idle" && self.can_save();
-        let action = |id: &'static str,
-                      action: &'static str,
-                      title: &'static str,
-                      icon_data: &'static [u8],
-                      primary: bool| {
-            let color = if primary { crate::WHITE } else { crate::BLUE };
-            button(id, title)
-                .w_full()
-                .justify_center()
-                .gap_2()
-                .rounded_lg()
-                .min_h(px(48.))
-                .when(primary, |s| s.bg(rgb(INK)))
-                .child(icon(icon_data, 18., color))
-                .child(label(title, 15., color).font_weight(FontWeight::MEDIUM))
-                .when(ready, |s| {
-                    s.on_click(cx.listener(move |this, _, _, cx| this.media_action(action, "", cx)))
-                })
-                .when(!ready, |s| s.cursor_default().tab_stop(false).opacity(0.55))
-        };
-        div().flex().flex_col().gap_2().py_3()
-            .child(heading("capture-heading", "Start the visit", 2, 18.))
-            .child(label(if self.visit.cached_only {
-                "Files are saved with the visit. Live analysis is off. You can fill in the checklist manually."
-            } else {
-                "Add the conversation and site photos. The checklist updates as each file is analysed."
-            }, 14., MUTED).line_height(px(20.)))
-            .child(action("first-record", "record", "Record conversation", include_bytes!("../assets/icons/mic.svg"), true))
-            .child(action("first-photos", "photos", "Add photos", include_bytes!("../assets/icons/photos.svg"), true))
-            .child(action("first-import", "document", "Import file", include_bytes!("../assets/icons/upload.svg"), false))
-            .when(self.visit.template_name.is_none(), |s| {
-                s.child(label("Full checklist", 15., INK).font_weight(FontWeight::SEMIBOLD).pt_2())
-            })
     }
 
     pub(super) fn analysis_banner(&self, always: bool) -> Option<Div> {
@@ -269,7 +232,7 @@ impl Landing {
 
     /// One target per unresolved decision. Source notes stay accessible in
     /// Visit and in the evidence dialog even after an operator confirms a value.
-    pub(super) fn priority_link(&self, cx: &mut Context<Self>) -> Option<Div> {
+    pub(super) fn priority_link(&self, show_fields: bool, cx: &mut Context<Self>) -> Option<Div> {
         let flags = self.priority_flags();
         let show_flags = self.nav.pane != crate::Pane::Visit && !flags.is_empty();
         let mut list = div().flex().flex_col().gap_1().pt_2();
@@ -290,13 +253,13 @@ impl Landing {
                     .child(icon(
                         include_bytes!("../assets/icons/alert.svg"),
                         16.,
-                        0x85420a,
+                        crate::ATTENTION,
                     ))
-                    .child(label(title, 14., 0x85420a).flex_1().min_w_0())
+                    .child(label(title, 14., crate::ATTENTION).flex_1().min_w_0())
                     .child(icon(
                         include_bytes!("../assets/icons/chevron-right.svg"),
                         15.,
-                        0x85420a,
+                        crate::ATTENTION,
                     ))
                     .on_click(cx.listener(|this, _, _, cx| {
                         this.follow_up.open = false;
@@ -304,6 +267,9 @@ impl Landing {
                         this.set_pane(crate::Pane::Visit, cx);
                     })),
             );
+        }
+        if !show_fields {
+            return visible.then_some(list);
         }
         let mut decisions = self.visit.decisions();
         if self.nav.pane == crate::Pane::Visit {
@@ -316,40 +282,7 @@ impl Landing {
         for index in decisions {
             visible = true;
             let item = &self.visit.items[index];
-            let title = match &item.reminder {
-                Some(r) => format!("{} · {}", item.decision_name(), r.label()),
-                None => item.decision_name(),
-            };
-            list = list.child(
-                button(("decision", index), title.clone())
-                    .w_full()
-                    .py_2()
-                    .rounded_md()
-                    .px_2()
-                    .gap_2()
-                    .bg(rgb(0xfff3e5))
-                    .hover(|s| s.bg(rgb(0xffe6c6)))
-                    .child(icon(
-                        include_bytes!("../assets/icons/alert.svg"),
-                        16.,
-                        0x85420a,
-                    ))
-                    .child(
-                        label(title, 15., 0x85420a)
-                            .line_height(px(20.))
-                            .flex_1()
-                            .min_w_0()
-                            .font_weight(FontWeight::SEMIBOLD),
-                    )
-                    .child(icon(
-                        include_bytes!("../assets/icons/chevron-right.svg"),
-                        15.,
-                        0x85420a,
-                    ))
-                    .on_click(
-                        cx.listener(move |this, _, win, cx| this.start_review(index, win, cx)),
-                    ),
-            );
+            list = list.child(self.review_row(index, item, cx));
         }
         for (index, item) in self.visit.items.iter().enumerate() {
             if !item.checked() || !item.was_conflict() {
@@ -368,11 +301,11 @@ impl Landing {
                     .py_2()
                     .rounded_md()
                     .gap_2()
-                    .hover(|s| s.bg(rgb(TINT)))
+                    .hover(|s| s.bg(rgb(crate::NEUTRAL)))
                     .child(icon(
                         include_bytes!("../assets/icons/check.svg"),
                         16.,
-                        0x166a30,
+                        MUTED,
                     ))
                     .child(
                         div()
@@ -381,11 +314,7 @@ impl Landing {
                             .flex_1()
                             .min_w_0()
                             .gap_1()
-                            .child(
-                                label(title, 14., 0x166a30)
-                                    .line_height(px(19.))
-                                    .font_weight(FontWeight::MEDIUM),
-                            )
+                            .child(label(title, 14., MUTED).line_height(px(19.)))
                             .when_some(handoff, |s, note| {
                                 s.child(label(note, 14., INK).line_height(px(19.)))
                             }),
@@ -396,13 +325,7 @@ impl Landing {
                         MUTED,
                     ))
                     .on_click(cx.listener(move |this, event, win, cx| {
-                        this.open_source(
-                            index,
-                            this.visit.items[index].title.clone(),
-                            event,
-                            win,
-                            cx,
-                        );
+                        this.go_to_field(index, event, win, cx);
                     })),
             );
         }
@@ -422,7 +345,7 @@ impl Landing {
                 .when(wide, |s| s.child(icon(symbol, 17., MUTED)))
                 .child(value.flex_1().min_w_0().line_height(px(22.)))
         };
-        let link = |id: &'static str, name: &'static str, value: String| {
+        let link = |id: &'static str, name: &'static str, value: String, color: u32| {
             button(id, format!("{name}, {value}"))
                 .w_full()
                 .min_h(px(52.))
@@ -433,7 +356,7 @@ impl Landing {
                         .font_weight(FontWeight::MEDIUM)
                         .flex_1(),
                 )
-                .child(label(value, 15., 0x2350c8))
+                .child(label(value, 15., color))
                 .child(icon(
                     include_bytes!("../assets/icons/chevron-right.svg"),
                     16.,
@@ -441,6 +364,24 @@ impl Landing {
                 ))
         };
         let photos = self.visit.photos.len();
+        let add_first_photo = photos == 0
+            && crate::media::SUPPORTED
+            && self.media.mode == "idle"
+            && !self.talk.open
+            && !self.failed()
+            && self.can_save();
+        let (conversation, conversation_color) = if self.media.mode == "recording" {
+            ("Recording…".into(), MUTED)
+        } else if !self.visit.segments.is_empty() {
+            ("View summary".into(), crate::ACTION)
+        } else if !self.media.clips.is_empty() {
+            (
+                crate::checklist::plural(self.media.clips.len(), "voice note", "voice notes"),
+                crate::ACTION,
+            )
+        } else {
+            ("No summary yet".into(), MUTED)
+        };
         let priority_flags = self.priority_flags();
         let regular: Vec<_> = self
             .visit
@@ -454,7 +395,7 @@ impl Landing {
             .when(wide, |s| s.px_5())
             .when(!wide, |s| s.px_4().py_2())
             .children(self.analysis_banner(true))
-            .children(self.priority_link(cx))
+            .children(self.priority_link(true, cx))
             .when(!priority_flags.is_empty(), |s| {
                 s.child(
                     div()
@@ -491,7 +432,7 @@ impl Landing {
                                             button(("risk", i), "View source photo")
                                                 .rounded_md()
                                                 .hover(|s| s.bg(rgb(TINT)))
-                                                .child(label("View photo", 14., 0x2350c8))
+                                                .child(label("View photo", 14., crate::ACTION))
                                                 .on_click(cx.listener(move |this, _, win, cx| {
                                                     this.open_photo_file(&file, win, cx)
                                                 })),
@@ -519,7 +460,7 @@ impl Landing {
                                 .justify_center()
                                 .rounded_md()
                                 .hover(|s| s.bg(rgb(TINT)))
-                                .child(label("Edit", 15., 0x2350c8))
+                                .child(label("Edit", 15., crate::ACTION))
                                 .on_click(
                                     cx.listener(|this, _, win, cx| this.edit_appointment(win, cx)),
                                 ),
@@ -563,6 +504,11 @@ impl Landing {
                         } else {
                             "View fields".into()
                         },
+                        if show_progress {
+                            crate::VALUE
+                        } else {
+                            crate::ACTION
+                        },
                     )
                     .on_click(cx.listener(move |this, _, win, cx| {
                         if show_progress {
@@ -583,31 +529,61 @@ impl Landing {
                                 "follow-up",
                                 "WhatsApp follow-up",
                                 self.follow_up.action().into(),
+                                crate::ACTION,
                             )
                             .on_click(cx.listener(|this, _, win, cx| this.open_follow_up(win, cx))),
                         ),
                     )
                 },
             )
-            .when(!self.nav.wide, |s| {
+            .when(photos > 0 || add_first_photo, |s| {
                 s.child(
                     div()
                         .flex()
                         .flex_col()
-                        .pb_2()
                         .border_b_1()
                         .border_color(rgb(LINE))
                         .child(
                             link(
                                 "visit-gallery",
                                 "Site photos",
-                                format!("View all ({photos})"),
+                                if add_first_photo {
+                                    "Add photos".into()
+                                } else {
+                                    format!("View all ({photos})")
+                                },
+                                crate::ACTION,
                             )
-                            .on_click(cx.listener(|this, _, win, cx| this.open_gallery(win, cx))),
+                            .on_click(cx.listener(
+                                move |this, _, win, cx| {
+                                    if add_first_photo {
+                                        this.media_action("photos", "", cx);
+                                    } else if this.nav.wide {
+                                        // The full-size photo stays alongside the named list.
+                                        win.focus(&this.focus.root, cx);
+                                        this.set_pane(crate::Pane::Photos, cx);
+                                    } else {
+                                        this.open_gallery(win, cx);
+                                    }
+                                },
+                            )),
                         )
-                        .child(self.photo_strip(true, 4., false, cx)),
+                        .when(!wide && photos > 0, |s| {
+                            s.pb_2().child(self.photo_strip(true, 4., false, cx))
+                        }),
                 )
             })
+            .child(
+                div().border_b_1().border_color(rgb(LINE)).child(
+                    link(
+                        "visit-conversation",
+                        "Conversation",
+                        conversation,
+                        conversation_color,
+                    )
+                    .on_click(cx.listener(|this, _, win, cx| this.open_conversation(win, cx))),
+                ),
+            )
             .children(
                 self.visit
                     .documents
@@ -672,7 +648,7 @@ impl Landing {
                                             "Read"
                                         },
                                         14.,
-                                        0x2350c8,
+                                        crate::ACTION,
                                     ))
                                     .on_click(cx.listener(move |this, _, _, cx| {
                                         this.document_anchor = None;
@@ -693,7 +669,7 @@ impl Landing {
                                             button(("related-photo", index), "View photo")
                                                 .rounded_md()
                                                 .hover(|s| s.bg(rgb(TINT)))
-                                                .child(label("View photo", 14., 0x2350c8))
+                                                .child(label("View photo", 14., crate::ACTION))
                                                 .on_click(cx.listener(move |this, _, win, cx| {
                                                     this.open_photo_file(&file, win, cx)
                                                 })),

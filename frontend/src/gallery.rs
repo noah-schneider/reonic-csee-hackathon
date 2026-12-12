@@ -58,10 +58,14 @@ impl Viewer {
 }
 
 impl Landing {
+    pub(super) fn gallery_in_sidebar(&self) -> bool {
+        self.nav.wide && self.nav.pane != Pane::Checklist
+    }
+
     pub(super) fn open_gallery(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        // The triggering field leaves the focus tree on narrow screens.
+        // Keep the checklist in history when a photo opens from its evidence.
         win.focus(&self.focus.photo, cx);
-        if !self.nav.wide {
+        if !self.gallery_in_sidebar() {
             self.set_pane(Pane::Photos, cx);
         }
     }
@@ -82,7 +86,8 @@ impl Landing {
         cx: &mut Context<Self>,
     ) -> Option<Stateful<Div>> {
         let photo = self.visit.photos.iter().find(|p| p.key == key)?;
-        let selected = self.nav.wide && self.visit.photos[self.gallery.selected].key == key;
+        let selected =
+            self.gallery_in_sidebar() && self.visit.photos[self.gallery.selected].key == key;
         let key = photo.key.clone();
         Some(
             button(
@@ -318,10 +323,7 @@ impl Landing {
             .checklist_state
             .review
             .as_ref()
-            .filter(|_| {
-                self.nav.pane == Pane::Checklist
-                    || (self.nav.pane == Pane::Photos && self.gallery.origin == Pane::Checklist)
-            })
+            .filter(|_| self.nav.pane == Pane::Photos && self.gallery.origin == Pane::Checklist)
             .map(|r| &self.visit.items[r.index])
             .filter(|item| crate::checklist::photo_sources(item).contains(&photo.key.as_str()));
         let caption = reviewing.map_or_else(

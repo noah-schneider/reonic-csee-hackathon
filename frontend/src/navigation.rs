@@ -2,8 +2,8 @@
 //! Only screen state is restorable. The current Visit is always authoritative.
 use crate::{
     Landing, Pane, assistant::AssistantState, checklist::Position, checklist_navigation::Page,
-    field_input::FieldInput, find::Find, gallery::Viewer, review::needs_review,
-    schedule::AppointmentEditor, source_popup::SourcePopup,
+    field_input::FieldInput, find::Find, gallery::Viewer, schedule::AppointmentEditor,
+    source_popup::SourcePopup,
 };
 use gpui::{Context, Entity, ScrollHandle, Window};
 
@@ -39,6 +39,9 @@ enum Screen {
     Section,
     Remaining,
     Review(usize),
+    EditDetail(usize),
+    EditAnswer(usize),
+    Conversation,
     Transcript,
     Document(usize),
     Gallery,
@@ -141,11 +144,14 @@ impl Step {
             }
         }
         if self.checklist.review.as_ref().is_some_and(|r| {
-            items
-                .get(r.index)
-                .is_none_or(|i| !needs_review(i) && !crate::departure::outstanding(i))
+            items.get(r.index).is_none_or(|i| {
+                !crate::departure::outstanding(i) && !app.visit.has_details(i) && !r.show_dismissed
+            })
         }) {
             self.checklist.review = None;
+        }
+        if let Some(review) = self.checklist.review.as_mut() {
+            review.reconcile_editor(&app.visit);
         }
         if let Page::Departure(page) = &mut self.checklist.page {
             page.remember(items);
@@ -170,12 +176,9 @@ impl Step {
         app.gallery.enlarged = self.viewer.filter(|_| photo.is_some());
         app.nav.find = self.find;
         app.nav.source = self.popup.filter(|p| {
-            p.detail
-                .as_ref()
-                .is_none_or(|d| d.current(&app.visit, p.index))
-                && p.selected_photo
-                    .as_deref()
-                    .is_none_or(|key| available(key).is_some())
+            p.selected_photo
+                .as_deref()
+                .is_none_or(|key| available(key).is_some())
         });
         if let Some(popup) = &mut app.nav.source {
             // Moving forward must never revive a pending destructive request.
@@ -324,7 +327,13 @@ impl Landing {
         match self.nav.pane {
             Pane::Checklist => {
                 if let Some(review) = &self.checklist_state.review {
-                    return Screen::Review(review.index);
+                    return if review.editor.is_some() {
+                        Screen::EditDetail(review.index)
+                    } else if review.editing_answer {
+                        Screen::EditAnswer(review.index)
+                    } else {
+                        Screen::Review(review.index)
+                    };
                 }
                 match self.checklist_state.page {
                     Page::Departure(_) if !split => Screen::Departure,
@@ -333,7 +342,8 @@ impl Landing {
                     _ => Screen::Root(Pane::Checklist),
                 }
             }
-            Pane::Audio if self.assistant_state.in_detail() => Screen::Transcript,
+            Pane::Conversation if self.assistant_state.in_detail() => Screen::Transcript,
+            Pane::Conversation => Screen::Conversation,
             Pane::Photos => self
                 .gallery
                 .reference
@@ -419,6 +429,22 @@ impl Landing {
 mod tests {
     use super::*;
     #[test]
+    fn conversation_and_transcript_step_back_to_the_visit() {
+        let visit = Screen::Root(Pane::Visit);
+        let steps = [visit, Screen::Conversation, Screen::Transcript];
+        let prior = || steps.into_iter().enumerate();
+        assert_eq!(
+            transition(Screen::Conversation, [visit].into_iter().enumerate()),
+            Transition::Push
+        );
+        assert_eq!(
+            transition(Screen::Conversation, prior()),
+            Transition::Return(1)
+        );
+        assert_eq!(transition(visit, prior()), Transition::Return(0));
+    }
+
+    #[test]
     fn screen_layers_close_in_order_and_root_changes_never_trap_back() {
         let root = Screen::Root(Pane::Checklist);
         let trail = [
@@ -446,7 +472,7 @@ mod tests {
             Transition::Return(0)
         );
         assert_eq!(
-            transition(Screen::Root(Pane::Audio), [root].into_iter().enumerate()),
+            transition(Screen::Root(Pane::Visit), [root].into_iter().enumerate()),
             Transition::Stay
         );
         assert_eq!(transition(Screen::Transcript, prior()), Transition::Push);

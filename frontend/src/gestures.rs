@@ -222,7 +222,7 @@ impl Landing {
         self.nav.find.is_some()
             || match self.nav.pane {
                 Pane::Checklist => !self.checklist_state.is_index(),
-                Pane::Audio => self.assistant_state.in_detail(),
+                Pane::Conversation => true,
                 Pane::Photos => true,
                 Pane::Visit => self.follow_up.open,
             }
@@ -381,10 +381,12 @@ impl Landing {
 
 impl Pane {
     fn neighbor(self, step: isize) -> Option<Self> {
-        let tabs = Self::DESTINATIONS;
-        let current = tabs.iter().position(|entry| entry.0 == self)?;
-        tabs.get(current.checked_add_signed(step)?)
-            .map(|entry| entry.0)
+        // A swipe only changes pages. Voice always needs an explicit press.
+        match (self, step) {
+            (Self::Visit, 1) => Some(Self::Checklist),
+            (Self::Checklist, -1) => Some(Self::Visit),
+            _ => None,
+        }
     }
 }
 
@@ -403,13 +405,13 @@ mod tests {
     }
 
     #[test]
-    fn swipe_order_follows_the_destination_bar_without_wrapping() {
+    fn swiping_between_visit_and_checklist_skips_voice_and_detail_views() {
         assert_eq!(Pane::Visit.neighbor(-1), None);
         assert_eq!(Pane::Visit.neighbor(1), Some(Pane::Checklist));
         assert_eq!(Pane::Checklist.neighbor(-1), Some(Pane::Visit));
-        assert_eq!(Pane::Checklist.neighbor(1), Some(Pane::Audio));
-        assert_eq!(Pane::Audio.neighbor(-1), Some(Pane::Checklist));
-        assert_eq!(Pane::Audio.neighbor(1), None);
+        assert_eq!(Pane::Checklist.neighbor(1), None);
+        assert_eq!(Pane::Conversation.neighbor(-1), None);
+        assert_eq!(Pane::Conversation.neighbor(1), None);
         assert_eq!(Pane::Photos.neighbor(1), None);
     }
 

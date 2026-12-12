@@ -152,6 +152,7 @@ impl Landing {
                         .aria_expanded(self.schedule.open)
                         .when(!selectable, |s| s.tab_stop(false).cursor_default())
                         .min_w_0()
+                        .min_h(px(44.))
                         .justify_end()
                         .items_center()
                         .gap_2()
@@ -230,23 +231,17 @@ impl Landing {
                                         ),
                                 ),
                         )
-                        .child(
-                            div()
-                                .size(px(32.))
-                                .flex_shrink_0()
-                                .rounded_lg()
-                                .flex()
-                                .items_center()
-                                .justify_center()
-                                .bg(rgb(TINT))
-                                .child(icon(
-                                    include_bytes!("../assets/icons/search.svg"),
-                                    18.,
-                                    BLUE,
-                                )),
-                        )
+                        .child(icon(
+                            if self.schedule.open {
+                                include_bytes!("../assets/icons/chevron-up.svg")
+                            } else {
+                                include_bytes!("../assets/icons/chevron-down.svg")
+                            },
+                            20.,
+                            MUTED,
+                        ))
                         .when(selectable, |s| {
-                            s.hover(|s| s.bg(rgb(TINT))).on_click(cx.listener(
+                            s.hover(|s| s.bg(rgb(NEUTRAL))).on_click(cx.listener(
                                 |this, _, win, cx| {
                                     this.open_agenda(win, cx);
                                 },
@@ -257,14 +252,78 @@ impl Landing {
     }
 
     pub(super) fn navigation(&self, rail: bool, cx: &mut Context<Self>) -> Stateful<Div> {
-        let active = if self.nav.pane == Pane::Photos {
-            self.gallery.origin
+        let active = match self.nav.pane {
+            Pane::Photos => self.gallery.origin,
+            pane => pane,
+        };
+        let active = if active == Pane::Conversation {
+            Pane::Visit
         } else {
-            self.nav.pane
+            active
+        };
+        let control =
+            |base: Stateful<Div>, name: &'static str, current: bool, mark: gpui::AnyElement| {
+                base.when(!rail, |s| s.flex_1())
+                    .flex_col()
+                    .justify_center()
+                    .gap(px(2.))
+                    .min_h(px(if rail { 62. } else { 54. }))
+                    .rounded_lg()
+                    .when(current, |s| s.bg(rgb(TINT)))
+                    .child(
+                        div()
+                            .h(px(27.))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .child(mark),
+                    )
+                    .child(
+                        label(name, 12., if current { ACTION } else { MUTED })
+                            .line_height(px(16.))
+                            .font_weight(if current {
+                                FontWeight::SEMIBOLD
+                            } else {
+                                FontWeight::MEDIUM
+                            }),
+                    )
+            };
+        let destination = |pane, id: &'static str, name: &'static str, symbol: &'static [u8]| {
+            let current = pane == active;
+            let base = button(id, name)
+                .aria_toggled(if current {
+                    gpui::Toggled::True
+                } else {
+                    gpui::Toggled::False
+                })
+                .hover(|s| s.bg(rgb(TINT)))
+                .on_click(cx.listener(move |this, _, win, cx| {
+                    if this.nav.pane != pane {
+                        win.dismiss_virtual_keyboard();
+                        win.focus(&this.focus.root, cx);
+                        this.set_pane(pane, cx);
+                    } else if this.has_detail() {
+                        this.go_back(win, cx);
+                    } else {
+                        let scroll = if pane == Pane::Checklist {
+                            &this.checklist_state.index_scroll
+                        } else {
+                            &this.nav.scroll[pane as usize]
+                        };
+                        scroll.set_offset(Default::default());
+                        cx.notify();
+                    }
+                }));
+            control(
+                base,
+                name,
+                current,
+                icon(symbol, 21., if current { ACTION } else { MUTED }).into_any_element(),
+            )
         };
         div()
             .id("visit-destinations")
-            .role(Role::TabList)
+            .role(Role::Navigation)
             .aria_label("Visit sections")
             .flex()
             .flex_shrink_0()
@@ -278,46 +337,24 @@ impl Landing {
                     .border_color(rgb(LINE))
             })
             .when(!rail, |s| s.w_full().p_1())
-            .children(
-                Pane::DESTINATIONS
-                    .into_iter()
-                    .map(|(pane, id, name, symbol)| {
-                        let current = pane == active;
-                        let color = if current { 0x2350c8 } else { MUTED };
-                        button(id, name)
-                            .role(Role::Tab)
-                            .aria_selected(current)
-                            .when(!rail, |s| s.flex_1())
-                            .flex_col()
-                            .justify_center()
-                            .gap(px(3.))
-                            .min_h(px(if rail { 62. } else { 54. }))
-                            .rounded_lg()
-                            .when(current, |s| s.bg(rgb(TINT)))
-                            .hover(|s| s.bg(rgb(TINT)))
-                            .child(icon(symbol, 21., color))
-                            .child(label(name, 12., color).font_weight(if current {
-                                FontWeight::SEMIBOLD
-                            } else {
-                                FontWeight::MEDIUM
-                            }))
-                            .on_click(cx.listener(move |this, _, win, cx| {
-                                if this.nav.pane != pane {
-                                    this.set_pane(pane, cx);
-                                } else if this.has_detail() {
-                                    this.go_back(win, cx);
-                                } else {
-                                    let scroll = if pane == Pane::Checklist {
-                                        &this.checklist_state.index_scroll
-                                    } else {
-                                        &this.nav.scroll[pane as usize]
-                                    };
-                                    scroll.set_offset(Default::default());
-                                    cx.notify();
-                                }
-                            }))
-                    }),
-            )
+            .child(destination(
+                Pane::Visit,
+                "visit",
+                "Visit",
+                include_bytes!("../assets/icons/calendar-days.svg"),
+            ))
+            .child(control(
+                self.talk_button(cx),
+                "AI assistant",
+                self.talk.open,
+                avatar::assistant(32., Default::default()).into_any_element(),
+            ))
+            .child(destination(
+                Pane::Checklist,
+                "checklist",
+                "Checklist",
+                include_bytes!("../assets/icons/clipboard-list.svg"),
+            ))
     }
 
     pub(super) fn capture_bar(&self, cx: &mut Context<Self>) -> Div {
@@ -354,7 +391,8 @@ impl Landing {
                                 .get(this.gallery.selected)
                                 .filter(|_| {
                                     action == "record"
-                                        && (this.nav.wide || this.nav.pane == Pane::Photos)
+                                        && (this.gallery_in_sidebar()
+                                            || this.nav.pane == Pane::Photos)
                                 })
                                 .map(|p| p.id.clone())
                                 .unwrap_or_default();
@@ -373,16 +411,18 @@ impl Landing {
             .gap_1()
             .px_1()
             .py(px(2.))
-            .child(tool(
-                "add-photos",
-                "photos",
-                "Add photos",
-                "Photos".into(),
-                include_bytes!("../assets/icons/photos.svg"),
-                ready,
-                INK,
-            ))
-            .child(rule())
+            .when(self.nav.pane != Pane::Checklist, |s| {
+                s.child(tool(
+                    "add-photos",
+                    "photos",
+                    "Add photos",
+                    "Photos".into(),
+                    include_bytes!("../assets/icons/photos.svg"),
+                    ready,
+                    INK,
+                ))
+                .child(rule())
+            })
             .child(tool(
                 "record-audio",
                 if stopping { "stop" } else { "record" },

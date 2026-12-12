@@ -6,9 +6,6 @@ use crate::{
 };
 use gpui::{Context, Div, Focusable, FontWeight, ScrollAnchor, div, prelude::*, px, rgb};
 
-const LINK: u32 = 0x2350c8;
-const CAUTION: u32 = 0x855307;
-
 impl Photo {
     pub(super) fn hazards(&self) -> &[String] {
         self.observation
@@ -127,7 +124,7 @@ impl Landing {
                     .when(enabled, |s| {
                         s.child(
                             action("add-photo-note", "Add photo note")
-                                .child(label("+ Add note", 14., LINK))
+                                .child(label("+ Add note", 14., crate::ACTION))
                                 .on_click(cx.listener(move |this, _, win, cx| {
                                     let input = cx.new(|cx| {
                                         FieldInput::new(
@@ -159,7 +156,7 @@ impl Landing {
                     }),
             );
         }
-        content = content.children(self.project_for_photo(photo, cx));
+
         for (i, source) in self
             .visit
             .documents
@@ -241,15 +238,9 @@ impl Landing {
                 );
             }
         }
-        // While resolving a field, keep the photo pane about this file. The
-        // task column gathers the context of *all* photos for that field.
-        if !(self.nav.wide
-            && self.nav.pane == Pane::Checklist
-            && self.checklist_state.review.is_some())
-        {
-            content = content.child(self.photo_context(&[photo], None, cx));
-        }
         content
+            .child(self.photo_fields_for_image(photo, cx))
+            .child(self.photo_risks(&[photo], cx))
     }
 
     pub(super) fn review_photo_context(&self, index: usize, cx: &mut Context<Self>) -> Div {
@@ -265,78 +256,138 @@ impl Landing {
                         .photos
                         .iter()
                         .any(|(_, names)| names.contains(&photo.key))
+                    || self
+                        .visit
+                        .photo_detail(photo, item)
+                        .is_some_and(|d| !d.dismissed())
             })
             .collect::<Vec<_>>();
-        self.photo_context(&photos, Some(index), cx)
+        self.photo_risks(&photos, cx)
     }
 
-    fn photo_context(
-        &self,
-        photos: &[&Photo],
-        field: Option<usize>,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    // One row per field, including when a photograph is both a citation and
+    // the source of a suggested detail. The checklist determines row order.
+    fn photo_fields_for_image(&self, photo: &Photo, cx: &mut Context<Self>) -> Div {
         let mut content = div().flex().flex_col();
-        if photos.is_empty() {
-            return content;
-        }
-        let related = self
-            .visit
-            .items
-            .iter()
-            .enumerate()
-            .filter(|(ix, item)| {
-                Some(*ix) != field
-                    && item.title != "Photo quality check"
-                    && photos.iter().any(|photo| self.visit.cited_by(photo, item))
-            })
-            .collect::<Vec<_>>();
-        let heading = |title| {
-            label(title, 15., INK)
-                .font_weight(FontWeight::SEMIBOLD)
-                .pt_3()
-                .pb_1()
-        };
-        if !related.is_empty() {
-            content = content.child(heading("Related fields"));
-        }
-        for (index, item) in related {
+        let show = self.gallery.dismissed_details;
+        let mut dismissed = 0;
+        let mut first = true;
+        for (index, item) in self.visit.items.iter().enumerate() {
+            if item.title == "Photo quality check" {
+                continue;
+            }
+            if self.nav.pane == Pane::Checklist
+                && self
+                    .checklist_state
+                    .review
+                    .as_ref()
+                    .is_some_and(|r| r.index == index)
+            {
+                continue;
+            }
+            let detail = self.visit.photo_detail(photo, item);
+            if detail.is_some_and(|d| d.dismissed()) {
+                dismissed += 1;
+            }
+            let detail = detail.filter(|d| !d.dismissed() || show);
+            if detail.is_none() && !self.visit.cited_by(photo, item) {
+                continue;
+            }
+            if first {
+                content = content.child(
+                    label("Checklist", 15., INK)
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .pt_3()
+                        .pb_1(),
+                );
+                first = false;
+            }
             let title = checklist_fields::detail_title(item).to_owned();
-            let value = match item.status {
-                Status::Filled if !item.values.is_empty() => checklist::answer(item),
-                Status::Conflict => "Resolve conflict".into(),
-                _ => "Check on site".into(),
+            let action = if crate::review::needs_review(item) {
+                self.visit.review_label(item).unwrap_or("Review").to_owned()
+            } else if item.status == Status::Filled {
+                checklist::answer(item)
+            } else if detail.is_some() {
+                "Review".into()
+            } else {
+                "Add answer".into()
             };
+            let summary = detail.map(|d| d.summary());
+            let photo_id = photo.id.clone();
             content = content.child(
-                button(("photo-answer", index), format!("{title}, {value}"))
-                    .w_full()
-                    .gap_2()
-                    .py_1()
-                    .rounded_md()
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(
-                        label(title, 14., INK)
-                            .flex_1()
-                            .min_w_0()
-                            .line_height(px(19.)),
-                    )
-                    .child(
-                        label(value, 14., LINK)
-                            .max_w(gpui::relative(0.52))
-                            .min_w_0()
-                            .line_height(px(19.))
-                            .text_align(gpui::TextAlign::Right),
-                    )
-                    .child(icon(
-                        include_bytes!("../assets/icons/chevron-right.svg"),
-                        14.,
-                        MUTED,
-                    ))
-                    .on_click(
-                        cx.listener(move |this, _, win, cx| this.go_to_field(index, win, cx)),
+                button(
+                    ("photo-answer", index),
+                    format!(
+                        "{title}, {action}. {}",
+                        summary.as_deref().unwrap_or_default()
                     ),
+                )
+                .w_full()
+                .gap_2()
+                .py_2()
+                .rounded_md()
+                .hover(|s| s.bg(rgb(crate::NEUTRAL)))
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .flex_1()
+                        .min_w_0()
+                        .gap_1()
+                        .child(
+                            label(
+                                title,
+                                14.,
+                                if item.status == Status::Filled {
+                                    MUTED
+                                } else {
+                                    INK
+                                },
+                            )
+                            .line_height(px(19.)),
+                        )
+                        .when_some(summary, |s, text| {
+                            s.child(label(text, 13., MUTED).line_height(px(18.)))
+                        }),
+                )
+                .child(
+                    label(action, 14., item.field_color())
+                        .max_w(gpui::relative(0.48))
+                        .min_w_0()
+                        .line_height(px(19.))
+                        .text_align(gpui::TextAlign::Right),
+                )
+                .child(icon(
+                    include_bytes!("../assets/icons/chevron-right.svg"),
+                    14.,
+                    MUTED,
+                ))
+                .on_click(cx.listener(move |this, event, win, cx| {
+                    this.open_field(index, Some(photo_id.clone()), event, win, cx);
+                })),
             );
         }
+        if dismissed > 0 {
+            let action = if show {
+                "Hide dismissed"
+            } else {
+                "Show dismissed"
+            };
+            content = content.child(
+                button("review-dismissed", action)
+                    .aria_expanded(show)
+                    .child(label(format!("{action} ({dismissed})"), 14., crate::ACTION))
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.gallery.dismissed_details = !this.gallery.dismissed_details;
+                        cx.notify();
+                    })),
+            );
+        }
+        content
+    }
+
+    fn photo_risks(&self, photos: &[&Photo], cx: &mut Context<Self>) -> Div {
+        let mut content = div().flex().flex_col();
         let mut hazards = Vec::new();
         for photo in photos {
             for text in photo.hazards() {
@@ -346,14 +397,18 @@ impl Landing {
             }
         }
         if !hazards.is_empty() {
-            content =
-                content
-                    .child(heading("Site risks"))
-                    .children(hazards.into_iter().enumerate().map(|(i, text)| {
-                        self.linked_text(("photo-hazard", i), text, 14., CAUTION, cx)
-                            .line_height(px(20.))
-                            .py_1()
-                    }));
+            content = content
+                .child(
+                    label("Site risks", 15., INK)
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .pt_3()
+                        .pb_1(),
+                )
+                .children(hazards.into_iter().enumerate().map(|(i, text)| {
+                    self.linked_text(("photo-hazard", i), text, 14., crate::ATTENTION, cx)
+                        .line_height(px(20.))
+                        .py_1()
+                }));
         }
         content
     }

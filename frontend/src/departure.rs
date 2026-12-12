@@ -12,8 +12,6 @@ use crate::{
     visit::{AnswerControl, Item, PhotoSlot, Status},
 };
 
-const LINK: u32 = 0x2350c8;
-const DONE: u32 = 0x166a30;
 const CAMERA: &[u8] = include_bytes!("../assets/icons/camera.svg");
 const NEXT: &[u8] = include_bytes!("../assets/icons/chevron-right.svg");
 const LIST: &[u8] = include_bytes!("../assets/icons/clipboard-list.svg");
@@ -225,7 +223,11 @@ impl Landing {
             .py_2()
             .gap_2()
             .rounded_lg()
-            .bg(rgb(TINT))
+            .bg(rgb(if status.is_some() {
+                TINT
+            } else {
+                crate::NEUTRAL
+            }))
             .child(
                 div()
                     .flex()
@@ -241,18 +243,22 @@ impl Landing {
                     .child(label(preview, 14., MUTED).line_height(px(19.))),
             )
             .when(status.is_none(), |s| {
-                s.child(icon(include_bytes!("../assets/icons/check.svg"), 18., DONE))
+                s.child(icon(
+                    include_bytes!("../assets/icons/check.svg"),
+                    18.,
+                    MUTED,
+                ))
             })
             .when_some(status, |s, text| {
                 s.child(
-                    label(text, 14., LINK)
+                    label(text, 14., crate::ACTION)
                         .font_weight(FontWeight::MEDIUM)
                         .line_height(px(20.))
                         .whitespace_nowrap()
                         .flex_shrink_0(),
                 )
             })
-            .child(icon(NEXT, 16., LINK))
+            .child(icon(NEXT, 16., MUTED))
             .on_click(cx.listener(|this, _, win, cx| {
                 this.checklist_page(Page::Departure(Departure::new(&this.visit.items)), win, cx)
             }))
@@ -271,7 +277,10 @@ impl Landing {
 
     pub(super) fn departure_view(&self, page: &Departure, cx: &mut Context<Self>) -> Div {
         let items = &self.visit.items;
-        let mut list = div().flex().flex_col().children(self.priority_link(cx));
+        let mut list = div()
+            .flex()
+            .flex_col()
+            .children(self.priority_link(true, cx));
         let decisions = &self.visit.decisions();
         let featured = items
             .iter()
@@ -382,7 +391,11 @@ impl Landing {
                     .w_full()
                     .justify_center()
                     .my_2()
-                    .child(label("All open fields in checklist order", 14., LINK))
+                    .child(label(
+                        "All open fields in checklist order",
+                        14.,
+                        crate::ACTION,
+                    ))
                     .on_click(cx.listener(|this, _, win, cx| this.show_open_fields(win, cx))),
             );
         }
@@ -429,11 +442,16 @@ impl Landing {
                         .items_center()
                         .justify_between()
                         .child(title)
-                        .child(icon(include_bytes!("../assets/icons/check.svg"), 18., DONE)),
+                        .child(icon(
+                            include_bytes!("../assets/icons/check.svg"),
+                            18.,
+                            MUTED,
+                        )),
                 )
                 .child(div().flex().flex_wrap().gap_2().children(thumbnails));
         }
-        let Some(slot) = missing_photo(item).filter(|_| item.status != Status::Conflict) else {
+        let Some(slot) = missing_photo(item).filter(|_| self.visit.review_label(item).is_none())
+        else {
             return self.departure_row(index, true, cx);
         };
         let thumbnail = thumbnails.next();
@@ -476,7 +494,7 @@ impl Landing {
                     .child(label("Add missing photo", 16., WHITE).font_weight(FontWeight::MEDIUM)),
             )
             .when_some(item.reminder.as_ref(), |s, reminder| {
-                s.child(label(reminder.label(), 14., crate::review::CONFLICT))
+                s.child(label(reminder.label(), 14., crate::ATTENTION))
             })
     }
 
@@ -493,12 +511,7 @@ impl Landing {
             title = "Meter cabinet".into();
         }
         let done = !outstanding(item);
-        let conflict = item.status == Status::Conflict;
-        let slot = missing_photo(item).or_else(|| {
-            item.slots
-                .first()
-                .filter(|_| item.slots.len() == 1 && item.photos.is_empty())
-        });
+        let target = self.visit.field_target(item);
         let completed;
         let action = if let Some(reminder) = &item.reminder {
             reminder.label()
@@ -509,59 +522,30 @@ impl Landing {
                 crate::checklist::answer(item)
             };
             &completed
-        } else if conflict {
-            "Resolve conflict"
-        } else if let Some(slot) = slot {
+        } else if let Some(action) = self.visit.review_label(item) {
+            action
+        } else if let crate::review::FieldTarget::AddPhoto(_, name) = target {
             if item.capture_title.is_some() {
                 "Add detail photo"
             } else if item.slots.len() > 1 {
-                &slot.title
+                name
             } else {
                 "Add photo"
             }
-        } else if item.retake_needed() && photo {
-            "Retake photo"
-        } else if item.meter_capture() {
-            "Check label"
         } else if photo {
-            if item.slots.len() > 1 {
-                "Check photos"
-            } else {
-                "Check photo"
-            }
+            "Check photos"
         } else if item.title == "Meter cabinet number" {
             "Enter cabinet number"
-        } else if item.status == Status::NeedsHuman && item.missing_required == 0 {
-            "Review"
         } else if item.choices().is_some() {
             "Choose answer"
         } else {
             "Add answer"
         };
-        let row = if let Some(slot) = slot.filter(|_| !done && !conflict && item.reminder.is_none())
-        {
-            self.photo_action(index, slot, action, cx)
-        } else {
-            button(("departure-row", index), format!("{title}, {action}")).on_click(cx.listener(
-                move |this, event, win, cx| {
-                    let item = &this.visit.items[index];
-                    if outstanding(item) {
-                        this.start_review(index, win, cx);
-                    } else if let Some(file) = item
-                        .photos
-                        .iter()
-                        .find_map(|(_, files)| files.first())
-                        .cloned()
-                    {
-                        this.open_photo_file(&file, win, cx);
-                    } else {
-                        this.open_source(index, item.title.clone(), event, win, cx);
-                    }
-                },
-            ))
-        };
-        let color = if conflict || item.retake_needed() {
-            crate::review::CONFLICT
+        let row = button(("departure-row", index), format!("{title}, {action}")).on_click(
+            cx.listener(move |this, event, win, cx| this.go_to_field(index, event, win, cx)),
+        );
+        let color = if item.status == Status::Conflict || item.retake_needed() {
+            crate::ATTENTION
         } else {
             MUTED
         };
@@ -583,9 +567,11 @@ impl Landing {
                 row.gap_2()
                     .w_full()
                     .rounded_md()
-                    .hover(|s| s.bg(rgb(TINT)))
+                    .hover(|s| s.bg(rgb(crate::NEUTRAL)))
                     .when(prominent, |s| {
-                        s.py_3().gap_3().child(icon(symbol, 19., INK))
+                        s.py_3()
+                            .gap_3()
+                            .child(icon(symbol, 19., if done { MUTED } else { INK }))
                     })
                     .child(
                         div()
@@ -601,7 +587,7 @@ impl Landing {
                                     if done { MUTED } else { INK },
                                 )
                                 .line_height(px(21.))
-                                .when(prominent, |s| s.font_weight(FontWeight::SEMIBOLD)),
+                                .when(prominent && !done, |s| s.font_weight(FontWeight::SEMIBOLD)),
                             )
                             .when(prominent, |s| {
                                 s.child(
@@ -615,7 +601,11 @@ impl Landing {
                         s.child(label(action.to_owned(), 13., color))
                     })
                     .when(done, |s| {
-                        s.child(icon(include_bytes!("../assets/icons/check.svg"), 18., DONE))
+                        s.child(icon(
+                            include_bytes!("../assets/icons/check.svg"),
+                            18.,
+                            MUTED,
+                        ))
                     })
                     .when(!done, |s| s.child(icon(NEXT, 16., MUTED))),
             )
@@ -655,6 +645,38 @@ mod tests {
         };
         visit.apply_checklist(serde_json::from_value(wire).unwrap());
         visit
+    }
+
+    #[test]
+    fn shortcuts_open_only_an_unambiguous_photo_slot_directly() {
+        use crate::review::FieldTarget;
+        let mut v = visit(json!({"roof":{"status":"needs_human","value":{"cover":["a.jpg"]}}}));
+        assert_eq!(
+            v.field_target(&v.items[0]),
+            FieldTarget::AddPhoto("clear", "Roof surfaces not to cover")
+        );
+        let partial = visit(
+            json!({"roof":{"status":"filled","value":{"cover":["a.jpg"]},
+            "note":"No photo for: Roof surfaces not to cover."}}),
+        );
+        assert_eq!(
+            partial.field_target(&partial.items[0]),
+            FieldTarget::AddPhoto("clear", "Roof surfaces not to cover")
+        );
+        v.items[0].note = Some("Underexposed. Retake needed.".into());
+        assert_eq!(v.field_target(&v.items[0]), FieldTarget::Review);
+        assert_eq!(v.review_label(&v.items[0]), Some("Retake photo"));
+        v.items[0].status = Status::Conflict;
+        assert_eq!(v.field_target(&v.items[0]), FieldTarget::Review);
+        let empty = visit(json!({}));
+        assert_eq!(empty.field_target(&empty.items[0]), FieldTarget::Review);
+        let done = visit(
+            json!({"roof":{"status":"filled","value":{"cover":["a.jpg"], "clear":["b.jpg"]}}}),
+        );
+        assert_eq!(
+            done.field_target(&done.items[0]),
+            FieldTarget::Photo("a.jpg")
+        );
     }
 
     #[test]

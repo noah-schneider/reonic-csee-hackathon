@@ -1,7 +1,5 @@
 //! Keep the template order, including when a finished trade folds in the directory.
-use gpui::{
-    Context, Div, FontWeight, ObjectFit, ScrollAnchor, Window, div, img, prelude::*, px, rgb,
-};
+use gpui::{Context, Div, FontWeight, ScrollAnchor, Window, div, prelude::*, px, rgb};
 use std::ops::Range;
 
 use crate::checklist::is_open;
@@ -11,14 +9,11 @@ use crate::{
     page_title,
 };
 
-const LINK: u32 = 0x2350c8;
-const DONE: u32 = 0x166a30;
-
 #[derive(Default, Clone)]
 pub(super) enum Page {
     #[default]
     Index,
-    /// Any field in the current section, including a search result.
+    /// Any field in the current section.
     Section(usize),
     /// Snapshot membership only. Always render live answers so save and undo stay in place.
     Remaining(Vec<usize>),
@@ -144,9 +139,11 @@ impl Closed {
             .flex_shrink_0()
             .gap_2()
             .map(|row| match self {
-                Self::Complete => {
-                    row.child(icon(include_bytes!("../assets/icons/check.svg"), 17., DONE))
-                }
+                Self::Complete => row.child(icon(
+                    include_bytes!("../assets/icons/check.svg"),
+                    17.,
+                    MUTED,
+                )),
                 Self::NotApplicable => row.child(label("N/A", 13., MUTED)),
             })
             .child(disclosure(expanded))
@@ -250,86 +247,11 @@ impl Landing {
         self.checklist_page(Page::remaining(&self.visit.items), win, cx);
     }
 
-    pub(super) fn go_to_field(&mut self, index: usize, win: &mut Window, cx: &mut Context<Self>) {
-        self.checklist_page(Page::Section(index), win, cx);
-        if crate::review::needs_review(&self.visit.items[index]) {
-            self.start_review(index, win, cx);
-        } else {
-            self.reveal_field(index, win, cx);
-        }
-    }
-
     fn reveal_field(&mut self, index: usize, win: &mut Window, cx: &mut Context<Self>) {
         let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Checklist as usize].clone());
         self.checklist_state.target = Some((index, anchor.clone()));
         crate::find::scroll_to_anchor(anchor, win);
         cx.notify();
-    }
-
-    fn gallery_link(&self, width: f32, cx: &mut Context<Self>) -> Div {
-        let total = self.visit.photos.len();
-        let name = if total == 1 {
-            "1 photo".to_owned()
-        } else {
-            format!("{total} photos")
-        };
-        let limit = if width >= 390. {
-            3
-        } else if width >= 338. {
-            2
-        } else {
-            1
-        };
-        div()
-            .flex()
-            .flex_1()
-            .min_w_0()
-            .items_center()
-            .children(self.visit.gallery_order.iter().take(limit).map(|&index| {
-                let photo = &self.visit.photos[index];
-                let key = photo.key.clone();
-                button(
-                    ("open-preview", index),
-                    photo.with_check_label(format!("Open {}", self.visit.photo_label(&photo.file))),
-                )
-                .w(px(44.))
-                .flex_shrink_0()
-                .justify_center()
-                .rounded_md()
-                .hover(|s| s.bg(rgb(TINT)))
-                .child(
-                    div()
-                        .relative()
-                        .size(px(38.))
-                        .overflow_hidden()
-                        .rounded_md()
-                        .child(
-                            img(photo.image.clone())
-                                .size(px(38.))
-                                .aspect_square()
-                                .rounded_md()
-                                .object_fit(ObjectFit::Cover),
-                        )
-                        .children(photo.photo_badge(true)),
-                )
-                .on_click(cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx)))
-            }))
-            .child(
-                button("checklist-gallery", name.clone())
-                    .rounded_md()
-                    .px_1()
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(label(name, 14., INK).font_weight(FontWeight::MEDIUM))
-                    .on_click(cx.listener(|this, _, win, cx| this.open_gallery(win, cx))),
-            )
-    }
-
-    fn index_bar(&self, split: bool, width: f32, cx: &mut Context<Self>) -> Div {
-        page_bar()
-            .pl_4()
-            .when(self.nav.wide, |s| s.child(page_title("Checklist")))
-            .when(!self.nav.wide, |s| s.child(self.gallery_link(width, cx)))
-            .when(!split, |s| s.child(self.find_button(cx)))
     }
 
     pub(super) fn directory_panel(&self, width: f32, cx: &mut Context<Self>) -> Div {
@@ -340,11 +262,6 @@ impl Landing {
             .flex_col()
             .border_r_1()
             .border_color(rgb(LINE))
-            .child(
-                self.index_bar(true, width, cx)
-                    .border_b_1()
-                    .border_color(rgb(LINE)),
-            )
             .child(
                 div()
                     .id("section-scroll")
@@ -357,9 +274,14 @@ impl Landing {
             )
     }
 
-    pub(super) fn checklist_bar(&self, split: bool, width: f32, cx: &mut Context<Self>) -> Div {
+    pub(super) fn checklist_bar(
+        &self,
+        split: bool,
+        width: f32,
+        cx: &mut Context<Self>,
+    ) -> Option<Div> {
         if let Some(review) = &self.checklist_state.review {
-            return self.review_bar(review, width, cx);
+            return Some(self.review_bar(review, cx));
         }
         let bar = page_bar()
             .when(!split, |s| {
@@ -369,8 +291,8 @@ impl Landing {
                 )
             })
             .when(split, |s| s.pl_4());
-        let bar = match &self.checklist_state.page {
-            Page::Index => return self.index_bar(false, width, cx),
+        let detail = match &self.checklist_state.page {
+            Page::Index => return None,
             Page::Departure(_) => bar.child(self.departure_title()),
             Page::Remaining(fields) => {
                 let open = fields
@@ -379,7 +301,7 @@ impl Landing {
                     .count();
                 bar.child(page_title("Open items")).when(!split, |s| {
                     s.child(if open == 0 {
-                        label("Complete", 14., DONE)
+                        label("Complete", 14., MUTED)
                     } else {
                         label(format!("{open} left"), 14., MUTED)
                     })
@@ -439,15 +361,18 @@ impl Landing {
                             .gap_1()
                             .rounded_md()
                             .hover(|s| s.bg(rgb(TINT)))
-                            .child(label(format!("{count} open"), 14., LINK))
+                            .child(label(format!("{count} open"), 14., crate::ACTION))
                             .child(icon(
                                 include_bytes!("../assets/icons/chevron-down.svg"),
                                 15.,
-                                LINK,
+                                crate::ACTION,
                             ))
                             .on_click(cx.listener(
-                                move |this, _, win, cx| {
+                                move |this, event, win, cx| {
                                     this.reveal_field(next, win, cx);
+                                    if this.visit.review_label(&this.visit.items[next]).is_some() {
+                                        this.go_to_field(next, event, win, cx);
+                                    }
                                 },
                             )),
                         )
@@ -455,7 +380,7 @@ impl Landing {
                 )
             }
         };
-        bar.child(self.find_button(cx))
+        Some(detail)
     }
 
     fn selected_field(&self) -> Option<usize> {
@@ -471,18 +396,15 @@ impl Landing {
     pub(super) fn section_index(&self, phone: bool, cx: &mut Context<Self>) -> Div {
         let mut list = div().flex().flex_col();
         let inline = self.inline_tasks();
-        if !inline && !self.nav.wide && self.first_capture() && crate::media::SUPPORTED {
-            list = list.child(self.capture_intro(cx));
-        } else {
-            list = list.children(self.analysis_banner(false));
-            // In the desktop split the active departure pane already shows decisions.
-            let in_departure = !phone
-                && matches!(self.checklist_state.page, Page::Departure(_))
-                && self.checklist_state.review.is_none();
-            if !in_departure {
-                list = list.children(self.priority_link(cx));
-            }
-            if (inline || self.has_results()) && !in_departure {
+        list = list.children(self.analysis_banner(false));
+        // In the desktop split the active departure pane already shows decisions.
+        let in_departure = !phone
+            && matches!(self.checklist_state.page, Page::Departure(_))
+            && self.checklist_state.review.is_none();
+        if !in_departure {
+            list =
+                list.children(self.priority_link(!inline && self.checklist_state.is_index(), cx));
+            if inline || self.has_results() {
                 list = list.child(self.departure_link(cx));
             }
         }
@@ -498,30 +420,9 @@ impl Landing {
                 .pt_2(),
             );
         }
-        if self.has_results() {
-            let open = self
-                .visit
-                .items
-                .iter()
-                .filter(|i| crate::departure::outstanding(i))
-                .count();
-            list = list.child(
-                label(
-                    format!(
-                        "{} · {open} open in total",
-                        self.visit
-                            .template_name
-                            .as_deref()
-                            .unwrap_or("Full checklist")
-                    ),
-                    13.,
-                    MUTED,
-                )
-                .line_height(px(19.))
-                .pt_2()
-                .pb_1(),
-            );
-        } else if let Some(name) = &self.visit.template_name {
+        if !self.has_results()
+            && let Some(name) = &self.visit.template_name
+        {
             list = list.child(
                 label(name.clone(), 15., INK)
                     .font_weight(FontWeight::SEMIBOLD)
@@ -546,7 +447,9 @@ impl Landing {
                     .aria_expanded(expanded)
                     .rounded_md()
                     .when(selected && !expanded, |s| s.bg(rgb(TINT)))
-                    .hover(|s| s.bg(rgb(TINT)))
+                    .when(!selected || expanded, |s| {
+                        s.hover(|s| s.bg(rgb(crate::NEUTRAL)))
+                    })
                     .on_click(cx.listener(move |this, _, _, cx| {
                         this.checklist_state.toggle_trade(&key);
                         cx.notify();
@@ -603,13 +506,13 @@ impl Landing {
         let alert = if mixed { ", includes a conflict" } else { "" };
         let description = format!("{}, {name}, {status}{alert}", trade_name(trade));
         let color = if conflict.is_some() {
-            crate::review::CONFLICT
+            crate::ATTENTION
         } else {
-            LINK
+            crate::VALUE
         };
         div()
             .id(("section-hover", index))
-            .hover(|s| s.bg(rgb(TINT)))
+            .when(!selected, |s| s.hover(|s| s.bg(rgb(crate::NEUTRAL))))
             .flex()
             .items_center()
             .rounded_md()
@@ -622,7 +525,7 @@ impl Landing {
                     .gap_2()
                     .rounded_md()
                     .child(
-                        label(name, 15., INK)
+                        label(name, 15., if closed.is_some() { MUTED } else { INK })
                             .line_height(px(20.))
                             .flex_1()
                             .min_w_0(),
@@ -651,12 +554,8 @@ impl Landing {
                         })
                         .child(label(status, 14., color).font_weight(FontWeight::MEDIUM))
                         .child(disclosure(false))
-                        .on_click(cx.listener(move |this, _, win, cx| {
-                            if crate::review::needs_review(&this.visit.items[i]) {
-                                this.start_review(i, win, cx);
-                            } else {
-                                this.go_to_field(i, win, cx);
-                            }
+                        .on_click(cx.listener(move |this, event, win, cx| {
+                            this.go_to_field(i, event, win, cx);
                         })),
                 )
             })
@@ -685,11 +584,11 @@ impl Landing {
                     .gap_2()
                     .rounded_md()
                     .hover(|s| s.bg(rgb(TINT)))
-                    .child(label(title, 15., LINK).font_weight(FontWeight::MEDIUM))
+                    .child(label(title, 15., crate::ACTION).font_weight(FontWeight::MEDIUM))
                     .child(icon(
                         include_bytes!("../assets/icons/arrow-right.svg"),
                         16.,
-                        LINK,
+                        crate::ACTION,
                     ))
                     .on_click(cx.listener(move |this, _, win, cx| {
                         this.checklist_page(index.map_or(Page::Index, Page::Section), win, cx)

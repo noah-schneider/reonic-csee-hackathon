@@ -463,7 +463,9 @@ impl Landing {
                         16.,
                         MUTED,
                     ))
-                    .on_click(cx.listener(move |this, _, win, cx| this.go_to_field(index, win, cx)))
+                    .on_click(cx.listener(move |this, event, win, cx| {
+                        this.go_to_field(index, event, win, cx)
+                    }))
             }))
             .when(more, |s| {
                 s.child(

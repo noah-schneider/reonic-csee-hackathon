@@ -1,5 +1,4 @@
-//! Meeting assistant: what the conversation settled, the timed transcript behind it, and the
-//! operator's own recordings with their on-device transcripts.
+//! Visit conversation, cited findings and the operator's own recordings.
 use std::time::Duration;
 
 use gpui::{
@@ -9,8 +8,6 @@ use gpui::{
 
 use crate::visit::{Evidence, Item, Status};
 use crate::{BLUE, INK, LINE, Landing, MUTED, Pane, TINT, WHITE, icon, label, media, timecode};
-
-const WARN_TEXT: u32 = 0x7a5a0a;
 
 #[derive(Default, Clone)]
 pub struct AssistantState {
@@ -66,6 +63,19 @@ fn section_title(text: impl Into<SharedString>) -> Div {
 }
 
 impl Landing {
+    pub(super) fn open_conversation(&mut self, win: &mut Window, cx: &mut Context<Self>) {
+        // A previous timestamp link may have left a transcript or voice note open.
+        // Entering from the visit always starts at the conversation summary.
+        self.assistant_state = AssistantState {
+            clip: self.assistant_state.clip.take(),
+            watching: self.assistant_state.watching,
+            ..Default::default()
+        };
+        self.nav.scroll[Pane::Conversation as usize] = Default::default();
+        win.focus(&self.focus.root, cx);
+        self.set_pane(Pane::Conversation, cx);
+    }
+
     /// Opens the full transcript at `segment` and remembers the current pane and scroll
     /// position, so "Back" returns the operator to the same place.
     pub(crate) fn show_segment(
@@ -76,16 +86,19 @@ impl Landing {
     ) {
         let from = self.nav.pane as usize;
         let state = &mut self.assistant_state;
-        if !state.transcript || self.nav.pane != Pane::Audio {
+        if !state.transcript || self.nav.pane != Pane::Conversation {
             state.return_to = Some((self.nav.pane, self.nav.scroll[from].offset()));
+            // History owns the prior scroll handle. Jumping to a timestamp must
+            // not also scroll the summary that Back will restore.
+            self.nav.scroll[Pane::Conversation as usize] = Default::default();
         }
         state.transcript = true;
         state.notes = false;
         state.segment = Some(segment);
-        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Audio as usize].clone());
+        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Conversation as usize].clone());
         state.anchor = Some(anchor.clone());
         window.focus(&self.focus.root, cx);
-        self.set_pane(Pane::Audio, cx);
+        self.set_pane(Pane::Conversation, cx);
         crate::find::scroll_to_anchor(anchor, window);
     }
 
@@ -103,7 +116,7 @@ impl Landing {
                 self.set_pane(pane, cx);
             }
             None => {
-                self.nav.scroll[Pane::Audio as usize].set_offset(Default::default());
+                self.nav.scroll[Pane::Conversation as usize].set_offset(Default::default());
                 cx.notify();
             }
         }
@@ -155,20 +168,21 @@ impl Landing {
             return;
         }
         let state = &mut self.assistant_state;
-        if !state.notes || self.nav.pane != Pane::Audio {
+        if !state.notes || self.nav.pane != Pane::Conversation {
             state.return_to = Some((
                 self.nav.pane,
                 self.nav.scroll[self.nav.pane as usize].offset(),
             ));
+            self.nav.scroll[Pane::Conversation as usize] = Default::default();
         }
-        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Audio as usize].clone());
+        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Conversation as usize].clone());
         state.anchor = Some(anchor.clone());
         state.clip = Some(id.to_owned());
         state.notes = true;
         state.transcript = false;
         state.segment = None;
         win.focus(&self.focus.root, cx);
-        self.set_pane(Pane::Audio, cx);
+        self.set_pane(Pane::Conversation, cx);
         crate::find::scroll_to_anchor(anchor, win);
         if self.media.mode == "playing" {
             self.media_action("stop", "", cx);
@@ -189,13 +203,15 @@ impl Landing {
         }
     }
 
-    pub(super) fn assistant_bar(&self, cx: &mut Context<Self>) -> Div {
+    pub(super) fn conversation_bar(&self, cx: &mut Context<Self>) -> Div {
         let state = &self.assistant_state;
         let bar = crate::page_bar();
         let bar = if state.in_detail() {
             let from = match state.return_to {
                 Some((Pane::Checklist, _)) => "Checklist",
-                _ => "Summary",
+                Some((Pane::Visit, _)) => "Visit",
+                Some((Pane::Photos, _)) => "Site photos",
+                _ => "Conversation",
             };
             bar.child(
                 crate::back_button(format!("Back to {from}"))
@@ -207,11 +223,13 @@ impl Landing {
                 "Transcript"
             }))
         } else {
-            bar.pl_4()
-                .child(crate::page_title("Conversation"))
-                .child(self.talk_button(cx))
+            bar.child(
+                crate::back_button("Back to visit")
+                    .on_click(cx.listener(|this, _, win, cx| this.go_back(win, cx))),
+            )
+            .child(crate::page_title("Conversation"))
         };
-        bar.child(self.find_button(cx))
+        bar.child(self.transcript_search_button(cx))
     }
 
     fn assistant_links(&self, cx: &mut Context<Self>) -> Div {
@@ -272,21 +290,21 @@ impl Landing {
                             ))
                             .on_click(cx.listener(move |this, _, win, cx| {
                                 win.focus(&this.focus.root, cx);
-                                let scroll = &this.nav.scroll[Pane::Audio as usize];
+                                let scroll = &mut this.nav.scroll[Pane::Conversation as usize];
                                 let state = &mut this.assistant_state;
-                                state.return_to = Some((Pane::Audio, scroll.offset()));
+                                state.return_to = Some((Pane::Conversation, scroll.offset()));
                                 state.segment = None;
                                 state.anchor = None;
                                 state.notes = notes;
                                 state.transcript = !notes;
-                                scroll.set_offset(Default::default());
+                                *scroll = Default::default();
                                 cx.notify();
                             }))
                     }),
             )
     }
 
-    pub(crate) fn meeting_assistant(&mut self, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn conversation_page(&mut self, cx: &mut Context<Self>) -> Div {
         self.watch_transcription(cx);
         let showing_transcript = self.assistant_state.transcript;
         div()
@@ -443,7 +461,7 @@ impl Landing {
                                 label(item.title.clone(), 15., INK).font_weight(FontWeight::MEDIUM),
                             )
                             .when(item.status == Status::Conflict, |s| {
-                                s.child(label("Conflict", 12., WARN_TEXT))
+                                s.child(label("Conflict", 12., crate::ATTENTION))
                             }),
                     )
                     .when_some(item.note.clone(), |s, note| {
@@ -460,15 +478,15 @@ impl Landing {
                         )
                         .self_start()
                         .gap_1()
-                        .child(label("Review in checklist", 14., 0x2350c8))
+                        .child(label("Review in checklist", 14., crate::ACTION))
                         .child(icon(
                             include_bytes!("../assets/icons/chevron-right.svg"),
                             16.,
-                            0x2350c8,
+                            crate::ACTION,
                         ))
-                        .on_click(
-                            cx.listener(move |this, _, win, cx| this.go_to_field(ix, win, cx)),
-                        ),
+                        .on_click(cx.listener(
+                            move |this, event, win, cx| this.go_to_field(ix, event, win, cx),
+                        )),
                     ),
             );
         }
@@ -513,7 +531,7 @@ impl Landing {
                     div()
                         .flex()
                         .gap_2()
-                        .child(label(timecode(said.time_seconds as u32), 13., 0x2350c8).font_weight(FontWeight::MEDIUM))
+                        .child(label(timecode(said.time_seconds as u32), 13., crate::ACTION).font_weight(FontWeight::MEDIUM))
                         .child(label(said.speaker.split(',').next().unwrap_or(&said.speaker).to_string(), 14., INK).flex_1().min_w_0().line_height(px(18.)).font_weight(FontWeight::SEMIBOLD)),
                 )
                 .child(label(said.text.clone(), 15., INK).line_height(px(22.)))
@@ -642,7 +660,7 @@ impl Landing {
                     .when(added,|s|s.child(label("Added to visit",14.,MUTED)))
                     .when(chosen && !added && self.can_save() && media.mode=="idle",|s|s.child(
                         action(("share-clip",index),"Upload recording to visit").self_start().rounded_md().px_2().hover(|s|s.bg(rgb(TINT)))
-                            .child(label("Add to visit",15.,0x2350c8)).on_click(cx.listener(move|this,_,_,cx|this.media_action("share-recording",&upload_id,cx)))))
+                            .child(label("Add to visit",15.,crate::ACTION)).on_click(cx.listener(move|this,_,_,cx|this.media_action("share-recording",&upload_id,cx)))))
                     .children(clip.lines.iter().enumerate().map(|(n,line)| {
                         let time = line.seconds;
                         let key = clip.id.clone();

@@ -207,7 +207,7 @@ impl Landing {
                 .gap_1()
                 .py_2()
                 .rounded_md()
-                .hover(|s| s.bg(rgb(TINT)))
+                .hover(|s| s.bg(rgb(crate::NEUTRAL)))
                 .child(
                     div()
                         .w_full()
@@ -222,7 +222,11 @@ impl Landing {
                             MUTED,
                         )),
                 )
-                .child(label(answer(item), 15., INK).w_full().line_height(px(22.)))
+                .child(
+                    label(answer(item), 15., crate::VALUE)
+                        .w_full()
+                        .line_height(px(22.)),
+                )
                 .on_click(cx.listener(move |this, ev, win, cx| {
                     this.open_source(index, title.clone(), ev, win, cx)
                 })),
@@ -235,7 +239,7 @@ impl Landing {
         button("answer-sources", format!("{action} for {title}"))
             .rounded_md()
             .hover(|s| s.bg(rgb(TINT)))
-            .child(label(action, 14., 0x2350c8))
+            .child(label(action, 14., crate::ACTION))
             .on_click(cx.listener(move |this, event, win, cx| {
                 this.inspect_source(index, title.clone(), event, win, cx)
             }))
@@ -289,7 +293,7 @@ impl Landing {
                         .rounded_md()
                         .hover(|s| s.bg(rgb(TINT)))
                         .child(heading)
-                        .child(label(action, 13., 0x2350c8).line_height(px(19.)))
+                        .child(label(action, 13., crate::ACTION).line_height(px(19.)))
                         .on_click(cx.listener(move |this, ev, win, cx| {
                             this.inspect_source(index, name.clone(), ev, win, cx)
                         }))
@@ -343,58 +347,51 @@ impl Landing {
                         ));
                         continue;
                     };
-                    let selected = self.nav.wide
-                        && self
-                            .visit
-                            .photos
-                            .get(self.gallery.selected)
-                            .is_some_and(|p| &p.key == key);
                     let name = self.visit.photo_label(&photo.file);
                     let key = key.clone();
-                    field =
-                        field.child(
-                            button(
-                                ("inspect-retake", i),
-                                photo.with_check_label(format!("Open {name}")),
-                            )
-                            .w_full()
-                            .py_1()
-                            .px_1()
-                            .gap_3()
-                            .rounded_md()
-                            .when(selected, |s| s.bg(rgb(TINT)))
-                            .hover(|s| s.bg(rgb(TINT)))
-                            .child(
-                                gpui::img(photo.image.clone())
-                                    .size(px(56.))
-                                    .flex_shrink_0()
-                                    .rounded_md()
-                                    .object_fit(gpui::ObjectFit::Cover),
-                            )
-                            .child(
-                                div()
-                                    .flex()
-                                    .flex_1()
-                                    .min_w_0()
-                                    .flex_col()
-                                    .gap_1()
-                                    .child(label(name, 14., INK).truncate())
-                                    .when_some(photo.check_label(), |s, issue| {
-                                        s.child(
-                                            label(issue, 13., crate::review::CONFLICT)
-                                                .line_height(px(18.)),
-                                        )
-                                    }),
-                            )
-                            .child(icon(
-                                include_bytes!("../assets/icons/chevron-right.svg"),
-                                16.,
-                                MUTED,
-                            ))
-                            .on_click(cx.listener(
-                                move |this, _, win, cx| this.open_photo_file(&key, win, cx),
-                            )),
-                        );
+                    field = field.child(
+                        button(
+                            ("inspect-retake", i),
+                            photo.with_check_label(format!("Open {name}")),
+                        )
+                        .w_full()
+                        .py_1()
+                        .px_1()
+                        .gap_3()
+                        .rounded_md()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(
+                            gpui::img(photo.image.clone())
+                                .size(px(56.))
+                                .flex_shrink_0()
+                                .rounded_md()
+                                .object_fit(gpui::ObjectFit::Cover),
+                        )
+                        .child(
+                            div()
+                                .flex()
+                                .flex_1()
+                                .min_w_0()
+                                .flex_col()
+                                .gap_1()
+                                .child(label(name, 14., INK).truncate())
+                                .when_some(photo.check_label(), |s, issue| {
+                                    s.child(
+                                        label(issue, 13., crate::ATTENTION).line_height(px(18.)),
+                                    )
+                                }),
+                        )
+                        .child(icon(
+                            include_bytes!("../assets/icons/chevron-right.svg"),
+                            16.,
+                            MUTED,
+                        ))
+                        .on_click(
+                            cx.listener(move |this, _, win, cx| {
+                                this.open_photo_file(&key, win, cx)
+                            }),
+                        ),
+                    );
                 }
             } else {
                 let pictures = div()
@@ -469,7 +466,7 @@ impl Landing {
                     .when(self.can_save(), |s| {
                         s.child(
                             button("manage-photos", action)
-                                .child(label(action, 14., 0x2350c8))
+                                .child(label(action, 14., crate::ACTION))
                                 .on_click(cx.listener(move |this, event, win, cx| {
                                     if let Some((id, title, key)) = &current {
                                         this.open_source(index, title.clone(), event, win, cx);
@@ -504,11 +501,11 @@ impl Landing {
             .collect();
         let compact = !multi && options.len() <= 5 && labels.iter().all(|l| l.chars().count() <= 9);
         let writable = self.can_save();
-        let review = self
-            .checklist_state
-            .review
-            .as_ref()
-            .filter(|r| r.index == index);
+        let review = self.checklist_state.review.as_ref().filter(|r| {
+            r.index == index
+                && self.nav.source.is_none()
+                && crate::review::Review::stages_choices(item)
+        });
         div()
             .id("options")
             .role(if multi { Role::Group } else { Role::RadioGroup })
@@ -531,6 +528,9 @@ impl Landing {
                             },
                             |r| r.selected.contains(option),
                         );
+                        let suggested =
+                            review.is_some() && item.proposed_option() == Some(option.as_str());
+                        let highlight = suggested && review.is_some_and(|r| r.selected.is_empty());
                         let mut control = div()
                             .id(("option", n))
                             .role(if multi {
@@ -538,7 +538,11 @@ impl Landing {
                             } else {
                                 Role::RadioButton
                             })
-                            .aria_label(option.clone())
+                            .aria_label(if suggested {
+                                format!("{option}, suggested")
+                            } else {
+                                option.clone()
+                            })
                             .aria_toggled(if selected {
                                 Toggled::True
                             } else {
@@ -583,19 +587,41 @@ impl Landing {
                                         .line_height(px(20.)),
                                 );
                         } else {
-                            let (edge, fill, ink) = match (selected, review.is_some()) {
-                                (true, true) => (BLUE, TINT, 0x2350c8),
-                                (true, false) => (INK, INK, WHITE),
-                                (false, _) => (LINE, WHITE, INK),
+                            let (edge, fill, ink) = if selected {
+                                (INK, INK, WHITE)
+                            } else if highlight {
+                                (TINT, TINT, crate::ACTION)
+                            } else {
+                                (LINE, WHITE, INK)
                             };
                             control = control
                                 .justify_center()
+                                .gap_1()
                                 .px(px(if compact { 3. } else { 10. }))
                                 .py_1()
                                 .when(compact, |s| s.flex_1())
                                 .border_color(rgb(edge))
                                 .bg(rgb(fill))
-                                .when(writable && !selected, |s| s.hover(|s| s.bg(rgb(TINT))))
+                                .when(writable && !selected, |s| {
+                                    s.hover(|s| s.bg(rgb(TINT)).border_color(rgb(BLUE)))
+                                })
+                                // Keep the icon's footprint so choosing an answer
+                                // never changes how a row of options wraps.
+                                .when(suggested, |s| {
+                                    if selected {
+                                        s.child(icon(
+                                            include_bytes!("../assets/icons/check.svg"),
+                                            15.,
+                                            ink,
+                                        ))
+                                    } else {
+                                        s.child(crate::review::suggestion_icon(if highlight {
+                                            ink
+                                        } else {
+                                            MUTED
+                                        }))
+                                    }
+                                })
                                 .child(
                                     label(short, 14., ink)
                                         .font_weight(FontWeight::MEDIUM)
@@ -612,13 +638,21 @@ impl Landing {
                                 s.cursor_pointer().on_click(cx.listener(
                                     move |this, event, win, cx| {
                                         let item = &this.visit.items[index];
-                                        if let Some(r) = &mut this.checklist_state.review
+                                        if this.nav.source.is_none()
+                                            && crate::review::Review::stages_choices(item)
+                                            && let Some(r) = &mut this.checklist_state.review
                                             && r.index == index
                                         {
                                             r.choose(item, &option);
                                             cx.notify();
                                         } else if opens_source {
-                                            if this.nav.source.is_none() {
+                                            if this.nav.source.is_none()
+                                                && this
+                                                    .checklist_state
+                                                    .review
+                                                    .as_ref()
+                                                    .is_none_or(|r| r.index != index)
+                                            {
                                                 this.open_source(
                                                     index,
                                                     item.title.clone(),
