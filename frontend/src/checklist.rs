@@ -16,7 +16,9 @@ const PLACEHOLDER: &str = "Type the answer";
 
 // A short recovery window after completing an outstanding field.
 pub(super) struct Completed {
-    pub index: usize,
+    pub field: String,
+    pub reminder: bool,
+    pub previous_reminder: Option<crate::visit::Reminder>,
     pub previous: Option<serde_json::Value>,
     pub _expiry: gpui::Task<()>,
 }
@@ -29,23 +31,40 @@ pub struct ChecklistState {
     pub(super) review: Option<crate::review::Review>,
     pub(super) index_scroll: gpui::ScrollHandle,
     pub(super) target: Option<(usize, gpui::ScrollAnchor)>,
-    editing: Option<usize>,
+    pub(super) editing: Option<usize>,
+    visible_height: gpui::Pixels,
     /// Only completed categories need an explicit expansion choice.
     expanded_trades: std::collections::HashSet<String>,
 }
 
+/// A position contains no answers, user input, focus or delayed actions.
+#[derive(Clone)]
+pub(super) struct Position {
+    pub page: Page,
+    pub review: Option<crate::review::Review>,
+    index_scroll: gpui::ScrollHandle,
+    pub target: Option<(usize, gpui::ScrollAnchor)>,
+    expanded_trades: std::collections::HashSet<String>,
+}
+
 impl ChecklistState {
-    /// A change in the visible fields invalidates positions but leaves unsaved text keyed by ID.
-    pub(super) fn return_to_field(&mut self, items: &[Item], field: &str) {
-        *self = Self {
-            inputs: std::mem::take(&mut self.inputs),
-            page: items
-                .iter()
-                .position(|i| i.id == field)
-                .map(Page::Section)
-                .unwrap_or_default(),
-            ..Default::default()
-        };
+    pub(super) fn position(&self) -> Position {
+        Position {
+            page: self.page.clone(),
+            review: self.review.clone(),
+            index_scroll: self.index_scroll.clone(),
+            target: self.target.clone(),
+            expanded_trades: self.expanded_trades.clone(),
+        }
+    }
+
+    pub(super) fn restore_position(&mut self, pos: Position) {
+        self.page = pos.page;
+        self.review = pos.review;
+        self.target = pos.target;
+        self.index_scroll = pos.index_scroll;
+        self.expanded_trades = pos.expanded_trades;
+        self.editing = None;
     }
 
     /// Keep a section or open-items snapshot anchored to field IDs as conditions change.
@@ -155,8 +174,8 @@ impl Landing {
     /// Reposition once on focus/keyboard changes, never on every keystroke or scroll.
     pub(super) fn reveal_editor(&mut self, win: &mut gpui::Window, cx: &mut Context<Self>) {
         use gpui::Focusable;
-        let editing = if win.insets().ime.bottom > win.insets().safe_area.bottom
-            && self.nav.pane == crate::Pane::Checklist
+        let height = win.viewport_size().height - crate::keyboard_inset(win);
+        let editing = if self.nav.pane == crate::Pane::Checklist
             && self.nav.source.is_none()
             && self.nav.find.is_none()
             && !self.checklist_state.is_index()
@@ -172,7 +191,10 @@ impl Landing {
         } else {
             None
         };
-        if editing != self.checklist_state.editing {
+        if editing != self.checklist_state.editing
+            || (editing.is_some() && self.checklist_state.visible_height != height)
+        {
+            self.checklist_state.visible_height = height;
             self.checklist_state.editing = editing;
             if let Some(index) = editing {
                 if let Some(review) = &self.checklist_state.review {
@@ -319,7 +341,13 @@ impl Landing {
         replace: bool,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
-        let action = if replace { "Change photo" } else { "Add photo" };
+        let action = if replace {
+            "Change photo"
+        } else if self.visit.items[index].capture_title.is_some() {
+            "Add detail photo"
+        } else {
+            "Add photo"
+        };
         self.photo_action(index, slot, action, cx)
             .justify_center()
             .gap_2()
@@ -343,7 +371,10 @@ impl Landing {
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
         let id = slot.id.clone();
-        let name = slot.title.clone();
+        let name = self.visit.items[index]
+            .capture_title
+            .unwrap_or(&slot.title)
+            .to_owned();
         let enabled = (crate::media::SUPPORTED || !self.visit.photos.is_empty())
             && self.media.mode == "idle"
             && self.can_save();
@@ -393,7 +424,8 @@ impl Landing {
     ) -> Div {
         let disabled = input.read(cx).text().trim().is_empty() || !self.can_save();
         let review = self.checklist_state.review.is_some() && self.nav.source.is_none();
-        let multiline = input.read(cx).multiline() || review;
+        let multiline = input.read(cx).multiline();
+        let review = review && multiline;
         let field = field.to_owned();
         let read = input.clone();
         div()
@@ -437,7 +469,23 @@ impl Landing {
     }
 
     pub(crate) fn sources(&self, index: usize, item: &Item, cx: &mut Context<Self>) -> Div {
-        let files = photo_sources(item);
+        let compact = self.nav.source.is_none()
+            && self
+                .checklist_state
+                .review
+                .as_ref()
+                .is_some_and(|r| r.index == index && !r.expanded);
+        let mut files = photo_sources(item);
+        let extra = files.len().saturating_sub(1)
+            + item
+                .evidence
+                .iter()
+                .filter(|e| matches!(e, Evidence::Transcript { .. }))
+                .count()
+                .saturating_sub(1);
+        if compact {
+            files.truncate(1);
+        }
         let photos = files.chunks(3).map(|row| {
             div()
                 .flex()
@@ -455,7 +503,11 @@ impl Landing {
                     };
                     let key = photo.key.clone();
                     // The gallery already displays the full photo next to the decision.
-                    if self.nav.wide && files.len() == 1 && self.nav.source.is_none() {
+                    if self.nav.wide
+                        && files.len() == 1
+                        && self.nav.source.is_none()
+                        && self.gallery.selected == position
+                    {
                         return crate::button(
                             "inspect-evidence",
                             format!("Enlarge {}", photo.file),
@@ -482,7 +534,13 @@ impl Landing {
                     )
                     .flex_1()
                     .min_w_0()
-                    .h(px(if self.nav.wide { 96. } else { 132. }))
+                    .h(px(if self.nav.wide {
+                        96.
+                    } else if compact {
+                        112.
+                    } else {
+                        132.
+                    }))
                     .rounded_lg()
                     .bg(rgb(NEUTRAL))
                     .when(selected, |s| s.border_color(rgb(crate::BLUE)))
@@ -601,7 +659,29 @@ impl Landing {
                 },
             )
             .children(photos)
-            .children(quotes)
+            .children(quotes.take(if compact { 1 } else { usize::MAX }))
+            .when(
+                extra > 0 && self.nav.source.is_none() && self.checklist_state.review.is_some(),
+                |s| {
+                    let title = if compact {
+                        format!("More evidence ({extra})")
+                    } else {
+                        "Less evidence".into()
+                    };
+                    s.child(
+                        crate::button("more-evidence", title.clone())
+                            .aria_expanded(!compact)
+                            .self_start()
+                            .child(label(title, 14., 0x2350c8))
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                if let Some(review) = &mut this.checklist_state.review {
+                                    review.expanded = !review.expanded;
+                                }
+                                cx.notify();
+                            })),
+                    )
+                },
+            )
             .when(item.status == Status::Filled && item.uncited(), |s| {
                 s.child(
                     label(

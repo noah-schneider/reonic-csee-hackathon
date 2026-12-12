@@ -115,6 +115,7 @@ impl Visit {
                     .expect("photo named by the visit")
                     .contents();
                 Photo {
+                    sha256: None,
                     id: Default::default(),
                     quality: None,
                     observation: None,

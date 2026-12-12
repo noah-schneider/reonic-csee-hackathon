@@ -7,10 +7,11 @@ use crate::checklist::{answer, source_count};
 use crate::visit::Status;
 use crate::{BLUE, INK, LINE, Landing, MUTED, Pane, Surface, TINT, WHITE, button, label};
 
+#[derive(Clone)]
 pub(super) struct SourcePopup {
-    index: usize,
+    pub(super) index: usize,
     pub(super) editing: bool,
-    selected_photo: Option<usize>,
+    pub(super) selected_photo: Option<usize>,
     pub(super) slot: Option<String>,
     title: String,
     position: Point<Pixels>,
@@ -91,11 +92,6 @@ impl Landing {
 
     pub(super) fn close_source(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(popup) = self.nav.source.take() {
-            if popup.editing {
-                self.checklist_state
-                    .inputs
-                    .remove(&self.visit.items[popup.index].id);
-            }
             window.focus(popup.trigger.as_ref().unwrap_or(&self.focus.root), cx);
             cx.notify();
         }
@@ -110,6 +106,19 @@ impl Landing {
         if let Some(ix) = popup.selected_photo {
             let photo = &self.visit.photos[ix];
             let key = photo.key.clone();
+            let evidence = field.starts_with("evidence:");
+            let reuse = if evidence {
+                None
+            } else {
+                self.visit.assigned_elsewhere(photo, &field)
+            };
+            let confirm = if reuse.is_some() {
+                "Shows both views"
+            } else if evidence {
+                "Link to number"
+            } else {
+                "Use photo"
+            };
             return div()
                 .flex()
                 .flex_col()
@@ -122,6 +131,9 @@ impl Landing {
                         .rounded_lg(),
                 )
                 .child(label(self.visit.photo_label(&photo.file), 13., MUTED))
+                .when_some(reuse, |s, slot| s.child(label(
+                    format!("Already used for “{slot}”. Only use it again if both views are clearly visible."),
+                    14., 0x85420a).line_height(px(20.)).p_2().rounded_md().bg(rgb(0xfff3e5))))
                 .child(
                     div()
                         .flex()
@@ -138,21 +150,29 @@ impl Landing {
                                 })),
                         )
                         .child(
-                            button("use-photo", "Use photo")
+                            button("use-photo", confirm)
                                 .rounded_full()
                                 .px_4()
                                 .bg(rgb(INK))
                                 .child(
-                                    label("Use photo", 14., WHITE).font_weight(FontWeight::MEDIUM),
+                                    label(confirm, 14., WHITE).font_weight(FontWeight::MEDIUM),
                                 )
                                 .on_click(cx.listener(move |this, _, win, cx| {
                                     this.close_source(win, cx);
+                                    if let Some(id) = field.strip_prefix("evidence:") {
+                                    this.remind(id.to_owned(), Some(crate::visit::Reminder { reason: "CHECK_PHOTO".into(), photo: Some(key.clone()) }), cx);
+                                    this.select_photo(ix, cx);
+                                } else {
                                     this.save_photo(index, Some((&field, &key)), cx);
+                                }
                                 })),
                         ),
                 );
         }
-        let add = if cfg!(target_os = "ios") {
+        let item = &self.visit.items[index];
+        let add = if item.capture_title.is_some() {
+            "Add detail photo"
+        } else if cfg!(target_os = "ios") {
             "Camera or photo library"
         } else {
             "Add from device"
@@ -161,6 +181,22 @@ impl Landing {
             .flex()
             .flex_col()
             .gap_3()
+            .when(item.capture_title.is_some(), |s| {
+                let key = crate::checklist::photo_sources(item).first().copied();
+                s.when_some(
+                    key.and_then(|k| self.photo_answer_button("Roof overview", k, 80., cx)),
+                    |s, thumb| {
+                        s.child(
+                            div().flex().gap_3().items_center().child(thumb).child(
+                                label("Show the seam up close.", 14., MUTED)
+                                    .line_height(px(19.))
+                                    .flex_1()
+                                    .min_w_0(),
+                            ),
+                        )
+                    },
+                )
+            })
             .when(crate::media::SUPPORTED, |s| {
                 s.child(
                     button("capture-photo", add)
@@ -180,6 +216,10 @@ impl Landing {
                         })),
                 )
             })
+            .when(
+                crate::departure::outstanding(item) && self.can_save(),
+                |s| s.child(self.reminder_actions(item, cx)),
+            )
             .when(!self.visit.photos.is_empty(), |s| {
                 s.child(
                     label("From this visit", 15., INK)
@@ -219,6 +259,7 @@ impl Landing {
                             .on_click(cx.listener(move |this, _, win, cx| {
                                 if let Some(popup) = &mut this.nav.source {
                                     popup.selected_photo = Some(ix);
+                                    popup.scroll.set_offset(Default::default());
                                     win.focus(&popup.close_focus, cx);
                                 }
                                 cx.notify();
@@ -239,12 +280,8 @@ impl Landing {
         let insets = window.insets();
         let safe = insets.safe_area;
         let width = viewport.width - safe.left - safe.right;
-        let keyboard = if insets.ime.bottom > safe.bottom {
-            insets.ime.bottom
-        } else {
-            px(0.)
-        };
-        let available: f32 = (viewport.height - safe.top - safe.bottom.max(keyboard)).into();
+        let keyboard = (crate::keyboard_inset(window) - safe.bottom).max(px(0.));
+        let available: f32 = (viewport.height - safe.top - safe.bottom - keyboard).into();
         let sheet = width < px(600.) || keyboard > px(0.);
 
         let value = answer(item);
@@ -312,12 +349,24 @@ impl Landing {
                 !picking && !has_source && crate::checklist::is_open(item.status),
                 |s| s.child(label("No source cited.", 14., MUTED)),
             );
+        let content = content.when(!picking && item.checked() && item.was_conflict(), |s| {
+            s.children(
+                self.visit
+                    .notes
+                    .iter()
+                    .filter(|n| {
+                        n.level.eq_ignore_ascii_case("high")
+                            && self.visit.flag_targets(&n.text).contains(&popup.index)
+                    })
+                    .map(|n| label(n.text.clone(), 14., INK).line_height(px(20.)).py_2()),
+            )
+        });
         let content = content.when(
             !picking
                 && item.entered_at.is_some()
                 && item.capture_slot.is_none()
                 && !popup.editing
-                && self.nav.pane == Pane::Checklist
+                && matches!(self.nav.pane, Pane::Checklist | Pane::Visit)
                 && self.can_save(),
             |s| {
                 let field = item.id.clone();

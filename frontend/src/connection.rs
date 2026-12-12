@@ -3,7 +3,7 @@
 use crate::{
     Completed, INK, Landing, MUTED, Pane, WHITE, api, button, checklist, label, media,
     schedule::Appointment,
-    visit::{Checklist, Photo, Status, Visit, VisitChoice},
+    visit::{Checklist, Photo, Reminder, Visit, VisitChoice},
 };
 use gpui::{Context, Div, FontWeight, div, prelude::*, rgb};
 use std::time::Duration;
@@ -29,7 +29,8 @@ enum Read {
 #[derive(Clone)]
 enum Operation {
     Create(crate::schedule::NewVisit),
-    Edit(String, Option<serde_json::Value>),
+    Edit(String, Option<serde_json::Value>, Option<Reminder>),
+    Remind(String, Option<Reminder>),
     Schedule(Appointment),
     Photos(Vec<media::ImportedPhoto>),
     Source(std::sync::Arc<api::Upload>),
@@ -39,6 +40,7 @@ enum Response {
     Opened(Vec<VisitChoice>, Visit),
     Schedule(Vec<VisitChoice>),
     Edited(String, Checklist),
+    Reminded(String, Checklist),
     Scheduled(VisitChoice),
     Source(api::Source),
     Empty,
@@ -50,6 +52,7 @@ impl Operation {
     fn error(&self) -> &'static str {
         match self {
             Self::Edit(..) => "Answer not saved.",
+            Self::Remind(..) => "Reminder not saved.",
             Self::Schedule(_) | Self::Create(_) => "Appointment not saved.",
             Self::Source(_) => "File not saved.",
             Self::Photos(_) => "Photo saved on this device only.",
@@ -255,7 +258,10 @@ impl Landing {
                 .iter()
                 .position(|doc| doc.filename == open.filename)
         });
-        if self.visit.questions != visit.questions || self.visit.site_checks != visit.site_checks {
+        if self.visit.analysis_id != visit.analysis_id
+            || self.visit.questions != visit.questions
+            || self.visit.site_checks != visit.site_checks
+        {
             self.follow_up.changed(&visit);
         }
         self.schedule.choices = choices;
@@ -294,7 +300,30 @@ impl Landing {
         cx: &mut Context<Self>,
     ) {
         if self.can_save() {
-            self.connect(Operation::Edit(field, payload), cx);
+            self.connect(Operation::Edit(field, payload, None), cx);
+        }
+    }
+
+    pub(super) fn remind(
+        &mut self,
+        field: String,
+        reminder: Option<Reminder>,
+        cx: &mut Context<Self>,
+    ) {
+        if self.can_save() {
+            self.connect(Operation::Remind(field, reminder), cx);
+        }
+    }
+
+    pub(super) fn undo_answer(
+        &mut self,
+        field: String,
+        previous: Option<serde_json::Value>,
+        reminder: Option<Reminder>,
+        cx: &mut Context<Self>,
+    ) {
+        if self.can_save() {
+            self.connect(Operation::Edit(field, previous, reminder), cx);
         }
     }
 
@@ -375,7 +404,15 @@ impl Landing {
         }
         let id = self.visit.id.clone();
         let mut fields = std::collections::BTreeMap::new();
+        let mut linked_hashes = std::collections::HashSet::new();
         if let Operation::Photos(imports) = &op {
+            for photo in &self.visit.photos {
+                if let Some(sha) = &photo.sha256
+                    && photo.slot.is_some()
+                {
+                    linked_hashes.insert(sha.clone());
+                }
+            }
             for local in imports {
                 if let Some(item) = self
                     .visit
@@ -409,9 +446,18 @@ impl Landing {
                     Operation::Schedule(appointment) => Ok(Response::Scheduled(
                         api::schedule(&id, appointment.clone()).await?,
                     )),
-                    Operation::Edit(field, answer) => Ok(Response::Edited(
+                    Operation::Edit(field, answer, reminder) => {
+                        let saved = api::save(&id, field, answer.clone()).await?;
+                        let restored = if reminder.is_some() {
+                            api::remind(&id, field, reminder.clone()).await?
+                        } else {
+                            saved
+                        };
+                        Ok(Response::Edited(field.clone(), restored))
+                    }
+                    Operation::Remind(field, reminder) => Ok(Response::Reminded(
                         field.clone(),
-                        api::save(&id, field, answer.clone()).await?,
+                        api::remind(&id, field, reminder.clone()).await?,
                     )),
                     Operation::Photos(imports) => {
                         let mut photos = vec![];
@@ -420,8 +466,32 @@ impl Landing {
                             let photo =
                                 api::upload(&id, &local.filename(), media::preview(&local.preview))
                                     .await?;
-                            if let Some((field, answer)) = fields.remove(&local.field) {
-                                let checklist = api::save(&id, &field, Some(answer)).await?;
+                            if let Some(field) = local.field.strip_prefix("evidence:") {
+                                let reminder = Reminder {
+                                    reason: "CHECK_PHOTO".into(),
+                                    photo: Some(photo.key.clone()),
+                                };
+                                let checklist = api::remind(&id, field, Some(reminder)).await?;
+                                linked = Some((field.to_owned(), checklist));
+                            } else if let Some((field, answer)) = fields.remove(&local.field) {
+                                let checklist = if photo
+                                    .sha256
+                                    .as_ref()
+                                    .is_some_and(|sha| linked_hashes.contains(sha))
+                                {
+                                    // A fresh device import might be the same image in a different slot.
+                                    api::remind(
+                                        &id,
+                                        &field,
+                                        Some(Reminder {
+                                            reason: "CHECK_PHOTO".into(),
+                                            photo: Some(photo.key.clone()),
+                                        }),
+                                    )
+                                    .await?
+                                } else {
+                                    api::save(&id, &field, Some(answer)).await?
+                                };
                                 linked = Some((field, checklist));
                             }
                             photos.push(photo);
@@ -478,7 +548,7 @@ impl Landing {
                 self.schedule.choices = choices;
                 self.visit = visit;
                 self.open_document = None;
-                self.follow_up = Default::default();
+                self.restore_draft(cx);
                 self.gallery = crate::gallery::GalleryState {
                     selected: self.visit.lead_photo(),
                     ..Default::default()
@@ -515,7 +585,10 @@ impl Landing {
                     *selected = visit;
                 }
             }
-            Response::Edited(field, checklist) => self.update_answers(&field, checklist, cx),
+            Response::Edited(field, checklist) => self.update_answers(&field, checklist, false, cx),
+            Response::Reminded(field, checklist) => {
+                self.update_answers(&field, checklist, true, cx)
+            }
             Response::Uploaded(photos, linked) => {
                 self.analysis = crate::visit_overview::Analysis::Syncing;
                 let flagged = photos
@@ -529,23 +602,36 @@ impl Landing {
                     self.select_photo(self.visit.photos.len() - 1, cx);
                 }
                 if let Some((field, checklist)) = linked {
-                    self.update_answers(&field, checklist, cx);
-                    if flagged.is_some() && !self.nav.wide {
-                        self.set_pane(Pane::Photos, cx);
-                    }
-                } else {
-                    self.set_pane(Pane::Photos, cx);
+                    let reminder = self
+                        .visit
+                        .items
+                        .iter()
+                        .any(|i| i.id == field && i.meter_capture());
+                    self.update_answers(&field, checklist, reminder, cx);
                 }
             }
         }
     }
 
-    fn update_answers(&mut self, field: &str, checklist: Checklist, cx: &mut Context<Self>) {
+    fn update_answers(
+        &mut self,
+        field: &str,
+        checklist: Checklist,
+        reminder: bool,
+        cx: &mut Context<Self>,
+    ) {
         let before = std::mem::take(&mut self.visit.items);
+        let reviewing = self
+            .checklist_state
+            .review
+            .as_ref()
+            .is_some_and(|r| before.get(r.index).is_some_and(|i| i.id == field));
         self.visit.apply_checklist(checklist);
         self.follow_up.changed(&self.visit);
         self.checklist_state.reconcile(&before, &self.visit.items);
-        self.checklist_state.inputs.remove(field);
+        if !reminder {
+            self.checklist_state.inputs.remove(field);
+        }
         if !self
             .visit
             .items
@@ -553,42 +639,39 @@ impl Landing {
             .map(|i| &i.id)
             .eq(before.iter().map(|i| &i.id))
         {
-            // A conditional answer can change which fields exist. Do not retain
-            // positional references to different questions.
             self.nav.source = None;
             self.nav.find = None;
-            if matches!(
-                self.checklist_state.page,
-                crate::checklist_navigation::Page::Departure(_)
-            ) {
-                self.checklist_state.review = None;
-                return;
-            }
-            self.checklist_state
-                .return_to_field(&self.visit.items, field);
+        }
+        let Some(old) = before.iter().find(|i| i.id == field) else {
             return;
-        }
-        let reviewing = self
-            .checklist_state
-            .review
-            .as_ref()
-            .is_some_and(|r| before[r.index].id == field);
-        if reviewing
-            && let Some(r) = &self.checklist_state.review
-            && !crate::review::needs_review(&self.visit.items[r.index])
-        {
-            // Return only after the backend has accepted this decision.
+        };
+        let Some((index, item)) = self
+            .visit
+            .items
+            .iter()
+            .enumerate()
+            .find(|(_, i)| i.id == field)
+        else {
             self.checklist_state.review = None;
+            return;
+        };
+        if reviewing && let Some(review) = &mut self.checklist_state.review {
+            review.index = index;
+            if !crate::review::needs_review(item)
+                || item
+                    .reminder
+                    .as_ref()
+                    .is_some_and(|r| r.reason != "CHECK_PHOTO")
+            {
+                self.nav.pane = review.origin;
+                self.checklist_state.review = None;
+            }
         }
-        if self.nav.pane == Pane::Checklist
-            && (reviewing || !self.checklist_state.is_index())
-            && let Some(index) = before
-                .iter()
-                .position(|item| item.id == field && checklist::is_open(item.status))
-            && self.visit.items[index].status == Status::Filled
-            && self.visit.items[index].entered_at.is_some()
+        if reminder
+            || (item.entered_at.is_some()
+                && (checklist::is_open(old.status) || item.saved_answer != old.saved_answer))
         {
-            let previous = before[index].saved_answer.clone();
+            let previous = old.saved_answer.clone();
             let expiry = cx.spawn(async move |entity, cx| {
                 cx.background_executor().timer(Duration::from_secs(6)).await;
                 let _ = entity.update(cx, |this, cx| {
@@ -597,7 +680,9 @@ impl Landing {
                 });
             });
             self.checklist_state.completed = Some(Completed {
-                index,
+                field: field.to_owned(),
+                reminder,
+                previous_reminder: old.reminder.clone(),
                 previous,
                 _expiry: expiry,
             });

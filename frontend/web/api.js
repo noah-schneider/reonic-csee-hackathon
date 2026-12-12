@@ -28,6 +28,21 @@ export async function visitRequest(url, method, mime, bytes) {
   return response.arrayBuffer();
 }
 
+// A draft is only written after an explicit Save on this device. Never send
+// message text, draft selections or source material to the history/navigation API.
+export function visitDraft(visit, command, value) {
+  try {
+    const key = visitKey('reonic:whatsapp:v1:' + visit);
+    if (command === 'read') return localStorage.getItem(key) || '';
+    if (command === 'remove') localStorage.removeItem(key);
+    else if (command === 'save') localStorage.setItem(key, value);
+    else return 'error';
+    return 'ok';
+  } catch {
+    return 'error';
+  }
+}
+
 export async function copyDraft(text) {
   await navigator.clipboard.writeText(text);
 }

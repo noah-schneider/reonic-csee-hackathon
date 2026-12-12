@@ -39,11 +39,14 @@ enum Group {
 
 impl Group {
     fn of(item: &Item) -> Self {
+        if item.status == Status::Conflict {
+            return Self::Review;
+        }
         if item.missing_required > 0 {
             return Self::Required;
         }
         // Keep conflicts visible even when the underlying field is optional.
-        if item.status == Status::Conflict || item.required > 0 {
+        if item.required > 0 {
             return Self::Review;
         }
         // Meter details belong with the readings even on the registration form.
@@ -68,6 +71,7 @@ impl Group {
     }
 }
 
+#[derive(Clone)]
 pub(super) struct Departure {
     // Answers can reveal or hide conditional fields. Only retain IDs, never positions or answers.
     seen: HashMap<String, Group>,
@@ -76,7 +80,7 @@ pub(super) struct Departure {
 }
 
 impl Departure {
-    fn new(items: &[Item]) -> Self {
+    pub(super) fn new(items: &[Item]) -> Self {
         let mut page = Self {
             seen: HashMap::new(),
             featured: items
@@ -96,9 +100,7 @@ impl Departure {
     pub(super) fn remember(&mut self, items: &[Item]) {
         for item in items.iter().filter(|i| outstanding(i)) {
             let group = Group::of(item);
-            if self.seen.get(&item.id) != Some(&group) {
-                self.seen.insert(item.id.clone(), group);
-            }
+            self.seen.entry(item.id.clone()).or_insert(group);
         }
     }
 }
@@ -183,10 +185,30 @@ impl Summary {
     }
 }
 
+pub(super) fn progress(items: &[Item]) -> String {
+    let summary = Summary::new(items);
+    let optional = items
+        .iter()
+        .filter(|item| {
+            outstanding(item) && !matches!(Group::of(item), Group::Required | Group::Review)
+        })
+        .count();
+    match (summary.missing, summary.reviews, optional) {
+        (0, 0, 0) => "Complete".into(),
+        (0, 0, n) => format!("Required complete · {n} optional"),
+        (0, r, _) => format!("Required complete · {r} to review"),
+        _ => summary.status(),
+    }
+}
+
 impl Landing {
     pub(super) fn departure_link(&self, cx: &mut Context<Self>) -> Stateful<Div> {
         let summary = Summary::new(&self.visit.items);
-        let preview = summary.preview(&self.visit.items);
+        let preview = if summary.missing == 0 && summary.reviews == 0 {
+            progress(&self.visit.items)
+        } else {
+            summary.preview(&self.visit.items)
+        };
         let status = match (summary.missing, summary.reviews) {
             (0, 0) => None,
             (0, n) => Some(format!("{n} to review")),
@@ -244,7 +266,7 @@ impl Landing {
             .min_w_0()
             .py_2()
             .child(heading("page-title", "Before leaving", 2, 17.).line_height(px(22.)))
-            .child(label(Summary::new(&self.visit.items).status(), 14., MUTED).line_height(px(19.)))
+            .child(label(progress(&self.visit.items), 14., MUTED).line_height(px(19.)))
     }
 
     pub(super) fn departure_view(&self, page: &Departure, cx: &mut Context<Self>) -> Div {
@@ -254,6 +276,7 @@ impl Landing {
             .flex_col()
             .child(self.leave_button(cx))
             .children(self.priority_link(cx));
+        let decisions = &self.visit.decisions();
         let featured = items
             .iter()
             .position(|i| Some(&i.id) == page.featured.as_ref());
@@ -262,11 +285,16 @@ impl Landing {
         }
         let rows = |group| {
             items.iter().enumerate().filter(move |(index, item)| {
-                Some(*index) != featured && page.seen.get(&item.id) == Some(&group)
+                Some(*index) != featured
+                    && !decisions.contains(index)
+                    && !(item.was_conflict() && item.checked())
+                    && page.seen.get(&item.id) == Some(&group)
             })
         };
         // Even a new appointment starts with the views that can only be taken here.
         let photos = rows(Group::Required).filter(|(_, i)| !i.slots.is_empty());
+        let details = photos.clone().filter(|(_, i)| i.capture_title.is_some());
+        let photos = details.chain(photos.filter(|(_, i)| i.capture_title.is_none()));
         let answers = rows(Group::Required).filter(|(_, i)| i.slots.is_empty());
         for (index, _) in photos.chain(answers).chain(rows(Group::Review)) {
             list = list.child(self.departure_row(index, true, cx));
@@ -274,10 +302,10 @@ impl Landing {
         let groups: [(Group, &str, &[u8]); 3] = [
             (
                 Group::Site,
-                "Check on site",
+                "Optional on site",
                 include_bytes!("../assets/icons/map-pin.svg"),
             ),
-            (Group::Grid, "Grid registration", LIST),
+            (Group::Grid, "Office · Grid registration", LIST),
             (
                 Group::Other,
                 "Other details",
@@ -336,6 +364,14 @@ impl Landing {
                 ),
             );
             if expanded {
+                if group == Group::Site && !self.visit.priority_checks().is_empty() {
+                    list = list.child(
+                        label("Check these on site to avoid a return trip.", 14., MUTED)
+                            .line_height(px(19.))
+                            .pl_3()
+                            .pb_2(),
+                    );
+                }
                 for (index, _) in group_rows {
                     list = list.child(self.departure_row(index, false, cx));
                 }
@@ -343,6 +379,16 @@ impl Landing {
         }
         if !items.iter().any(|i| page.seen.contains_key(&i.id)) {
             list = list.child(label("No open checklist items", 16., INK).py_4());
+        }
+        if items.iter().any(|i| is_open(i.status)) {
+            list = list.child(
+                button("all-open-fields", "All open fields in checklist order")
+                    .w_full()
+                    .justify_center()
+                    .my_2()
+                    .child(label("All open fields in checklist order", 14., LINK))
+                    .on_click(cx.listener(|this, _, win, cx| this.show_open_fields(win, cx))),
+            );
         }
         list
     }
@@ -431,6 +477,9 @@ impl Landing {
                     .child(icon(CAMERA, 19., WHITE))
                     .child(label("Add missing photo", 16., WHITE).font_weight(FontWeight::MEDIUM)),
             )
+            .when_some(item.reminder.as_ref(), |s, reminder| {
+                s.child(label(reminder.label(), 14., crate::review::CONFLICT))
+            })
     }
 
     fn departure_row(&self, index: usize, prominent: bool, cx: &mut Context<Self>) -> Div {
@@ -453,7 +502,9 @@ impl Landing {
                 .filter(|_| item.slots.len() == 1 && item.photos.is_empty())
         });
         let completed;
-        let action = if done {
+        let action = if let Some(reminder) = &item.reminder {
+            reminder.label()
+        } else if done {
             completed = if photo {
                 "View photo".to_owned()
             } else {
@@ -463,11 +514,17 @@ impl Landing {
         } else if conflict {
             "Resolve conflict"
         } else if let Some(slot) = slot {
-            if item.slots.len() > 1 {
+            if item.capture_title.is_some() {
+                "Add detail photo"
+            } else if item.slots.len() > 1 {
                 &slot.title
             } else {
                 "Add photo"
             }
+        } else if item.retake_needed() && photo {
+            "Retake photo"
+        } else if item.meter_capture() {
+            "Check label"
         } else if photo {
             if item.slots.len() > 1 {
                 "Check photos"
@@ -483,8 +540,9 @@ impl Landing {
         } else {
             "Add answer"
         };
-        let row = if let Some(slot) = slot.filter(|_| !done && !conflict) {
-            self.photo_action(index, slot, "Add photo", cx)
+        let row = if let Some(slot) = slot.filter(|_| !done && !conflict && item.reminder.is_none())
+        {
+            self.photo_action(index, slot, action, cx)
         } else {
             button(("departure-row", index), format!("{title}, {action}")).on_click(cx.listener(
                 move |this, event, win, cx| {
@@ -504,7 +562,7 @@ impl Landing {
                 },
             ))
         };
-        let color = if conflict {
+        let color = if conflict || item.retake_needed() {
             crate::review::CONFLICT
         } else {
             MUTED

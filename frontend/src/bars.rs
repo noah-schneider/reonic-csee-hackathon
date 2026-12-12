@@ -3,7 +3,9 @@ use super::*;
 
 impl Landing {
     pub(super) fn saved_notice(&self, saved: &Completed, cx: &mut Context<Self>) -> Div {
-        let field = &self.visit.items[saved.index];
+        let Some(field) = self.visit.items.iter().find(|i| i.id == saved.field) else {
+            return div();
+        };
         let name = checklist_fields::detail_title(field);
         div()
             .flex()
@@ -22,12 +24,25 @@ impl Landing {
                 WHITE,
             ))
             .child(
-                label(format!("Saved · {name}"), 14., WHITE)
-                    .min_w_0()
-                    .truncate(),
+                label(
+                    if saved.reminder {
+                        field
+                            .reminder
+                            .as_ref()
+                            .map(|r| r.label())
+                            .unwrap_or("Reminder removed")
+                            .into()
+                    } else {
+                        format!("Saved · {name}")
+                    },
+                    14.,
+                    WHITE,
+                )
+                .min_w_0()
+                .truncate(),
             )
             .child(
-                button("undo-complete", "Undo last answer")
+                button("undo-complete", "Undo last change")
                     .px_2()
                     .flex_shrink_0()
                     .rounded_md()
@@ -35,9 +50,16 @@ impl Landing {
                     .child(label("Undo", 14., WHITE).font_weight(FontWeight::SEMIBOLD))
                     .on_click(cx.listener(|this, _, _, cx| {
                         if let Some(saved) = this.checklist_state.completed.take() {
-                            let item = &this.visit.items[saved.index];
-                            let id = item.id.clone();
-                            this.save_answer(id, saved.previous, cx);
+                            if saved.reminder {
+                                this.remind(saved.field, saved.previous_reminder, cx);
+                            } else {
+                                this.undo_answer(
+                                    saved.field,
+                                    saved.previous,
+                                    saved.previous_reminder,
+                                    cx,
+                                );
+                            }
                             cx.notify();
                         }
                     })),
@@ -84,7 +106,7 @@ impl Landing {
                     .flex()
                     .items_center()
                     .justify_between()
-                    .gap(px(if phone { 10. } else { 24. }))
+                    .gap(px(if phone { 8. } else { 16. }))
                     .child(
                         button("return-day", "Day overview")
                             .justify_center()
@@ -116,12 +138,13 @@ impl Landing {
                         button(
                             "select-visit",
                             format!(
-                                "Search or add visits. {time}, {}, {}, {location}",
+                                "Visits. {time}, {}, {}, {location}",
                                 self.visit.homeowner,
                                 self.visit.scope.label()
                             ),
                         )
                         .track_focus(&self.focus.agenda)
+                        .flex_1()
                         .aria_expanded(self.schedule.open)
                         .when(!selectable, |s| s.tab_stop(false).cursor_default())
                         .min_w_0()
@@ -203,15 +226,20 @@ impl Landing {
                                         ),
                                 ),
                         )
-                        .child(icon(
-                            if self.schedule.open {
-                                include_bytes!("../assets/icons/chevron-up.svg")
-                            } else {
-                                include_bytes!("../assets/icons/search.svg")
-                            },
-                            17.,
-                            MUTED,
-                        ))
+                        .child(
+                            div()
+                                .flex()
+                                .flex_shrink_0()
+                                .flex_col()
+                                .items_center()
+                                .gap_1()
+                                .child(icon(
+                                    include_bytes!("../assets/icons/calendar-days.svg"),
+                                    19.,
+                                    INK,
+                                ))
+                                .child(label("Visits", 12., INK)),
+                        )
                         .when(selectable, |s| {
                             s.hover(|s| s.bg(rgb(TINT))).on_click(cx.listener(
                                 |this, _, win, cx| {
@@ -219,6 +247,23 @@ impl Landing {
                                 },
                             ))
                         }),
+                    )
+                    .child(
+                        button("new-visit-direct", "New appointment")
+                            .min_w(px(44.))
+                            .min_h(px(44.))
+                            .justify_center()
+                            .rounded_lg()
+                            .bg(rgb(TINT))
+                            .child(label("+", 24., BLUE))
+                            .when(selectable, |s| {
+                                s.on_click(cx.listener(|this, _, win, cx| {
+                                    this.appointment_form(true, win, cx)
+                                }))
+                            })
+                            .when(!selectable, |s| {
+                                s.opacity(0.55).cursor_default().tab_stop(false)
+                            }),
                     ),
             )
     }
@@ -379,8 +424,8 @@ impl Landing {
             .child(tool(
                 "upload-source",
                 "document",
-                "Upload a file",
-                "Upload".into(),
+                "Import a transcript, audio or document",
+                "Import".into(),
                 include_bytes!("../assets/icons/upload.svg"),
                 ready,
                 INK,
