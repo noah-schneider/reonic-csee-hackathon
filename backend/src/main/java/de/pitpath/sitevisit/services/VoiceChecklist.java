@@ -34,7 +34,7 @@ public class VoiceChecklist {
     }
 
     public record Field(String id, String section, String label, String type, List<String> options,
-                        boolean required, Object answer) {}
+                        boolean required, Object answer, String question) {}
     public record Brief(String customer, List<Field> fields, List<String> customerQuestions,
                         List<String> specialistChecks, List<ChecklistFlag> flags) {}
     public record Edit(String id, List<String> values, String quote) {}
@@ -44,16 +44,28 @@ public class VoiceChecklist {
 
     // New template fields must be reviewed before a driver is asked to answer them from memory.
     private static final String SCAFFOLDING = "Can scaffolding be put up?";
-    private static final Set<String> SPOKEN_FIELDS = Set.of(
-            "Desired system size in kWp", "Does the customer want smart energy management?",
-            "When should the project be carried out?", "Competing offer received?", "Other customer wishes",
-            "Is the building listed (heritage protection)?", "Ownership", SCAFFOLDING, "More information about the building",
-            "How is hot water supplied?", "Is there a solar thermal system?", "More information about the hot water",
-            "Anything else noticeable", "More information about the outdoor area",
-            "Existing PV system (incl. balcony solar)", "Meter location", "Property type");
+    // Keep every debrief prompt paired with the exact field the answer can populate.
+    private static final Map<String, String> SPOKEN_FIELDS = Map.ofEntries(
+            Map.entry("Desired system size in kWp", "What system size did the customer want?"),
+            Map.entry("Does the customer want smart energy management?", "Does the customer want smart energy management?"),
+            Map.entry("When should the project be carried out?", "When would the customer like the work done?"),
+            Map.entry("Competing offer received?", "Has the customer received another offer?"),
+            Map.entry("Other customer wishes", "Did the customer have any other requests?"),
+            Map.entry("Is the building listed (heritage protection)?", "Is the building listed?"),
+            Map.entry("Ownership", "Does the customer own the building and live there?"),
+            Map.entry(SCAFFOLDING, SCAFFOLDING),
+            Map.entry("More information about the building", "Anything else to note about the building?"),
+            Map.entry("How is hot water supplied?", "How is hot water supplied?"),
+            Map.entry("Is there a solar thermal system?", "Is there a solar thermal system?"),
+            Map.entry("More information about the hot water", "Anything else to note about the hot water supply?"),
+            Map.entry("Anything else noticeable", "Anything else to note about access to the indoor unit?"),
+            Map.entry("More information about the outdoor area", "Anything else to note about the outdoor area?"),
+            Map.entry("Existing PV system (incl. balcony solar)", "Is there already a solar system, including balcony solar?"),
+            Map.entry("Meter location", "Where is the meter?"),
+            Map.entry("Property type", "What type of property is it?"));
 
     static boolean eligible(ChecklistItem item) {
-        return item.title() != null && SPOKEN_FIELDS.contains(item.title())
+        return item.title() != null && SPOKEN_FIELDS.containsKey(item.title())
                 && Set.of("Freetext", "Radio", "Checkbox").contains(item.type());
     }
 
@@ -71,7 +83,8 @@ public class VoiceChecklist {
             if (answer != null && answer.status() != FillStatus.MISSING && answer.status() != FillStatus.FILLED) continue;
             fields.add(new Field(item.id(), index.blockName() + " / " + index.segmentName(), item.title(), item.type(),
                     item.safeParts().stream().map(ChecklistPart::displayLabel).toList(), item.isRequiredFlag(),
-                    answer == null ? null : answer.value()));
+                    answer == null ? null : answer.value(),
+                    answer == null || answer.value() == null ? SPOKEN_FIELDS.get(item.title()) : null));
         }
         fields.sort(Comparator.comparing(Field::required).reversed());
         return fields;
