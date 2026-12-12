@@ -79,7 +79,6 @@ impl Landing {
                     .rounded_md()
                     .object_fit(ObjectFit::Cover),
             )
-            .when(size >= 72., |s| s.child(photo.format_tile()))
             .child(photo.photo_badge(size < 66.))
             .on_click(cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx))),
         )
@@ -184,7 +183,6 @@ impl Landing {
                             .rounded_md()
                             .object_fit(ObjectFit::Cover),
                     )
-                    .child(item.format_tile())
                     .child(item.photo_badge(false))
                     .on_click(cx.listener(move |this, _, window, cx| {
                         window.focus(&this.focus.photo, cx);
@@ -367,18 +365,10 @@ impl Landing {
                             .font_weight(FontWeight::SEMIBOLD),
                     )
                     .child(
-                        div()
-                            .flex()
+                        label(self.visit.photo_label(&photo.file), 13., MUTED)
                             .min_w_0()
-                            .items_center()
-                            .gap_2()
-                            .when(!compact, |s| s.max_w(gpui::relative(0.47)))
-                            .child(photo.format_badge())
-                            .child(
-                                label(self.visit.photo_label(&photo.file), 13., MUTED)
-                                    .min_w_0()
-                                    .truncate(),
-                            ),
+                            .truncate()
+                            .when(!compact, |s| s.max_w(gpui::relative(0.42))),
                     ),
             )
             .child(self.photo_strip(compact, inset, true, cx))
@@ -595,16 +585,7 @@ impl Landing {
                             .flex()
                             .flex_col()
                             .min_w_0()
-                            .child(
-                                div()
-                                    .flex()
-                                    .items_center()
-                                    .gap_2()
-                                    .child(photo.format_badge())
-                                    .child(
-                                        label(self.visit.photo_subject(photo), 14., INK).min_w_0(),
-                                    ),
-                            )
+                            .child(label(self.visit.photo_subject(photo), 14., INK))
                             .child(label(
                                 format!(
                                     "{} · {}",

@@ -371,14 +371,7 @@ impl Landing {
                                     .flex_col()
                                     .gap_1()
                                     .child(label(name, 14., INK).truncate())
-                                    .child(
-                                        div()
-                                            .flex()
-                                            .items_center()
-                                            .gap_2()
-                                            .child(photo.format_badge())
-                                            .child(label(issue, 13., crate::review::CONFLICT)),
-                                    ),
+                                    .child(label(issue, 13., crate::review::CONFLICT).line_height(px(18.))),
                             )
                             .child(icon(
                                 include_bytes!("../assets/icons/chevron-right.svg"),

@@ -643,7 +643,6 @@ impl Landing {
                                     .gap_2()
                                     .rounded_md()
                                     .hover(|s| s.bg(rgb(TINT)))
-                                    .child(crate::file_kind::file_badge(file).w(px(57.)))
                                     .child(label(name, 15., INK).flex_1().min_w_0().truncate())
                                     .child(label(
                                         if open {

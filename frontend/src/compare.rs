@@ -139,15 +139,7 @@ impl Landing {
                         .font_weight(FontWeight::SEMIBOLD)
                         .pt_1(),
                 )
-                .child(
-                    div()
-                        .flex()
-                        .flex_wrap()
-                        .gap_2()
-                        .items_center()
-                        .child(p.format_badge())
-                        .child(label(p.check_label(), 13., MUTED)),
-                )
+                .child(label(p.check_label(), 13., MUTED).line_height(px(18.)))
                 .when_some(p.slot.clone(), |s, title| {
                     s.child(label(title, 14., INK).line_height(px(19.)))
                 })

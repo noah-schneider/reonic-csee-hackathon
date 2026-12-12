@@ -555,7 +555,6 @@ impl Landing {
                             .rounded_md()
                             .object_fit(ObjectFit::Cover),
                     )
-                    .child(photo.format_tile())
                     .child(photo.photo_badge(false))
                     .on_click(
                         cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx)),
@@ -596,17 +595,9 @@ impl Landing {
                         .rounded_md()
                         .hover(|s| s.bg(rgb(TINT)))
                         .child(
-                            div()
-                                .flex()
-                                .items_center()
-                                .gap_2()
-                                .w_full()
-                                .child(crate::file_kind::file_badge(name))
-                                .child(
-                                    label(format!("{name} ›"), 14., 0x2350c8)
-                                        .min_w_0()
-                                        .truncate(),
-                                ),
+                            label(format!("{name} ›"), 14., 0x2350c8)
+                                .max_w_full()
+                                .truncate(),
                         )
                         .child(passage)
                         .on_click(cx.listener(move |this, _, win, cx| {
