@@ -5,7 +5,7 @@ import { defineConfig } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
 
 export default defineConfig(({ mode }) => {
-  const demo = mode === 'demo'
+  const demo = mode === 'demo' || mode === 'scan'
   return {
     plugins: [react(), tailwindcss(), demo && viteSingleFile()],
     build: demo ? { outDir: 'dist-demo', reportCompressedSize: false } : {},

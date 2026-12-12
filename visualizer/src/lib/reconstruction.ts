@@ -16,7 +16,7 @@ export interface ReconstructionJob {
   message?: string
   createdAt: string
   updatedAt?: string
-  source?: { name?: string; filename?: string; bytes?: number; durationSeconds?: number; sha256?: string; sourceUrl?: string; author?: string; licenseUrl?: string; licenseNote?: string; description?: string }
+  source?: { tracking?: 'metric' | 'lidar'; device?: string; name?: string; filename?: string; bytes?: number; durationSeconds?: number; sha256?: string; sourceUrl?: string; author?: string; licenseUrl?: string; licenseNote?: string; description?: string }
   metrics?: {
     framesExtracted?: number | null
     framesRegistered?: number | null
@@ -29,11 +29,15 @@ export interface ReconstructionJob {
     meanReprojectionError?: number | null
     meanTrackLength?: number | null
     sparsePoints?: number | null
+    lidarPoints?: number
+    depthCoverage?: number
+    depthViews?: number
+    depthSamples?: number
     heldOutViews?: number | null
     evaluationRenders?: number | null
   }
   warnings?: Array<{ code: string; message: string; action?: string }>
-  artifacts?: { splatUrl?: string; splatFormat?: 'ply' | 'spz'; sceneUrl?: string; sourceUrl?: string; previewUrl?: string; referenceUrl?: string; logUrl?: string; planUrl?: string }
+  artifacts?: { splatUrl?: string; splatFormat?: 'ply' | 'spz'; sceneUrl?: string; sourceUrl?: string; previewUrl?: string; referenceUrl?: string; logUrl?: string; planUrl?: string; surfaceUrl?: string }
   view?: { position: Vector3Tuple; target: Vector3Tuple; up?: Vector3Tuple; fov?: number; aspect?: number }
   error?: { message?: string; stage?: string } | string | null
 }
@@ -94,7 +98,7 @@ export function uploadReconstruction(
     request.onload = () => {
       detach()
       if (request.status >= 200 && request.status < 300 && request.response?.id) resolve(request.response)
-      else reject(new Error(request.response?.detail || request.response?.message || `Das Video konnte nicht übernommen werden (HTTP ${request.status}).`))
+      else reject(new Error(request.response?.detail || request.response?.message || `Die Aufnahme konnte nicht übernommen werden (HTTP ${request.status}).`))
     }
     request.onerror = () => { detach(); reject(new Error('Die Verbindung wurde unterbrochen. Prüfe, ob der Rekonstruktionsdienst läuft.')) }
     request.onabort = () => { detach(); reject(new Error('Upload abgebrochen.')) }

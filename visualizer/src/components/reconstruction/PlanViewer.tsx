@@ -12,8 +12,9 @@ function fittedView(plan: PlanData, measurements: SavedMeasurement[], focusRooms
   return { x: bounds.minX - pad, y: -bounds.maxY - pad, width: bounds.width + 2 * pad, height: bounds.height + 2 * pad }
 }
 
-export default function PlanViewer({ plan, measurements, points, selectionSource, metersPerUnit, measurementMode, activeCamera, onPoint, onSegment, onCamera, onMeasurementModeChange }: {
+export default function PlanViewer({ plan, lidar, measurements, points, selectionSource, metersPerUnit, measurementMode, activeCamera, onPoint, onSegment, onCamera, onMeasurementModeChange }: {
   plan: PlanData
+  lidar?: boolean
   measurements: SavedMeasurement[]
   points: Vec3[]
   selectionSource: 'plan' | 'model'
@@ -28,7 +29,7 @@ export default function PlanViewer({ plan, measurements, points, selectionSource
   const svgRef = useRef<SVGSVGElement>(null)
   const [view, setView] = useState<ViewBox>(() => fittedView(plan, measurements, true))
   const [showCameras, setShowCameras] = useState(!plan.rooms?.length)
-  const [showPoints, setShowPoints] = useState(!plan.rooms?.length)
+  const [showPoints, setShowPoints] = useState(!plan.rooms?.length || Boolean(lidar))
   const [viewport, setViewport] = useState({ width: 800, height: 520 })
   useLayoutEffect(() => {
     const svg = svgRef.current
@@ -40,6 +41,7 @@ export default function PlanViewer({ plan, measurements, points, selectionSource
     resize.observe(svg)
     return () => resize.disconnect()
   }, [])
+  const [showOptions, setShowOptions] = useState(false)
   const [snapping, setSnapping] = useState(true)
   const [wallLengths, setWallLengths] = useState(false)
   const [lastSnap, setLastSnap] = useState<string>()
@@ -104,6 +106,7 @@ export default function PlanViewer({ plan, measurements, points, selectionSource
   }, [zoom])
   const pointerDown = (event: ReactPointerEvent<SVGSVGElement>) => {
     if (event.button !== 0 && event.button !== 1) return
+    if (showOptions) setShowOptions(false)
     const matrix = event.currentTarget.getScreenCTM()
     if (!matrix) return
     pointer.current = { id: event.pointerId, x: event.clientX, y: event.clientY, view: viewRef.current, unit: 1 / matrix.a, moved: false }
@@ -142,7 +145,7 @@ export default function PlanViewer({ plan, measurements, points, selectionSource
       <defs><pattern id={patternId} width={grid} height={grid} patternUnits="userSpaceOnUse"><path d={`M ${grid} 0 L 0 0 0 ${grid}`} fill="none" stroke="#e9edf4" strokeWidth={unitsPerPixel * .8} /></pattern></defs>
       <rect x={view.x} y={view.y} width={view.width} height={view.height} fill={`url(#${patternId})`} />
       <g pointerEvents="none">{plan.rooms?.map((room, i) => <rect key={room.id} x={room.min[0]} y={-room.max[1]} width={room.max[0] - room.min[0]} height={room.max[1] - room.min[1]} fill={i % 2 ? '#e5f4f3' : '#e5eefe'} fillOpacity=".82" stroke="#7692bf" strokeWidth={unitsPerPixel * 1.5} strokeDasharray={`${unitsPerPixel * 5} ${unitsPerPixel * 5}`} />)}</g>
-      {showPoints && <path d={pointPath} fill="none" stroke="#a8b7cc" strokeOpacity=".6" strokeWidth={unitsPerPixel * 1.6} strokeLinecap="round" pointerEvents="none" />}
+      {showPoints && <path d={pointPath} fill="none" stroke="#8298b6" strokeOpacity=".74" strokeWidth={unitsPerPixel * 1.8} strokeLinecap="round" pointerEvents="none" />}
       <g fill="none" strokeLinecap="round" pointerEvents={measurementMode ? 'none' : undefined}>{plan.walls.map((wall, index) => {
         const label = formatDistance(distance3(planToWorld(plan, wall.a), planToWorld(plan, wall.b)), metersPerUnit)
         return <g key={index} className={!measurementMode ? 'plan-wall-selectable' : ''} role={!measurementMode ? 'button' : undefined} tabIndex={!measurementMode ? 0 : undefined} aria-label={`Abgeleitete Kante ${index + 1} als Strecke auswählen: ${label}`} onPointerDown={(event) => { if (!measurementMode) event.stopPropagation() }} onClick={() => { if (!measurementMode) onSegment(wall.a, wall.b) }} onKeyDown={(event) => { if (!measurementMode && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); onSegment(wall.a, wall.b) } }}>
@@ -168,7 +171,7 @@ export default function PlanViewer({ plan, measurements, points, selectionSource
           <rect x={x - unit * 73} y={y - unit * 34} width={unit * 146} height={unit * 68} rx={unit * 10} fill="#ffffff" fillOpacity=".95" strokeWidth={unit} />
           <text x={x} y={y - unit * 13} fontSize={unit * 14} fill="#071b71" fontWeight="600">Raum {index + 1}</text>
           <text x={x} y={y + unit * 5} fontSize={unit * 12}>{metrics.spans}</text>
-          <text x={x} y={y + unit * 22} fontSize={unit * 12}>{metrics.surface}</text>
+          <text x={x} y={y + unit * 22} fontSize={unit * 11}>Rechteck · {metrics.surface}</text>
         </g>
       })}</g>
       {measurements.map((item) => renderMeasurement(item.start, item.end, `${item.label} · ${formatDistance(distance3(item.start, item.end), metersPerUnit)}${item.source === 'model' ? ' (3D)' : ''}`, item.id))}
@@ -183,16 +186,20 @@ export default function PlanViewer({ plan, measurements, points, selectionSource
           <path d={`M ${unitsPerPixel * 3} ${-unitsPerPixel * 3} L ${unitsPerPixel * 8} 0 L ${unitsPerPixel * 3} ${unitsPerPixel * 3}`} transform={`rotate(${angle})`} fill="none" strokeWidth={unitsPerPixel * 1.5} />
         </g>
       })}
-      <g transform={`translate(${view.x + unitsPerPixel * 22} ${view.y + view.height - unitsPerPixel * 40})`} pointerEvents="none" className="plan-svg-scale">
+      <g transform={`translate(${view.x + view.width / 2 - (viewport.width / 2 - 22) * unitsPerPixel} ${view.y + view.height / 2 + (viewport.height / 2 - 40) * unitsPerPixel})`} pointerEvents="none" className="plan-svg-scale">
         <path d={`M 0 ${-unitsPerPixel * 4} V ${unitsPerPixel * 4} M 0 0 H ${scaleBar.length} M ${scaleBar.length} ${-unitsPerPixel * 4} V ${unitsPerPixel * 4}`} fill="none" stroke="#52525b" strokeWidth={unitsPerPixel * 1.5} />
         <text x={scaleBar.length / 2} y={-unitsPerPixel * 9} fontSize={unitsPerPixel * 12} textAnchor="middle">{scaleBar.label}</text>
         <text x={0} y={unitsPerPixel * 19} fontSize={unitsPerPixel * 10}>{metersPerUnit ? 'Kalibriert' : 'Nicht kalibriert'}</text>
       </g>
     </svg>
     <div className="plan-topline"><span><LayersIcon />Rekonstruierte Draufsicht</span><span>{visibleCameras.length > 0 && visibleCameras.length < plan.cameras.length ? `${visibleCameras.length} / ` : ''}{plan.cameras.length} Kamerapositionen</span></div>
-    <div className="plan-options"><label><input type="checkbox" checked={snapping} onChange={(event) => setSnapping(event.target.checked)} />An Kanten einrasten</label><label><input type="checkbox" checked={wallLengths} onChange={(event) => setWallLengths(event.target.checked)} />Kantenlängen anzeigen</label><label><input type="checkbox" checked={showPoints} onChange={(event) => setShowPoints(event.target.checked)} />Punktwolke anzeigen</label>
+    <div className="plan-options">
+      <button type="button" className="plan-layers" aria-expanded={showOptions} onClick={() => setShowOptions(current => !current)}><LayersIcon />Ebenen</button>
+      <div className={showOptions ? 'plan-options-list is-open' : 'plan-options-list'}><label><input type="checkbox" checked={snapping} onChange={(event) => setSnapping(event.target.checked)} />An Kanten einrasten</label><label><input type="checkbox" checked={wallLengths} onChange={(event) => setWallLengths(event.target.checked)} />Kantenlängen anzeigen</label><label><input type="checkbox" checked={showPoints} onChange={(event) => setShowPoints(event.target.checked)} />Punktwolke anzeigen</label>
       <label><input type="checkbox" disabled={measurementMode} checked={showCameras && !measurementMode} onChange={(event) => setShowCameras(event.target.checked)} />Kameras anzeigen</label>
-      {measurementMode && lastSnap && <small role="status">{lastSnap}</small>}</div>
+      </div>
+      {measurementMode && lastSnap && <small role="status">{lastSnap}</small>}
+    </div>
     <div className="plan-zoom-controls"><button type="button" aria-label="Grundriss vergrößern" onClick={() => zoom(.75)}><Plus size={16} /></button><button type="button" aria-label="Grundriss verkleinern" onClick={() => zoom(1.33)}><Minus size={16} /></button><button type="button" aria-label="Gesamten Grundriss einpassen" title="Gesamten Grundriss einpassen" onClick={() => setView(fittedView(plan, measurements))}><Focus size={16} /></button>{Boolean(plan.rooms?.length) && <button type="button" aria-label="Räume einpassen" title="Räume einpassen" onClick={() => setView(fittedView(plan, measurements, true))}><House size={16} /></button>}</div>
     <div className="plan-toolbar"><button type="button" className={!measurementMode ? 'selected' : ''} aria-pressed={!measurementMode} onClick={() => onMeasurementModeChange(false)}><Hand size={16} />Erkunden</button><button type="button" className={measurementMode ? 'selected' : ''} aria-pressed={measurementMode} onClick={() => onMeasurementModeChange(true)}><Ruler size={16} />Strecke messen</button></div>
     <p className="plan-help">{measurementMode ? 'Zwei Punkte wählen · Ziehen verschiebt die Ansicht · Planmaße sind horizontale Projektionen' : 'Raum oder Kamera in 3D öffnen · Kante auswählen · Ziehen zum Verschieben · Mausrad zum Zoomen'}</p>

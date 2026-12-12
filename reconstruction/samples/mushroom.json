@@ -1,0 +1,8 @@
+{
+  "sourceUrl": "https://zenodo.org/records/10230733",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "licenseNote": "MuSHRoom, iPhone dataset (Basic Data), CC BY 4.0. Ausschnitt und Projektion angepasst, LiDAR-Daten gefiltert, Modell neu trainiert.",
+  "author": "Xuqian Ren et al. · MuSHRoom",
+  "sampleName": "MuSHRoom · Coffee room",
+  "description": "iPhone-LiDAR mit registrierten Kameras. Die Vorschau zeigt fünf Schlüsselbilder pro Sekunde. Die zweite Aufnahme bleibt für die Prüfung reserviert."
+}

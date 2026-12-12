@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { AlertCircle, Focus, LoaderCircle, Maximize, Move3D, Orbit, Pause, Play, RotateCcw, Ruler } from 'lucide-react'
+import { AlertCircle, Focus, LoaderCircle, Maximize, Minimize, Move3D, Orbit, Pause, Play, RotateCcw, Ruler } from 'lucide-react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { SparkRenderer, SplatMesh } from '@sparkjsdev/spark'
 import type { ReconstructionJob } from '@/lib/reconstruction'
 import { MeasurementOverlay, pickSplatSurface } from './splatMeasurement'
 import type { MeasurePoint, MeasureSegment } from './splatMeasurement'
+import { pickMeasuredPoint, readSurface } from './lidarMeasurement'
 
 type Mode = 'orbit' | 'fly'
 
@@ -15,6 +16,8 @@ type SplatViewerProps = {
   url: string
   fileName: string
   sceneUrl?: string
+  surfaceUrl?: string
+  lidar?: boolean
   view?: ReconstructionJob['view']
   visible?: boolean
   measurementMode?: boolean
@@ -27,7 +30,7 @@ type SplatViewerProps = {
   onCameraChange?: (index: number) => void
 }
 
-export default function SplatViewer({ url, fileName, sceneUrl, view, visible = true, measurementMode = false, measurementPoints = [], measurements = [], metersPerUnit, onMeasurePoint, onMeasurementModeChange, cameraRequest, onCameraChange }: SplatViewerProps) {
+export default function SplatViewer({ url, fileName, sceneUrl, surfaceUrl, lidar, view, visible = true, measurementMode = false, measurementPoints = [], measurements = [], metersPerUnit, onMeasurePoint, onMeasurementModeChange, cameraRequest, onCameraChange }: SplatViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
@@ -41,6 +44,36 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
   useLayoutEffect(() => {
     interactionRef.current = { visible, measurementMode, measurementPoints, measurements, metersPerUnit, onMeasurePoint, onCameraChange, cameraRequest }
   }, [visible, measurementMode, measurementPoints, measurements, metersPerUnit, onMeasurePoint, onCameraChange, cameraRequest])
+  const [expanded, setExpanded] = useState(false)
+  const toggleFullscreen = () => {
+    const frame = frameRef.current
+    if (!frame) return
+    if (expanded) {
+      if (document.fullscreenElement === frame) void document.exitFullscreen().catch(() => {})
+      setExpanded(false)
+      return
+    }
+    // Some mobile and embedded browsers disallow the Fullscreen API.
+    // Always provide an in-page alternative with an explicit close action.
+    setExpanded(true)
+    if (document.fullscreenEnabled) void frame.requestFullscreen().catch(() => {})
+  }
+  useEffect(() => {
+    if (!expanded) return
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !document.fullscreenElement) setExpanded(false)
+    }
+    const sync = () => { if (!document.fullscreenElement) setExpanded(false) }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('fullscreenchange', sync)
+    return () => {
+      document.body.style.overflow = previous
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('fullscreenchange', sync)
+    }
+  }, [expanded])
   const [mode, setMode] = useState<Mode>('orbit')
   const [loading, setLoading] = useState(true)
   const [loadedPercent, setLoadedPercent] = useState<number | null>(null)
@@ -126,6 +159,17 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
     const startUp = new THREE.Vector3(0, 1, 0)
     let movementSpeed = 1
     let startFov = 60
+    let captureFov = startFov
+    const applyFov = (fov: number) => {
+      captureFov = fov
+      // Portrait screens otherwise crop the room down to a narrow strip.
+      // Bound the extra angle to avoid showing unobserved areas far outside
+      // the original view, especially in the full-screen phone layout.
+      const factor = lidar ? Math.min(1.48, Math.max(1, 1 / camera.aspect)) : 1
+      camera.fov = Math.max(fov, Math.min(77, THREE.MathUtils.radToDeg(
+        2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov) / 2) * factor),
+      )))
+    }
     let tourActive = false
     let advanceTour: (delta: number) => void = () => {}
     const resetOrbit = (target: THREE.Vector3) => {
@@ -150,7 +194,7 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
       stopTour()
       camera.position.copy(startPosition)
       camera.up.copy(startUp)
-      camera.fov = startFov
+      applyFov(startFov)
       camera.updateProjectionMatrix()
       camera.lookAt(startTarget)
       resetOrbit(startTarget)
@@ -165,6 +209,16 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
         orbit.update()
       }
       canvas.focus({ preventScroll: true })
+    }
+    let measured: Float32Array | undefined
+    let surfaceFailed = false
+    if (surfaceUrl) {
+      void fetch(surfaceUrl, { signal: AbortSignal.any([abort.signal, AbortSignal.timeout(30000)]) })
+        .then(async response => {
+          if (!response.ok) throw new Error('LiDAR')
+          measured = readSurface(await response.arrayBuffer())
+        })
+        .catch(() => { surfaceFailed = true })
     }
     const sceneRequest = sceneUrl ? fetch(sceneUrl, { signal: AbortSignal.any([abort.signal, AbortSignal.timeout(12000)]) }).then(async (response) => response.ok ? await response.json() as { view?: CaptureCamera; cameras?: CaptureCamera[] } : null).catch(() => null) : Promise.resolve(null)
     const loadModel = async () => {
@@ -262,7 +316,7 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
           if (!item || !validCamera(item)) return
           camera.position.fromArray(item.position)
           camera.up.fromArray(item.up || [0, 1, 0]).normalize()
-          if (item.fov != null && item.fov > 1 && item.fov < 179) camera.fov = item.fov
+          if (item.fov != null && item.fov > 1 && item.fov < 179) applyFov(item.fov)
           camera.lookAt(new THREE.Vector3().fromArray(item.target))
           camera.updateProjectionMatrix()
           resetOrbit(new THREE.Vector3().fromArray(item.target))
@@ -291,7 +345,7 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
           camera.position.lerpVectors(from.position, to.position, fraction)
           camera.quaternion.slerpQuaternions(from.rotation, to.rotation, fraction)
           camera.up.set(0, 1, 0).applyQuaternion(camera.quaternion).normalize()
-          camera.fov = THREE.MathUtils.lerp(from.fov, to.fov, fraction)
+          applyFov(THREE.MathUtils.lerp(from.fov, to.fov, fraction))
           camera.updateProjectionMatrix()
           reportIndex(index)
           if (index >= poses.length - 1) stopTour()
@@ -352,9 +406,14 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
       pickTimer = setTimeout(() => {
         try {
           if (disposed || !splats || !interactionRef.current.measurementMode) return
-          const point = pickSplatSurface(splats, camera, canvas, x, y)
+          if ((lidar || surfaceUrl) && !measured) {
+            setMeasurementMessage(surfaceFailed || !surfaceUrl ? 'Die LiDAR-Daten fehlen. Lade die Ansicht erneut.' : 'Die LiDAR-Daten laden noch. Bitte gleich erneut wählen.')
+            return
+          }
+          const visiblePoint = pickSplatSurface(splats, camera, canvas, x, y)
+          const point = visiblePoint && measured ? pickMeasuredPoint(measured, camera.position, visiblePoint) : visiblePoint
           if (!point) {
-            setMeasurementMessage('Hier ist die Oberfläche nicht eindeutig. Wähle eine gut erkennbare, zusammenhängende Fläche.')
+            setMeasurementMessage(surfaceUrl ? 'Kein eindeutiger LiDAR-Treffer. Wähle einen Punkt auf einer geschlossenen Fläche.' : 'Hier ist die Oberfläche nicht eindeutig. Wähle eine gut erkennbare, zusammenhängende Fläche.')
             return
           }
           const previous = interactionRef.current.measurementPoints
@@ -407,6 +466,7 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
       const width = Math.max(host.clientWidth, 1)
       const height = Math.max(host.clientHeight, 1)
       camera.aspect = width / height
+      applyFov(captureFov)
       camera.updateProjectionMatrix()
       // Preserve fine details in smaller viewports without oversampling fullscreen.
       renderer.setPixelRatio(Math.min(2, Math.max(Math.min(window.devicePixelRatio, 1.5), 1600 / Math.max(width, height))))
@@ -483,7 +543,7 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
     // start a second large download, decoder, or WebGL context.
     queueMicrotask(() => { if (!disposed) release = initialize() || (() => {}) })
     return () => { disposed = true; abort.abort(); release() }
-  }, [url, fileName, sceneUrl, poseKey, retryKey])
+  }, [url, fileName, sceneUrl, surfaceUrl, lidar, poseKey, retryKey])
 
   const changeMode = (next: Mode) => {
     if (modeRef.current === next) { modeChangeRef.current(next); return }
@@ -492,14 +552,14 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
     modeChangeRef.current(next)
   }
   return (
-    <div className="splat-viewer" ref={frameRef}>
+    <div className={expanded ? "splat-viewer is-expanded" : "splat-viewer"} ref={frameRef}>
       <div className="splat-canvas" ref={hostRef} />
       <div ref={overlayRef} aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }} />
       <div className="viewer-topline"><span><Focus size={14} />3D-Ansicht</span>{splatCount != null && <span>{splatCount.toLocaleString('de-DE')} Splats</span>}</div>
       {loading && !error && <div className="viewer-message"><LoaderCircle className="spin" size={28} /><strong>3D-Modell laden</strong><span>{loadPhase}{loadedPercent != null && loadedPercent < 100 ? ` ${loadedPercent} %` : ''}</span><span>Große Modelle können etwas Zeit benötigen. Du kannst währenddessen eine andere Aufnahme auswählen.</span></div>}
       {error && <div className="viewer-message viewer-error" role="alert"><AlertCircle size={28} /><strong>Ansicht nicht verfügbar</strong><span>{error}</span><button className="secondary-button" type="button" onClick={() => setRetryKey((key) => key + 1)}><RotateCcw size={15} />Ansicht erneut laden</button></div>}
       {!loading && !error && <>
-        {measurementMode && <div role="status" aria-live="polite" style={{ position: 'absolute', top: cameraCount > 1 ? 160 : 62, left: 18, right: 18, pointerEvents: 'none', display: 'flex', justifyContent: 'center' }}><span style={{ display: 'inline-flex', gap: 7, alignItems: 'center', maxWidth: 480, padding: '9px 12px', borderRadius: 9, background: '#fffffff5', color: '#071b71', fontSize: 11, lineHeight: 1.5, boxShadow: '0 2px 12px #00000033' }}>{picking ? <LoaderCircle className="spin" size={16} style={{ flexShrink: 0 }} /> : <Ruler size={16} style={{ flexShrink: 0 }} />}{measurementMessage || (measurementPoints.length === 1 ? 'Punkt B auf einer sichtbaren Oberfläche wählen.' : 'Zwei Punkte auf sichtbaren Oberflächen anklicken. Ziehen bewegt die Ansicht.')}</span></div>}
+        {measurementMode && <div role="status" aria-live="polite" style={{ position: 'absolute', top: cameraCount > 1 ? 160 : 62, left: 18, right: 18, pointerEvents: 'none', display: 'flex', justifyContent: 'center' }}><span style={{ display: 'inline-flex', gap: 7, alignItems: 'center', maxWidth: 480, padding: '9px 12px', borderRadius: 9, background: '#fffffff5', color: '#071b71', fontSize: 11, lineHeight: 1.5, boxShadow: '0 2px 12px #00000033' }}>{picking ? <LoaderCircle className="spin" size={16} style={{ flexShrink: 0 }} /> : <Ruler size={16} style={{ flexShrink: 0 }} />}{measurementMessage || (measurementPoints.length === 1 ? 'Punkt B auf einer sichtbaren Oberfläche wählen.' : lidar ? 'Zwei LiDAR-Punkte auf sichtbaren Flächen wählen.' : 'Zwei Punkte auf sichtbaren Oberflächen anklicken. Ziehen bewegt die Ansicht.')}</span></div>}
         {cameraCount > 1 && <div className="capture-camera-control"><label htmlFor="capture-camera"><CameraIcon />Aufnahmeposition <strong>{cameraIndex + 1} / {cameraCount}</strong></label><input id="capture-camera" type="range" min={0} max={cameraCount - 1} value={cameraIndex} onChange={(event) => cameraChangeRef.current(Number(event.target.value))} aria-label="Entlang der aufgenommenen Kamerapositionen navigieren" /><button type="button" disabled={measurementMode} aria-pressed={tourPlaying} onClick={() => tourToggleRef.current()} title={measurementMode ? 'Zum Starten des Rundgangs den Messmodus beenden' : 'Rundgang entlang der aufgenommenen Kamerapositionen'} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, width: '100%', marginTop: 9, padding: '7px 10px', border: '1px solid #dbe5f6', borderRadius: 7, background: tourPlaying ? '#071b71' : '#f0f5ff', color: tourPlaying ? '#fff' : '#071b71', fontSize: 11, fontWeight: 600, cursor: measurementMode ? 'not-allowed' : 'pointer', opacity: measurementMode ? 0.55 : 1 }}>{tourPlaying ? <Pause size={13} /> : <Play size={13} />}{tourPlaying ? 'Rundgang pausieren' : 'Rundgang starten'}</button></div>}
         <div className="viewer-toolbar" aria-label="3D-Steuerung">
           <button type="button" className={mode === 'orbit' ? 'selected' : ''} aria-pressed={mode === 'orbit'} onClick={() => changeMode('orbit')}><Orbit size={17} />Umkreisen</button>
@@ -507,9 +567,9 @@ export default function SplatViewer({ url, fileName, sceneUrl, view, visible = t
           {onMeasurementModeChange && <button type="button" className={measurementMode ? 'selected' : ''} aria-pressed={measurementMode} onClick={() => { setMeasurementMessage(''); onMeasurementModeChange(!measurementMode) }}><Ruler size={17} />Messen</button>}
           <span />
           <button type="button" title="Aufnahmeansicht wiederherstellen" aria-label="Ansicht zurücksetzen" onClick={() => resetRef.current()}><RotateCcw size={17} /></button>
-          <button type="button" title="Vollbild" aria-label="Vollbild" onClick={() => { if (document.fullscreenElement) void document.exitFullscreen(); else void frameRef.current?.requestFullscreen().catch(() => {}) }}><Maximize size={17} /></button>
+          <button type="button" aria-label={expanded ? 'Vollbild schließen' : 'Vollbild'} title={expanded ? 'Vollbild schließen' : 'Vollbild'} onClick={toggleFullscreen}>{expanded ? <Minimize size={17} /> : <Maximize size={17} />}</button>
         </div>
-        <p className="viewer-help">{measurementMode ? 'Klicken: Messpunkt setzen · Ziehen: Ansicht bewegen · Strecken aus rekonstruierten Oberflächen' : mode === 'orbit' ? 'Ziehen: drehen · Rechts ziehen: verschieben · Scrollen: zoomen' : 'In die Ansicht klicken · WASD: bewegen · Q / E: Höhe · Ziehen: umsehen · Shift: schneller'}</p>
+        <p className="viewer-help">{measurementMode ? (lidar ? 'Auf LiDAR-Fläche tippen · Zum Bewegen ziehen' : 'Messpunkt setzen · Zum Bewegen ziehen') : mode === 'orbit' ? 'Zum Drehen ziehen · Rechts ziehen zum Verschieben · Scrollen zum Zoomen' : 'WASD zum Bewegen · Q und E für die Höhe · Ziehen zum Umsehen'}</p>
       </>}
     </div>
   )

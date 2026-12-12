@@ -22,10 +22,11 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from pipeline import Cancelled, DATA, PRESETS, Runner, probe, reconstruct, sha256, tool_status, write_plan
 from tracking import validate_track
+from rgbd import probe_capture
 
 JOBS = DATA / "jobs"
 MAX_UPLOAD = 2 * 1024**3
-ALLOWED_EXTENSIONS = {".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi"}
+ALLOWED_EXTENSIONS = {".zip", ".mp4", ".mov", ".m4v", ".mkv", ".webm", ".avi"}
 LOCK = threading.RLock()
 PENDING = queue.Queue()
 STATE: dict[str, dict] = {}
@@ -102,6 +103,8 @@ def enqueue(folder: Path, title: str, capture_type: str, preset: str, source: di
            ], "artifacts": {"sourceUrl": f"/api/v1/reconstructions/{identifier}/artifacts/source",
                              "logUrl": f"/api/v1/reconstructions/{identifier}/artifacts/log.txt"}}
     with LOCK:
+        if source.get("tracking") in {"metric", "lidar"}:
+            job["warnings"] = [w for w in job["warnings"] if w["code"] != "UNCALIBRATED_SCALE"]
         if identifier in STATE:
             raise HTTPException(409, "Diese Rekonstruktion existiert bereits.")
         if identifier not in UPLOADING and active_jobs() >= 3:
@@ -252,8 +255,9 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1
 async def local_requests(request: Request, call_next):
     # Prevent arbitrary websites from submitting work to the local GPU.
     origin = request.headers.get("origin")
-    if origin and origin not in {"http://localhost:5173", "http://127.0.0.1:5173",
-                                 "http://localhost:8090", "http://127.0.0.1:8090"}:
+    port = int(os.environ.get("RECONSTRUCTION_PORT", "8090"))
+    if origin and origin not in {f"http://{host}:{value}" for host in ("localhost", "127.0.0.1")
+                                 for value in (5173, port)}:
         return JSONResponse({"detail": "Diese Herkunft ist für den lokalen Dienst nicht freigegeben."}, status_code=403)
     if request.method == "POST":
         length = request.headers.get("content-length")
@@ -262,7 +266,7 @@ async def local_requests(request: Request, call_next):
                 if int(length) < 0:
                     raise ValueError()
                 if int(length) > MAX_UPLOAD + 1024**2:
-                    return JSONResponse({"detail": "Das Video darf höchstens 2 GB groß sein."}, status_code=413)
+                    return JSONResponse({"detail": "Die Aufnahme darf höchstens 2 GB groß sein."}, status_code=413)
             except ValueError:
                 return JSONResponse({"detail": "Ungültige Inhaltslänge."}, status_code=400)
     return await call_next(request)
@@ -302,8 +306,11 @@ async def create_job(file: UploadFile = File(...), title: str = Form(""),
             raise HTTPException(422, "Der Titel darf höchstens 160 Zeichen lang sein.")
         extension = Path(file.filename or "").suffix.lower()
         if extension not in ALLOWED_EXTENSIONS:
-            raise HTTPException(422, "Bitte MP4, MOV, M4V, MKV, WebM oder AVI hochladen.")
-        if not all(tool_status().values()):
+            raise HTTPException(422, "Bitte ein Video oder ein LiDAR-Paket (ZIP) hochladen.")
+        lidar = extension == ".zip"
+        tools = tool_status()
+        required = ("ffmpeg", "trainer") if lidar else tools.keys()
+        if not all(tools.get(k) for k in required):
             raise HTTPException(503, "Die Rekonstruktionsprogramme fehlen. setup.ps1 ausführen.")
         try:
             provenance = json.loads(sourceMetadata)
@@ -326,14 +333,16 @@ async def create_job(file: UploadFile = File(...), title: str = Form(""),
             while chunk := await file.read(1024 * 1024):
                 size += len(chunk)
                 if size > MAX_UPLOAD:
-                    raise HTTPException(413, "Das Video darf höchstens 2 GB groß sein.")
+                    raise HTTPException(413, "Die Aufnahme darf höchstens 2 GB groß sein.")
                 if shutil.disk_usage(folder).free < 2 * 1024**3:
                     raise HTTPException(507, "Zu wenig freier Speicher: mindestens 2 GB für die Verarbeitung freihalten.")
                 handle.write(chunk)
         if size == 0:
-            raise HTTPException(422, "Die hochgeladene Videodatei ist leer.")
+            raise HTTPException(422, "Die hochgeladene Datei ist leer.")
         try:
-            metadata = await asyncio.to_thread(probe, source)
+            if lidar and raw_track is not None:
+                raise ValueError("Ein LiDAR-Paket enthält bereits eine eigene Kameraspur.")
+            metadata = await asyncio.to_thread(probe_capture if lidar else probe, source)
             if (not isinstance(metadata, dict) or
                     any(not isinstance(metadata.get(key), int) or metadata[key] <= 0 for key in ("width", "height")) or
                     not isinstance(metadata.get("durationSeconds"), (int, float)) or
@@ -358,8 +367,8 @@ async def create_job(file: UploadFile = File(...), title: str = Form(""),
         return job
     except OSError as error:
         if error.errno == 28:
-            raise HTTPException(507, "Zu wenig freier Speicher für das Video.")
-        raise HTTPException(503, "Das Video konnte nicht lokal gespeichert werden.")
+            raise HTTPException(507, "Zu wenig freier Speicher für die Aufnahme.")
+        raise HTTPException(503, "Die Aufnahme konnte nicht lokal gespeichert werden.")
     finally:
         with LOCK:
             UPLOADING.discard(identifier)
@@ -417,7 +426,7 @@ def retry(job_id: str):
         if active_jobs() >= 3:
             raise HTTPException(429, "Die Warteschlange ist voll.")
         if not (JOBS / job_id / job["source"]["storedName"]).is_file():
-            raise HTTPException(422, "Die ursprüngliche Videodatei fehlt. Bitte das Video erneut hochladen.")
+            raise HTTPException(422, "Die ursprüngliche Datei fehlt. Bitte die Aufnahme erneut hochladen.")
         update(job_id, status="queued", stage="queued", progress=0, message="Wartet auf erneute Verarbeitung.",
                error=None, startedAt=None, finishedAt=None)
         token = CANCEL[job_id] = threading.Event()
@@ -428,10 +437,14 @@ def retry(job_id: str):
 @app.get(BASE + "/{job_id}/artifacts/{name}")
 def artifact(job_id: str, name: str):
     job = get_job(job_id)
+    lidar = job["source"].get("tracking") == "lidar"
+    player_source = "capture.mp4" if lidar else job["source"]["storedName"]
     mapping = {"model.ply": "model.ply", "scene.json": "scene.json", "log.txt": "log.txt",
                "plan.json": "plan.json",
                "preview.png": "preview.png", "reference.jpg": "reference.jpg",
-               "source": job["source"]["storedName"], "source.mp4": job["source"]["storedName"]}
+               "source": player_source, "source.mp4": player_source}
+    if lidar:
+        mapping["surface.bin"] = "surface.bin"
     filename = mapping.get(name)
     if not filename:
         raise HTTPException(404, "Datei nicht gefunden.")

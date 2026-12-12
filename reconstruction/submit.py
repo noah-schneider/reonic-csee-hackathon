@@ -1,4 +1,4 @@
-"""Stream a local video through the same HTTP upload API used by the browser."""
+"""Stream a local video or a synchronized LiDAR packet through the same HTTP upload API used by the browser."""
 import argparse
 import http.client
 import json
@@ -23,6 +23,7 @@ def sample_metadata(video: Path) -> dict:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("video", type=Path)
+    parser.add_argument("--port", type=int, default=8090, help="Local reconstruction worker port")
     parser.add_argument("--title", default="")
     parser.add_argument("--type", choices=["interior", "exterior", "mixed"], default="mixed")
     parser.add_argument("--preset", choices=["preview", "quality"], default="quality")
@@ -45,7 +46,7 @@ def main():
     safe_name = args.video.name.replace('"', '_').replace('\r', '').replace('\n', '')
     prefix += f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="{safe_name}"\r\nContent-Type: application/octet-stream\r\n\r\n'.encode()
     ending = f"\r\n--{boundary}--\r\n".encode()
-    connection = http.client.HTTPConnection("127.0.0.1", 8090, timeout=600)
+    connection = http.client.HTTPConnection("127.0.0.1", args.port, timeout=600)
     connection.putrequest("POST", "/api/v1/reconstructions")
     connection.putheader("Content-Type", f"multipart/form-data; boundary={boundary}")
     connection.putheader("Content-Length", str(len(prefix) + args.video.stat().st_size + len(ending)))
@@ -63,7 +64,7 @@ def main():
     print(json.dumps(job, ensure_ascii=False), flush=True)
     previous = None
     while args.wait:
-        connection = http.client.HTTPConnection("127.0.0.1", 8090, timeout=30)
+        connection = http.client.HTTPConnection("127.0.0.1", args.port, timeout=30)
         connection.request("GET", f"/api/v1/reconstructions/{job['id']}")
         job = json.loads(connection.getresponse().read())
         connection.close()

@@ -46,6 +46,25 @@ def load_export(path: Path):
                 opacities=columns("opacity").flatten().sigmoid(), colors=colors, sh_degree=degree)
 
 
+def camera_matrix(k):
+    return torch.tensor([[[k["fx"], 0, k["cx"]], [0, k["fy"], k["cy"]], [0, 0, 1]]],
+                         dtype=torch.float32, device="cuda")
+
+
+@torch.no_grad()
+def render_view(splats, intrinsics, k, cam):
+    w, x, y, z = cam["quaternionWxyz"]
+    pose = np.eye(4)
+    pose[:3, :3] = Rotation.from_quat([x, y, z, w]).as_matrix()
+    pose[:3, 3] = cam["translation"]
+    rgb, _, _ = rasterization(
+        **splats, viewmats=torch.tensor(pose[None], dtype=torch.float32, device="cuda"),
+        Ks=intrinsics, width=k["width"], height=k["height"], packed=False,
+        near_plane=.01, far_plane=1e4)
+    pixels = (rgb[0].clamp(0, 1) * 255).round().byte().cpu().numpy()
+    return Image.fromarray(pixels)
+
+
 @torch.no_grad()
 def verify(folder: Path):
     scene = json.loads((folder / "scene.json").read_text(encoding="utf-8"))
@@ -58,22 +77,12 @@ def verify(folder: Path):
     if not heldout or [cam["name"] for cam in heldout] != evaluation["heldOutImages"]:
         raise ValueError("Invalid held-out camera list")
     k = scene["intrinsics"]
-    intrinsics = torch.tensor([[[k["fx"], 0, k["cx"]], [0, k["fy"], k["cy"]], [0, 0, 1]]],
-                              dtype=torch.float32, device="cuda")
+    intrinsics = camera_matrix(k)
     scores = []
     with tempfile.TemporaryDirectory() as temp:
         render = Path(temp) / "render.png"
         for cam in heldout:
-            w, x, y, z = cam["quaternionWxyz"]
-            pose = np.eye(4)
-            pose[:3, :3] = Rotation.from_quat([x, y, z, w]).as_matrix()
-            pose[:3, 3] = cam["translation"]
-            rgb, _, _ = rasterization(
-                **splats, viewmats=torch.tensor(pose[None], dtype=torch.float32, device="cuda"),
-                Ks=intrinsics, width=k["width"], height=k["height"], packed=False,
-                near_plane=.01, far_plane=1e4)
-            pixels = (rgb[0].clamp(0, 1) * 255).round().byte().cpu().numpy()
-            Image.fromarray(pixels).save(render)
+            render_view(splats, intrinsics, k, cam).save(render)
             scores.append(score_pair(folder / "posed/images" / cam["name"], render))
     averages = {key: round(float(np.mean([s[key] for s in scores])), 5) for key in ("psnr", "ssim")}
     if (len(scores) != evaluation["renderCount"] or abs(averages["psnr"] - evaluation["psnr"]) > 0.05

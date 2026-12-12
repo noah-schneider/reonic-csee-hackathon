@@ -1,6 +1,8 @@
-# Video reconstruction
+# Video and LiDAR reconstruction
 
 Local video → sampled images → COLMAP camera recovery → CUDA training with gsplat → interactive Spark viewer. The existing checklist application remains available in the second tab.
+
+For a measured indoor walkthrough, see **[LiDAR capture, training, evaluation and offline export](LIDAR.md)**. The same worker accepts Polycam Raw and normalized RGB-D ZIPs. The additional route uses measured depth and a supplied camera track. The ordinary video route below remains available.
 
 ## Run on Windows
 
@@ -69,7 +71,7 @@ A calibrated distance sets a global scale. It cannot correct local drift, occlus
 
 ## API and command line
 
-`POST /api/v1/reconstructions` accepts multipart `file`, `title`, `captureType` (`interior|exterior|mixed`), `preset` (`preview|quality`), and optional `sourceMetadata` JSON with source, author, license and an optional `cameraTrack` object. Files must be 3 seconds–30 minutes, at most 2 GB. Supported containers: MP4, MOV, M4V, MKV, WebM, AVI.
+`POST /api/v1/reconstructions` accepts multipart `file`, `title`, `captureType` (`interior|exterior|mixed`), `preset` (`preview|quality`), and optional `sourceMetadata` JSON with source, author, license and an optional `cameraTrack` object. Files must be 3 seconds–30 minutes, at most 2 GB. Supported inputs include MP4, MOV, M4V, MKV, WebM, AVI and [LiDAR ZIP](LIDAR.md).
 
 The list/status endpoints expose real stage, nullable progress, metrics, warnings, artifacts, and an initial camera. `POST /{id}/cancel` stops the process tree; `POST /{id}/retry` retries a stopped/failed job. Files are served from an explicit artifact allowlist. Failed training never becomes a successful model.
 

@@ -2,6 +2,11 @@
   "$comment": "Our progress, 0..1 confidence that it works. Red < 0.4 <= amber < 0.75 <= green. items are keyed by checklist item id of datasets/checklist/checklist.example.en.json; label is for humans only. Shown in visualizer/. See AGENTS.md.",
   "areas": [
     {
+      "name": "Experimental LiDAR room reconstruction",
+      "confidence": 0.45,
+      "note": "One ARKitScenes iPad room rendered at 29.64 dB on 91 withheld views. Depth outliers, ambiguous cabinets and gaps remain. No automatic checklist measurements."
+    },
+    {
       "name": "Fill choice fields (Radio, Checkbox)",
       "confidence": 0.6,
       "note": "Choice accuracy was 91.3% on case-01 and 85.7% on case-05."

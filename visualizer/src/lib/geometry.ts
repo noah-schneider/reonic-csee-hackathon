@@ -221,7 +221,7 @@ export function exportPlanSvg(plan: PlanData, options: { title: string; measurem
   const elements = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${Math.round(height / width * 1200)}" viewBox="${left} ${top} ${width} ${height}">`,
     `<title>${escapeXml(options.title)} – Rekonstruierter Grundriss</title>`,
-    '<desc>Aus einer Video-Rekonstruktion abgeleitete Draufsicht. Punkte zeigen rekonstruierte Geometrie, Linien automatisch abgeleitete Kanten. Lücken und nicht erfasste Bereiche sind nicht verifiziert. Kein Aufmaßplan.</desc>',
+    '<desc>Aus der 3D-Rekonstruktion abgeleitete Draufsicht. Punkte zeigen rekonstruierte Geometrie, Linien automatisch abgeleitete Kanten. Lücken und nicht erfasste Bereiche sind nicht verifiziert. Kein Aufmaßplan.</desc>',
     `<rect x="${left}" y="${top}" width="${width}" height="${height}" fill="#ffffff"/>`,
     ...(plan.rooms || []).map((room) => `<rect x="${room.min[0]}" y="${-room.max[1]}" width="${room.max[0] - room.min[0]}" height="${room.max[1] - room.min[1]}" fill="#eef3fc" fill-opacity=".6" stroke="#9bacc9" stroke-width="${stroke * .6}" stroke-dasharray="${stroke * 4} ${stroke * 4}"/>`),
     `<g font-family="Arial,sans-serif" fill="#1b1d20"><text x="${bounds.minX}" y="${top + font * 2}" font-size="${font * 1.6}" font-weight="600">${escapeXml(options.title)}</text><text x="${bounds.minX}" y="${top + font * 3.8}" font-size="${font}">${escapeXml(scaleText)}</text></g>`,
@@ -233,7 +233,7 @@ export function exportPlanSvg(plan: PlanData, options: { title: string; measurem
   for (const [index, room] of (plan.rooms || []).entries()) {
     const metrics = roomDimensions(plan, room, options.metersPerUnit)
     const centerX = (room.min[0] + room.max[0]) / 2, centerY = -(room.min[1] + room.max[1]) / 2
-    elements.push(`<g font-family="Arial,sans-serif" text-anchor="middle" fill="#53698f" stroke="#ffffff" stroke-width="${stroke * 2}" paint-order="stroke"><text x="${centerX}" y="${centerY - font * 1.3}" font-size="${font * 1.15}" font-weight="600">Raum ${index + 1}</text><text x="${centerX}" y="${centerY + font * .3}" font-size="${font * .85}">${escapeXml(metrics.spans)}</text><text x="${centerX}" y="${centerY + font * 1.7}" font-size="${font * .85}">${escapeXml(metrics.surface)}</text></g>`)
+    elements.push(`<g font-family="Arial,sans-serif" text-anchor="middle" fill="#53698f" stroke="#ffffff" stroke-width="${stroke * 2}" paint-order="stroke"><text x="${centerX}" y="${centerY - font * 1.3}" font-size="${font * 1.15}" font-weight="600">Raum ${index + 1}</text><text x="${centerX}" y="${centerY + font * .3}" font-size="${font * .85}">${escapeXml(metrics.spans)}</text><text x="${centerX}" y="${centerY + font * 1.7}" font-size="${font * .85}">Rechteck · ${escapeXml(metrics.surface)}</text></g>`)
   }
   for (const line of roomDimensionLines(plan, options.metersPerUnit, font / 12)) {
     elements.push(`<g transform="${line.transform}"><path d="${line.path}" fill="none" stroke="#607493" stroke-width="${stroke * .7}"/><text x="${line.offset}" y="${-font * .5}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${font}" fill="#405778" stroke="#fff" stroke-width="${stroke * 2}" paint-order="stroke">${escapeXml(line.label)}</text></g>`)

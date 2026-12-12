@@ -1,0 +1,8 @@
+{
+  "sourceUrl": "https://github.com/apple-aiml-research/ARKitScenes",
+  "licenseUrl": "https://github.com/apple-aiml-research/ARKitScenes/blob/main/LICENSE",
+  "licenseNote": "Lokaler Versuch mit dem öffentlichen Forschungsdatensatz. ARKitScenes © Apple Inc. Lizenzbedingungen bei Weitergabe prüfen.",
+  "author": "Apple · Baruch et al.",
+  "sampleName": "ARKitScenes 42444574",
+  "description": "Wohnküche · iPad Pro. Synchronisierte Farb- und LiDAR-Bilder, auf die gemeinsame Kamera entzerrt. Der stationäre FARO-Scan bleibt der Prüfung vorbehalten."
+}

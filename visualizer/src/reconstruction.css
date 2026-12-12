@@ -142,12 +142,15 @@ progress::-moz-progress-bar { background: #374be6; border-radius: 999px; }
 .viewer-toolbar button.selected { color: #fff; background: #1c71ef; }
 .viewer-toolbar button:not(.selected):hover { background: #f4f4f5; }
 .viewer-toolbar > span { width: 1px; height: 19px; background: #e4e4e7; margin: 0 4px; }
-.viewer-help { position: absolute; bottom: 12px; left: 10px; right: 10px; text-align: center; color: #384354; font-size: 9px; margin: 0; text-shadow: 0 1px 3px #fff; pointer-events: none; }
+.viewer-help { position: absolute; bottom: 12px; left: 10px; right: 10px; text-align: center; color: #fff; background: #101725b8; font-size: 10px; padding: 4px 10px; border-radius: 9px; width: fit-content; max-width: calc(100% - 36px); margin: 0 auto; pointer-events: none; }
 .capture-camera-control { position: absolute; top: 60px; right: 18px; width: 225px; padding: 10px 12px; background: #fffffff0; border-radius: 11px; box-shadow: 0 2px 8px #00000006; }
 .capture-camera-control label { font-size: 9px; color: #52525b; display: flex; align-items: center; gap: 5px; }
 .capture-camera-control strong { margin-left: auto; color: #071b71; font-size: 9px; font-weight: 500; }
 .capture-camera-control input { display: block; width: 100%; height: 13px; margin-top: 8px; accent-color: #1c71ef; cursor: pointer; }
-.splat-viewer:fullscreen { height: 100vh; width: 100vw; }
+.splat-viewer.is-expanded, .splat-viewer:fullscreen {
+  position: fixed; inset: 0; z-index: 100; width: 100%; height: 100dvh;
+  min-height: 0; max-height: none;
+}
 .processing-view { min-height: 480px; padding: 40px 30px 28px; background: #f7f9fd; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .processing-icon { display: grid; place-items: center; width: 65px; height: 65px; border: 1px solid #dce5f8; background: #edf2ff; color: #374be6; border-radius: 19px; margin-bottom: 20px; }
 .processing-view h2 { font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -.025em; color: #071b71; margin: 10px 0; max-width: 500px; }
@@ -278,7 +281,7 @@ progress::-moz-progress-bar { background: #374be6; border-radius: 999px; }
 .plan-export-button:hover:not(:disabled) { color: #1c71ef; }
 .plan-workspace > [hidden] { display: none !important; }
 .plan-viewer { position: relative; height: clamp(440px, 47vw, 610px); min-height: 440px; background: #fbfcfe; border-top: 1px solid #edf0f5; border-bottom: 1px solid #edf0f5; overflow: hidden; }
-.plan-svg { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
+.plan-svg { display: block; width: 100%; height: calc(100% - 82px); cursor: grab; touch-action: none; user-select: none; }
 .plan-svg:active { cursor: grabbing; }
 .plan-viewer.is-measuring .plan-svg { cursor: crosshair; }
 .plan-topline { position: absolute; top: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; }
@@ -298,6 +301,8 @@ progress::-moz-progress-bar { background: #374be6; border-radius: 999px; }
 .plan-wall-selectable:focus-visible { outline: none; }
 .plan-wall-length { fill: #6b7b99; stroke: #fbfcfe; paint-order: stroke; font-weight: 500; }
 .plan-options { position: absolute; top: 61px; left: 18px; display: flex; flex-direction: column; gap: 9px; border: 1px solid #e6eaf1; background: #fffffff0; border-radius: 10px; padding: 11px 12px; color: #64708b; font-size: 9px; }
+.plan-layers { display: none; }
+.plan-options-list { display: flex; flex-direction: column; gap: 9px; }
 .plan-options label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
 .plan-options input { width: 11px; height: 11px; accent-color: #1c71ef; }
 .plan-options small { font-size: 8px; max-width: 175px; color: #8b91a1; padding-top: 2px; }
@@ -399,7 +404,12 @@ progress::-moz-progress-bar { background: #374be6; border-radius: 999px; }
   .plan-topline span { padding: 6px 8px; font-size: 8px; }
   .plan-topline span > svg { display: none; }
   .plan-zoom-controls { right: 12px; top: 53px; }
-  .plan-options { left: 12px; top: 53px; padding: 9px 10px; font-size: 8px; gap: 7px; }
+  .plan-options { left: 12px; top: 53px; padding: 9px 10px; font-size: 11px; gap: 7px; }
+  .plan-layers { display: flex; gap: 6px; align-items: center; background: transparent; padding: 1px; border: 0; }
+  .plan-options-list:not(.is-open) { display: none; }
+  .plan-options-list label { min-height: 24px; }
+  .plan-options small { max-width: 100px; font-size: 9px; }
+  .plan-svg { height: calc(100% - 98px); }
   .plan-toolbar { bottom: 53px; }
   .plan-help { bottom: 15px; left: 20px; right: 20px; }
   .plan-evidence, .measurement-panel { padding-left: 17px; padding-right: 17px; }

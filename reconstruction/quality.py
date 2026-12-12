@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+import json
 from pathlib import Path
 import shutil
 import struct
@@ -12,18 +13,24 @@ from PIL import Image
 
 def frame_cameras(directory: Path, cameras: list[dict]):
     """Use the undistorted intrinsics and center-region scene depth for orbit."""
-    with (directory / "posed/sparse/cameras.bin").open("rb") as stream:
-        count, _, model, width, height = struct.unpack("<QIiQQ", stream.read(32))
-        if count != 1 or model not in (0, 1):
-            raise ValueError("Für dieses Kameramodell fehlt die entzerrte Brennweite.")
-        if model == 1:  # PINHOLE
-            fx, fy, cx, cy = struct.unpack("<4d", stream.read(32))
-        else:  # SIMPLE_PINHOLE
-            fx, cx, cy = struct.unpack("<3d", stream.read(24))
-            fy = fx
-    with (directory / "camera-model/points3D.txt").open(encoding="utf-8") as points_file:
-        points = np.array([line.split(maxsplit=4)[1:4] for line in points_file
-                           if line.strip() and not line.startswith("#")], dtype=np.float64)
+    if (directory / "lidar.npz").is_file():
+        k = json.loads((directory / "cameras.json").read_text(encoding="utf-8"))["lidarIntrinsics"]
+        width, height, fx, fy, cx, cy = (k[name] for name in ("width", "height", "fx", "fy", "cx", "cy"))
+        with np.load(directory / "lidar.npz", allow_pickle=False) as data:
+            points = data["seed"][:, :3]
+    else:
+        with (directory / "posed/sparse/cameras.bin").open("rb") as stream:
+            count, _, model, width, height = struct.unpack("<QIiQQ", stream.read(32))
+            if count != 1 or model not in (0, 1):
+                raise ValueError("Für dieses Kameramodell fehlt die entzerrte Brennweite.")
+            if model == 1:  # PINHOLE
+                fx, fy, cx, cy = struct.unpack("<4d", stream.read(32))
+            else:  # SIMPLE_PINHOLE
+                fx, cx, cy = struct.unpack("<3d", stream.read(24))
+                fy = fx
+        with (directory / "camera-model/points3D.txt").open(encoding="utf-8") as points_file:
+            points = np.array([line.split(maxsplit=4)[1:4] for line in points_file
+                               if line.strip() and not line.startswith("#")], dtype=np.float64)
     points = points[::max(1, len(points) // 20000)]
     fov = math.degrees(2 * math.atan(height / (2 * fy)))
     for camera in cameras:
@@ -39,6 +46,17 @@ def frame_cameras(directory: Path, cameras: list[dict]):
         depth = float(np.median(z[central])) if central.sum() >= 10 else 1.0
         camera.update(target=(origin + forward * depth).tolist(), fov=fov, aspect=width / height)
     return {"width": width, "height": height, "fx": fx, "fy": fy, "cx": cx, "cy": cy}
+
+
+def overview_camera(cameras):
+    """Favor a level view into the room over a close-up of floor or ceiling."""
+    def score(cam):
+        direction = np.subtract(cam["target"], cam["position"])
+        depth = float(np.linalg.norm(direction))
+        pitch = direction[2]/max(depth, 1e-8)
+        return min(depth, 8.) * max(0., cam["up"][2])**4 / (1 + 4*abs(pitch+.06))
+
+    return max(range(len(cameras)), key=lambda index: score(cameras[index]))
 
 
 def score_pair(original: Path, rendered: Path):

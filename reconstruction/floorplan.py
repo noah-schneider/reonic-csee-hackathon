@@ -412,6 +412,15 @@ def build_plan(directory: Path, scene: dict) -> dict:
     prefer_sparse = ((scale is not None and _unit(scene.get("up")) is not None)
                      or _level_camera_axis(scene) is not None)
     paths = (sparse, dense) if prefer_sparse else (dense, sparse)
+    lidar = scene.get("source", {}).get("tracking") == "lidar"
+    if lidar:
+        # A learned Gaussian may move to improve its color. Do not measure it.
+        from rgbd import measured_surfaces, vertical_surfaces
+        points, normals, weights = measured_surfaces(directory)
+        if len(points) > MAX_SAMPLES:
+            selected = np.random.default_rng(42).choice(len(points), MAX_SAMPLES, replace=False)
+            points, normals, weights = points[selected], normals[selected], weights[selected]
+        paths = ()
     for path in paths:
         if not path.is_file():
             continue
@@ -448,6 +457,12 @@ def build_plan(directory: Path, scene: dict) -> dict:
         walls = _wall_segments(xyh, normals, weights, (axis_x, axis_y))
         width = float(np.max(np.ptp(np.percentile(xyh[:, :2], [1, 99], axis=0), axis=0)))
         if width > 1e-8:
+            # Keep the outline and vertical furniture visible instead of
+            # plotting an even carpet of floor and ceiling returns.
+            if lidar:
+                vertical = vertical_surfaces(normals, up)
+                if vertical.sum() >= 50:
+                    xyh = xyh[vertical]
             cells = np.floor(xyh[:, :2] / (width / 260)).astype(np.int64)
             _, indices = np.unique(cells, axis=0, return_index=True)
             if len(indices) > MAX_PLAN_POINTS:
@@ -474,8 +489,11 @@ def build_plan(directory: Path, scene: dict) -> dict:
         length = np.linalg.norm(projected)
         if length > 1e-8:
             projected /= length
-        cameras.append({"position": [float(relative @ axis_x), float(relative @ axis_y)],
-                        "direction": projected.tolist(), "index": index})
+        view = {"position": [float(relative @ axis_x), float(relative @ axis_y)],
+                "direction": projected.tolist(), "index": index}
+        if lidar:
+            view["vertical"] = float(direction @ up) / max(float(np.linalg.norm(direction)), 1e-8)
+        cameras.append(view)
     return {"version": 1, "origin": origin.tolist(), "axisX": axis_x.tolist(), "axisY": axis_y.tolist(),
             "up": up.tolist(), "metersPerUnit": scale, "scaleSource": scale_source,
             "walls": walls, "points": projection, "cameras": cameras, "warnings": warnings}

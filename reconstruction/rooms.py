@@ -110,7 +110,10 @@ def rectangles(plan, points=None):
             delta = target - cams
             distance = np.linalg.norm(delta, axis=1)
             aim = (directions * delta).sum(axis=1) / np.maximum(distance, 1e-8)
-            best = int(np.argmax(np.where(inside, aim + .5 * distance / max(size), -10)))
+            # A downward or upward shot may point at the centre on the 2D
+            # plan while showing only a floor or ceiling in the actual viewer.
+            tilt = np.array([abs(c.get("vertical", -.06) + .06) for c in plan["cameras"]])
+            best = int(np.argmax(np.where(inside, aim + .5 * distance / max(size) - tilt, -10)))
             candidates.append((sum(support)*np.sqrt(size.prod()), low, high,
                                plan["cameras"][best]["index"]))
     rooms = []
@@ -162,9 +165,17 @@ def refine_faces(rooms, points, merge):
 def infer_rooms(directory: Path, plan):
     sparse = directory / "camera-model/points3D.txt"
     coordinates = None
-    if len(plan["walls"]) >= 4 and sparse.is_file():
-        from floorplan import _read_sparse
-        points = _read_sparse(sparse)[0]
+    lidar = (directory / "lidar.npz").is_file()
+    if len(plan["walls"]) >= 4 and (lidar or sparse.is_file()):
+        if lidar:
+            from rgbd import measured_surfaces, vertical_surfaces
+            points, normals, _ = measured_surfaces(directory)
+            # Horizontal ceilings above a cabinet otherwise extend its front
+            # all the way to the far wall when evaluating room hypotheses.
+            points = points[vertical_surfaces(normals, plan["up"])]
+        else:
+            from floorplan import _read_sparse
+            points = _read_sparse(sparse)[0]
         axes = np.column_stack([plan["axisX"], plan["axisY"], plan["up"]])
         coordinates = (points-plan["origin"]) @ axes
     rooms = rectangles(plan, coordinates)

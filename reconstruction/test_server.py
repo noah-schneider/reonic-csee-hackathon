@@ -84,6 +84,65 @@ class ServerTests(unittest.TestCase):
         return await server.create_job(file=file, title="Test", captureType="interior",
                                        preset="preview", sourceMetadata="{}")
 
+    def test_lidar_uses_the_same_queue_without_requiring_colmap_or_serving_the_archive(self):
+        from test_rgbd import packet
+        upload = io.BytesIO()
+        packet(upload)
+        upload.seek(0)
+        with patch.object(server, "tool_status", return_value={"ffmpeg": True, "trainer": True, "colmap": False}):
+            job = asyncio.run(self.upload(UploadFile(filename="sample.zip", file=upload)))
+        self.probe.assert_not_called()
+        self.assertEqual(job["source"]["tracking"], "lidar")
+        self.assertEqual(job["source"]["storedName"], "source.zip")
+        self.assertNotIn("UNCALIBRATED_SCALE", {w["code"] for w in job["warnings"]})
+        folder = self.jobs / job["id"]
+        self.assertTrue(server.valid_saved_job(job, folder))
+        with self.assertRaises(HTTPException):
+            server.artifact(job["id"], "source.zip")
+        with self.assertRaises(HTTPException):
+            server.artifact(job["id"], "source")
+        (folder / "capture.mp4").write_bytes(b"preview")
+        (folder / "surface.bin").write_bytes(b"xyz")
+        self.assertEqual(Path(server.artifact(job["id"], "source").path), folder / "capture.mp4")
+        self.assertEqual(Path(server.artifact(job["id"], "surface.bin").path), folder / "surface.bin")
+
+    def test_polycam_raw_is_accepted_but_a_mesh_only_export_is_rejected(self):
+        from zipfile import ZipFile
+        from test_polycam import sample
+        mesh = io.BytesIO()
+        with ZipFile(mesh, "w") as archive:
+            archive.writestr("scan.glb", "mesh")
+        mesh.seek(0)
+        upload = io.BytesIO()
+        sample(upload, prefix="corrected_")
+        upload.seek(0)
+        with patch.object(server, "tool_status", return_value={"ffmpeg": True, "trainer": True}):
+            with self.assertRaises(HTTPException) as error:
+                asyncio.run(self.upload(UploadFile(filename="mesh.zip", file=mesh)))
+            self.assertEqual(error.exception.status_code, 422)
+            self.assertFalse(server.STATE)
+            job = asyncio.run(self.upload(UploadFile(filename="polycam.zip", file=upload)))
+        self.assertEqual(job["source"]["codec"], "polycam-raw")
+        self.assertEqual(job["source"]["pairs"], 16)
+        self.assertEqual(job["source"]["tracking"], "lidar")
+        self.probe.assert_not_called()
+
+    def test_invalid_lidar_packet_never_enters_worker(self):
+        with patch.object(server, "tool_status", return_value={"ffmpeg": True, "trainer": True}):
+            with self.assertRaises(HTTPException) as error:
+                asyncio.run(self.upload(UploadFile(filename="scan.zip", file=io.BytesIO(b"not RGB-D"))))
+        self.assertEqual(error.exception.status_code, 422)
+        self.assertFalse(server.STATE)
+        self.assertFalse(server.UPLOADING)
+        self.assertEqual(list(self.jobs.iterdir()), [])
+
+    def test_plain_video_cannot_claim_lidar_measurements(self):
+        job = asyncio.run(server.create_job(UploadFile(filename="clip.mp4", file=io.BytesIO(b"video")),
+                                             "Demo", "interior", "quality",
+                                             '{"tracking":"lidar","sensor":"LiDAR","units":"m"}'))
+        self.assertNotIn("tracking", job["source"])
+        self.assertIn("UNCALIBRATED_SCALE", {w["code"] for w in job["warnings"]})
+
     def test_cancelled_queued_retry_runs_exactly_once(self):
         self.job()
         old_token = server.CANCEL["job-one"]

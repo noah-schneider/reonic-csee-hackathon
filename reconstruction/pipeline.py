@@ -18,7 +18,7 @@ import time
 from typing import Callable
 
 import numpy as np
-from quality import evaluate, frame_cameras
+from quality import evaluate, frame_cameras, overview_camera
 from tracking import trajectory_outliers, triangulate, verify_track
 
 ROOT = Path(__file__).resolve().parent
@@ -280,18 +280,17 @@ def recover_cameras(runner: Runner, colmap: str, database: Path, frames: Path, s
     return max(candidates, key=candidates.get), len(candidates), relaxed
 
 
-def reconstruct(job: dict, runner: Runner):
-    directory = runner.directory
+def training_settings(job):
     cfg = PRESETS[job["preset"]]
-    tools = {name: find_tool(name) for name in ("ffmpeg", "ffprobe", "colmap")}
-    trainer = cuda_trainer()
-    tools["trainer"] = trainer
-    missing = [k for k, v in tools.items() if not v]
-    if missing:
-        raise RuntimeError("Fehlende Programme: " + ", ".join(missing) + ". setup.ps1 ausführen.")
-    if shutil.disk_usage(directory).free < 2 * 1024**3:
-        raise RuntimeError("Für die Rekonstruktion sind mindestens 2 GB freier Speicher erforderlich.")
-    source = directory / job["source"]["storedName"]
+    if job["source"].get("tracking") == "lidar":
+        if job["preset"] == "preview":
+            return {**cfg, "frames": 240, "resolution": 832, "depthSupervision": True}
+        return {**cfg, "frames": 800, "steps": 36000, "depthSupervision": True}
+    return cfg
+
+
+def prepare_video(job, runner, source, tools, cfg):
+    directory = runner.directory
     track = None
     if job["source"].get("tracking") == "metric":
         track = json.loads((directory / "capture-track.json").read_text(encoding="utf-8"))
@@ -358,13 +357,41 @@ def reconstruct(job: dict, runner: Runner):
             model["excludedFrames"] = [cameras[index]["name"] for index in sorted(rejected)]
             cameras = model["cameras"] = [cam for i, cam in enumerate(cameras) if i not in rejected]
             model_marker.write_text(json.dumps(model, indent=2), encoding="utf-8")
+    return model, frame_count
+
+
+def reconstruct(job: dict, runner: Runner):
+    directory = runner.directory
+    cfg = training_settings(job)
+    lidar = job["source"].get("tracking") == "lidar"
+    required = ("ffmpeg",) if lidar else ("ffmpeg", "ffprobe", "colmap")
+    tools = {name: find_tool(name) for name in required}
+    trainer = cuda_trainer()
+    tools["trainer"] = trainer
+    missing = [k for k, v in tools.items() if not v]
+    if missing:
+        raise RuntimeError("Fehlende Programme: " + ", ".join(missing) + ". setup.ps1 ausführen.")
+    if shutil.disk_usage(directory).free < 2 * 1024**3:
+        raise RuntimeError("Für die Rekonstruktion sind mindestens 2 GB freier Speicher erforderlich.")
+    source = directory / job["source"]["storedName"]
+    if lidar:
+        from rgbd import prepare
+        model = prepare(source, runner, preview=job["preset"] == "preview")
+        frame_count = len(model["cameras"])
+        runner.update(metrics={"framesExtracted": frame_count})
+    else:
+        model, frame_count = prepare_video(job, runner, source, tools, cfg)
+    cameras = model["cameras"]
     registered = len(cameras)
     if registered < 12:
         raise RuntimeError(f"Nur {registered}/{frame_count} Kameras registriert. Das reicht nicht für eine belastbare 3D-Rekonstruktion.")
     warnings = [w for w in job.get("warnings", []) if w["code"] in
                 {"UNCALIBRATED_SCALE", "CAPTURED_SURFACES_ONLY"}]
-    if track:
+    if job["source"].get("tracking") in {"metric", "lidar"}:
         warnings = [w for w in warnings if w["code"] != "UNCALIBRATED_SCALE"]
+    if lidar:
+        warnings.append({"code": "LIDAR_CHECK", "message": "Abstände sind Schätzungen aus dem Scan. "
+                         "Glas, Spiegel und Lücken können Messungen verfälschen. Einbaumaße vor Ort prüfen."})
     if model.get("excludedFrames"):
         warnings.append({"code": "TRAJECTORY_OUTLIERS",
                          "message": f"{len(model['excludedFrames'])} Bilder mit sprunghaften Kamerapositionen wurden ausgelassen."})
@@ -417,7 +444,7 @@ def reconstruct(job: dict, runner: Runner):
 def finalize(job: dict, runner: Runner):
     """Verify exported files and derive the viewer metadata independently of console output."""
     directory = runner.directory
-    cfg = PRESETS[job["preset"]]
+    cfg = training_settings(job)
     output = directory / "training"
     model = json.loads((directory / "cameras.json").read_text(encoding="utf-8"))
     cameras = model["cameras"]
@@ -442,6 +469,8 @@ def finalize(job: dict, runner: Runner):
         shutil.copyfile(exported, target)
     intrinsics = frame_cameras(directory, cameras)
     start = len(cameras) // (20 if job.get("captureType") == "mixed" else 4)
+    if job["source"].get("tracking") == "lidar":
+        start = overview_camera(cameras)
     view = {key: cameras[start][key] for key in ("position", "target", "up", "fov", "aspect")}
     heldout = [c["name"] for i, c in enumerate(cameras) if i % 8 == 0]
     evaluation = evaluate(directory, cfg["steps"], heldout)
@@ -459,10 +488,18 @@ def finalize(job: dict, runner: Runner):
     if job["source"].get("tracking") == "metric":
         scene.update(scale="metric", metersPerUnit=1.0, up=[0, 0, 1],
                      scaleSource="Metrische Kameraspur der Aufnahme")
+    elif job["source"].get("tracking") == "lidar":
+        scene.update(scale="metric", metersPerUnit=1.0, up=[0, 0, 1],
+                     scaleSource="LiDAR · Tiefenbilder und Kameraspur in Metern")
+        evaluation["protocol"] = ("Mean RGB PSNR and luma SSIM (8x8 blocks). Every eighth view excluded "
+                                  "from depth fusion, depth supervision and appearance optimization. "
+                                  "Camera tracking is shared.")
     (directory / "scene.json").write_text(json.dumps(scene, indent=2, ensure_ascii=False), encoding="utf-8")
     base = f"/api/v1/reconstructions/{job['id']}/artifacts/"
     artifacts = {"splatUrl": base + "model.ply", "sceneUrl": base + "scene.json",
                  "logUrl": base + "log.txt", "sourceUrl": base + "source"}
+    if job["source"].get("tracking") == "lidar":
+        artifacts.update(surfaceUrl=base + "surface.bin")
     runner.update(progress=99, message="Aus den rekonstruierten Oberflächen entsteht der Grundriss.")
     try:
         write_plan(directory, scene)
