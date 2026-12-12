@@ -302,48 +302,47 @@ impl Landing {
             let body = self.upsell_body(phone, cx)?;
             return Some(
                 section_frame()
-                    .child(section_header(self.offer_count()))
+                    .child(section_header(self.offer_status()))
                     .child(body),
             );
         }
-        let count = self.offer_count()?;
-        let interested = self
-            .upsells
-            .data
-            .as_ref()
-            .map_or(0, |d| d.summary.interested_count);
+        // Stays visible even when every offer is dismissed, so they can be restored.
+        self.upsells.data.as_ref()?;
+        let status = self.offer_status();
         let selected = matches!(
             self.checklist_state.page,
             crate::checklist_navigation::Page::Offers
         );
-        let status = match interested {
-            0 => format!("{count} suggested"),
-            n => format!("{n} interested"),
-        };
         Some(
             div().border_t_1().border_color(rgb(LINE)).child(
-                button("upsell-open", format!("Additional offers, {status}"))
-                    .min_h(px(44.))
-                    .px(px(2.))
-                    .gap_2()
-                    .rounded_md()
-                    .when(selected, |s| s.bg(rgb(TINT)))
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(
-                        label("Additional offers", 17., INK)
-                            .font_weight(FontWeight::SEMIBOLD)
-                            .flex_1()
-                            .min_w_0(),
-                    )
-                    .child(label(status, 14., LINK))
-                    .child(icon(
-                        include_bytes!("../assets/icons/chevron-right.svg"),
-                        14.,
-                        LINK,
-                    ))
-                    .on_click(cx.listener(|this, _, win, cx| {
-                        this.checklist_page(crate::checklist_navigation::Page::Offers, win, cx)
-                    })),
+                button(
+                    "upsell-open",
+                    match &status {
+                        Some(status) => format!("Additional offers, {status}"),
+                        None => "Additional offers".to_owned(),
+                    },
+                )
+                .min_h(px(44.))
+                .px(px(2.))
+                .gap_2()
+                .rounded_md()
+                .when(selected, |s| s.bg(rgb(TINT)))
+                .hover(|s| s.bg(rgb(TINT)))
+                .child(
+                    label("Additional offers", 17., INK)
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .flex_1()
+                        .min_w_0(),
+                )
+                .when_some(status, |s, status| s.child(label(status, 14., LINK)))
+                .child(icon(
+                    include_bytes!("../assets/icons/chevron-right.svg"),
+                    14.,
+                    LINK,
+                ))
+                .on_click(cx.listener(|this, _, win, cx| {
+                    this.checklist_page(crate::checklist_navigation::Page::Offers, win, cx)
+                })),
             ),
         )
     }
@@ -361,9 +360,22 @@ impl Landing {
         div().flex().flex_col().pt_1().pb_4().child(body)
     }
 
-    fn offer_count(&self) -> Option<usize> {
+    /// "2 interested", else "3 suggested" while offers are undecided, else nothing:
+    /// once every offer is declined there is nothing left to point at.
+    fn offer_status(&self) -> Option<String> {
         let data = self.upsells.data.as_ref()?;
-        Some(data.visible(false).count())
+        let interested = data.summary.interested_count;
+        let undecided = data
+            .visible(false)
+            .filter(|(_, offer)| offer.interested.is_none())
+            .count();
+        if interested > 0 {
+            Some(format!("{interested} interested"))
+        } else if undecided > 0 {
+            Some(format!("{undecided} suggested"))
+        } else {
+            None
+        }
     }
 
     fn upsell_body(&self, phone: bool, cx: &mut Context<Self>) -> Option<Div> {
@@ -755,7 +767,7 @@ fn section_frame() -> Div {
         .flex_col()
 }
 
-fn section_header(count: Option<usize>) -> Div {
+fn section_header(status: Option<String>) -> Div {
     div()
         .flex()
         .items_center()
@@ -767,9 +779,7 @@ fn section_header(count: Option<usize>) -> Div {
                 .flex_1()
                 .min_w_0(),
         )
-        .when_some(count.filter(|c| *c > 0), |s, c| {
-            s.child(label(c.to_string(), 14., MUTED))
-        })
+        .when_some(status, |s, status| s.child(label(status, 14., MUTED)))
 }
 
 #[cfg(test)]
