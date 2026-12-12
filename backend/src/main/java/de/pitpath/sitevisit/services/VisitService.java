@@ -51,7 +51,16 @@ public class VisitService {
     @Transactional
     public VisitResponse update(UUID id, VisitUpdateRequest request) {
         VisitEntity visit = visits.lock(id);
-        if (request.details() != null) visit.setDetails(request.details());
+        var previous = visit.getDetails();
+        var details = request.details() == null ? previous : request.details();
+        if (previous != null && previous.siteAddress() != null
+                && (request.details() == null || request.details().siteAddress() == null)) {
+            // An older client can update times or submit a different single-line address.
+            // Keep the components only while they still describe the submitted location.
+            details = details.withAddress(Objects.equals(visit.getAddress(), request.address())
+                    ? previous.siteAddress() : null);
+        }
+        visit.setDetails(details);
         updateFields(visit, request.title(), request.visitDate(), request.customerName(), request.address(), request.notes());
         return VisitResponse.from(visits.saveAndFlush(visit));
     }
@@ -70,6 +79,10 @@ public class VisitService {
         visit.setTitle(title.trim());
         visit.setVisitDate(date);
         visit.setCustomerName(customer);
+        var details = visit.getDetails();
+        if (details != null && details.siteAddress() != null) {
+            address = details.siteAddress().formatted();
+        }
         visit.setAddress(address);
         visit.setNotes(notes);
     }

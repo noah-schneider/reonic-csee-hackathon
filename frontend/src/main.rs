@@ -1,5 +1,6 @@
 #![cfg_attr(target_family = "wasm", no_main)]
 
+mod address;
 mod api;
 mod assistant;
 mod avatar;

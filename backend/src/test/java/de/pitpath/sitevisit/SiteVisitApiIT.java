@@ -193,6 +193,27 @@ class SiteVisitApiIT {
     }
 
     @Test
+    void address04RoundTripsComponentsAndLetsOlderClientsChangeLocation() throws Exception {
+        var created = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Address 04","visitDate":"2027-01-03","details":{"scope":"pv",
+                 "siteAddress":{"street":" Am Park ","number":"12 b","postcode":"01067","city":"Dresden","country":"DE"}}}
+                """)).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.address").value("Am Park 12 b, 01067 Dresden, DE")).andReturn());
+        String path = API + "/visits/" + created.path("id").asText();
+        mvc.perform(get(path)).andExpect(jsonPath("$.details.siteAddress.postcode").value("01067"))
+                .andExpect(jsonPath("$.details.siteAddress.number").value("12 b"));
+        mvc.perform(put(path).contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Address 04","address":"Am Park 12 b, 01067 Dresden, DE","details":{"scope":"pv","start":"09:00"}}
+                """)).andExpect(status().isOk()).andExpect(jsonPath("$.details.siteAddress.city").value("Dresden"));
+        mvc.perform(put(path).contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Address 04","address":"Example Street 5"}
+                """)).andExpect(status().isOk()).andExpect(jsonPath("$.address").value("Example Street 5"))
+                .andExpect(jsonPath("$.details.siteAddress").doesNotExist())
+                .andExpect(jsonPath("$.details.start").value("09:00"));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
     void remindersStayOpenWithoutLockingAndClearWithTheAnswer() throws Exception {
         var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"title\":\"Follow-up visit\"}")).andExpect(status().isCreated()).andReturn());

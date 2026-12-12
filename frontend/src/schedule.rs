@@ -20,6 +20,7 @@ pub(super) struct Schedule {
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 pub struct Appointment {
     pub date: Option<String>,
+    pub site_address: Option<crate::address::Address>,
     pub start: String,
     pub end: String,
     pub address: String,
@@ -37,6 +38,12 @@ impl Appointment {
     pub fn header_address(&self) -> String {
         if self.address.trim().is_empty() {
             return "Address pending".into();
+        }
+        if let Some(address) = &self.site_address {
+            let short = address.display(true);
+            if !short.is_empty() {
+                return short;
+            }
         }
         self.address
             .split(',')
@@ -134,7 +141,7 @@ pub struct AppointmentEditor {
     new: Option<NewFields>,
     start: Entity<FieldInput>,
     end: Entity<FieldInput>,
-    address: Entity<FieldInput>,
+    pub(super) address: crate::address::AddressFields,
     pub(super) error: Option<&'static str>,
 }
 
@@ -143,15 +150,10 @@ impl AppointmentEditor {
         self.new.as_ref().is_some_and(|new| {
             new.scope.is_none()
                 && self.month.is_none()
-                && [
-                    &new.client,
-                    &self.date,
-                    &self.start,
-                    &self.end,
-                    &self.address,
-                ]
-                .iter()
-                .all(|input| input.read(cx).text().is_empty())
+                && self.address.is_empty(cx)
+                && [&new.client, &self.date, &self.start, &self.end]
+                    .iter()
+                    .all(|input| input.read(cx).text().is_empty())
         })
     }
 }
@@ -307,14 +309,12 @@ impl Landing {
         let date = cx.new(|cx| FieldInput::new("Appointment date", "DD.MM.YYYY", formatted, cx));
         let start = cx.new(|cx| FieldInput::new("Start time", "HH:MM", appointment.start, cx));
         let end = cx.new(|cx| FieldInput::new("End time", "HH:MM", appointment.end, cx));
-        let address = cx.new(|cx| {
-            FieldInput::new(
-                "Home address",
-                "Street and house number",
-                appointment.address,
-                cx,
-            )
-        });
+        let address = crate::address::AddressFields::new(
+            appointment.address,
+            appointment.site_address,
+            window,
+            cx,
+        );
         cx.subscribe_in(&start, window, |this, _, _: &Submit, window, cx| {
             if let Some(editor) = &this.schedule.editor {
                 window.focus(&editor.end.focus_handle(cx), cx);
@@ -323,12 +323,8 @@ impl Landing {
         .detach();
         cx.subscribe_in(&end, window, |this, _, _: &Submit, window, cx| {
             if let Some(editor) = &this.schedule.editor {
-                window.focus(&editor.address.focus_handle(cx), cx);
+                window.focus(&editor.address.street().focus_handle(cx), cx);
             }
-        })
-        .detach();
-        cx.subscribe_in(&address, window, |this, _, _: &Submit, window, cx| {
-            this.save_appointment(window, cx)
         })
         .detach();
         self.schedule.open = !self.connection.empty;
@@ -363,14 +359,22 @@ impl Landing {
         cx.notify();
     }
 
-    fn save_appointment(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn save_appointment(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(editor) = &mut self.schedule.editor else {
             return;
+        };
+        let (address, parts) = match editor.address.read(cx) {
+            Ok(value) => value,
+            Err(error) => {
+                editor.error = Some(error);
+                cx.notify();
+                return;
+            }
         };
         let result = Appointment::from_fields(
             editor.start.read(cx).text(),
             editor.end.read(cx).text(),
-            editor.address.read(cx).text(),
+            &address,
         );
         match result {
             Ok(appointment) if appointment.address.chars().count() > 512 => {
@@ -385,6 +389,7 @@ impl Landing {
                     cx.notify();
                     return;
                 }
+                appointment.site_address = parts;
                 appointment.date = date.map(|d| d.to_string());
                 if let Some(new) = &editor.new {
                     let client = new.client.read(cx).text().trim().to_owned();
@@ -481,13 +486,11 @@ impl Landing {
                     div()
                         .flex()
                         .gap_1()
-                        .when(first, |s| {
-                            s.bg(rgb(crate::PAPER))
-                                .rounded_lg()
-                                .p_1()
-                                .border_1()
-                                .border_color(rgb(LINE))
-                        })
+                        .bg(rgb(crate::PAPER))
+                        .rounded_lg()
+                        .p_1()
+                        .border_1()
+                        .border_color(rgb(LINE))
                         .children(Scope::CHOICES.into_iter().enumerate().map(|(i, key)| {
                             let name = key.choice_label();
                             let selected = new.scope == Some(key);
@@ -496,7 +499,7 @@ impl Landing {
                                 .justify_center()
                                 .rounded_md()
                                 .aria_selected(selected)
-                                .when(selected, |s| s.bg(rgb(TINT)))
+                                .when(selected, |s| s.bg(rgb(WHITE)).border_color(rgb(BLUE)))
                                 .hover(|s| s.bg(rgb(TINT)))
                                 .child(label(name, 14., if selected { BLUE } else { INK }))
                                 .on_click(cx.listener(move |this, _, _, cx| {
@@ -547,7 +550,7 @@ impl Landing {
                     .child(field("Start", editor.start.clone()))
                     .child(field("End", editor.end.clone())),
             )
-            .child(field("Home address", editor.address.clone()))
+            .child(self.address_form(&editor.address, cx))
             .when_some(editor.error, |s, error| {
                 s.child(label(error, 13., 0xa81d12))
             })
