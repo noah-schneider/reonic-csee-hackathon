@@ -105,6 +105,19 @@ class VoiceChecklistTest {
         assertThat(result.undo()).isNull();
         assertThat(VoiceChecklist.containsQuote("yesterday","yes")).isFalse();
     }
+    @Test void voiceSavesResolveRemindersAndUndoDoesNotReplaceNewerOnes() {
+        var ask = new ItemReminder(ItemReminder.Reason.ASK_CUSTOMER, null);
+        var later = new ItemReminder(ItemReminder.Reason.NO_ACCESS, null);
+        edits.remind(id, energy, ask);
+        edits.remind(id, competing, ask);
+        var turn = voice.save(id, List.of(new Edit(energy, List.of("Yes"), "Yes"),
+                new Edit(competing, List.of("No"), "no other offer")),
+                Set.of(), Map.of(), "Yes, no other offer.");
+        assertThat(read.checklist(id).fieldReminders()).isEmpty();
+        edits.remind(id, competing, later);
+        voice.undo(turn.undo());
+        assertThat(read.checklist(id).fieldReminders()).containsEntry(energy, ask).containsEntry(competing, later);
+    }
     @Test void undoWholeUtteranceWithoutRollingBackATeammate() {
         var turn=voice.save(id,List.of(new Edit(energy,List.of("Yes"),"Yes"),new Edit(competing,List.of("No"),"no other offer")),
                 Set.of(),Map.of(),"Yes, no other offer. More unrelated conversation.");

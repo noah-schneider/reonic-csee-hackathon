@@ -50,7 +50,7 @@ public class VisitChecklistService {
         List<VisitPhotoResponse> responses = photos.responses(visit.getId());
         var options = followUp.options(visit, checklist, fill);
         return new VisitChecklistResponse(ChecklistTemplateResponse.Summary.from(entity), checklist, fill.items(),
-                Map.copyOf(locked), engine.hiddenItemIds(checklist, fill), responses, fill.flags(),
+                Map.copyOf(locked), visit.reminders(), engine.hiddenItemIds(checklist, fill), responses, fill.flags(),
                 engine.computeStats(checklist, fill), !model.isConfigured(),
                 options.questions(), options.siteChecks());
     }
