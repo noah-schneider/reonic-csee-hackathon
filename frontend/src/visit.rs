@@ -22,6 +22,8 @@ struct Section {
 
 #[derive(Deserialize)]
 struct Field {
+    #[serde(default)]
+    required: bool,
     #[serde(default, rename = "isSingleLine")]
     single_line: bool,
     #[serde(default)]
@@ -186,6 +188,9 @@ pub struct PhotoSlot {
 pub struct Item {
     pub trade: String,
     pub control: AnswerControl,
+    /// One task per required photo slot or checkbox, one per required text/radio field.
+    pub required: usize,
+    pub missing_required: usize,
     original_status: Status,
     original_values: Vec<String>,
     /// A single, outstanding image slot that an operator can fill from the device.
@@ -207,6 +212,14 @@ pub struct Item {
 }
 
 impl Item {
+    pub fn slot_files(&self, slot: &PhotoSlot) -> &[String] {
+        self.photos
+            .iter()
+            .find(|(name, _)| *name == slot.title)
+            .map(|(_, files)| files.as_slice())
+            .unwrap_or_default()
+    }
+
     pub fn display_title(&self) -> &str {
         match self.photos.as_slice() {
             [(slot, _)] if self.title.starts_with("Photo") => slot,
@@ -425,6 +438,50 @@ impl Answer {
     }
 }
 
+impl Field {
+    // Same units as tasksOf in the checklist visualizer. The API's visit-wide
+    // total also includes questions outside the selected installation scope.
+    fn requirements(&self, answer: &Answer) -> (usize, usize) {
+        if answer.status == Status::NotApplicable {
+            return (0, 0);
+        }
+        let value = &answer.value;
+        let matches = |part: &Part, v: &serde_json::Value| {
+            v.as_str()
+                .is_some_and(|s| part.id == s || part.text.as_deref() == Some(s))
+        };
+        match self.kind.as_str() {
+            "Image" | "Checkbox" => {
+                let mut count = 0;
+                let mut missing = 0;
+                for part in self.parts.iter().filter(|p| p.required) {
+                    count += 1;
+                    let supplied = if self.kind == "Image" {
+                        value[&part.id]
+                            .as_array()
+                            .is_some_and(|files| !files.is_empty())
+                    } else {
+                        value
+                            .as_array()
+                            .is_some_and(|values| values.iter().any(|v| matches(part, v)))
+                    };
+                    missing += usize::from(!supplied);
+                }
+                (count, missing)
+            }
+            "Radio" if self.required => (
+                1,
+                usize::from(!self.parts.iter().any(|p| matches(p, value))),
+            ),
+            "Freetext" if self.required => (
+                1,
+                usize::from(value.as_str().unwrap_or_default().trim().is_empty()),
+            ),
+            _ => (0, 0),
+        }
+    }
+}
+
 fn map_items(
     template: Template,
     answers: &mut BTreeMap<String, Answer>,
@@ -528,8 +585,11 @@ fn map_items(
                 "Image" => AnswerControl::Photos,
                 _ => AnswerControl::Other,
             };
+            let (required, missing_required) = field.requirements(&answer);
             items.push(Item {
                 trade: block.clone(),
+                required,
+                missing_required,
                 original_status: if lock.is_some() {
                     original.map_or(Status::Missing, |a| a.status)
                 } else {
@@ -595,6 +655,31 @@ mod tests {
 
     fn visits() -> Vec<Visit> {
         (0..Visit::choices().len()).map(Visit::load).collect()
+    }
+
+    #[test]
+    fn required_tasks_match_option_ids_and_text_and_ignore_blank_answers() {
+        use serde_json::json;
+        let requirements = |kind: &str, value| {
+            let field: Field = serde_json::from_value(json!({
+                "id":"a", "type":kind, "title":"Choice", "required":true,
+                "parts":[
+                    {"id":"1","text":"First","required":true},
+                    {"id":"2","text":"Second","required":true},
+                    {"id":"3","text":"Other"}
+                ]
+            }))
+            .unwrap();
+            field.requirements(&Answer {
+                value,
+                ..Answer::missing()
+            })
+        };
+        assert_eq!(requirements("Freetext", json!("  ")), (1, 1));
+        assert_eq!(requirements("Radio", json!("First")), (1, 0));
+        assert_eq!(requirements("Radio", json!("Unknown")), (1, 1));
+        assert_eq!(requirements("Checkbox", json!(["1", "Other"])), (2, 1));
+        assert_eq!(requirements("Checkbox", json!(["1", "Second"])), (2, 0));
     }
 
     #[test]

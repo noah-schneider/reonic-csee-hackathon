@@ -6,6 +6,7 @@ mod checklist;
 mod checklist_fields;
 mod checklist_navigation;
 mod connection;
+mod departure;
 mod field_input;
 mod find;
 mod follow_up;
@@ -915,7 +916,7 @@ impl Render for Landing {
                     Pane::Checklist => div()
                         .px(px(if phone { 16. } else { 24. }))
                         .when(!self.checklist_state.is_index(), |s| s.pb_5())
-                        .child(self.render_checklist(window, cx)),
+                        .child(self.render_checklist(phone, window, cx)),
                 }
             })
             .mb(dock_space);

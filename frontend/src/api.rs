@@ -375,11 +375,7 @@ pub fn photo_answer(item: &Item, change: Option<(&str, &str)>) -> Value {
         {
             vec![file.to_owned()]
         } else {
-            item.photos
-                .iter()
-                .find(|(name, _)| name == &slot.title)
-                .map(|(_, files)| files.clone())
-                .unwrap_or_default()
+            item.slot_files(slot).to_vec()
         };
         missing |= slot.required && files.is_empty();
         if !files.is_empty() {
@@ -590,6 +586,21 @@ mod tests {
                     .expect("ingested visit");
                 let visit = load(&choice.id, BTreeMap::new()).await.unwrap();
                 assert_eq!(visit.homeowner, name);
+                let data: Value = json("GET", &format!("/{}/checklist", choice.id), None)
+                    .await
+                    .unwrap();
+                let stats = &data["completion"];
+                let missing = stats["totalRequiredTasks"].as_u64().unwrap()
+                    - stats["doneRequiredTasks"].as_u64().unwrap();
+                assert_eq!(
+                    visit
+                        .items
+                        .iter()
+                        .map(|i| i.missing_required)
+                        .sum::<usize>(),
+                    missing as usize,
+                    "{name}"
+                );
                 assert!(visit.run.as_ref().is_some_and(|r| r.status == "COMPLETED"));
                 if name == "Martina Winkler" {
                     assert!(visit.documents.iter().any(|document| {

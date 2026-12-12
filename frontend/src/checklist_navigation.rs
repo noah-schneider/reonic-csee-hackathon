@@ -22,6 +22,7 @@ pub(super) enum Page {
     Section(usize),
     /// Snapshot membership only. Always render live answers so save and undo stay in place.
     Remaining(Vec<usize>),
+    Departure(crate::departure::Departure),
 }
 
 impl Page {
@@ -34,7 +35,7 @@ impl Page {
 
     pub(super) fn includes(&self, section: &Section<'_>, index: usize) -> bool {
         match self {
-            Self::Index => false,
+            Self::Index | Self::Departure(_) => false,
             Self::Section(current) => section.range().contains(current),
             Self::Remaining(fields) => fields.binary_search(&index).is_ok(),
         }
@@ -338,7 +339,7 @@ impl Landing {
                     .px_3()
                     .overflow_y_scroll()
                     .track_scroll(&self.checklist_state.index_scroll)
-                    .child(self.section_index(cx)),
+                    .child(self.section_index(false, cx)),
             )
     }
 
@@ -356,6 +357,7 @@ impl Landing {
             .when(split, |s| s.pl_4());
         let bar = match &self.checklist_state.page {
             Page::Index => return self.index_bar(false, width, cx),
+            Page::Departure(_) => bar.child(self.departure_title()),
             Page::Remaining(fields) => {
                 let open = fields
                     .iter()
@@ -452,8 +454,11 @@ impl Landing {
         }
     }
 
-    pub(super) fn section_index(&self, cx: &mut Context<Self>) -> Div {
+    pub(super) fn section_index(&self, phone: bool, cx: &mut Context<Self>) -> Div {
         let mut list = div().flex().flex_col().children(self.priority_link(cx));
+        if phone && self.visit.items.iter().any(crate::departure::outstanding) {
+            list = list.child(self.departure_link(cx));
+        }
         let all = sections(&self.visit.items);
         for group in all.chunk_by(|a, b| a.trade() == b.trade()) {
             let index = group[0].start;

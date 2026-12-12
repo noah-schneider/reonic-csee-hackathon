@@ -539,8 +539,7 @@ impl Landing {
         let before = std::mem::take(&mut self.visit.items);
         self.visit.apply_checklist(checklist);
         self.follow_up.changed(&self.visit);
-        self.checklist_state
-            .forget_reopened_trades(&self.visit.items);
+        self.checklist_state.reconcile(&before, &self.visit.items);
         self.field_inputs.remove(field);
         if !self
             .visit
@@ -553,6 +552,13 @@ impl Landing {
             // positional references to different questions.
             self.source_popup = None;
             self.find = None;
+            if matches!(
+                self.checklist_state.page,
+                crate::checklist_navigation::Page::Departure(_)
+            ) {
+                self.checklist_state.review = None;
+                return;
+            }
             self.checklist_state = Default::default();
             self.checklist_state.page = self
                 .visit

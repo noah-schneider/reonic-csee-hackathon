@@ -145,10 +145,10 @@ impl Landing {
 
     pub(super) fn review_bar(&self, review: &Review, width: f32, cx: &mut Context<Self>) -> Div {
         let item = &self.visit.items[review.index];
-        let title = if item.status == Status::Conflict {
-            "Resolve conflict"
-        } else {
-            "Check on site"
+        let title = match item.status {
+            Status::Conflict => "Resolve conflict",
+            Status::Missing => "Add details",
+            _ => "Check on site",
         };
         let context = format!(
             "{} · {}",

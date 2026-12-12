@@ -29,6 +29,9 @@ impl ChecklistState {
     /// Keep a section or open-items snapshot anchored to field IDs as conditions change.
     pub(super) fn reconcile(&mut self, before: &[Item], after: &[Item]) {
         self.forget_reopened_trades(after);
+        if let Page::Departure(page) = &mut self.page {
+            page.remember(after);
+        }
         if before.iter().map(|i| &i.id).eq(after.iter().map(|i| &i.id)) {
             return;
         }
@@ -39,6 +42,7 @@ impl ChecklistState {
         self.target = None;
         self.editing = None;
         self.page = match &self.page {
+            Page::Departure(_) => return,
             Page::Index => Page::Index,
             Page::Section(i) => moved(*i).map(Page::Section).unwrap_or_default(),
             Page::Remaining(fields) => {
@@ -219,15 +223,19 @@ impl Landing {
 
     pub(crate) fn render_checklist(
         &mut self,
+        phone: bool,
         window: &mut gpui::Window,
         cx: &mut Context<Self>,
     ) -> Div {
         if self.checklist_state.is_index() {
-            return self.section_index(cx);
+            return self.section_index(phone, cx);
         }
         self.ensure_field_inputs(window, cx);
         if let Some(review) = &self.checklist_state.review {
             return self.render_review(review, cx);
+        }
+        if let Page::Departure(page) = &self.checklist_state.page {
+            return self.departure_view(page, cx);
         }
         let mut list = div().flex().flex_col();
         let all = sections(&self.visit.items);
@@ -288,9 +296,31 @@ impl Landing {
         replace: bool,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
+        let action = if replace { "Change photo" } else { "Add photo" };
+        self.photo_action(index, slot, action, cx)
+            .justify_center()
+            .gap_2()
+            .rounded_md()
+            .when(self.checklist_state.review.is_some() && !replace, |s| {
+                s.w_full().bg(rgb(TINT))
+            })
+            .child(icon(
+                include_bytes!("../assets/icons/photos.svg"),
+                18.,
+                0x2350c8,
+            ))
+            .child(label(action, 14., 0x2350c8).font_weight(FontWeight::MEDIUM))
+    }
+
+    pub(super) fn photo_action(
+        &self,
+        index: usize,
+        slot: &crate::visit::PhotoSlot,
+        action: &str,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
         let id = slot.id.clone();
         let name = slot.title.clone();
-        let action = if replace { "Change photo" } else { "Add photo" };
         let enabled = (crate::media::SUPPORTED || !self.visit.photos.is_empty())
             && self.media.mode == "idle"
             && self.can_save();
@@ -298,20 +328,9 @@ impl Landing {
             SharedString::from(format!("capture-{id}")),
             format!("{action} for {name}"),
         )
-        .min_h(px(44.))
-        .justify_center()
-        .gap_2()
-        .rounded_md()
-        .when(self.checklist_state.review.is_some() && !replace, |s| {
-            s.w_full().bg(rgb(TINT))
+        .when(!enabled, |s| {
+            s.opacity(0.55).cursor_default().tab_stop(false)
         })
-        .child(icon(
-            include_bytes!("../assets/icons/photos.svg"),
-            18.,
-            0x2350c8,
-        ))
-        .child(label(action, 14., 0x2350c8).font_weight(FontWeight::MEDIUM))
-        .when(!enabled, |s| s.opacity(0.55))
         .when(enabled, |s| {
             s.on_click(cx.listener(move |this, event, win, cx| {
                 this.open_source(index, name.clone(), event, win, cx);

@@ -183,13 +183,8 @@ impl Landing {
         let mut row = div().flex().flex_col().gap_2();
         let mut complete = true;
         for (n, slot) in item.slots.iter().enumerate() {
-            let files = item
-                .photos
-                .iter()
-                .find(|(name, _)| *name == slot.title)
-                .map(|(_, files)| files.as_slice())
-                .unwrap_or_default();
-            if files.is_empty() && item.status == Status::Filled {
+            let files = item.slot_files(slot);
+            if files.is_empty() && !slot.required && item.status == Status::Filled {
                 continue;
             }
             complete &= !(slot.required && files.is_empty());
