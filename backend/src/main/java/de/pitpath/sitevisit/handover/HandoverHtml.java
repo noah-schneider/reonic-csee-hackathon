@@ -218,7 +218,7 @@ public final class HandoverHtml {
     private static void offers(StringBuilder out, List<OfferInterest> offers) {
         if (offers == null || offers.isEmpty()) return;
         section(out, "Offers the customer is interested in", null);
-        out.append("<table class=\"grid\"><tr><th>Offer</th><th class=\"how\">Rough range</th></tr>");
+        out.append("<table class=\"grid\"><tr><th>Offer</th><th class=\"price\">Rough range</th></tr>");
         int low = 0;
         int high = 0;
         int monthlyLow = 0;
@@ -228,7 +228,7 @@ public final class HandoverHtml {
         for (OfferInterest o : offers) {
             out.append("<tr class=\"keep\"><td><div class=\"strong\">").append(esc(o.name())).append("</div>");
             if (!blank(o.note())) out.append("<div class=\"muted\">").append(esc(o.note())).append("</div>");
-            out.append("</td><td class=\"how\">").append(esc(price(o))).append("</td></tr>");
+            out.append("</td><td class=\"price\">").append(unbroken(priceParts(o))).append("</td></tr>");
             if (o.fromEur() != null || o.toEur() != null) {
                 oneOff = true;
                 low += o.fromEur() == null ? 0 : o.fromEur();
@@ -245,20 +245,31 @@ public final class HandoverHtml {
             if (oneOff) parts.add(range(low, high));
             if (monthly) parts.add((oneOff ? "+ " : "") + range(monthlyLow, monthlyHigh) + " per month");
             out.append("<tr class=\"keep total\"><td><div class=\"strong\">Rough total</div>")
-                    .append("<div class=\"muted\">Placeholder guide prices, not a quote</div></td><td class=\"how strong\">")
-                    .append(esc(String.join(" ", parts))).append("</td></tr>");
+                    .append("<div class=\"muted\">Placeholder guide prices, not a quote</div></td><td class=\"price strong\">")
+                    .append(unbroken(parts)).append("</td></tr>");
         }
         out.append("</table>");
     }
 
     /** One-off range, monthly fee, or both. */
     static String price(OfferInterest o) {
+        return String.join(" ", priceParts(o));
+    }
+
+    private static List<String> priceParts(OfferInterest o) {
         boolean oneOff = o.fromEur() != null || o.toEur() != null;
         boolean monthly = o.monthlyFromEur() != null || o.monthlyToEur() != null;
-        if (!oneOff && !monthly) return "On request";
-        String text = oneOff ? range(o.fromEur(), o.toEur()) : "";
-        if (monthly) text += (oneOff ? " + " : "") + range(o.monthlyFromEur(), o.monthlyToEur()) + " per month";
-        return text;
+        if (!oneOff && !monthly) return List.of("On request");
+        List<String> parts = new ArrayList<>();
+        if (oneOff) parts.add(range(o.fromEur(), o.toEur()));
+        if (monthly) parts.add((oneOff ? "+ " : "") + range(o.monthlyFromEur(), o.monthlyToEur()) + " per month");
+        return parts;
+    }
+
+    /** Each part stays on one line; a narrow column breaks only between the one-off range and the monthly fee. */
+    private static String unbroken(List<String> parts) {
+        return parts.stream().map(p -> "<span class=\"nw\">" + esc(p) + "</span>")
+                .collect(java.util.stream.Collectors.joining(" "));
     }
 
     private static void funding(StringBuilder out, FundingTotal funding) {
@@ -438,6 +449,8 @@ public final class HandoverHtml {
             .grid td { padding: 0.45em 0.6em 0.45em 0; border-bottom: 1px solid #e4e4e7; }
             .grid .who { width: 9em; }
             .grid .how { width: 11em; }
+            .grid .price { width: 15em; text-align: right; padding-right: 0; }
+            .nw { white-space: nowrap; }
             .grid .status { width: 5.2em; text-align: right; padding-right: 0; }
             .paper td { padding-top: 0.32em; padding-bottom: 0.32em; }
             .paper .pv { width: 36%; }
@@ -488,6 +501,7 @@ public final class HandoverHtml {
               .cols td.col, .cols td.col + td.col { display: block; width: auto; padding: 0; }
               .photos td.photo { width: 50%; }
               .grid .how { display: none; }
+              .grid .price { width: auto; }
               .grid .who { width: 6.5em; }
               .list td.tag { width: 6.4em; }
               .topbar .meta .muted { display: none; }

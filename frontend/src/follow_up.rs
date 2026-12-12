@@ -56,8 +56,9 @@ impl Visit {
     }
 
     /// KfW 458 applies to heat pumps; a PV-only visit gets the "no federal grant" note.
+    /// Same rule as the API: every scope except solar only includes a heat pump.
     fn heat_pump(&self) -> bool {
-        self.scope.contains("Heat pump") || self.scope == "Site visit"
+        self.scope != crate::visit::scope_name("pv")
     }
 }
 
@@ -823,5 +824,14 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(follow.mode(), Mode::Choose);
+    }
+
+    #[test]
+    fn only_a_solar_visit_gets_the_pv_note() {
+        let mut visit = Visit::default();
+        for (scope, heat_pump) in [("pv", false), ("hp", true), ("both", true), ("", true)] {
+            visit.scope = crate::visit::scope_name(scope);
+            assert_eq!(visit.heat_pump(), heat_pump, "{scope}");
+        }
     }
 }

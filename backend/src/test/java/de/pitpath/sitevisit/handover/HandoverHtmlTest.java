@@ -73,10 +73,13 @@ class HandoverHtmlTest {
     @Test
     void optionalSectionsRenderWhenProvided() throws Exception {
         String html = web(withExtras(HandoverAssemblerTest.pvHandover(), "Jürgen Müller"));
-        assertThat(html).contains("Floor plans").contains("plan.svg").contains("Wallbox").contains("1.200 € – 1.800 €")
+        String text = html.replaceAll("<[^>]+>", "");
+        assertThat(text).contains("Floor plans").contains("plan.svg").contains("Wallbox").contains("1.200 € – 1.800 €")
                 .contains("500 € – 1.500 € + 3 € – 8 € per month")
                 .contains("Rough total").contains("1.700 € – 3.300 € + 3 € – 8 € per month")
                 .contains("Expected funding total").contains("12.500 €");
+        // A range never wraps in the middle, and the price column is not the one phones hide.
+        assertThat(html).contains("<td class=\"price\"><span class=\"nw\">500 € – 1.500 €</span> <span class=\"nw\">+ 3 € – 8 € per month</span></td>");
     }
 
     @Test
