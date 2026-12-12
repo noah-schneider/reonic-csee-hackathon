@@ -476,6 +476,14 @@ pub async fn save(id: &str, field: &str, value: Option<Value>) -> Result<Checkli
     .await
 }
 
+pub(super) async fn review_detail(
+    id: &str,
+    edit: &crate::project_details::Decision,
+) -> Result<Vec<crate::project_details::Detail>> {
+    let saved: Checklist = json("PUT", &edit.path(id), Some(edit.payload())).await?;
+    Ok(saved.photo_details)
+}
+
 pub async fn save_marks(
     id: &str,
     photo: &str,

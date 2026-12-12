@@ -331,7 +331,8 @@ impl Landing {
                         })
                         .when(!compact, |s| s.py_3())
                         .when(highlight, |s| s.bg(rgb(TINT)))
-                        .child(self.item_row(index, item, cx).anchor_scroll(target)),
+                        .child(self.item_row(index, item, cx).anchor_scroll(target))
+                        .children(self.project_for_field(index, cx)),
                 );
                 first = false;
             }

@@ -11,6 +11,7 @@ use crate::{BLUE, INK, LINE, Landing, MUTED, Pane, Surface, TINT, WHITE, button,
 pub(super) struct SourcePopup {
     pub(super) index: usize,
     pub(super) editing: bool,
+    pub(super) detail: Option<crate::project_details::Panel>,
     pub(super) selected_photo: Option<String>,
     pub(super) removal: Option<crate::photo_removal::Review>,
     pub(super) slot: Option<String>,
@@ -80,6 +81,7 @@ impl Landing {
         self.nav.source = Some(SourcePopup {
             index,
             editing: false,
+            detail: None,
             selected_photo: None,
             removal: None,
             slot: None,
@@ -310,17 +312,19 @@ impl Landing {
 
         let value = answer(item);
         let has_source = source_count(item) > 0;
-        let editable = popup.slot.is_none()
+        let editable = popup.detail.is_none()
+            && popup.slot.is_none()
             && self.nav.pane == Pane::Checklist
             && item.status == Status::Filled
             && self.can_save();
         let choices = item.choices().filter(|_| {
-            popup.slot.is_none()
+            popup.detail.is_none()
+                && popup.slot.is_none()
                 && self.nav.pane == Pane::Checklist
                 && self.can_save()
                 && (item.status == Status::Filled || item.entered_at.is_some())
         });
-        let picking = popup.slot.is_some();
+        let picking = popup.detail.is_some() || popup.slot.is_some();
         let content = div()
             .id("source-scroll")
             .track_scroll(&popup.scroll)
@@ -364,7 +368,12 @@ impl Landing {
                     )
                 }
             })
-            .when(picking, |s| s.child(self.slot_picker(popup, cx)))
+            .when_some(popup.detail.as_ref(), |s, detail| {
+                s.child(self.project_panel(detail, popup.index, popup.editing, cx))
+            })
+            .when(popup.slot.is_some(), |s| {
+                s.child(self.slot_picker(popup, cx))
+            })
             .when(
                 !picking && item.status != Status::Filled && self.checklist_state.review.is_none(),
                 |s| {
@@ -475,6 +484,8 @@ impl Landing {
             .role(Role::Dialog)
             .aria_label(if popup.removal.is_some() {
                 "Review photo links".to_owned()
+            } else if popup.detail.is_some() {
+                popup.title.clone()
             } else if picking {
                 format!("Add photo for {}", popup.title)
             } else {

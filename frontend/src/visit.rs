@@ -75,6 +75,8 @@ pub(super) struct Checklist {
     locks: BTreeMap<String, Lock>,
     #[serde(default, rename = "fieldReminders")]
     reminders: BTreeMap<String, Reminder>,
+    #[serde(default, rename = "photoDetails")]
+    pub photo_details: Vec<crate::project_details::Detail>,
     #[serde(default, rename = "retiredPhotoLinks")]
     pub retired_photo_links: BTreeMap<String, String>,
     #[serde(default, rename = "hiddenItemIds")]
@@ -328,6 +330,7 @@ pub struct VisitChoice {
 
 #[derive(Default)]
 pub struct Visit {
+    pub photo_details: Vec<crate::project_details::Detail>,
     pub retired_photo_links: BTreeMap<String, String>,
     pub id: String,
     pub homeowner: String,
@@ -428,6 +431,7 @@ impl Visit {
     }
 
     pub(super) fn apply_checklist(&mut self, mut checklist: Checklist) {
+        self.photo_details = checklist.photo_details;
         self.retired_photo_links = checklist.retired_photo_links;
         self.cached_only = checklist.cached_only;
         self.questions = checklist.questions;

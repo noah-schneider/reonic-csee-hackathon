@@ -159,6 +159,7 @@ impl Landing {
                     }),
             );
         }
+        content = content.children(self.project_for_photo(photo, cx));
         for (i, source) in self
             .visit
             .documents

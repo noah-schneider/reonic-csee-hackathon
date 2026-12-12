@@ -162,9 +162,12 @@ impl Step {
         app.gallery.enlarged = self.viewer.filter(|_| photo.is_some());
         app.nav.find = self.find;
         app.nav.source = self.popup.filter(|p| {
-            p.selected_photo
-                .as_deref()
-                .is_none_or(|key| available(key).is_some())
+            p.detail
+                .as_ref()
+                .is_none_or(|d| d.current(&app.visit, p.index))
+                && p.selected_photo
+                    .as_deref()
+                    .is_none_or(|key| available(key).is_some())
         });
         if let Some(popup) = &mut app.nav.source {
             // Moving forward must never revive a pending destructive request.

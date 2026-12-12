@@ -37,6 +37,7 @@ enum Operation {
     FinishVisit,
     Check(String),
     Marks(String, u64, Vec<crate::marks::Mark>),
+    Detail(crate::project_details::Decision),
     Remove(String, String, Option<String>),
     Photos(Vec<media::ImportedPhoto>),
     Source(std::sync::Arc<api::Upload>),
@@ -54,6 +55,7 @@ enum Response {
     Created(String),
     Checked(String, crate::visit::Quality),
     Marked(String, crate::marks::Annotations),
+    Detail(String, Vec<crate::project_details::Detail>),
     Removed(String, Checklist),
     Uploaded(
         Option<String>,
@@ -72,6 +74,7 @@ impl Operation {
             Self::Source(_) => "File not saved.",
             Self::Remove(..) => "Check photo links again.",
             Self::Marks(..) => "Photo mark not saved.",
+            Self::Detail(_) => "Photo detail not saved.",
             Self::Check(_) => "Photo saved. Check failed.",
             Self::Photos(_) => "Photo saved on this device only.",
         }
@@ -461,6 +464,16 @@ impl Landing {
         }
     }
 
+    pub(super) fn review_photo_detail(
+        &mut self,
+        edit: crate::project_details::Decision,
+        cx: &mut Context<Self>,
+    ) {
+        if self.can_save() && !self.failed() {
+            self.connect(Operation::Detail(edit), cx);
+        }
+    }
+
     pub(super) fn check_photo(&mut self, id: String, cx: &mut Context<Self>) {
         self.connect(Operation::Check(id), cx);
     }
@@ -542,6 +555,10 @@ impl Landing {
                     Operation::Remove(photo, version, target) => Ok(Response::Removed(
                         photo.clone(),
                         api::remove_photo(&id, photo, version, target.as_deref()).await?,
+                    )),
+                    Operation::Detail(edit) => Ok(Response::Detail(
+                        edit.version.clone(),
+                        api::review_detail(&id, edit).await?,
                     )),
                     Operation::Marks(photo, version, marks) => Ok(Response::Marked(
                         photo.clone(),
@@ -651,6 +668,22 @@ impl Landing {
                         } else {
                             this.watch_schedule(cx);
                         }
+                    }
+                    Err(error) if matches!(op, Operation::Detail(_)) => {
+                        if let Operation::Detail(edit) = &op
+                            && let Some(panel) =
+                                this.nav.source.as_mut().and_then(|p| p.detail.as_mut())
+                            && panel.version == edit.version
+                        {
+                            panel.error = Some(if error.len() <= 150 {
+                                error
+                            } else {
+                                "Detail not saved. Check the connection and try again.".into()
+                            });
+                        } else {
+                            this.connection.retry = Some(op);
+                        }
+                        this.sync_visits(cx);
                     }
                     Err(error) if matches!(op, Operation::Remove(..)) => {
                         if let Operation::Remove(photo, ..) = &op {
@@ -765,6 +798,18 @@ impl Landing {
                 self.update_answers(&field, checklist, true, cx)
             }
             Response::Removed(id, checklist) => self.removed_photo(&id, checklist, cx),
+            Response::Detail(version, details) => {
+                self.visit.photo_details = details;
+                if self
+                    .nav
+                    .source
+                    .as_ref()
+                    .and_then(|p| p.detail.as_ref())
+                    .is_some_and(|p| p.version == version)
+                {
+                    self.nav.source = None;
+                }
+            }
             Response::Marked(id, annotations) => {
                 if let Some(photo) = self.visit.photos.iter_mut().find(|p| p.id == id) {
                     photo.annotations = annotations;

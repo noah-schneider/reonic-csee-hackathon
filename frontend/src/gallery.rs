@@ -10,6 +10,7 @@ pub(super) struct GalleryState {
     pub enlarged: Option<Viewer>,
     pub notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     pub checks_open: bool,
+    pub dismissed_details: bool,
     pub note_anchor: Option<gpui::ScrollAnchor>,
     pub scroll: ScrollHandle,
     pub strip: ScrollHandle,
@@ -87,6 +88,7 @@ impl Landing {
     pub(super) fn select_photo(&mut self, index: usize, cx: &mut Context<Self>) {
         self.gallery.selected = index;
         self.gallery.checks_open = false;
+        self.gallery.dismissed_details = false;
         self.gallery.scroll.set_offset(Default::default());
         self.nav.scroll[Pane::Photos as usize].set_offset(Default::default());
         if let Some(viewer) = &mut self.gallery.enlarged {

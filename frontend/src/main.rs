@@ -29,6 +29,7 @@ mod photo_details;
 mod photo_quality;
 mod photo_removal;
 mod pitch;
+mod project_details;
 mod references;
 mod review;
 mod schedule;

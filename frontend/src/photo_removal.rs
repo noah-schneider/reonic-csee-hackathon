@@ -313,7 +313,7 @@ impl Landing {
                 .collect::<Vec<_>>();
             if choices.is_empty() {
                 let detail = if usage.identical_only {
-                    "This photo has marks. Only an identical copy can keep them in place. No copy is available."
+                    "This photo has marks or confirmed details. No identical copy is available."
                 } else {
                     "Add a replacement photo first to keep these links."
                 };
@@ -328,7 +328,7 @@ impl Landing {
                 .when(usage.identical_only, |s| {
                     s.child(
                         label(
-                            "Only identical copies can keep the marks in place.",
+                            "Only an identical copy can keep marks and confirmed details.",
                             14.,
                             MUTED,
                         )
