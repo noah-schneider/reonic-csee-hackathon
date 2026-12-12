@@ -1,0 +1,42 @@
+{
+  "program": "KfW 458 – Heizungsförderung für Privatpersonen, Wohngebäude",
+  "asOf": "2026-07-21",
+  "source": "https://www.kfw.de/inlandsfoerderung/Privatpersonen/Bestehende-Immobilie/F%C3%B6rderprodukte/Heizungsf%C3%B6rderung-f%C3%BCr-Privatpersonen-Wohngeb%C3%A4ude-(458)/",
+  "notes": "Rules for applications submitted from 21.07.2026. Estimates only; the KfW approval is binding. No efficiency bonus.",
+  "basePercent": 30,
+  "minimumBuildingPermitAgeYears": 5,
+  "climateSpeedBonus": {
+    "schedule": [
+      { "from": "2026-07-21", "percent": 16 },
+      { "from": "2027-02-01", "percent": 12 }
+    ],
+    "requiresOwnerOccupier": true,
+    "requiresWorkingHeating": true,
+    "qualifyingHeatingTypes": ["OIL", "COAL", "GAS_FLOOR", "NIGHT_STORAGE"],
+    "ageQualifyingHeatingTypes": ["GAS", "BIOMASS"],
+    "minimumAgeYears": 20
+  },
+  "incomeBonus": {
+    "requiresOwnerOccupier": true,
+    "withoutChild": [
+      { "maxIncomeEur": 30000, "percent": 40 },
+      { "maxIncomeEur": 40000, "percent": 30 },
+      { "maxIncomeEur": 50000, "percent": 10 }
+    ],
+    "withChild": [
+      { "maxIncomeEur": 40000, "percent": 40 },
+      { "maxIncomeEur": 50000, "percent": 30 },
+      { "maxIncomeEur": 60000, "percent": 10 }
+    ]
+  },
+  "maxTotalPercent": 70,
+  "topIncomeTierPercent": 40,
+  "maxTotalPercentTopIncomeTier": 80,
+  "eligibleCostCaps": [
+    { "fromUnit": 1, "toUnit": 1, "eur": 28000 },
+    { "fromUnit": 2, "toUnit": 6, "eur": 15000 },
+    { "fromUnit": 7, "toUnit": null, "eur": 8000 }
+  ],
+  "assumedHeatPumpCostEur": 35000,
+  "roundToEur": 100
+}
