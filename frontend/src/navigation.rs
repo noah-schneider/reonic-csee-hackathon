@@ -37,7 +37,6 @@ enum Screen {
     Root(Pane),
     Departure,
     Section,
-    Remaining,
     Review(usize),
     EditDetail(usize),
     EditAnswer(usize),
@@ -139,7 +138,6 @@ impl Step {
                         .and_then(|id| items.iter().position(|i| i.id == *id));
                     self.checklist.page = mapped.map(Page::Section).unwrap_or_default();
                 }
-                Page::Remaining(_) => self.checklist.page = Page::Index,
                 Page::Index => {}
             }
         }
@@ -337,7 +335,6 @@ impl Landing {
                 }
                 match self.checklist_state.page {
                     Page::Departure(_) if !split => Screen::Departure,
-                    Page::Remaining(_) => Screen::Remaining,
                     Page::Section(_) => Screen::Section,
                     _ => Screen::Root(Pane::Checklist),
                 }

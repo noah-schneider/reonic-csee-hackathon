@@ -53,14 +53,13 @@ pub(super) fn detail_title(item: &Item) -> &str {
     }
 }
 
-pub(super) fn compact_answer(item: &Item, remaining: bool) -> bool {
+pub(super) fn compact_answer(item: &Item) -> bool {
     item.status == Status::Filled
         && !matches!(item.control, AnswerControl::Photos)
         && !item.text_rows().is_some_and(|rows| rows > 1)
         && !item.values.iter().any(|v| v.contains('\n'))
-        // Keep choices in the open-items working set editable in place.
-        && !(remaining && item.choices().is_some())
-        && !(matches!(item.control, AnswerControl::Checkboxes(_)) && item.recorded_values().is_empty())
+        && !(matches!(item.control, AnswerControl::Checkboxes(_))
+            && item.recorded_values().is_empty())
 }
 
 fn option_label(title: &str, value: &str) -> String {
@@ -157,11 +156,7 @@ impl Landing {
             .w_full()
             .flex()
             .flex_col();
-        let remaining = matches!(
-            self.checklist_state.page,
-            crate::checklist_navigation::Page::Remaining(_)
-        );
-        if compact_answer(item, remaining) {
+        if compact_answer(item) {
             return row.child(self.detail_row(index, detail_title(item), cx));
         }
 

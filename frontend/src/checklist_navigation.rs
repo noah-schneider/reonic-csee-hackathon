@@ -6,7 +6,6 @@ use crate::checklist::is_open;
 use crate::visit::{Item, Status};
 use crate::{
     INK, LINE, Landing, MUTED, Pane, TINT, Trade, back_button, button, icon, label, page_bar,
-    page_title,
 };
 
 #[derive(Default, Clone)]
@@ -15,39 +14,22 @@ pub(super) enum Page {
     Index,
     /// Any field in the current section.
     Section(usize),
-    /// Snapshot membership only. Always render live answers so save and undo stay in place.
-    Remaining(Vec<usize>),
     Departure(crate::departure::Departure),
 }
 
 impl Page {
     pub(super) fn initial_detail(items: &[Item]) -> Self {
-        match Self::remaining(items) {
-            Self::Index if !items.is_empty() => Self::Section(0),
-            Self::Remaining(_) => Self::Departure(crate::departure::Departure::new(items)),
-            page => page,
-        }
-    }
-
-    pub(super) fn includes(&self, section: &Section<'_>, index: usize) -> bool {
-        match self {
-            Self::Index | Self::Departure(_) => false,
-            Self::Section(current) => section.range().contains(current),
-            Self::Remaining(fields) => fields.binary_search(&index).is_ok(),
-        }
-    }
-
-    fn remaining(items: &[Item]) -> Self {
-        let fields: Vec<_> = items
-            .iter()
-            .enumerate()
-            .filter_map(|(i, item)| is_open(item.status).then_some(i))
-            .collect();
-        if fields.is_empty() {
+        if items.iter().any(|item| is_open(item.status)) {
+            Self::Departure(crate::departure::Departure::new(items))
+        } else if items.is_empty() {
             Self::Index
         } else {
-            Self::Remaining(fields)
+            Self::Section(0)
         }
+    }
+
+    pub(super) fn includes(&self, section: &Section<'_>) -> bool {
+        matches!(self, Self::Section(current) if section.range().contains(current))
     }
 }
 
@@ -195,28 +177,6 @@ impl Section<'_> {
             .filter(|item| is_open(item.status))
             .count()
     }
-
-    pub(super) fn context_heading(&self) -> gpui::Stateful<Div> {
-        div()
-            .id(("open-section", self.start))
-            .flex()
-            .items_center()
-            .gap_2()
-            .pt_1()
-            .pb_2()
-            .child(trade_icon(self.trade()))
-            .child(
-                label(
-                    format!("{} · {}", trade_name(self.trade()), self.name()),
-                    16.,
-                    INK,
-                )
-                .font_weight(FontWeight::SEMIBOLD)
-                .min_w_0()
-                .flex_1()
-                .line_height(px(22.)),
-            )
-    }
 }
 
 impl Landing {
@@ -241,10 +201,6 @@ impl Landing {
             win,
             cx,
         );
-    }
-
-    pub(super) fn show_open_fields(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        self.checklist_page(Page::remaining(&self.visit.items), win, cx);
     }
 
     fn reveal_field(&mut self, index: usize, win: &mut Window, cx: &mut Context<Self>) {
@@ -294,19 +250,6 @@ impl Landing {
         let detail = match &self.checklist_state.page {
             Page::Index => return None,
             Page::Departure(_) => bar.child(self.departure_title()),
-            Page::Remaining(fields) => {
-                let open = fields
-                    .iter()
-                    .filter(|&&i| is_open(self.visit.items[i].status))
-                    .count();
-                bar.child(page_title("Open items")).when(!split, |s| {
-                    s.child(if open == 0 {
-                        label("Complete", 14., MUTED)
-                    } else {
-                        label(format!("{open} left"), 14., MUTED)
-                    })
-                })
-            }
             Page::Section(selected) => {
                 let all = sections(&self.visit.items);
                 let (n, section) = all
@@ -605,7 +548,8 @@ mod tests {
     fn visible(page: &Page, items: &[Item]) -> Vec<usize> {
         sections(items)
             .into_iter()
-            .flat_map(|section| section.range().filter(move |&i| page.includes(&section, i)))
+            .filter(|section| page.includes(section))
+            .flat_map(|section| section.range())
             .collect()
     }
 
@@ -682,10 +626,6 @@ mod tests {
         assert_eq!(sections(&other.items).len(), 9);
         assert_eq!(directory(&first).len(), common.len());
         assert_eq!(directory(&first), directory(&other));
-        assert_ne!(
-            visible(&Page::remaining(&first.items), &first.items),
-            visible(&Page::remaining(&other.items), &other.items)
-        );
         for section in sections(&other.items) {
             for target in section.range() {
                 assert_eq!(
@@ -697,32 +637,20 @@ mod tests {
     }
 
     #[test]
-    fn open_work_keeps_its_order_until_reopened_even_after_the_last_answer() {
+    fn desktop_opens_before_leaving_when_fields_need_attention() {
         let mut visit = Visit::load(1);
-        let page = Page::remaining(&visit.items);
-        let expected = visit
-            .items
-            .iter()
-            .enumerate()
-            .filter_map(|(i, item)| is_open(item.status).then_some(i))
-            .collect::<Vec<_>>();
-        assert_eq!(visible(&page, &visit.items), expected);
-        for &i in &expected {
-            visit.items[i].status = Status::Filled;
-            assert_eq!(visible(&page, &visit.items), expected);
-            assert!(!visible(&Page::remaining(&visit.items), &visit.items).contains(&i));
+        assert!(matches!(
+            Page::initial_detail(&visit.items),
+            Page::Departure(_)
+        ));
+        for item in &mut visit.items {
+            item.status = Status::Filled;
         }
-        assert!(matches!(Page::remaining(&visit.items), Page::Index));
         assert!(matches!(
             Page::initial_detail(&visit.items),
             Page::Section(0)
         ));
-        visit.items[expected[0]].status = Status::Missing;
-        assert_eq!(visible(&page, &visit.items), expected);
-        assert_eq!(
-            visible(&Page::remaining(&visit.items), &visit.items),
-            [expected[0]]
-        );
+        assert!(matches!(Page::initial_detail(&[]), Page::Index));
     }
 
     #[test]

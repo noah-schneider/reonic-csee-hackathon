@@ -1,4 +1,4 @@
-//! Fields keep their template order in both the section and the open-items working list.
+//! Fields keep their template order within each section.
 
 use gpui::{
     Context, Div, Entity, FontWeight, ObjectFit, SharedString, Stateful, div, img, prelude::*, px,
@@ -66,7 +66,7 @@ impl ChecklistState {
         self.editing = None;
     }
 
-    /// Keep a section or open-items snapshot anchored to field IDs as conditions change.
+    /// Keep the selected section and review anchored to field IDs as conditions change.
     pub(super) fn reconcile(&mut self, before: &[Item], after: &[Item]) {
         self.forget_reopened_trades(after);
         if let Page::Departure(page) = &mut self.page {
@@ -92,15 +92,6 @@ impl ChecklistState {
             Page::Departure(_) => return,
             Page::Index => Page::Index,
             Page::Section(i) => moved(*i).map(Page::Section).unwrap_or_default(),
-            Page::Remaining(fields) => {
-                let mut anchors: Vec<_> = fields.iter().copied().filter_map(moved).collect();
-                anchors.sort_unstable();
-                if anchors.is_empty() {
-                    Page::Index
-                } else {
-                    Page::Remaining(anchors)
-                }
-            }
         };
     }
 
@@ -319,20 +310,16 @@ impl Landing {
             div().flex().flex_col()
         };
         let all = sections(&self.visit.items);
-        let remaining = matches!(self.checklist_state.page, Page::Remaining(_));
         for (n, section) in all.iter().enumerate() {
+            if !inline && !self.checklist_state.page.includes(section) {
+                continue;
+            }
             let mut first = true;
             let mut group = None;
             for index in section.range() {
                 let item = &self.visit.items[index];
-                if !inline && !self.checklist_state.page.includes(section, index) {
-                    continue;
-                }
                 let mut heading = false;
-                if remaining && first {
-                    list = list.child(section.context_heading().mt_2());
-                    heading = true;
-                } else if !remaining && section.is_grid() && item.group.as_ref() != group {
+                if section.is_grid() && item.group.as_ref() != group {
                     group = item.group.as_ref();
                     if let Some(name) = group {
                         list = list.child(
@@ -349,7 +336,7 @@ impl Landing {
                     && is_open(item.status)
                     && self.checklist_state.editing != Some(index);
                 let compact = self.visit.review_label(item).is_some()
-                    || crate::checklist_fields::compact_answer(item, remaining);
+                    || crate::checklist_fields::compact_answer(item);
                 list = list.child(
                     div()
                         .flex()
@@ -366,7 +353,7 @@ impl Landing {
                 );
                 first = false;
             }
-            if !inline && !remaining && !first {
+            if !inline {
                 list = list.child(self.section_footer(&all, n, cx));
                 break;
             }
@@ -730,7 +717,7 @@ mod tests {
     use crate::visit::Visit;
 
     #[test]
-    fn sync_keeps_the_same_section_and_open_fields_as_conditions_change() {
+    fn sync_keeps_the_same_section_as_conditions_change() {
         let before = Visit::load(0).items;
         let mut after = Visit::load(0).items;
         after.remove(0);
@@ -741,9 +728,6 @@ mod tests {
         };
         state.reconcile(&before, &after);
         assert!(matches!(state.page, Page::Section(1)));
-        state.page = Page::Remaining(vec![0, 2, 3]);
-        state.reconcile(&before, &after);
-        assert!(matches!(state.page, Page::Remaining(ref fields) if fields == &[1, 2]));
         state.page = Page::Section(0);
         state.reconcile(&before, &after);
         assert!(state.is_index());

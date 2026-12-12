@@ -385,23 +385,7 @@ impl Landing {
         if !items.iter().any(|i| page.seen.contains_key(&i.id)) {
             list = list.child(label("No open checklist items", 16., INK).py_4());
         }
-        if items.iter().any(|i| is_open(i.status)) {
-            list = list.child(
-                button("all-open-fields", "All open fields in checklist order")
-                    .w_full()
-                    .justify_center()
-                    .my_2()
-                    .child(label(
-                        "All open fields in checklist order",
-                        14.,
-                        crate::ACTION,
-                    ))
-                    .on_click(cx.listener(|this, _, win, cx| this.show_open_fields(win, cx))),
-            );
-        }
-        list.when_some(self.visit_action(cx), |s, action| {
-            s.child(div().flex().justify_center().child(action))
-        })
+        list
     }
 
     fn departure_photo(&self, index: usize, cx: &mut Context<Self>) -> Div {
