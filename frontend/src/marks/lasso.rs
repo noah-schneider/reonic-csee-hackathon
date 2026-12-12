@@ -122,6 +122,12 @@ fn bounds(points: &[Vertex]) -> Option<Area> {
     })
 }
 
+fn distance_to_edge_squared((u, v): (f32, f32), (x, y): (f32, f32), (mx, my): (f32, f32)) -> f32 {
+    let (dx, dy) = (mx - x, my - y);
+    let t = (((u - x) * dx + (v - y) * dy) / (dx * dx + dy * dy).max(0.0001)).clamp(0., 1.);
+    (u - x - t * dx).powi(2) + (v - y - t * dy).powi(2)
+}
+
 // Ramer–Douglas–Peucker in display pixels. The tolerance only increases for a
 // path that would exceed the server limit. Never truncate the end of a stroke.
 fn simplify(points: &[Vertex], frame: Frame, limit: usize) -> Vec<Vertex> {
@@ -136,16 +142,12 @@ fn simplify(points: &[Vertex], frame: Frame, limit: usize) -> Vec<Vertex> {
         keep[end] = true;
         let mut pending = vec![(0, end)];
         while let Some((a, b)) = pending.pop() {
-            let (x, y) = frame.position(points[a]);
-            let (mx, my) = frame.position(points[b]);
-            let (dx, dy) = (mx - x, my - y);
+            let start = frame.position(points[a]);
+            let end = frame.position(points[b]);
             let mut max = tolerance * tolerance;
             let mut pivot = None;
             for (i, &p) in points.iter().enumerate().take(b).skip(a + 1) {
-                let (u, v) = frame.position(p);
-                let t =
-                    (((u - x) * dx + (v - y) * dy) / (dx * dx + dy * dy).max(0.0001)).clamp(0., 1.);
-                let d = (u - x - t * dx).powi(2) + (v - y - t * dy).powi(2);
+                let d = distance_to_edge_squared(frame.position(p), start, end);
                 if d > max {
                     max = d;
                     pivot = Some(i);
@@ -291,16 +293,30 @@ impl Lasso {
             if path.len() > 3 && frame.distance(path[0], *path.last().unwrap()) < 5. {
                 path.pop();
             }
-            if path.len() == 2 && !self.points.is_empty() {
-                let mut points = self.points.clone();
-                points.extend(path);
-                points
-            } else {
-                path
-            }
+            // A straight swipe is the first side of a new outline. Appending
+            // it to the old polygon would create unintended crossing edges.
+            path
         } else {
             let mut points = self.points.clone();
-            points.push(s.start);
+            // Tapping an existing edge splits that edge in place. Otherwise
+            // continue the perimeter in the order the operator taps it.
+            let n = points.len();
+            let mut insert = n;
+            if n >= 3 {
+                let mut best = 10.0_f32.powi(2);
+                for i in 0..n {
+                    let d = distance_to_edge_squared(
+                        frame.position(s.start),
+                        frame.position(points[i]),
+                        frame.position(points[(i + 1) % n]),
+                    );
+                    if d < best {
+                        best = d;
+                        insert = i + 1;
+                    }
+                }
+            }
+            points.insert(insert, s.start);
             points
         };
         if result.len() > MAX_POINTS {
@@ -382,6 +398,34 @@ mod tests {
         d.track((0.8, 0.1), frame());
         d.cancel();
         assert_eq!(d.points, corners);
+    }
+    #[test]
+    fn a_straight_swipe_starts_a_new_outline_and_undo_restores_the_old_one() {
+        let mut d = Lasso::from(ROOF.map(Vertex::from).to_vec());
+        let line = [(0.45, 0.56), (0.83, 0.66)];
+        stroke(&mut d, &line);
+        assert_eq!(d.points, line.map(Vertex::from));
+        assert!(d.area().is_none());
+        stroke(&mut d, &[(0.53, 0.95)]);
+        assert!(d.area().is_some());
+        d.undo();
+        d.undo();
+        assert_eq!(d.points, ROOF.map(Vertex::from));
+    }
+    #[test]
+    fn tapping_an_existing_edge_inserts_a_corner_between_its_endpoints() {
+        let mut d = Lasso::from(ROOF.map(Vertex::from).to_vec());
+        let p = (0.31, 0.265);
+        stroke(&mut d, &[p]);
+        assert_eq!(
+            d.points,
+            [ROOF[0], p, ROOF[1], ROOF[2], ROOF[3]].map(Vertex::from)
+        );
+        stroke(&mut d, &[p, (0.31, 0.16)]);
+        assert_eq!(d.points[1], Vertex::from((0.31, 0.16)));
+        d.undo();
+        d.undo();
+        assert_eq!(d.points, ROOF.map(Vertex::from));
     }
     #[test]
     fn drawing_a_closed_contour_keeps_diagonals_after_zoom_and_roundtrip() {
