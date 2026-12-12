@@ -44,6 +44,7 @@ impl Landing {
             if !(self.schedule.open
                 || self.nav.source.is_some()
                 || self.gallery.enlarged.is_some()
+                || self.gallery.comparison.is_some()
                 || self.gallery.editor.is_some())
                 || self.focus.modal.contains_focused(window, cx)
             {
@@ -239,7 +240,8 @@ impl Render for Landing {
             }
         };
         let page_offset = self.nav.swipe.offset(Surface::Work, window, cx);
-        let browsing = self.gallery.editor.is_none()
+        let browsing = self.gallery.comparison.is_none()
+            && self.gallery.editor.is_none()
             && self.gallery.enlarged.is_none()
             && !self.schedule.open
             && self.nav.source.is_none();
@@ -502,9 +504,16 @@ impl Render for Landing {
                 let available = height - f32::from(keyboard_inset(window) - safe.bottom);
                 s.child(self.calendar_popover(width, available, safe.top, cx))
             })
-            .when_some(self.nav.source.as_ref(), |s, popup| {
-                s.child(self.source_panel(popup, window, cx))
+            .when_some(self.gallery.comparison.as_ref(), |s, pair| {
+                s.child(self.comparison(pair, window, cx))
             })
+            .when_some(
+                self.nav
+                    .source
+                    .as_ref()
+                    .filter(|_| self.gallery.comparison.is_none()),
+                |s, popup| s.child(self.source_panel(popup, window, cx)),
+            )
             .when_some(self.gallery.enlarged.as_ref(), |s, viewer| {
                 s.child(self.viewer(viewer, window, cx))
             })

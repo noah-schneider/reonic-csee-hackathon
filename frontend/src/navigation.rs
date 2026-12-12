@@ -37,6 +37,7 @@ enum Screen {
     LinkedPhoto(usize),
     Viewer,
     Mark,
+    Comparison,
     Find,
     Source(usize),
     Edit(usize),
@@ -58,6 +59,7 @@ struct Step {
     document_anchor: Option<gpui::ScrollAnchor>,
     viewer: Option<Viewer>,
     mark: Option<crate::marks::Editor>,
+    comparison: Option<crate::compare::Pair>,
     find: Option<Find>,
     popup: Option<SourcePopup>,
     day: bool,
@@ -87,6 +89,7 @@ impl Step {
             document_anchor: app.document_anchor.clone(),
             viewer: app.gallery.enlarged.clone(),
             mark: app.gallery.editor.clone(),
+            comparison: app.gallery.comparison.clone(),
             find: app.nav.find.clone(),
             popup: app.nav.source.clone(),
             day: app.day.visible,
@@ -147,6 +150,7 @@ impl Step {
         });
         app.document_anchor = self.document_anchor;
         app.gallery.selected = self.photo.min(app.visit.photos.len().saturating_sub(1));
+        app.gallery.comparison = self.comparison.filter(|p| p.available(&app.visit));
         app.gallery.editor = self.mark.filter(|e| e.current(&app.visit));
         app.gallery.enlarged = self.viewer.filter(|_| !app.visit.photos.is_empty());
         app.nav.find = self.find;
@@ -167,6 +171,7 @@ impl Step {
             if app.schedule.open
                 || app.nav.source.is_some()
                 || app.gallery.enlarged.is_some()
+                || app.gallery.comparison.is_some()
                 || app.gallery.editor.is_some()
             {
                 &app.focus.modal
@@ -255,6 +260,9 @@ impl Landing {
         }
         if self.day.visible && !self.schedule.open {
             return Screen::Day;
+        }
+        if self.gallery.comparison.is_some() {
+            return Screen::Comparison;
         }
         if self.gallery.editor.is_some() {
             return Screen::Mark;

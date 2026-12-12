@@ -6,6 +6,7 @@ pub(super) struct GalleryState {
     pub origin: Pane,
     pub reference: Option<String>,
     pub editor: Option<crate::marks::Editor>,
+    pub comparison: Option<crate::compare::Pair>,
     pub enlarged: Option<Viewer>,
     pub notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     pub checks_open: bool,

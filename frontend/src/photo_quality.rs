@@ -365,11 +365,7 @@ impl Landing {
                 )
             })
             .when_some(photo.duplicate_of(), |s, file| {
-                s.child(label(
-                    format!("Compare with {}", self.visit.photo_label(file)),
-                    14.,
-                    MUTED,
-                ))
+                s.child(self.compare_link(photo, file, cx))
             })
     }
 }

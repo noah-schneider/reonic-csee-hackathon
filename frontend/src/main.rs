@@ -9,6 +9,7 @@ mod bars;
 mod checklist;
 mod checklist_fields;
 mod checklist_navigation;
+mod compare;
 mod connection;
 mod date_picker;
 mod day;
