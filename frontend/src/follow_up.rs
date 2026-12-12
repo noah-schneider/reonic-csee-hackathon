@@ -909,7 +909,7 @@ impl Landing {
                     15.,
                     MUTED,
                 ))
-                .children(self.analysis_banner(false));
+                .children(self.analysis_banner());
         }
         let available = &self.visit.questions;
         // Leave room for the first installer checks above the capture toolbar.

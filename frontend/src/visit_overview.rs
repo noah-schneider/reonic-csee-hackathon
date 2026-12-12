@@ -130,12 +130,10 @@ impl Landing {
             .child(label("Full checklist", 15., INK).font_weight(FontWeight::SEMIBOLD).pt_2())
     }
 
-    pub(super) fn analysis_banner(&self, always: bool) -> Option<Div> {
+    /// Shown only while analysis runs, failed or has not produced results yet.
+    pub(super) fn analysis_banner(&self) -> Option<Div> {
         if self.first_capture()
-            || (!always
-                && !self.analysing()
-                && matches!(self.analysis, Analysis::Idle)
-                && self.has_results())
+            || (!self.analysing() && matches!(self.analysis, Analysis::Idle) && self.has_results())
         {
             return None;
         }
@@ -442,7 +440,7 @@ impl Landing {
             .flex_col()
             .px_4()
             .py_2()
-            .children(self.analysis_banner(true))
+            .children(self.analysis_banner())
             .children(self.priority_link(cx))
             .when(!priority_flags.is_empty(), |s| {
                 s.child(

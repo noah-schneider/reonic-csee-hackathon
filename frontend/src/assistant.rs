@@ -348,7 +348,7 @@ impl Landing {
         let mut body = div()
             .flex()
             .flex_col()
-            .children(self.analysis_banner(false))
+            .children(self.analysis_banner())
             .child(self.assistant_links(cx));
         if discussed.is_empty() && unresolved.is_empty() {
             body = body.child(label(

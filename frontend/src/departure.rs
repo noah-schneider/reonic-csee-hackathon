@@ -12,6 +12,10 @@ use crate::{
     visit::{AnswerControl, Item, PhotoSlot, Status},
 };
 
+/// The warning orange of the priority banner.
+const URGENT_BG: u32 = 0xfff3e5;
+const URGENT_TEXT: u32 = 0x85420a;
+
 const LINK: u32 = 0x2350c8;
 const DONE: u32 = 0x166a30;
 const CAMERA: &[u8] = include_bytes!("../assets/icons/camera.svg");
@@ -230,6 +234,9 @@ impl Landing {
             Some(status) => format!("Before leaving, {status}. {preview}"),
             None => format!("Before leaving, {preview}"),
         };
+        // Required items or retakes would mean a second trip: show the card in warning orange.
+        let urgent = summary.missing > 0 || retakes > 0;
+        let accent = if urgent { URGENT_TEXT } else { LINK };
         button("departure", name)
             .my_2()
             .pl_3()
@@ -237,7 +244,7 @@ impl Landing {
             .py_2()
             .gap_2()
             .rounded_lg()
-            .bg(rgb(TINT))
+            .bg(rgb(if urgent { URGENT_BG } else { TINT }))
             .child(
                 div()
                     .flex()
@@ -253,12 +260,12 @@ impl Landing {
             })
             .when_some(status, |s, text| {
                 s.child(
-                    text_style::action(text, LINK)
+                    text_style::action(text, accent)
                         .whitespace_nowrap()
                         .flex_shrink_0(),
                 )
             })
-            .child(icon(NEXT, 16., LINK))
+            .child(icon(NEXT, 16., accent))
             .on_click(cx.listener(|this, _, win, cx| {
                 this.checklist_page(Page::Departure(Departure::new(&this.visit.items)), win, cx)
             }))

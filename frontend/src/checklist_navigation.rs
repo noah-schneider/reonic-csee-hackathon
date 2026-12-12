@@ -455,7 +455,7 @@ impl Landing {
         if self.first_capture() && crate::media::SUPPORTED {
             list = list.child(self.capture_intro(cx));
         } else {
-            list = list.children(self.analysis_banner(false));
+            list = list.children(self.analysis_banner());
             // In the desktop split the active departure pane already shows decisions.
             let in_departure = !phone
                 && matches!(self.checklist_state.page, Page::Departure(_))
