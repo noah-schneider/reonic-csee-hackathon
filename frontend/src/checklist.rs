@@ -42,7 +42,7 @@ impl ChecklistState {
         self.target = None;
         self.editing = None;
         self.page = match &self.page {
-            Page::Departure(_) => return,
+            Page::Departure(_) | Page::Offers => return,
             Page::Index => Page::Index,
             Page::Section(i) => moved(*i).map(Page::Section).unwrap_or_default(),
             Page::Remaining(fields) => {
@@ -227,6 +227,7 @@ impl Landing {
         window: &mut gpui::Window,
         cx: &mut Context<Self>,
     ) -> Div {
+        self.sync_upsells(cx);
         if self.checklist_state.is_index() {
             return self.section_index(phone, cx);
         }
@@ -236,6 +237,9 @@ impl Landing {
         }
         if let Page::Departure(page) = &self.checklist_state.page {
             return self.departure_view(page, cx);
+        }
+        if matches!(self.checklist_state.page, Page::Offers) {
+            return self.upsell_page(phone, cx);
         }
         let mut list = div().flex().flex_col();
         let all = sections(&self.visit.items);

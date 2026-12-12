@@ -1,0 +1,248 @@
+{
+  "description": "Hand-labelled additional offers per visit. Written from each visit's transcript, photos and reference checklist before the rules existed. A label says the consultant should see the offer in 'Additional offers'. Offer IDs match backend/src/main/resources/upsell/upsell-rules.json. Cases marked 'holdout' were labelled after the rules were written and frozen, without running the rules on them first.",
+  "policy": [
+    "meter_cabinet: the cabinet is old, messy or full (screw-in fuses, old disc/Ferraris meter, no free space, old board) or the visit says it must be replaced.",
+    "heat_pump: PV-only project and the current heating is older than 20 years. Not when the visit already plans a heat pump or the house is on district heating.",
+    "battery: PV planned or present and no battery yet. Not when the customer declines a battery during the visit.",
+    "wallbox: an electric car is mentioned or planned, or the customer brings up a wallbox, and there is no wallbox yet.",
+    "hems: heat pump plus PV, or the customer explicitly wants smart energy management. Not when the customer declines it.",
+    "dynamic_tariff: a heat pump or an electric car is part of the picture.",
+    "hp_monitoring: a heat pump is planned.",
+    "pv_u20: an existing PV system is older than 20 years.",
+    "paperwork: always when the project is PV or heat pump."
+  ],
+  "cases": {
+    "case-01": {
+      "offers": [
+        "battery",
+        "wallbox",
+        "hems",
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "PV + heat pump. EV arriving in spring with an 11 kW wallbox wish, 10 kWh battery wish, wants energy management. Boiler from 2009 and modern cabinet.",
+      "split": "dev"
+    },
+    "case-02": {
+      "offers": [
+        "battery",
+        "wallbox",
+        "paperwork"
+      ],
+      "why": "PV only. Wants a battery, wallbox maybe in a few years. District heating (no heat pump), declines energy management. Modern cabinet.",
+      "split": "dev"
+    },
+    "case-03": {
+      "offers": [
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "Heat pump only, no PV wanted. Gas boiler from 2008.",
+      "split": "dev"
+    },
+    "case-07": {
+      "offers": [
+        "meter_cabinet",
+        "wallbox",
+        "dynamic_tariff",
+        "paperwork"
+      ],
+      "why": "PV only. Old board with screw-in fuses and a Ferraris meter, no free space. New electric car with 11 kW wallbox wish. Declines battery for now and energy management.",
+      "split": "dev"
+    },
+    "case-08": {
+      "offers": [
+        "battery",
+        "hems",
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "PV + heat pump. Balcony PV exists (not old). Wants a battery and energy management. Modern cabinet.",
+      "split": "dev"
+    },
+    "case-12": {
+      "offers": [
+        "meter_cabinet",
+        "battery",
+        "wallbox",
+        "hems",
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "PV + heat pump + 11 kW wallbox. Older, full meter cabinet (replacement or extension likely). No battery mentioned. Wants energy management.",
+      "split": "dev"
+    },
+    "case-13": {
+      "offers": [
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "Heat pump only. Oil boiler from 1994, no PV.",
+      "split": "dev"
+    },
+    "case-19": {
+      "offers": [
+        "meter_cabinet",
+        "heat_pump",
+        "battery",
+        "paperwork"
+      ],
+      "why": "PV only. Two Ferraris meters on an old board that must be replaced. Extension heated by night-storage heaters from 1979. No battery mentioned. Declines energy management.",
+      "split": "dev"
+    },
+    "case-20": {
+      "offers": [
+        "battery",
+        "hems",
+        "paperwork"
+      ],
+      "why": "PV extension. Existing 5.4 kWp system from 2012 (14 years, not Ü20). Wants a battery and energy management. Modern cabinet.",
+      "split": "dev"
+    },
+    "case-21": {
+      "offers": [
+        "battery",
+        "wallbox",
+        "hems",
+        "dynamic_tariff",
+        "paperwork"
+      ],
+      "why": "PV only. Electric car next year, wants a wallbox with surplus charging and finally the energy manager. No battery mentioned.",
+      "split": "dev"
+    },
+    "case-22": {
+      "offers": [
+        "meter_cabinet",
+        "battery",
+        "hems",
+        "paperwork"
+      ],
+      "why": "PV only. Wants a battery and energy management. 1970s meter cabinet with mixed old and new parts.",
+      "split": "dev"
+    },
+    "case-25": {
+      "offers": [
+        "battery",
+        "paperwork"
+      ],
+      "why": "PV only. No battery mentioned, declines energy management, no existing PV. Cabinet not accessible.",
+      "split": "dev"
+    },
+    "case-26": {
+      "offers": [
+        "battery",
+        "hems",
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "PV + heat pump. Battery only if it pays off, wants energy management. 'Speicher' is a hot water tank and 'solar panels' are thermal collectors: no existing battery or PV.",
+      "split": "dev"
+    },
+    "case-15": {
+      "offers": [
+        "battery",
+        "wallbox",
+        "paperwork"
+      ],
+      "why": "PV only. Wants to charge an e-bike and maybe a car later. Declines energy management. Cabinet stays.",
+      "split": "holdout"
+    },
+    "case-17": {
+      "offers": [
+        "battery",
+        "hems",
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "PV + heat pump. Wants a battery for power cuts and energy management. Oil boiler from 2003. Car photo is a distractor.",
+      "split": "holdout"
+    },
+    "case-18": {
+      "offers": [
+        "battery",
+        "wallbox",
+        "hems",
+        "paperwork"
+      ],
+      "why": "PV only. Wants a battery, energy management and preparation for a wallbox later. Cabinet closed.",
+      "split": "holdout"
+    },
+    "case-23": {
+      "offers": [
+        "battery",
+        "wallbox",
+        "hems",
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "PV + heat pump. Wants a dynamic tariff, open energy management and a surplus-charging wallbox. No battery mentioned. Modern cabinet.",
+      "split": "holdout"
+    },
+    "case-24": {
+      "offers": [
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "Heat pump only. Gas boiler from 2001, no PV.",
+      "split": "holdout"
+    },
+    "case-27": {
+      "offers": [
+        "battery",
+        "wallbox",
+        "hems",
+        "dynamic_tariff",
+        "paperwork"
+      ],
+      "why": "PV only. Wants a battery and to charge a plug-in hybrid from the roof; wants energy management. No existing PV.",
+      "split": "holdout"
+    },
+    "case-29": {
+      "offers": [
+        "battery",
+        "wallbox",
+        "hems",
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "PV + heat pump. Wants a battery, a wallbox for the company car from summer and energy management. Cabinet stays.",
+      "split": "holdout"
+    },
+    "case-30": {
+      "offers": [
+        "battery",
+        "hems",
+        "paperwork"
+      ],
+      "why": "PV only. Wants a battery and energy management. Cabinet stays.",
+      "split": "holdout"
+    },
+    "case-16": {
+      "offers": [
+        "battery",
+        "paperwork"
+      ],
+      "why": "PV only. Wants a small battery, declines energy management. Cabinet stays.",
+      "split": "holdout"
+    },
+    "case-38": {
+      "offers": [
+        "dynamic_tariff",
+        "hp_monitoring",
+        "paperwork"
+      ],
+      "why": "Heat pump only. Old oil boiler, no PV.",
+      "split": "holdout"
+    }
+  }
+}

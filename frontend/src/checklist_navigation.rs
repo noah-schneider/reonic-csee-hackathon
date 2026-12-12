@@ -20,6 +20,8 @@ pub(super) enum Page {
     /// Snapshot membership only. Always render live answers so save and undo stay in place.
     Remaining(Vec<usize>),
     Departure(crate::departure::Departure),
+    /// Upsell list for the consultant; on phones it sits inline at the end of the index.
+    Offers,
 }
 
 impl Page {
@@ -32,7 +34,7 @@ impl Page {
 
     pub(super) fn includes(&self, section: &Section<'_>, index: usize) -> bool {
         match self {
-            Self::Index | Self::Departure(_) => false,
+            Self::Index | Self::Departure(_) | Self::Offers => false,
             Self::Section(current) => section.range().contains(current),
             Self::Remaining(fields) => fields.binary_search(&index).is_ok(),
         }
@@ -346,6 +348,7 @@ impl Landing {
         let bar = match &self.checklist_state.page {
             Page::Index => return self.index_bar(false, width, cx),
             Page::Departure(_) => bar.child(self.departure_title()),
+            Page::Offers => bar.child(page_title("Additional offers")),
             Page::Remaining(fields) => {
                 let open = fields
                     .iter()
@@ -475,7 +478,7 @@ impl Landing {
                 }
             }
         }
-        list
+        list.children(self.upsell_entry(phone, cx))
     }
 
     fn section_row(&self, section: &Section<'_>, cx: &mut Context<Self>) -> gpui::Stateful<Div> {
