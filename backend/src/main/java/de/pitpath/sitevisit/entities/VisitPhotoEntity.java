@@ -47,6 +47,12 @@ public class VisitPhotoEntity extends BaseEntity {
     @Column(name = "height")
     private Integer height;
 
+    @Column(name = "marks_json", columnDefinition = "TEXT")
+    private String marksJson;
+
+    @Column(name = "marks_version", nullable = false)
+    private long marksVersion;
+
     @Column(name = "quality_json", columnDefinition = "TEXT")
     private String qualityJson;
 

@@ -434,6 +434,44 @@ class SiteVisitApiIT {
     }
 
     @Test
+    void photoMarks05AreScopedEditableVersionedAndDoNotTouchTheOriginal() throws Exception {
+        String path = newPhotoVisit();
+        byte[] bytes = image();
+        var saved = body(mvc.perform(multipart(path + "/photos").file(
+                new MockMultipartFile("file", "meter.png", "image/png", bytes)))
+                .andExpect(status().isCreated()).andReturn());
+        String photo = "/photos/" + saved.path("id").asText();
+        String route = path + photo + "/marks";
+        String initial = """
+                {"expectedVersion":0,"marks":[{"x":0.2,"y":0.35,"width":0.42,"height":0.4,"comment":"Meter"}]}
+                """;
+        for (String invalid : List.of(initial.replace("0.42", "0.91"), initial.replace("Meter", "  "),
+                initial.replace("0.35", "-0.1"), initial.replace("0.4,", "0,"), initial.replace("0.42", "null"))) {
+            mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content(invalid))
+                    .andExpect(status().isBadRequest());
+        }
+        mvc.perform(put(newPhotoVisit() + photo + "/marks").contentType(MediaType.APPLICATION_JSON).content(initial))
+                .andExpect(status().isNotFound());
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content(initial))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(1))
+                    .andExpect(jsonPath("$.marks[0].x").value(0.2));
+        }
+        String edit = initial.replace("Meter", "Meter display").replace("0.42", "0.31");
+        mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content(edit)).andExpect(status().isConflict());
+        mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content(edit.replace("Version\":0","Version\":1")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(2));
+        mvc.perform(get(path + "/checklist")).andExpect(jsonPath("$.photos[0].marks[0].comment").value("Meter display"))
+                .andExpect(jsonPath("$.photos[0].marks[0].width").value(0.31));
+        mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content("{\"expectedVersion\":2,\"marks\":[]}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(3));
+        mvc.perform(get(path + "/photos")).andExpect(jsonPath("$[0].marks").isEmpty())
+                .andExpect(jsonPath("$[0].sha256").value(saved.path("sha256").asText()));
+        mvc.perform(get(path + photo + "/content")).andExpect(content().bytes(bytes));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
     void sourceFilename06aIsALabelAndCannotReplaceThePhotoKeyOrCrossVisits() throws Exception {
         for (String name : List.of("device-first.jpg", "device-second.jpg")) {
             String visit = newPhotoVisit();

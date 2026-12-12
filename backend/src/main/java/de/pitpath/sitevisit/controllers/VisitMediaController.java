@@ -3,6 +3,7 @@ package de.pitpath.sitevisit.controllers;
 import de.pitpath.sitevisit.constants.AppUrls;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
 import de.pitpath.sitevisit.requests.ExtraDocumentRequest;
+import de.pitpath.sitevisit.requests.PhotoMarksRequest;
 import de.pitpath.sitevisit.responses.VisitPhotoResponse;
 import de.pitpath.sitevisit.responses.VisitSourceResponse;
 import de.pitpath.sitevisit.services.VisitPhotoService;
@@ -43,6 +44,13 @@ public class VisitMediaController {
                                           @RequestParam(defaultValue = "false") boolean updateChecklist) throws IOException {
         return photos.uploadPhoto(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(),
                 updateChecklist, sourceFilename);
+    }
+
+    @PutMapping("/photos/{photoId}/marks")
+    @Operation(summary = "Save commented rectangles without modifying the photo")
+    public VisitPhotoResponse markPhoto(@PathVariable UUID visitId, @PathVariable UUID photoId,
+                                        @Valid @RequestBody PhotoMarksRequest request) {
+        return photos.saveMarks(visitId, photoId, request);
     }
 
     @PostMapping("/photos/{photoId}/quality")

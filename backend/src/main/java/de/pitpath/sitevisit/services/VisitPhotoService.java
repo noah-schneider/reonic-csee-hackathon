@@ -13,6 +13,8 @@ import de.pitpath.sitevisit.pipeline.PipelineOrchestrator;
 import de.pitpath.sitevisit.pipeline.spi.PhotoPreProcessor;
 import de.pitpath.sitevisit.repositories.VisitPhotoRepository;
 import de.pitpath.sitevisit.repositories.VisitRepository;
+import de.pitpath.sitevisit.requests.PhotoMarksRequest;
+import de.pitpath.sitevisit.requests.PhotoMarksRequest.Mark;
 import de.pitpath.sitevisit.responses.VisitPhotoResponse;
 import de.pitpath.sitevisit.storage.ImageThumbnailService;
 import java.util.*;
@@ -136,9 +138,32 @@ public class VisitPhotoService {
         return files.read(content.key());
     }
 
+    @Transactional
+    public VisitPhotoResponse saveMarks(UUID visitId, UUID photoId, PhotoMarksRequest request) {
+        visits.lock(visitId);
+        var photo = photos.findByIdAndVisitId(photoId, visitId)
+                .orElseThrow(() -> new ResourceNotFoundException("Visit photo not found"));
+        if (!request.marks().stream().allMatch(Mark::withinPhoto)) {
+            throw new BadRequestException("Each rectangle must be inside the photo");
+        }
+        // Repeating a completed write is safe, even after a lost response.
+        if (marks(photo).equals(request.marks())) return photoResponse(photo);
+        if (photo.getMarksVersion() != request.expectedVersion()) {
+            throw new ConflictException("Another operator changed these marks. Reload the photo before editing.");
+        }
+        photo.setMarksJson(request.marks().isEmpty() ? null : json.write(request.marks()));
+        photo.setMarksVersion(photo.getMarksVersion() + 1);
+        return photoResponse(photo);
+    }
+
+    private List<Mark> marks(VisitPhotoEntity photo) {
+        var marks = json.read(photo.getMarksJson(), Mark[].class);
+        return marks == null ? List.of() : List.of(marks);
+    }
+
     private VisitPhotoResponse photoResponse(VisitPhotoEntity photo) {
         return VisitPhotoResponse.from(photo, json.read(photo.getObservationJson(), PhotoObservation.class),
-                json.read(photo.getQualityJson(), PixelStats.class), json.read(photo.getSeriesCheckJson(), SeriesCheck.class));
+                json.read(photo.getQualityJson(), PixelStats.class), json.read(photo.getSeriesCheckJson(), SeriesCheck.class), marks(photo));
     }
 
     public record PhotoContent(String sha256, String contentType, String key) {}
