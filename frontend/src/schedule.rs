@@ -15,6 +15,7 @@ pub(super) struct Schedule {
     pub open: bool,
     pub search: Option<Entity<FieldInput>>,
     pub editor: Option<AppointmentEditor>,
+    recent: String,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
@@ -279,6 +280,7 @@ impl Landing {
         } else {
             window.focus(&self.focus.modal, cx);
         }
+        self.schedule.recent = crate::media::preferred_visit();
         self.schedule.search = Some(input);
         self.schedule.open = true;
         self.schedule.editor = None;
@@ -652,7 +654,7 @@ impl Landing {
             );
             for (index, visit) in visits {
                 let appointment = self.appointment_for(&visit.id);
-                let selected = visit.id == self.visit.id;
+                let selected = !self.day.visible && visit.id == self.visit.id;
                 let visit_id = visit.id.clone();
                 let location = if appointment.address.is_empty() {
                     visit.scope.label().to_owned()
@@ -715,7 +717,10 @@ impl Landing {
                                     label(visit.client.clone(), 15., INK)
                                         .font_weight(FontWeight::SEMIBOLD),
                                 )
-                                .child(label(location, 12., MUTED).line_height(px(16.))),
+                                .child(label(location, 12., MUTED).line_height(px(16.)))
+                                .when(self.day.visible && self.schedule.recent == visit.id, |s| {
+                                    s.child(label("Last opened", 12., MUTED))
+                                }),
                         )
                         .when(selected, |s| {
                             s.child(icon(include_bytes!("../assets/icons/check.svg"), 16., BLUE))
@@ -727,24 +732,29 @@ impl Landing {
                 );
             }
         }
-        list.when(self.can_save() && query.is_empty(), |s| {
-            s.child(
-                button("edit-appointment", "Edit selected appointment")
-                    .min_h(px(44.))
-                    .rounded_md()
-                    .px_2()
-                    .mt_1()
-                    .gap_2()
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(icon(
-                        include_bytes!("../assets/icons/calendar-days.svg"),
-                        16.,
-                        INK,
-                    ))
-                    .child(label("Edit appointment", 14., INK))
-                    .on_click(cx.listener(|this, _, window, cx| this.edit_appointment(window, cx))),
-            )
-        })
+        list.when(
+            !self.day.visible && self.can_save() && query.is_empty(),
+            |s| {
+                s.child(
+                    button("edit-appointment", "Edit selected appointment")
+                        .min_h(px(44.))
+                        .rounded_md()
+                        .px_2()
+                        .mt_1()
+                        .gap_2()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(icon(
+                            include_bytes!("../assets/icons/calendar-days.svg"),
+                            16.,
+                            INK,
+                        ))
+                        .child(label("Edit appointment", 14., INK))
+                        .on_click(
+                            cx.listener(|this, _, window, cx| this.edit_appointment(window, cx)),
+                        ),
+                )
+            },
+        )
     }
 }
 

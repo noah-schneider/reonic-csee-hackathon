@@ -233,12 +233,17 @@ impl Landing {
             assistant_state: Default::default(),
             follow_up: Default::default(),
             open_document: None,
-            media: Default::default(),
+            media: media::Media {
+                mode: "idle".into(),
+                ..Default::default()
+            },
             watching_media: false,
             connection: Default::default(),
             analysis: Default::default(),
         };
-        view.load_visit(view.day.initial_visit(), cx);
+        let linked = api::requested_visit();
+        view.day.visible = linked.is_empty();
+        view.load_visit(linked, cx);
         cx.observe_window_activation(window, |this, window, cx| {
             if window.is_window_active() {
                 this.day.update_date();

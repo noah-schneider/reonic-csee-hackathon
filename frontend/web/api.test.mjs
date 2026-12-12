@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {canShareDraft, copyDraft, shareDraft, visitKey, visitRequest} from './api.js';
+import {canShareDraft, copyDraft, requestedVisit, shareDraft, visitKey, visitRequest} from './api.js';
+
+test('07 a visit opens only on an explicit link, independently of practice day', t => {
+  const id = 'a1bb9844-2bc0-4025-9d6f-6a2523a12222';
+  globalThis.location = {search: '?day=' + id};
+  t.after(() => delete globalThis.location);
+  assert.equal(requestedVisit(), '');
+  location.search += '&visit=' + id.toUpperCase();
+  assert.equal(requestedVisit(), id);
+  location.search = '?visitId=' + id;
+  assert.equal(requestedVisit(), id);
+  location.search = '?visit=invalid/value';
+  assert.equal(requestedVisit(), 'invalid');
+});
 
 test('only offer Share when the browser supports sharing text', t => {
   const browser = {};

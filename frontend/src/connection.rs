@@ -18,6 +18,7 @@ pub(super) struct Connection {
     // A write or a visit switch drops the outstanding read, including its retry timer.
     read: Option<gpui::Task<()>>,
     pub reconnecting: bool,
+    pub link_missing: bool,
 }
 
 enum Read {
@@ -130,16 +131,13 @@ impl Landing {
                 }
                 let result: Result<Response, String> = async {
                     let choices = api::list().await?;
-                    let Some(index) = choices
-                        .iter()
-                        .position(|v| v.id == preferred)
-                        .or_else(|| first_visit.then_some(0))
-                    else {
-                        // Never switch an operator to a different customer in the background.
-                        return Ok(Response::Schedule(choices));
-                    };
-                    let Some(choice) = choices.get(index) else {
+                    // A normal start needs only the list. Never open or download the
+                    // first customer's photos as a fallback for a broken link.
+                    if choices.is_empty() && first_visit {
                         return Ok(Response::Empty);
+                    }
+                    let Some(choice) = choices.iter().find(|v| v.id == preferred) else {
+                        return Ok(Response::Schedule(choices));
                     };
                     if matches!(request, Read::Schedule)
                         && version.is_some()
@@ -166,6 +164,13 @@ impl Landing {
                         let _ = entity.update(cx, |this, cx| {
                             this.connection.loading = false;
                             this.connection.reconnecting = false;
+                            if opening
+                                && !preferred.is_empty()
+                                && !matches!(&response, Response::Opened(..))
+                            {
+                                this.connection.link_missing = true;
+                                this.day.visible = true;
+                            }
                             match response {
                                 Response::Opened(choices, visit)
                                     if !opening && !this.connection.empty =>
@@ -541,7 +546,16 @@ impl Landing {
                 self.load_visit(id, cx)
             }
             Response::Empty => self.connection.empty = true,
-            Response::Schedule(choices) => self.schedule.choices = choices,
+            Response::Schedule(choices) => {
+                if self.visit.id.is_empty() && !choices.is_empty() {
+                    if self.connection.empty {
+                        self.schedule.editor = None;
+                    }
+                    self.connection.empty = false;
+                    self.day.visible = true;
+                }
+                self.schedule.choices = choices;
+            }
             Response::Opened(choices, visit) => {
                 self.connection.empty = false;
                 self.schedule.editor = None;
@@ -782,6 +796,9 @@ impl Landing {
                                         .h(gpui::px(22.))
                                         .text_color(rgb(INK)),
                                 )
+                                .when(self.connection.link_missing, |s| {
+                                    s.child(label("Visit unavailable", 13., MUTED))
+                                })
                                 .when(self.connection.reconnecting, |s| {
                                     s.child(label("Reconnecting…", 14., MUTED))
                                 }),
@@ -798,7 +815,7 @@ impl Landing {
                                 .w_full()
                                 .flex()
                                 .justify_center()
-                                .pt(gpui::px(((height - 670.) * 0.3).clamp(4., 100.)))
+                                .pt(gpui::px(((height - 838.) * 0.3).clamp(4., 100.)))
                                 .child(
                                     div()
                                         .w_full()
