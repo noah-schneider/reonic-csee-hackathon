@@ -83,17 +83,21 @@ function pickPhotos(field) {
   input.accept = 'image/*';
   input.oncancel = () => idle();
   input.onchange = async () => {
-    let failed = false;
+    const failed = [];
+    state.mode = 'loading';
+    let index = 0;
     for (const file of input.files) {
+      state.message = 'Preparing ' + (++index) + '/' + input.files.length + ' · ' + file.name;
       try {
         await importPhoto(file, field);
       } catch {
-        failed = true;
+        failed.push(file.name);
       }
     }
     try {
       await reload();
-      idle(failed ? 'Some photos could not be added.' : '');
+      const extra = failed.length > 1 ? ' + ' + (failed.length - 1) + ' more' : '';
+      idle(failed.length ? 'Could not open ' + failed[0] + extra + '. Choose another image.' : '');
     } catch {
       idle('Unable to read the saved photos.');
     }

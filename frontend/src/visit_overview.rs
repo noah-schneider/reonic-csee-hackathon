@@ -165,6 +165,9 @@ impl Landing {
             .as_ref()
             .map(|time| format!("Last analysis · {time}"));
         let detail = match &self.analysis {
+            Analysis::Running { .. } | Analysis::Syncing if self.visit.cached_only => {
+                "Saved. Checking for previous analysis…".into()
+            }
             Analysis::Running { percent, .. } if *percent > 0 => {
                 format!("Analysing · {percent}% · You can keep adding files.")
             }
@@ -175,7 +178,8 @@ impl Landing {
                 "Saved. Live analysis is off. Review the checklist manually.".into()
             }
             Analysis::Failed => {
-                "Update failed. Files and saved answers are safe. Check the visit manually.".into()
+                "Analysis failed. Files and answers are saved. Review the checklist manually."
+                    .into()
             }
             Analysis::Idle => last.clone().unwrap_or_else(|| {
                 if self.has_results() {
@@ -185,7 +189,7 @@ impl Landing {
                 }
             }),
         };
-        let color = if matches!(self.analysis, Analysis::Failed) {
+        let color = if !self.visit.cached_only && matches!(self.analysis, Analysis::Failed) {
             0x9b390b
         } else {
             MUTED
@@ -216,6 +220,9 @@ impl Landing {
         if self.connection.reconnecting {
             return Some("Reconnecting…".into());
         }
+        if self.connection.transfer.is_some() {
+            return None;
+        }
         if self.connection.saving {
             return Some("Saving…".into());
         }
@@ -223,7 +230,8 @@ impl Landing {
             Analysis::Idle => None,
             Analysis::Syncing | Analysis::Running { percent: 0, .. } => Some("Updating…".into()),
             Analysis::Running { percent, .. } => Some(format!("Updating {percent}%")),
-            Analysis::Failed => Some("Update failed".into()),
+            Analysis::Failed if self.visit.cached_only => None,
+            Analysis::Failed => Some("Analysis failed".into()),
         }
     }
 

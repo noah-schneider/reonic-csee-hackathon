@@ -415,6 +415,7 @@ impl Render for Landing {
                 (!rail
                     || capture_visible
                     || self.failed()
+                    || self.connection.transfer.is_some()
                     || self.checklist_state.completed.is_some())
                     && (!keyboard_open || self.media.mode == "recording" || self.talk.open),
                 |s| {
@@ -442,6 +443,7 @@ impl Render for Landing {
                                     )
                                 },
                             )
+                            .children(self.transfer_notice())
                             .children(self.retry_notice(cx))
                             .when(!self.media.message.is_empty(), |s| {
                                 s.child(

@@ -4,7 +4,7 @@ use crate::attendance::Attendance;
 use crate::{
     Completed, INK, Landing, MUTED, Pane, WHITE, api, button, checklist, label, media,
     schedule::Appointment,
-    visit::{Checklist, Photo, Reminder, Visit, VisitChoice},
+    visit::{Checklist, Reminder, Visit, VisitChoice},
 };
 use gpui::{Context, Div, FontWeight, div, prelude::*, rgb};
 use std::time::Duration;
@@ -13,6 +13,7 @@ use std::time::Duration;
 pub(super) struct Connection {
     pub loading: bool,
     pub saving: bool,
+    pub transfer: Option<String>,
     retry: Option<Operation>,
     detail: Option<String>,
     pub empty: bool,
@@ -51,7 +52,11 @@ enum Response {
     Empty,
     Created(String),
     Checked(String, crate::visit::Quality),
-    Uploaded(Vec<Photo>, Option<(String, Checklist)>),
+    Uploaded(
+        Option<String>,
+        Option<(String, Checklist)>,
+        Vec<media::ImportedPhoto>,
+    ),
 }
 
 impl Operation {
@@ -460,6 +465,12 @@ impl Landing {
         }
         self.connection.read = None;
         self.connection.saving = true;
+        self.connection.transfer = match &op {
+            Operation::Source(file) => Some(format!("Uploading · {}", file.name)),
+            Operation::Photos(_) => Some("Preparing photos…".into()),
+            Operation::Check(_) => Some("Checking photo…".into()),
+            _ => None,
+        };
         self.connection.retry = None;
         self.checklist_state.completed = None;
         cx.notify();
@@ -496,47 +507,82 @@ impl Landing {
                         api::recheck(&id, photo).await?,
                     )),
                     Operation::Photos(imports) => {
-                        let mut photos = vec![];
+                        let mut failed = Vec::new();
                         let mut linked = None;
-                        for local in imports {
-                            let photo = api::upload(
+                        let mut focus = None;
+                        let mut first_warning = None;
+                        for (index, local) in imports.iter().enumerate() {
+                            let _ = entity.update(cx, |this, cx| {
+                                this.connection.transfer = Some(format!(
+                                    "Checking {}/{} · {}",
+                                    index + 1,
+                                    imports.len(),
+                                    local.name
+                                ));
+                                cx.notify();
+                            });
+                            let result = api::upload(
                                 &id,
                                 &local.filename(),
                                 &local.name,
                                 media::preview(&local.preview),
                             )
-                            .await?;
-                            if let Some(field) = local.field.strip_prefix("evidence:") {
-                                let reminder = Reminder {
-                                    reason: "CHECK_PHOTO".into(),
-                                    photo: Some(photo.key.clone()),
+                            .await;
+                            let photo = match result {
+                                Ok(photo) => photo,
+                                Err(_) => {
+                                    failed.push(local.clone());
+                                    continue;
+                                }
+                            };
+                            // Publish each result as it arrives. A later error must never hide an earlier file.
+                            let key = photo.key.clone();
+                            let already_linked = photo
+                                .sha256
+                                .as_ref()
+                                .is_some_and(|sha| linked_hashes.contains(sha));
+                            if photo.quality_warning().is_some() && first_warning.is_none() {
+                                first_warning = Some(key.clone());
+                            }
+                            focus = Some(key.clone());
+                            let _ = entity.update(cx, |this, cx| {
+                                if !this.visit.photos.iter().any(|p| p.key == photo.key) {
+                                    this.visit.photos.push(photo);
+                                }
+                                cx.notify();
+                            });
+                            let assignment =
+                                if let Some(field) = local.field.strip_prefix("evidence:") {
+                                    Some((field.to_owned(), None))
+                                } else {
+                                    fields.remove(&local.field).map(|(field, answer)| {
+                                        (field, (!already_linked).then_some(answer))
+                                    })
                                 };
-                                let checklist = api::remind(&id, field, Some(reminder)).await?;
-                                linked = Some((field.to_owned(), checklist));
-                            } else if let Some((field, answer)) = fields.remove(&local.field) {
-                                let checklist = if photo
-                                    .sha256
-                                    .as_ref()
-                                    .is_some_and(|sha| linked_hashes.contains(sha))
-                                {
-                                    // A fresh device import might be the same image in a different slot.
+                            if let Some((field, answer)) = assignment {
+                                let saved = if answer.is_some() {
+                                    api::save(&id, &field, answer).await
+                                } else {
                                     api::remind(
                                         &id,
                                         &field,
                                         Some(Reminder {
                                             reason: "CHECK_PHOTO".into(),
-                                            photo: Some(photo.key.clone()),
+                                            photo: Some(key),
                                         }),
                                     )
-                                    .await?
-                                } else {
-                                    api::save(&id, &field, Some(answer)).await?
+                                    .await
                                 };
-                                linked = Some((field, checklist));
+                                match saved {
+                                    Ok(checklist) => linked = Some((field, checklist)),
+                                    Err(_) => {
+                                        failed.push(local.clone());
+                                        continue;
+                                    }
+                                }
                             }
-                            photos.push(photo);
                         }
-                        Ok(Response::Uploaded(photos, linked))
+                        Ok(Response::Uploaded(first_warning.or(focus), linked, failed))
                     }
                 }
             }
@@ -660,17 +706,31 @@ impl Landing {
                     photo.quality = Some(quality);
                 }
             }
-            Response::Uploaded(photos, linked) => {
-                self.analysis = crate::visit_overview::Analysis::Syncing;
-                let flagged = photos
-                    .iter()
-                    .position(|p| p.quality_warning().is_some())
-                    .map(|i| self.visit.photos.len() + i);
-                self.visit.photos.extend(photos);
-                if let Some(index) = flagged {
-                    self.select_photo(index, cx);
-                } else {
-                    self.select_photo(self.visit.photos.len() - 1, cx);
+            Response::Uploaded(focus, linked, failed) => {
+                if let Some(key) = focus {
+                    self.analysis = crate::visit_overview::Analysis::Syncing;
+                    if let Some(index) = self.visit.photos.iter().position(|p| p.key == key) {
+                        self.select_photo(index, cx);
+                    }
+                }
+                if let Some(first) = failed.first() {
+                    let additional = failed.len() - 1;
+                    let more = if additional == 0 {
+                        String::new()
+                    } else {
+                        format!(" + {additional} more")
+                    };
+                    let action = if self.visit.photos.iter().any(|p| p.key == first.filename()) {
+                        "Photo saved. Link failed"
+                    } else {
+                        "Upload failed"
+                    };
+                    self.connection.detail = Some(format!("{action} · {}{more}", first.name));
+                    // Reads resume on Retry or Dismiss. Do not leave a stalled analysis spinner.
+                    if matches!(self.analysis, crate::visit_overview::Analysis::Syncing) {
+                        self.analysis = crate::visit_overview::Analysis::Idle;
+                    }
+                    self.connection.retry = Some(Operation::Photos(failed));
                 }
                 if let Some((field, checklist)) = linked {
                     let reminder = self
@@ -764,6 +824,28 @@ impl Landing {
         self.connection.retry.is_some()
     }
 
+    pub(super) fn transfer_notice(&self) -> Option<Div> {
+        let status = self.connection.transfer.as_ref()?;
+        Some(
+            div()
+                .flex()
+                .gap_2()
+                .items_center()
+                .px_3()
+                .py_2()
+                .max_w(gpui::relative(0.95))
+                .rounded_lg()
+                .bg(rgb(INK))
+                .shadow_sm()
+                .child(crate::icon(
+                    include_bytes!("../assets/icons/upload.svg"),
+                    16.,
+                    WHITE,
+                ))
+                .child(label(status.clone(), 14., WHITE).min_w_0().truncate()),
+        )
+    }
+
     pub(super) fn retry_notice(&self, cx: &mut Context<Self>) -> Option<Div> {
         let op = self.connection.retry.as_ref()?;
         Some(
@@ -787,12 +869,17 @@ impl Landing {
                         14.,
                         WHITE,
                     )
-                    .min_w_0(),
+                    .min_w_0()
+                    .flex_1()
+                    .line_height(gpui::px(19.)),
                 )
                 .when(
                     matches!(
                         op,
-                        Operation::Source(_) | Operation::Attendance(..) | Operation::Check(_)
+                        Operation::Source(_)
+                            | Operation::Attendance(..)
+                            | Operation::Check(_)
+                            | Operation::Photos(_)
                     ),
                     |s| {
                         s.child(
