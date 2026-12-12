@@ -193,6 +193,29 @@ class SiteVisitApiIT {
     }
 
     @Test
+    void attendance17IsExplicitReversibleAndDoesNotDeleteAnything() throws Exception {
+        var original = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Attendance 17","visitDate":"2021-01-03","notes":"Keep me"}
+                """)).andExpect(status().isCreated()).andExpect(jsonPath("$.attendance").value("PLANNED")).andReturn());
+        String path = API + "/visits/" + original.path("id").asText();
+        String previous = "PLANNED";
+        for (String next : List.of("ATTENDED", "MISSED", "CANCELLED", "PLANNED")) {
+            for (int i = 0; i < 2; i++) {
+                mvc.perform(put(path + "/attendance").contentType(MediaType.APPLICATION_JSON)
+                                .content(json.writeValueAsString(Map.of("previous", previous, "attendance", next))))
+                        .andExpect(status().isOk()).andExpect(jsonPath("$.attendance").value(next))
+                        .andExpect(jsonPath("$.notes").value("Keep me"));
+            }
+            previous = next;
+        }
+        mvc.perform(put(path + "/attendance").contentType(MediaType.APPLICATION_JSON).content("""
+                {"previous":"ATTENDED","attendance":"CANCELLED"}
+                """)).andExpect(status().isConflict());
+        mvc.perform(get(path)).andExpect(jsonPath("$.attendance").value("PLANNED"));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
     void address04RoundTripsComponentsAndLetsOlderClientsChangeLocation() throws Exception {
         var created = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON).content("""
                 {"title":"Address 04","visitDate":"2027-01-03","details":{"scope":"pv",
