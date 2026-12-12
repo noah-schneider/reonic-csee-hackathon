@@ -186,6 +186,15 @@ fn stop_page_momentum(win: &Window, cx: &mut Context<Landing>) {
 
 impl Landing {
     pub(super) fn go_back(&mut self, win: &mut Window, cx: &mut Context<Self>) {
+        if crate::keyboard_inset(win) > win.insets().safe_area.bottom {
+            win.dismiss_virtual_keyboard();
+            win.focus(&self.focus.root, cx);
+            cx.notify();
+            return;
+        }
+        if self.previous_step(win, cx) {
+            return;
+        }
         if self.gallery.enlarged.is_some() {
             self.close_viewer(win, cx);
         } else if self.nav.source.is_some() {

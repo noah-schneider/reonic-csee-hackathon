@@ -110,16 +110,13 @@ async function attach(file, name, photo = '') {
 function pickDocument() {
   const input = document.createElement('input');
   input.type = 'file';
-  input.accept = 'image/*,.txt,.md,.pdf,.json,.srt,.vtt,.wav,.mp3,.m4a,.mp4,.ogg,.webm,.flac,.aac';
+  input.accept = '.txt,.md,.pdf,.json,.srt,.vtt,.wav,.mp3,.m4a,.mp4,.ogg,.webm,.flac,.aac';
   input.oncancel = () => idle();
   input.onchange = () => {
     const file = input.files[0];
     if (!file) return idle();
     state.mode = 'saving';
-    if (file.type.startsWith('image/')) {
-      importPhoto(file, '').then(reload).then(() => idle()).catch(() => idle('Unable to read this photo.'));
-      return;
-    }
+    if (file.type.startsWith('image/')) return idle('Use Add photos to attach images.');
     attach(file, file.name).catch(() => idle('Unable to read this file.'));
   };
   state.mode = 'picking';
@@ -130,7 +127,15 @@ function attachRecording(clip) {
   const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
   return attach(clip.original, clip.id + '.' + ext, clip.photo);
 }
-async function record(photo) {
+let recordingExplained;
+async function record(photo, cachedOnly) {
+  if (recordingExplained !== cachedOnly) {
+    const analysis = cachedOnly
+      ? 'Automatic transcription is unavailable in this workspace.'
+      : 'The visit analysis will use the recording to update the transcript and checklist.';
+    if (!window.confirm('Start recording with everyone’s permission? A copy stays in this browser. Stopping uploads it to this visit. ' + analysis)) return;
+    recordingExplained = cachedOnly;
+  }
   state.mode = 'requesting';
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder !== 'function') {
     idle('Microphone recording requires a supported browser and a secure connection.');
@@ -240,7 +245,7 @@ export function mediaAction(action, target, item) {
       if (clip?.visit !== visit || clip.kind !== 'audio') throw new Error('Recording unavailable.');
       await attachRecording(clip);
     }
-    if (action === 'record') await record(item);
+    if (action === 'record' || action === 'record-offline') await record(item, action === 'record-offline');
     if (action === 'play') await play(item);
   }
   run().catch(

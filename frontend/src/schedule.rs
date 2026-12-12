@@ -100,6 +100,7 @@ pub struct NewVisit {
     pub appointment: Appointment,
 }
 
+#[derive(Clone)]
 struct NewFields {
     client: Entity<FieldInput>,
     date: Entity<FieldInput>,
@@ -132,6 +133,7 @@ fn matches_customer(choice: &crate::visit::VisitChoice, query: &str) -> bool {
         .all(|word| text.contains(&word.to_lowercase()))
 }
 
+#[derive(Clone)]
 pub struct AppointmentEditor {
     new: Option<NewFields>,
     start: Entity<FieldInput>,

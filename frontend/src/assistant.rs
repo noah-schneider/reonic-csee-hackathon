@@ -12,7 +12,7 @@ use crate::{BLUE, INK, LINE, Landing, MUTED, Pane, TINT, WHITE, icon, label, med
 
 const WARN_TEXT: u32 = 0x7a5a0a;
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub struct AssistantState {
     /// Full transcript instead of the summary.
     transcript: bool,
@@ -24,7 +24,7 @@ pub struct AssistantState {
     return_to: Option<(Pane, Point<Pixels>)>,
     /// Selected recording id; defaults to the newest.
     clip: Option<String>,
-    watching: bool,
+    pub(super) watching: bool,
 }
 
 impl AssistantState {
@@ -160,7 +160,7 @@ impl Landing {
             };
             bar.child(
                 crate::back_button(format!("Back to {from}"))
-                    .on_click(cx.listener(|this, _, win, cx| this.leave_transcript(win, cx))),
+                    .on_click(cx.listener(|this, _, win, cx| this.go_back(win, cx))),
             )
             .child(crate::page_title(if state.notes {
                 "Voice notes"
@@ -169,7 +169,7 @@ impl Landing {
             }))
         } else {
             bar.pl_4()
-                .child(crate::page_title("Assistant"))
+                .child(crate::page_title("Conversation"))
                 .child(self.talk_button(cx))
         };
         bar.child(self.find_button(cx))
@@ -306,10 +306,20 @@ impl Landing {
             .on_click(cx.listener(move |this, _, window, cx| this.show_segment(seg, window, cx)))
         };
 
-        let mut body = div().flex().flex_col().child(self.assistant_links(cx));
+        let mut body = div()
+            .flex()
+            .flex_col()
+            .children(self.analysis_banner(false))
+            .child(self.assistant_links(cx));
         if discussed.is_empty() && unresolved.is_empty() {
             body = body.child(label(
-                "Nothing from the conversation is recorded in the checklist yet.",
+                if segments > 0 {
+                    "Open the transcript to read the conversation. No checklist answers are linked yet."
+                } else if self.analysing() {
+                    "The transcript will appear here when it is ready."
+                } else {
+                    "Record the conversation or import a transcript to review it here."
+                },
                 14.,
                 MUTED,
             ));

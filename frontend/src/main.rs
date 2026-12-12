@@ -10,12 +10,15 @@ mod checklist_navigation;
 mod connection;
 mod day;
 mod departure;
+mod drafts;
 mod field_input;
 mod find;
 mod follow_up;
 mod gallery;
 mod gestures;
+mod guidance;
 mod media;
+mod navigation;
 mod photo_details;
 mod review;
 mod schedule;
@@ -65,7 +68,7 @@ impl Pane {
         (
             Pane::Audio,
             "audio",
-            "Assistant",
+            "Conversation",
             include_bytes!("../assets/icons/messages-square.svg"),
         ),
     ];
@@ -96,6 +99,7 @@ actions!(
 );
 
 struct Landing {
+    history: navigation::History,
     day: day::Day,
     talk: talk::Talk,
     visit: Visit,
@@ -111,6 +115,22 @@ struct Landing {
     watching_media: bool,
     connection: connection::Connection,
     analysis: visit_overview::Analysis,
+}
+
+/// Mobile browsers may report the same keyboard through both viewport and IME events.
+fn keyboard_inset(window: &Window) -> gpui::Pixels {
+    let visible = window.visual_viewport_bounds();
+    let overlap = if visible.size.height > px(0.) {
+        window.viewport_size().height - visible.origin.y - visible.size.height
+    } else {
+        px(0.)
+    };
+    window
+        .insets()
+        .ime
+        .bottom
+        .max(overlap)
+        .max(window.insets().safe_area.bottom)
 }
 
 fn label(text: impl Into<SharedString>, size: f32, color: u32) -> Div {
@@ -199,6 +219,7 @@ impl Render for ControlHint {
 impl Landing {
     fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
         let mut view = Self {
+            history: navigation::History::new(window, cx),
             day: day::Day::restore(),
             talk: Default::default(),
             visit: Visit::default(),
@@ -262,6 +283,12 @@ impl Landing {
     }
 
     fn media_action(&mut self, action: &str, item: &str, cx: &mut Context<Self>) {
+        #[cfg(target_family = "wasm")]
+        let action = if self.visit.cached_only && action == "record" {
+            "record-offline"
+        } else {
+            action
+        };
         media::action(action, &self.visit.id, item);
         self.sync_media(cx);
         if self.media.mode != "idle" && !self.watching_media {

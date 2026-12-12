@@ -14,7 +14,7 @@ use crate::{
 const LINK: u32 = 0x2350c8;
 const DONE: u32 = 0x166a30;
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub(super) enum Page {
     #[default]
     Index,
@@ -29,6 +29,7 @@ impl Page {
     pub(super) fn initial_detail(items: &[Item]) -> Self {
         match Self::remaining(items) {
             Self::Index if !items.is_empty() => Self::Section(0),
+            Self::Remaining(_) => Self::Departure(crate::departure::Departure::new(items)),
             page => page,
         }
     }
@@ -226,7 +227,7 @@ impl Landing {
         self.checklist_state.review = None;
         self.checklist_state.page = page;
         self.checklist_state.target = None;
-        self.nav.scroll[Pane::Checklist as usize].set_offset(Default::default());
+        self.nav.scroll[Pane::Checklist as usize] = gpui::ScrollHandle::new();
         win.focus(&self.focus.root, cx);
         win.dismiss_virtual_keyboard();
         self.set_pane(Pane::Checklist, cx);
@@ -234,6 +235,14 @@ impl Landing {
 
     pub(super) fn show_sections(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         self.checklist_page(Page::Index, win, cx);
+    }
+
+    pub(super) fn show_departure(&mut self, win: &mut Window, cx: &mut Context<Self>) {
+        self.checklist_page(
+            Page::Departure(crate::departure::Departure::new(&self.visit.items)),
+            win,
+            cx,
+        );
     }
 
     pub(super) fn show_open_fields(&mut self, win: &mut Window, cx: &mut Context<Self>) {
@@ -287,36 +296,10 @@ impl Landing {
     }
 
     fn index_bar(&self, split: bool, width: f32, cx: &mut Context<Self>) -> Div {
-        let open = self
-            .visit
-            .items
-            .iter()
-            .filter(|i| is_open(i.status))
-            .count();
         page_bar()
             .pl_4()
             .when(self.nav.wide, |s| s.child(page_title("Checklist")))
             .when(!self.nav.wide, |s| s.child(self.gallery_link(width, cx)))
-            .when(open > 0, |s| {
-                s.child(
-                    button("open-items", format!("Review {open} open items"))
-                        .gap_1()
-                        .px_1()
-                        .rounded_md()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(
-                            label(format!("{open} open"), 15., LINK)
-                                .font_weight(FontWeight::MEDIUM),
-                        )
-                        .child(icon(
-                            include_bytes!("../assets/icons/chevron-right.svg"),
-                            16.,
-                            LINK,
-                        ))
-                        .on_click(cx.listener(|this, _, win, cx| this.show_open_fields(win, cx))),
-                )
-            })
-            .when(open == 0, |s| s.child(label("Complete", 14., DONE)))
             .when(!split, |s| s.child(self.find_button(cx)))
     }
 
@@ -353,7 +336,7 @@ impl Landing {
             .when(!split, |s| {
                 s.child(
                     back_button("Back to checklist sections")
-                        .on_click(cx.listener(|this, _, win, cx| this.show_sections(win, cx))),
+                        .on_click(cx.listener(|this, _, win, cx| this.go_back(win, cx))),
                 )
             })
             .when(split, |s| s.pl_4());
@@ -457,9 +440,34 @@ impl Landing {
     }
 
     pub(super) fn section_index(&self, phone: bool, cx: &mut Context<Self>) -> Div {
-        let mut list = div().flex().flex_col().children(self.priority_link(cx));
-        if phone && self.visit.items.iter().any(crate::departure::outstanding) {
-            list = list.child(self.departure_link(cx));
+        let mut list = div().flex().flex_col();
+        if self.first_capture() && crate::media::SUPPORTED {
+            list = list.child(self.capture_intro(cx));
+        } else {
+            list = list.children(self.analysis_banner(false));
+            // In the desktop split the active departure pane already shows decisions.
+            let in_departure = !phone
+                && matches!(self.checklist_state.page, Page::Departure(_))
+                && self.checklist_state.review.is_none();
+            if !in_departure {
+                list = list.children(self.priority_link(cx));
+            }
+            if self.has_results() && !in_departure {
+                list = list.child(self.departure_link(cx));
+            }
+        }
+        if self.has_results() {
+            let open = self
+                .visit
+                .items
+                .iter()
+                .filter(|i| crate::departure::outstanding(i))
+                .count();
+            list = list.child(
+                label(format!("Full checklist · {open} open in total"), 13., MUTED)
+                    .pt_2()
+                    .pb_1(),
+            );
         }
         let all = sections(&self.visit.items);
         for group in all.chunk_by(|a, b| a.trade() == b.trade()) {
@@ -564,7 +572,7 @@ impl Landing {
                         this.checklist_page(Page::Section(index), win, cx)
                     })),
             )
-            .when_some(jump, |s, i| {
+            .when_some(jump.filter(|_| self.has_results()), |s, i| {
                 let name = format!(
                     "Go to {} in {}",
                     self.visit.items[i].display_title(),

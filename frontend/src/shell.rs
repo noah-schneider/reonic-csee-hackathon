@@ -74,13 +74,13 @@ impl Render for Landing {
             } else {
                 self.day_view(width, cx)
             };
-            let available = height - f32::from(window.insets().effective().bottom - safe.bottom);
+            let available = height - f32::from(keyboard_inset(window) - safe.bottom);
             return div()
                 .id("daily-shell")
                 .size_full()
                 .relative()
                 .pt(safe.top)
-                .pb(window.insets().effective().bottom)
+                .pb(keyboard_inset(window))
                 .pl(safe.left)
                 .pr(safe.right)
                 .font_family("Geist")
@@ -117,7 +117,7 @@ impl Render for Landing {
                 .into_any_element();
         }
         if self.connection.loading || self.connection.empty || self.visit.id.is_empty() {
-            let available = height - f32::from(window.insets().effective().bottom - safe.bottom);
+            let available = height - f32::from(keyboard_inset(window) - safe.bottom);
             if self.connection.empty && !self.connection.loading && self.schedule.editor.is_none() {
                 self.appointment_form(true, window, cx);
             }
@@ -125,7 +125,7 @@ impl Render for Landing {
                 .id("first-visit-page")
                 .size_full()
                 .pt(safe.top)
-                .pb(window.insets().effective().bottom)
+                .pb(keyboard_inset(window))
                 .pl(safe.left)
                 .pr(safe.right)
                 .font_family("Geist")
@@ -149,21 +149,25 @@ impl Render for Landing {
         self.nav.wide = wide;
         let phone = width < 600.;
         let rail = width >= 768. || (width >= 600. && height < 540.);
-        let keyboard_open = window.insets().ime.bottom > safe.bottom;
         self.reveal_editor(window, cx);
+        let keyboard_open = keyboard_inset(window) > safe.bottom
+            || (phone && height < 580. && self.checklist_state.editing.is_some());
         let content_width = width.clamp(1., if rail { 1496. } else { 768. });
         let work_width = content_width - if rail { 90. } else { 0. };
-        let split =
-            self.nav.pane == Pane::Checklist && width >= 1200. && self.media.mode != "loading";
+        let split = self.nav.pane == Pane::Checklist
+            && width >= 1200.
+            && self.media.mode != "loading"
+            && (self.has_results() || !self.checklist_state.is_index());
         let directory_width = if split {
             (work_width * 0.225).clamp(288., 320.)
         } else {
             0.
         };
-        if split && self.checklist_state.is_index() {
+        if split && self.checklist_state.is_index() && self.has_results() {
             self.checklist_state.page =
                 checklist_navigation::Page::initial_detail(&self.visit.items);
         }
+        self.remember_step(split);
         let gallery_width = if wide {
             let available = work_width - directory_width;
             (available * if split { 0.54 } else { 0.58 }).min(available - 396.)
@@ -171,24 +175,40 @@ impl Render for Landing {
             work_width
         };
         // Leave space wherever the floating toolbar would cover the work column.
+        let capture_visible = self.talk.open
+            || media::SUPPORTED
+                && (matches!(
+                    self.media.mode.as_str(),
+                    "recording" | "playing" | "requesting"
+                ) || (self.nav.find.is_none()
+                    && !self.follow_up.open
+                    && !(self.nav.pane == Pane::Checklist
+                        && (self.checklist_state.review.is_some()
+                            || (self.first_capture() && self.checklist_state.is_index())))));
         let dock_space = if self.talk.open && keyboard_open {
-            window.insets().ime.bottom - safe.bottom + px(60.)
+            keyboard_inset(window) - safe.bottom + px(60.)
         } else if keyboard_open {
-            window.insets().ime.bottom - safe.bottom
+            keyboard_inset(window) - safe.bottom
                 + if self.media.mode == "recording" {
                     px(62.)
                 } else {
                     px(0.)
                 }
-        } else if wide && media::SUPPORTED {
+        } else if wide && capture_visible {
             px(80.)
-        } else if !rail && media::SUPPORTED {
+        } else if !rail && capture_visible {
             px(132.)
-        } else if !rail || media::SUPPORTED {
+        } else if !rail || capture_visible {
             px(66.)
         } else {
             px(0.)
         };
+        let dock_space = dock_space
+            + if self.checklist_state.completed.is_some() && !keyboard_open {
+                px(52.)
+            } else {
+                px(0.)
+            };
         let gallery_height = if wide {
             (height - 495.).clamp(gallery_width * 0.40, gallery_width * 0.81)
         } else {
@@ -386,7 +406,7 @@ impl Render for Landing {
             )
             .when(
                 (!rail
-                    || media::SUPPORTED
+                    || capture_visible
                     || self.failed()
                     || self.checklist_state.completed.is_some())
                     && (!keyboard_open || self.media.mode == "recording" || self.talk.open),
@@ -394,10 +414,7 @@ impl Render for Landing {
                     s.child(
                         div()
                             .absolute()
-                            .bottom(
-                                window.insets().effective().bottom
-                                    + px(if rail { 14. } else { 0. }),
-                            )
+                            .bottom(keyboard_inset(window) + px(if rail { 14. } else { 0. }))
                             .left(safe.left)
                             .w(px(width))
                             .flex()
@@ -409,7 +426,7 @@ impl Render for Landing {
                                     self.can_save()
                                         && self.media.message.is_empty()
                                         && self.nav.find.is_none()
-                                        && self.nav.pane == Pane::Checklist
+                                        && matches!(self.nav.pane, Pane::Checklist | Pane::Visit)
                                 }),
                                 |s, saved| {
                                     s.child(
@@ -429,7 +446,7 @@ impl Render for Landing {
                                         .shadow_sm(),
                                 )
                             })
-                            .when(media::SUPPORTED, |s| {
+                            .when(capture_visible, |s| {
                                 s.child(
                                     div()
                                         .w(px(396f32.min(width - 16.)))
@@ -464,8 +481,7 @@ impl Render for Landing {
                 },
             )
             .when(self.schedule.open, |s| {
-                let available =
-                    height - f32::from(window.insets().effective().bottom - safe.bottom);
+                let available = height - f32::from(keyboard_inset(window) - safe.bottom);
                 s.child(self.calendar_popover(width, available, safe.top, cx))
             })
             .when_some(self.nav.source.as_ref(), |s, popup| {

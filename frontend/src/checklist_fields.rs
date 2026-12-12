@@ -6,6 +6,9 @@ use crate::visit::{AnswerControl, Item, Status};
 use crate::{BLUE, INK, LINE, Landing, MUTED, TINT, WHITE, button, icon, label};
 
 pub(super) fn detail_title(item: &Item) -> &str {
+    if let Some(title) = item.capture_title {
+        return title;
+    }
     match item.title.as_str() {
         "Desired system size in kWp" => "System size",
         "Does the customer want smart energy management?" => "Smart energy",
@@ -181,6 +184,10 @@ impl Landing {
         cx: &mut Context<Self>,
     ) -> Div {
         let mut row = div().flex().flex_col().gap_2();
+        let needs_view = item
+            .slots
+            .iter()
+            .any(|slot| slot.required && item.slot_files(slot).is_empty());
         let mut complete = true;
         for (n, slot) in item.slots.iter().enumerate() {
             let files = item.slot_files(slot);
@@ -240,11 +247,15 @@ impl Landing {
                         self.photo_answer_button(
                             &slot.title,
                             file,
-                            if review { 116. } else { 60. },
+                            if review && files.len() == 1 {
+                                104.
+                            } else {
+                                60.
+                            },
                             cx,
                         )
                     }))
-                    .when(review && files.len() == 1, |s| {
+                    .when(review && !needs_view, |s| {
                         s.justify_between()
                             .child(self.photo_target(index, slot, true, cx))
                     });
@@ -252,7 +263,8 @@ impl Landing {
             }
             row = row.child(field);
         }
-        if review && complete && !item.photos.is_empty() && self.can_save() {
+        if review && complete && !item.photos.is_empty() && self.can_save() && !item.retake_needed()
+        {
             row = row.child(
                 button("confirm-photos", "Confirm assigned photos")
                     .w_full()

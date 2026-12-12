@@ -12,6 +12,7 @@ pub(super) struct GalleryState {
     pub strip: ScrollHandle,
 }
 
+#[derive(Clone)]
 pub(super) struct Viewer {
     zoom: usize,
     scroll: ScrollHandle,

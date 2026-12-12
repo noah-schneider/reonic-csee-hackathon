@@ -150,6 +150,8 @@ pub(super) struct Source {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct PhotoInfo {
+    #[serde(default)]
+    sha256: Option<String>,
     id: String,
     filename: String,
     content_type: String,
@@ -168,6 +170,7 @@ impl PhotoInfo {
 
     fn photo(self, image: Arc<Image>) -> Photo {
         Photo {
+            sha256: self.sha256,
             key: self.filename.clone(),
             file: self.filename.clone(),
             slot: None,
@@ -200,6 +203,8 @@ pub struct Run {
     pub id: String,
     pub status: String,
     pub progress_percent: u8,
+    #[serde(default)]
+    pub completed_at: Option<String>,
 }
 
 impl Run {
@@ -282,7 +287,12 @@ pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<
         };
         photos.push(photo.photo(image));
     }
+    let completed = runs.iter().find(|r| r.status == "COMPLETED");
     let mut visit = Visit {
+        analysis_id: completed.map(|r| r.id.clone()),
+        analysed_at: completed
+            .and_then(|r| r.completed_at.as_deref())
+            .map(crate::visit::operator_date),
         id: choice.id,
         homeowner: choice.client,
         date: choice.date,
@@ -348,7 +358,11 @@ pub fn answer(item: &Item, input: &str) -> Result<Option<Value>> {
     if value.as_array().is_some_and(Vec::is_empty) {
         return Ok(Some(json!({"status":"missing","value":null})));
     }
-    Ok(Some(json!({"value":value,"status":"filled"})))
+    let mut payload = json!({"value":value,"status":"filled"});
+    if let Some(photo) = item.reminder.as_ref().and_then(|r| r.photo.as_ref()) {
+        payload["evidence"] = json!([{"type":"photo","file":photo}]);
+    }
+    Ok(Some(payload))
 }
 
 /// Keep sibling slots intact. A partially documented roof or heating system
@@ -376,6 +390,19 @@ pub fn photo_answer(item: &Item, change: Option<(&str, &str)>) -> Value {
         .map(|file| json!({"type":"photo","file":file}))
         .collect();
     json!({"status":if missing{"needs_human"}else{"filled"},"value":values,"evidence":evidence})
+}
+
+pub async fn remind(
+    id: &str,
+    field: &str,
+    reminder: Option<crate::visit::Reminder>,
+) -> Result<Checklist> {
+    json(
+        if reminder.is_none() { "DELETE" } else { "PUT" },
+        &format!("/{id}/items/{field}/reminder"),
+        reminder.map(|r| json!(r)),
+    )
+    .await
 }
 
 pub async fn save(id: &str, field: &str, value: Option<Value>) -> Result<Checklist> {

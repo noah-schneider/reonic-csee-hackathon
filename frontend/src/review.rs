@@ -15,8 +15,11 @@ use crate::{
 
 pub(super) const CONFLICT: u32 = 0x925000;
 
+#[derive(Clone)]
 pub(super) struct Review {
     pub index: usize,
+    pub origin: crate::Pane,
+    pub expanded: bool,
     pub scroll: ScrollHandle,
     pub selected: Vec<String>,
     answer: ScrollAnchor,
@@ -27,6 +30,8 @@ impl Review {
         let scroll = ScrollHandle::new();
         Self {
             index,
+            origin: crate::Pane::Checklist,
+            expanded: false,
             answer: ScrollAnchor::for_handle(scroll.clone()),
             scroll,
             // A proposed radio value must not resolve a disagreement by default.
@@ -76,7 +81,11 @@ impl Landing {
             .flat_map(|(_, files)| files.iter().map(String::as_str))
             .chain(photo_sources(item))
             .find_map(|file| self.visit.photos.iter().position(|photo| photo.key == file));
-        self.checklist_state.review = Some(Review::new(index, item));
+        let mut review = Review::new(index, item);
+        review.origin = self.nav.pane;
+        self.checklist_state.review = Some(review);
+        self.nav.pane = crate::Pane::Checklist;
+        self.follow_up.open = false;
         if let Some(photo) = first {
             self.select_photo(photo, cx);
         }
@@ -88,7 +97,9 @@ impl Landing {
     }
 
     pub(super) fn leave_review(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.checklist_state.review = None;
+        if let Some(review) = self.checklist_state.review.take() {
+            self.nav.pane = review.origin;
+        }
         window.dismiss_virtual_keyboard();
         window.focus(&self.focus.root, cx);
         cx.notify();
@@ -161,7 +172,7 @@ impl Landing {
         page_bar()
             .child(
                 back_button("Back to checklist")
-                    .on_click(cx.listener(|this, _, win, cx| this.leave_review(win, cx))),
+                    .on_click(cx.listener(|this, _, win, cx| this.go_back(win, cx))),
             )
             .child(
                 div()
@@ -196,6 +207,61 @@ impl Landing {
             })
     }
 
+    pub(super) fn reminder_actions(&self, item: &Item, cx: &mut Context<Self>) -> Div {
+        let field = item.id.clone();
+        let row = div().flex().flex_col().py_2().gap_1();
+        if let Some(reminder) = item.reminder.as_ref() {
+            return row.child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_2()
+                    .child(
+                        label(reminder.label(), 14., CONFLICT)
+                            .line_height(px(19.))
+                            .flex_1()
+                            .min_w_0(),
+                    )
+                    .child(
+                        button("clear-reminder", "Remove reminder")
+                            .px_2()
+                            .child(label("Remove", 14., crate::BLUE))
+                            .on_click(cx.listener(move |this, _, win, cx| {
+                                this.close_source(win, cx);
+                                this.remind(field.clone(), None, cx)
+                            })),
+                    ),
+            );
+        }
+        let mark = |id: &'static str, text: &'static str, reason: &'static str| {
+            let field = item.id.clone();
+            button(id, format!("Keep open · {text}"))
+                .justify_center()
+                .flex_1()
+                .rounded_md()
+                .hover(|s| s.bg(rgb(TINT)))
+                .child(label(text, 14., crate::BLUE))
+                .on_click(cx.listener(move |this, _, win, cx| {
+                    this.close_source(win, cx);
+                    this.remind(
+                        field.clone(),
+                        Some(crate::visit::Reminder {
+                            reason: reason.into(),
+                            photo: None,
+                        }),
+                        cx,
+                    )
+                }))
+        };
+        row.child(label("Keep open", 13., MUTED)).child(
+            div()
+                .flex()
+                .gap_1()
+                .child(mark("customer-later", "Ask customer", "ASK_CUSTOMER"))
+                .child(mark("no-access", "No access", "NO_ACCESS")),
+        )
+    }
+
     pub(super) fn render_review(&self, review: &Review, cx: &mut Context<Self>) -> Div {
         let index = review.index;
         let item = &self.visit.items[index];
@@ -215,8 +281,27 @@ impl Landing {
             .gap_2()
             .py_4()
             .child(crate::heading("review-question", title.to_owned(), 2, 18.).line_height(px(24.)))
-            .when_some(item.note.as_ref(), |s, note| {
-                s.child(label(note.clone(), 15., MUTED).line_height(px(21.)))
+            .when(item.capture_title.is_some(), |s| s.child(label(
+                "The overview is on file. Show the seam profile for the mounting check.", 15., MUTED).line_height(px(21.))))
+            .when_some(item.note.as_ref().filter(|_| item.capture_title.is_none()), |s, note| {
+                let explanation = note.trim_end_matches(" Ask for a new photo.").trim_end_matches(" Retake needed.");
+                s.child(label(explanation.to_owned(), 15., MUTED).line_height(px(21.)))
+            })
+            .when(photos && item.title.starts_with("Photo of meter ") && item.retake_needed(), |s| {
+                let code = if item.title.contains("2.8.0") { "2.8.0" } else { "1.8.0" };
+                s.child(label(format!("Photograph the {code} display and meter number together, in focus and without glare."), 14., INK).line_height(px(20.)))
+            })
+            .when(item.meter_capture() && (crate::media::SUPPORTED || !self.visit.photos.is_empty()) && self.can_save(), |s| {
+                let field = item.id.clone();
+                let action = if item.reminder.as_ref().is_some_and(|r| r.photo.is_some()) { "Change label photo" } else { "Add meter label photo" };
+                s.child(label("Photograph the printed meter number in focus, without glare.", 14., INK).line_height(px(20.)))
+                    .child(button("meter-photo", action).justify_center().gap_2().rounded_lg().bg(rgb(TINT))
+                        .child(icon(include_bytes!("../assets/icons/camera.svg"), 18., crate::BLUE))
+                        .child(label(action, 15., crate::BLUE))
+                        .on_click(cx.listener(move |this, event, win, cx| {
+                            this.open_source(index, "Meter number · Label close-up".into(), event, win, cx);
+                            if let Some(popup) = &mut this.nav.source { popup.slot = Some(format!("evidence:{field}")); }
+                        })))
             });
         let mut answer = div()
             .id("review-answer")
@@ -229,11 +314,7 @@ impl Landing {
             .border_t_1()
             .border_color(rgb(LINE));
         if photos {
-            answer = answer
-                .child(self.photo_fields(index, item, true, cx))
-                .when(source_count(item) > 0, |s| {
-                    s.child(self.source_link(index, cx).self_start())
-                });
+            answer = answer.child(self.photo_fields(index, item, true, cx));
         } else if let Some(options) = item.choices() {
             let field = item.id.clone();
             let choice = review.choice(item).filter(|_| self.can_save());
@@ -273,23 +354,65 @@ impl Landing {
                 .child(controls)
                 .child(save);
         } else if let Some(input) = self.checklist_state.inputs.get(&item.id) {
-            let heading = if item.values.is_empty() {
+            let heading = if item.meter_capture() {
+                "Enter the number manually"
+            } else if item
+                .values
+                .first()
+                .is_none_or(|value| input.read(cx).text() != value)
+            {
                 "Your answer"
             } else {
                 "Proposed answer"
             };
+            let proposed = item
+                .photographed_number()
+                .filter(|number| self.can_save() && input.read(cx).text().trim() == *number);
             answer = answer
-                .child(label(heading, 15., INK).font_weight(FontWeight::SEMIBOLD))
+                .when_some(proposed, |s, number| {
+                    let field = item.id.clone();
+                    let value = number.to_owned();
+                    let title = format!("Confirm photo · {number}");
+                    s.child(
+                        button("confirm-number", title.clone())
+                            .w_full()
+                            .justify_center()
+                            .rounded_lg()
+                            .min_h(px(48.))
+                            .bg(rgb(INK))
+                            .child(label(title, 15., WHITE).font_weight(FontWeight::SEMIBOLD))
+                            .on_click(cx.listener(move |this, _, win, cx| {
+                                this.save_text_answer(&field, &value, cx);
+                                win.dismiss_virtual_keyboard();
+                            })),
+                    )
+                })
+                .child(
+                    label(
+                        if proposed.is_some() {
+                            "Or correct the number"
+                        } else {
+                            heading
+                        },
+                        15.,
+                        INK,
+                    )
+                    .font_weight(FontWeight::SEMIBOLD),
+                )
                 .child(self.entry(&item.id, input.clone(), cx));
         }
         div()
             .flex()
             .flex_col()
             .child(question)
-            .when(!photos && source_count(item) > 0, |s| {
+            .when(source_count(item) > 0, |s| {
                 s.child(self.sources(index, item, cx))
             })
             .child(answer)
+            .when(
+                self.can_save() && crate::departure::outstanding(item),
+                |s| s.child(self.reminder_actions(item, cx)),
+            )
     }
 }
 
