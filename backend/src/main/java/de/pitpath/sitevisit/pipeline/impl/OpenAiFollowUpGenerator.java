@@ -45,7 +45,9 @@ public class OpenAiFollowUpGenerator implements FollowUpGenerator {
         String effectiveLang = (language == null || language.isBlank()) ? "en" : language;
         if (questions != null) {
             String message = WhatsAppQuestions.compose(customerName, effectiveLang, questions);
-            if (openAiClient.isConfigured()) {
+            // A change of tense would turn an offer to send paperwork into a
+            // request for a signed document. Keep these questions verbatim.
+            if (openAiClient.isConfigured() && questions.stream().noneMatch(WhatsAppQuestions.Question::concernsAuthorization)) {
                 // Only the greeting and requested questions are needed, never field values or installer notes.
                 JsonNode result = openAiClient.chatJson(openAiProperties.textModel(),
                         "Write a short WhatsApp message from an installer. Keep the language and greeting. "

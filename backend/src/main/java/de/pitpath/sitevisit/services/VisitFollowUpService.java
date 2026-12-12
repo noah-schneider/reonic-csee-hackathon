@@ -7,6 +7,10 @@ import de.pitpath.sitevisit.checklist.ChecklistModels.FilledItem;
 import de.pitpath.sitevisit.checklist.Trade;
 import de.pitpath.sitevisit.entities.VisitEntity;
 import de.pitpath.sitevisit.enums.FillStatus;
+import de.pitpath.sitevisit.enums.SourceType;
+import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
+import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptSegment;
+import de.pitpath.sitevisit.repositories.VisitSourceRepository;
 import de.pitpath.sitevisit.exceptions.types.BadRequestException;
 import de.pitpath.sitevisit.observability.PipelineTracer;
 import de.pitpath.sitevisit.observability.TraceContext;
@@ -22,6 +26,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class VisitFollowUpService {
     private final VisitRepository visits;
+    private final VisitSourceRepository sources;
     private final ChecklistTemplateService templates;
     private final VisitJson json;
     private final ChecklistEngine engine;
@@ -47,7 +52,13 @@ public class VisitFollowUpService {
             }
             filled = new FilledChecklist(items, filled.flags());
         }
-        return whatsAppQuestions.available(checklist, filled);
+        var transcript = sources.findByVisitIdAndSourceTypeOrderByCreatedAtAsc(visit.getId(), SourceType.TRANSCRIPT).stream()
+                .filter(source -> source.getRawContentJson() != null)
+                .map(source -> json.read(source.getRawContentJson(), TranscriptDocument.class))
+                .filter(Objects::nonNull)
+                .flatMap(document -> document.safeSegments().stream())
+                .map(TranscriptSegment::text).toList();
+        return whatsAppQuestions.available(checklist, filled, transcript);
     }
 
     public FollowUpDraft followUp(UUID id, FollowUpRequest request) {
