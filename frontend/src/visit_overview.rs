@@ -1,6 +1,6 @@
 use gpui::{Context, Div, FontWeight, div, prelude::*, px, rgb};
 
-use crate::{INK, LINE, Landing, MUTED, TINT, api, button, heading, icon, label};
+use crate::{INK, LINE, Landing, MUTED, TINT, api, button, heading, icon, text_style};
 
 #[derive(Default)]
 pub(super) enum Analysis {
@@ -138,12 +138,7 @@ impl Landing {
                     16.,
                     0x85420a,
                 ))
-                .child(
-                    label(title, 14., 0x85420a)
-                        .flex_1()
-                        .min_w_0()
-                        .font_weight(FontWeight::MEDIUM),
-                )
+                .child(text_style::action(title, 0x85420a).flex_1().min_w_0())
                 .child(icon(
                     include_bytes!("../assets/icons/chevron-right.svg"),
                     15.,
@@ -172,11 +167,11 @@ impl Landing {
                 .gap_2()
                 .hover(|s| s.bg(rgb(TINT)))
                 .child(
-                    label(name, 16., INK)
+                    text_style::body(name, INK)
                         .font_weight(FontWeight::MEDIUM)
                         .flex_1(),
                 )
-                .child(label(value, 15., 0x2350c8))
+                .child(text_style::body(value, text_style::LINK))
                 .child(icon(
                     include_bytes!("../assets/icons/chevron-right.svg"),
                     16.,
@@ -216,20 +211,26 @@ impl Landing {
                                     0x9b390b,
                                 ))
                                 .child(
-                                    label("High priority", 16., 0x9b390b)
-                                        .font_weight(FontWeight::SEMIBOLD),
+                                    text_style::section("High priority").text_color(rgb(0x9b390b)),
                                 ),
                         )
                         .children(priority_flags.into_iter().enumerate().map(
                             |(i, (text, file))| {
                                 div()
-                                    .child(label(text, 15., INK).line_height(px(22.)))
+                                    .child(self.linked_text(
+                                        ("priority-text", i),
+                                        text,
+                                        text_style::BODY,
+                                        INK,
+                                        None,
+                                        cx,
+                                    ))
                                     .when_some(file, |s, file| {
                                         s.child(
                                             button(("risk", i), "View source photo")
                                                 .rounded_md()
                                                 .hover(|s| s.bg(rgb(TINT)))
-                                                .child(label("View photo", 14., 0x2350c8))
+                                                .child(text_style::action("View photo", text_style::LINK))
                                                 .on_click(cx.listener(move |this, _, win, cx| {
                                                     this.open_photo_file(&file, win, cx)
                                                 })),
@@ -245,7 +246,7 @@ impl Landing {
                     .items_center()
                     .justify_between()
                     .min_h(px(44.))
-                    .child(heading("visit-title", "Appointment", 2, 17.))
+                    .child(heading("visit-title", "Appointment", 2, text_style::TITLE))
                     .when(self.can_save(), |s| {
                         s.child(
                             button("edit-visit", "Edit appointment")
@@ -253,7 +254,7 @@ impl Landing {
                                 .justify_center()
                                 .rounded_md()
                                 .hover(|s| s.bg(rgb(TINT)))
-                                .child(label("Edit", 15., 0x2350c8))
+                                .child(text_style::action("Edit", text_style::LINK))
                                 .on_click(
                                     cx.listener(|this, _, win, cx| this.edit_appointment(win, cx)),
                                 ),
@@ -266,23 +267,18 @@ impl Landing {
                     .flex_col()
                     .gap_1()
                     .pb_4()
-                    .child(label(
+                    .child(text_style::body(
                         format!("{} · {}", self.visit.date, appointment.time_label()),
-                        16.,
                         INK,
                     ))
-                    .child(
-                        label(
-                            if appointment.address.trim().is_empty() {
-                                appointment.header_address()
-                            } else {
-                                appointment.address
-                            },
-                            15.,
-                            MUTED,
-                        )
-                        .line_height(px(22.)),
-                    ),
+                    .child(text_style::body(
+                        if appointment.address.trim().is_empty() {
+                            appointment.header_address()
+                        } else {
+                            appointment.address
+                        },
+                        MUTED,
+                    )),
             )
             .child(
                 div().border_y_1().border_color(rgb(LINE)).child(
@@ -306,7 +302,7 @@ impl Landing {
                 } else {
                     "Files saved. The checklist could not be updated. Your answers are unchanged."
                 };
-                s.child(label(reason, 14., 0x9b390b).py_2().line_height(px(20.)))
+                s.child(text_style::body(reason, 0x9b390b).py_2())
             })
             .when(
                 self.visit.has_follow_up() || self.follow_up.draft.is_some(),
@@ -389,8 +385,8 @@ impl Landing {
                                     .gap_2()
                                     .rounded_md()
                                     .hover(|s| s.bg(rgb(TINT)))
-                                    .child(label(name, 15., INK).flex_1().min_w_0().truncate())
-                                    .child(label(
+                                    .child(text_style::body(name, INK).flex_1().min_w_0().truncate())
+                                    .child(text_style::action(
                                         if open {
                                             "Close"
                                         } else if source.text.is_none() {
@@ -398,8 +394,7 @@ impl Landing {
                                         } else {
                                             "Read"
                                         },
-                                        14.,
-                                        0x2350c8,
+                                        text_style::LINK,
                                     ))
                                     .on_click(cx.listener(move |this, _, _, cx| {
                                         this.open_document = (!open).then_some(index);
@@ -407,9 +402,14 @@ impl Landing {
                                     })),
                             )
                             .when(open, |s| {
-                                s.child(
-                                    label(text.to_owned(), 15., INK).line_height(px(22.)).pb_3(),
-                                )
+                                s.child(div().pb_3().child(self.linked_text(
+                                    ("document-text", index),
+                                    text.to_owned(),
+                                    text_style::BODY,
+                                    INK,
+                                    None,
+                                    cx,
+                                )))
                                 .when_some(
                                     source.photo_filename.clone(),
                                     |s, file| {
@@ -417,7 +417,7 @@ impl Landing {
                                             button(("related-photo", index), "View photo")
                                                 .rounded_md()
                                                 .hover(|s| s.bg(rgb(TINT)))
-                                                .child(label("View photo", 14., 0x2350c8))
+                                                .child(text_style::action("View photo", text_style::LINK))
                                                 .on_click(cx.listener(move |this, _, win, cx| {
                                                     this.open_photo_file(&file, win, cx)
                                                 })),
@@ -434,12 +434,17 @@ impl Landing {
                         .flex_col()
                         .gap_3()
                         .py_4()
-                        .child(heading("visit-notes", "Visit notes", 2, 17.))
-                        .children(
-                            regular
-                                .iter()
-                                .map(|n| label(n.text.clone(), 15., INK).line_height(px(22.))),
-                        ),
+                        .child(heading("visit-notes", "Visit notes", 2, text_style::TITLE))
+                        .children(regular.iter().enumerate().map(|(i, n)| {
+                            self.linked_text(
+                                ("visit-note", i),
+                                n.text.clone(),
+                                text_style::BODY,
+                                INK,
+                                None,
+                                cx,
+                            )
+                        })),
                 )
             })
     }

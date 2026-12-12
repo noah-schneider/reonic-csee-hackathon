@@ -116,6 +116,7 @@ impl Visit {
                     .contents();
                 Photo {
                     id: Default::default(),
+                    accepted: false,
                     quality: None,
                     observation: None,
                     key: file.clone(),

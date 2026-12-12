@@ -8,7 +8,7 @@ use crate::{
     checklist::is_open,
     checklist_fields::detail_title,
     checklist_navigation::{Page, section_name},
-    heading, icon, label,
+    heading, icon, text_style,
     visit::{AnswerControl, Item, PhotoSlot, Status},
 };
 
@@ -178,10 +178,22 @@ impl Summary {
     }
 }
 
+/// Wrap a "2 photos · 1 retake" line only between its parts, never inside one.
+fn keep_parts_whole(text: &str) -> String {
+    text.split(" · ")
+        .map(|part| part.replace(' ', "\u{a0}"))
+        .collect::<Vec<_>>()
+        .join(" · ")
+}
+
 impl Landing {
     pub(super) fn departure_link(&self, cx: &mut Context<Self>) -> Stateful<Div> {
         let summary = Summary::new(&self.visit.items);
-        let preview = summary.preview(&self.visit.items);
+        let mut preview = summary.preview(&self.visit.items);
+        let retakes = self.visit.retakes().len();
+        if retakes > 0 {
+            preview = format!("{preview} · {}", count(retakes, "retake", "retakes"));
+        }
         let status = match (summary.missing, summary.reviews) {
             (0, 0) => None,
             (0, n) => Some(format!("{n} to review")),
@@ -206,21 +218,15 @@ impl Landing {
                     .flex_1()
                     .min_w_0()
                     .gap_1()
-                    .child(
-                        label("Before leaving", 16., INK)
-                            .font_weight(FontWeight::SEMIBOLD)
-                            .line_height(px(21.)),
-                    )
-                    .child(label(preview, 14., MUTED).line_height(px(19.))),
+                    .child(text_style::section("Before leaving"))
+                    .child(text_style::body(keep_parts_whole(&preview), MUTED)),
             )
             .when(status.is_none(), |s| {
                 s.child(icon(include_bytes!("../assets/icons/check.svg"), 18., DONE))
             })
             .when_some(status, |s, text| {
                 s.child(
-                    label(text, 14., LINK)
-                        .font_weight(FontWeight::MEDIUM)
-                        .line_height(px(20.))
+                    text_style::action(text, LINK)
                         .whitespace_nowrap()
                         .flex_shrink_0(),
                 )
@@ -231,6 +237,24 @@ impl Landing {
             }))
     }
 
+    /// Retakes and customer statements to check, beside the open checklist work.
+    pub(super) fn has_site_checks(&self) -> bool {
+        !self.visit.retakes().is_empty() || self.visit.unchecked_reports().next().is_some()
+    }
+
+    fn departure_status(&self) -> String {
+        let mut parts = vec![Summary::new(&self.visit.items).status()];
+        let retakes = self.visit.retakes().len();
+        if retakes > 0 {
+            parts.push(count(retakes, "retake", "retakes"));
+        }
+        let reports = self.visit.unchecked_reports().count();
+        if reports > 0 {
+            parts.push(format!("{reports} reported"));
+        }
+        parts.join(" · ")
+    }
+
     pub(super) fn departure_title(&self) -> Div {
         div()
             .flex()
@@ -238,8 +262,13 @@ impl Landing {
             .flex_1()
             .min_w_0()
             .py_2()
-            .child(heading("page-title", "Before leaving", 2, 17.).line_height(px(22.)))
-            .child(label(Summary::new(&self.visit.items).status(), 14., MUTED).line_height(px(19.)))
+            .child(heading(
+                "page-title",
+                "Before leaving",
+                2,
+                text_style::TITLE,
+            ))
+            .child(text_style::meta(self.departure_status()))
     }
 
     pub(super) fn departure_view(&self, page: &Departure, cx: &mut Context<Self>) -> Div {
@@ -262,6 +291,10 @@ impl Landing {
         for (index, _) in photos.chain(answers).chain(rows(Group::Review)) {
             list = list.child(self.departure_row(index, true, cx));
         }
+        // Only photos that cannot do their job and values nobody checked yet.
+        list = list
+            .children(self.retake_rows(cx))
+            .children(self.reported_rows(cx));
         let groups: [(Group, &str, &[u8]); 3] = [
             (
                 Group::Site,
@@ -302,12 +335,8 @@ impl Landing {
                                 .flex_1()
                                 .min_w_0()
                                 .gap_1()
-                                .child(
-                                    label(title, 16., INK)
-                                        .font_weight(FontWeight::SEMIBOLD)
-                                        .line_height(px(21.)),
-                                )
-                                .child(label(subtitle, 14., MUTED).line_height(px(18.))),
+                                .child(text_style::section(title))
+                                .child(text_style::meta(subtitle)),
                         )
                         .child(icon(
                             if expanded {
@@ -332,8 +361,8 @@ impl Landing {
                 }
             }
         }
-        if !items.iter().any(|i| page.seen.contains_key(&i.id)) {
-            list = list.child(label("No open checklist items", 16., INK).py_4());
+        if !items.iter().any(|i| page.seen.contains_key(&i.id)) && !self.has_site_checks() {
+            list = list.child(text_style::body("No open checklist items", INK).py_4());
         }
         list
     }
@@ -359,13 +388,7 @@ impl Landing {
             .p_3()
             .rounded_xl()
             .bg(rgb(TINT));
-        let title = label(
-            format!("{name} · {filled} of {} photos", item.required),
-            16.,
-            INK,
-        )
-        .font_weight(FontWeight::SEMIBOLD)
-        .line_height(px(22.));
+        let title = text_style::section(format!("{name} · {filled} of {} photos", item.required));
         if !outstanding(item) {
             return panel
                 .min_h(px(160.))
@@ -408,7 +431,7 @@ impl Landing {
                             .min_w_0()
                             .gap_1()
                             .child(title)
-                            .child(label(hint.to_owned(), 15., MUTED).line_height(px(20.))),
+                            .child(text_style::body(hint.to_owned(), MUTED)),
                     ),
             )
             .child(
@@ -420,7 +443,7 @@ impl Landing {
                     .rounded_lg()
                     .bg(rgb(INK))
                     .child(icon(CAMERA, 19., WHITE))
-                    .child(label("Add missing photo", 16., WHITE).font_weight(FontWeight::MEDIUM)),
+                    .child(text_style::action("Add missing photo", WHITE)),
             )
     }
 
@@ -528,24 +551,15 @@ impl Landing {
                             .min_w_0()
                             .gap_1()
                             .child(
-                                label(
-                                    title,
-                                    if prominent { 16. } else { 15. },
-                                    if done { MUTED } else { INK },
-                                )
-                                .line_height(px(21.))
-                                .when(prominent, |s| s.font_weight(FontWeight::SEMIBOLD)),
+                                text_style::body(title, if done { MUTED } else { INK })
+                                    .when(prominent, |s| s.font_weight(FontWeight::MEDIUM)),
                             )
                             .when(prominent, |s| {
-                                s.child(
-                                    label(action.to_owned(), 14., color)
-                                        .line_height(px(18.))
-                                        .truncate(),
-                                )
+                                s.child(text_style::meta_in(action.to_owned(), color).truncate())
                             }),
                     )
                     .when(!prominent && !done, |s| {
-                        s.child(label(action.to_owned(), 13., color))
+                        s.child(text_style::meta_in(action.to_owned(), color))
                     })
                     .when(done, |s| {
                         s.child(icon(include_bytes!("../assets/icons/check.svg"), 18., DONE))
@@ -560,6 +574,14 @@ mod tests {
     use super::*;
     use crate::{checklist::ChecklistState, visit::Visit};
     use serde_json::{Value, json};
+
+    #[test]
+    fn the_preview_wraps_between_parts_only() {
+        assert_eq!(
+            keep_parts_whole("5 photos · 1 to review · 1 retake"),
+            "5\u{a0}photos · 1\u{a0}to\u{a0}review · 1\u{a0}retake"
+        );
+    }
 
     fn visit(answers: Value) -> Visit {
         let wire = json!({

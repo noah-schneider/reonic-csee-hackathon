@@ -175,6 +175,8 @@ pub(super) struct PhotoInfo {
     content_type: String,
     observation: Option<crate::visit::Observation>,
     quality: Option<crate::visit::Quality>,
+    #[serde(default)]
+    quality_accepted_at: Option<String>,
 }
 impl PhotoInfo {
     fn image(&self, bytes: Vec<u8>) -> Arc<Image> {
@@ -197,6 +199,7 @@ impl PhotoInfo {
                 .and_then(|o| o.summary.clone())
                 .unwrap_or(self.filename),
             id: self.id,
+            accepted: self.quality_accepted_at.is_some(),
             quality: self.quality,
             observation: self.observation,
             image,
@@ -397,6 +400,17 @@ pub async fn save(id: &str, field: &str, value: Option<Value>) -> Result<Checkli
         value,
     )
     .await
+}
+
+/// "Use anyway" keeps a photo despite its quality warning. `false` shows the warning again.
+pub async fn accept_photo(id: &str, photo: &str, accepted: bool) -> Result<()> {
+    let _: Value = json(
+        "PATCH",
+        &format!("/{id}/photos/{photo}"),
+        Some(json!({"qualityAccepted": accepted})),
+    )
+    .await?;
+    Ok(())
 }
 
 pub async fn upload(id: &str, name: &str, bytes: Vec<u8>) -> Result<Photo> {

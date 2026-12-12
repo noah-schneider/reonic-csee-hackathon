@@ -1,10 +1,10 @@
 use crate::{
     INK, LINE, Landing, MUTED, Pane, TINT, WHITE, api, button, checklist, checklist_fields,
     field_input::FieldInput,
-    icon, label,
+    icon, text_style,
     visit::{AnswerControl, Evidence, Item, Photo, Status, Visit},
 };
-use gpui::{Context, Div, Focusable, FontWeight, ScrollAnchor, div, prelude::*, px, rgb};
+use gpui::{Context, Div, Focusable, ScrollAnchor, div, prelude::*, px, rgb};
 
 const LINK: u32 = 0x2350c8;
 const CAUTION: u32 = 0x855307;
@@ -24,47 +24,9 @@ impl Photo {
             .unwrap_or_default()
     }
 
-    pub(super) fn quality_warning(&self) -> Option<&'static str> {
-        let observation = self.observation.as_ref();
-        let stats = observation
-            .and_then(|o| o.pixel_stats.as_ref())
-            .or(self.quality.as_ref());
-        if stats.is_some_and(|s| s.exact_duplicate)
-            || self.quality.as_ref().is_some_and(|s| s.exact_duplicate)
-        {
-            return Some("Duplicate photo · Already in this visit");
-        }
-        let defects = self.defects().join(" ").to_lowercase();
-        let dark = stats.is_some_and(|s| s.likely_dark);
-        let blurry = stats.is_some_and(|s| s.likely_blurry)
-            || defects.contains("blurry")
-            || defects.contains("out of focus");
-        if dark && blurry {
-            return Some("Dark and possibly blurred · Retake in better light");
-        }
-        if dark {
-            return Some("Too dark · Try more light");
-        }
-        if blurry {
-            return Some("Possible blur · Check focus or retake");
-        }
-        if defects.contains("glare") && !defects.contains("no glare") {
-            return Some("Possible glare · Try a different angle");
-        }
-        if observation.is_some_and(|o| o.usable == Some(false)) {
-            return Some("Hard to see · Try a clearer view");
-        }
-        if observation.is_some_and(|o| o.usable_for_reading == Some(false))
-            && !self.defects().is_empty()
-        {
-            return Some("Detail hard to read · Try a close-up");
-        }
-        if stats.is_some_and(|s| s.likely_duplicate_of.is_some())
-            || observation.is_some_and(|o| o.duplicate_of.is_some())
-        {
-            return Some("Similar photo in this visit");
-        }
-        None
+    /// Upload feedback uses the same calm check as the gallery.
+    pub(super) fn quality_warning(&self) -> Option<crate::photo_checks::PhotoCheck> {
+        self.check("")
     }
 }
 
@@ -89,86 +51,67 @@ impl Visit {
 impl Landing {
     pub(super) fn photo_details(&self, photo: &Photo, cx: &mut Context<Self>) -> Div {
         let mut content = div().flex().flex_col().pb_4().pt_1();
-        let warning = photo.quality_warning();
-        let mut details = photo.defects().to_vec();
-        let dupe = photo
-            .observation
-            .as_ref()
-            .and_then(|o| o.duplicate_of.as_ref())
-            .or_else(|| {
-                photo
-                    .quality
-                    .as_ref()
-                    .and_then(|q| q.likely_duplicate_of.as_ref())
-            });
-        if let Some(other) = dupe {
-            details.push(format!("Compare with {}", self.visit.photo_label(other)));
-        }
+        let index = self.photo;
         let open = self.photo_checks_open;
-        let color = if warning.is_some() { CAUTION } else { MUTED };
-        let message = warning.unwrap_or(if !details.is_empty() {
-            "View photo limitations"
-        } else if photo.quality.is_some()
-            || photo
-                .observation
-                .as_ref()
-                .is_some_and(|o| o.pixel_stats.is_some())
-        {
-            "No blur or low light detected"
-        } else {
-            "Photo quality unchecked"
-        });
-        let status = div()
-            .flex()
-            .items_center()
-            .gap_2()
-            .flex_1()
-            .min_w_0()
-            .when(warning.is_some(), |s| {
-                s.child(icon(
-                    include_bytes!("../assets/icons/alert.svg"),
-                    16.,
-                    color,
-                ))
-            })
-            .child(
-                label(message, 14., color)
-                    .flex_1()
-                    .min_w_0()
-                    .line_height(px(19.)),
-            );
-        if details.is_empty() {
-            content = content.child(status.py_2());
-        } else {
-            content = content
-                .child(
-                    button("photo-quality", message)
-                        .aria_expanded(open)
-                        .w_full()
-                        .rounded_md()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(status)
-                        .child(icon(
-                            if open {
-                                include_bytes!("../assets/icons/chevron-up.svg")
-                            } else {
-                                include_bytes!("../assets/icons/chevron-down.svg")
-                            },
-                            15.,
-                            MUTED,
-                        ))
-                        .on_click(cx.listener(move |this, _, _, cx| {
-                            this.photo_checks_open = !open;
-                            cx.notify();
-                        })),
-                )
-                .when(open, |s| {
-                    s.children(
-                        details
-                            .into_iter()
-                            .map(|d| label(d, 14., INK).line_height(px(20.)).pb_2()),
+        let findings = photo.defects().to_vec();
+        if let Some(line) = self.photo_check_line(index, cx) {
+            content = content.child(line);
+            if findings.len() > 1 {
+                content = content
+                    .child(
+                        button("photo-quality", "All photo findings")
+                            .aria_expanded(open)
+                            .self_start()
+                            .min_h(px(32.))
+                            .px_1()
+                            .gap_1()
+                            .rounded_md()
+                            .hover(|s| s.bg(rgb(TINT)))
+                            .child(text_style::meta(format!(
+                                "All findings ({})",
+                                findings.len()
+                            )))
+                            .child(icon(
+                                if open {
+                                    include_bytes!("../assets/icons/chevron-up.svg")
+                                } else {
+                                    include_bytes!("../assets/icons/chevron-down.svg")
+                                },
+                                13.,
+                                MUTED,
+                            ))
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                this.photo_checks_open = !open;
+                                cx.notify();
+                            })),
                     )
-                });
+                    .when(open, |s| {
+                        s.children(
+                            findings
+                                .into_iter()
+                                .map(|d| text_style::meta(d).pl_1().pb_1()),
+                        )
+                    });
+            }
+        }
+        if let Some(other) = photo.repeats()
+            && let Some(position) = self
+                .visit
+                .photos
+                .iter()
+                .position(|p| p.key == other || p.file == other)
+        {
+            let name = self.visit.photo_label(&self.visit.photos[position].file);
+            content = content.child(
+                button("similar-photo", format!("Same view as {name}"))
+                    .self_start()
+                    .min_h(px(36.))
+                    .px_1()
+                    .rounded_md()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(text_style::meta(format!("Same view as {name}")))
+                    .on_click(cx.listener(move |this, _, _, cx| this.select_photo(position, cx))),
+            );
         }
         let file = photo.file.clone();
         let id = photo.id.clone();
@@ -197,7 +140,7 @@ impl Landing {
                                     .rounded_md()
                                     .px_3()
                                     .hover(|s| s.bg(rgb(TINT)))
-                                    .child(label("Cancel", 14., MUTED))
+                                    .child(text_style::action("Cancel", MUTED))
                                     .on_click(cx.listener(move |this, _, win, cx| {
                                         this.photo_notes.remove(&file);
                                         win.dismiss_virtual_keyboard();
@@ -213,7 +156,7 @@ impl Landing {
                                     .when(!ready, |s| {
                                         s.opacity(0.45).cursor_default().tab_stop(false)
                                     })
-                                    .child(label("Save note", 14., WHITE))
+                                    .child(text_style::action("Save note", WHITE))
                                     .when(ready, |s| {
                                         s.hover(|s| s.bg(rgb(0x36363d))).on_click(cx.listener(
                                             move |this, _, win, cx| {
@@ -254,7 +197,7 @@ impl Landing {
                     .when(enabled, |s| {
                         s.child(
                             action("add-photo-note", "Add photo note")
-                                .child(label("+ Add note", 14., LINK))
+                                .child(text_style::action("+ Add note", LINK))
                                 .on_click(cx.listener(move |this, _, win, cx| {
                                     let input = cx.new(|cx| {
                                         FieldInput::new(
@@ -281,15 +224,16 @@ impl Landing {
                         )
                     })
                     .when(self.connection.saving, |s| {
-                        s.child(label("Saving…", 14., MUTED))
+                        s.child(text_style::body("Saving…", MUTED))
                     }),
             );
         }
-        for source in self
+        for (n, source) in self
             .visit
             .documents
             .iter()
             .filter(|d| d.photo_filename.as_ref() == Some(&photo.file))
+            .enumerate()
         {
             let voice = source.kind == "AUDIO_VOICE_NOTE";
             content = content.child(
@@ -298,21 +242,23 @@ impl Landing {
                     .flex_col()
                     .gap_1()
                     .py_2()
-                    .child(label(
-                        if voice { "Voice note" } else { "Photo note" },
-                        13.,
-                        MUTED,
-                    ))
+                    .child(text_style::meta(if voice {
+                        "Voice note"
+                    } else {
+                        "Photo note"
+                    }))
                     .child(
-                        label(
+                        self.linked_text(
+                            ("photo-note-text", n),
                             source
                                 .text
                                 .clone()
                                 .unwrap_or_else(|| self.recording_status().into()),
-                            15.,
+                            text_style::BODY,
                             INK,
-                        )
-                        .line_height(px(21.)),
+                            None,
+                            cx,
+                        ),
                     ),
             );
         }
@@ -323,12 +269,7 @@ impl Landing {
             .enumerate()
             .filter(|(_, item)| self.visit.cited_by(photo, item))
             .collect::<Vec<_>>();
-        let heading = |title| {
-            label(title, 15., INK)
-                .font_weight(FontWeight::SEMIBOLD)
-                .pt_3()
-                .pb_1()
-        };
+        let heading = |title| text_style::section(title).pt_3().pb_1();
         if !related.is_empty() {
             content = content.child(heading("Checklist answers"));
         }
@@ -346,17 +287,11 @@ impl Landing {
                     .py_1()
                     .rounded_md()
                     .hover(|s| s.bg(rgb(TINT)))
+                    .child(text_style::body(title, INK).flex_1().min_w_0())
                     .child(
-                        label(title, 14., INK)
-                            .flex_1()
-                            .min_w_0()
-                            .line_height(px(19.)),
-                    )
-                    .child(
-                        label(value, 14., LINK)
+                        text_style::body(value, LINK)
                             .max_w(gpui::relative(0.52))
                             .min_w_0()
-                            .line_height(px(19.))
                             .text_align(gpui::TextAlign::Right),
                     )
                     .child(icon(
@@ -397,12 +332,12 @@ impl Landing {
                         .border_b_1()
                         .border_color(rgb(LINE))
                         .child(
-                            label(reading.field.replace('_', " "), 14., MUTED)
+                            text_style::body(reading.field.replace('_', " "), MUTED)
                                 .flex_1()
                                 .min_w_0(),
                         )
                         .child(
-                            label(value, 15., INK)
+                            text_style::body(value, INK)
                                 .max_w(gpui::relative(0.56))
                                 .min_w_0()
                                 .text_align(gpui::TextAlign::Right),
@@ -411,13 +346,12 @@ impl Landing {
             }
         }
         if !photo.hazards().is_empty() {
-            content = content
-                .child(heading("Site risks"))
-                .children(photo.hazards().iter().map(|text| {
-                    label(text.clone(), 14., CAUTION)
-                        .line_height(px(20.))
-                        .py_1()
-                }));
+            content = content.child(heading("Site risks")).children(
+                photo
+                    .hazards()
+                    .iter()
+                    .map(|text| text_style::body(text.clone(), CAUTION).py_1()),
+            );
         }
         content
     }
@@ -429,23 +363,26 @@ mod tests {
     use crate::visit::{Observation, Quality};
 
     #[test]
-    fn upload_checks_are_available_before_analysis_and_duplicates_stay_visible() {
+    fn upload_checks_are_available_before_analysis() {
         let mut visit = Visit::load(0);
         let photo = &mut visit.photos[0];
-        assert_eq!(photo.quality_warning(), None);
+        assert!(photo.quality_warning().is_none());
         photo.quality = Some(Quality {
             likely_blurry: true,
             ..Default::default()
         });
-        assert!(photo.quality_warning().unwrap().contains("blur"));
-        photo.quality.as_mut().unwrap().likely_dark = true;
-        assert!(photo.quality_warning().unwrap().contains("light"));
-        photo.quality.as_mut().unwrap().exact_duplicate = true;
+        assert!(photo.quality_warning().unwrap().problem.contains("blurred"));
         photo.observation = Some(Observation {
-            pixel_stats: Some(Quality::default()),
+            usable: Some(false),
+            pixel_stats: Some(Quality {
+                likely_dark: true,
+                ..Default::default()
+            }),
             ..Default::default()
         });
-        assert!(photo.quality_warning().unwrap().contains("Duplicate"));
+        let check = photo.quality_warning().unwrap();
+        assert_eq!(check.level, crate::photo_checks::Level::Retake);
+        assert!(check.advice.contains("light"));
     }
 
     #[test]

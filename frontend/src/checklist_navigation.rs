@@ -1,17 +1,14 @@
 //! Keep the template order, including when a finished trade folds in the directory.
-use gpui::{
-    Context, Div, FontWeight, ObjectFit, ScrollAnchor, Window, div, img, prelude::*, px, rgb,
-};
+use gpui::{Context, Div, ObjectFit, ScrollAnchor, Window, div, img, prelude::*, px, rgb};
 use std::ops::Range;
 
 use crate::checklist::is_open;
 use crate::visit::{Item, Status};
 use crate::{
-    INK, LINE, Landing, MUTED, Pane, TINT, Trade, back_button, button, icon, label, page_bar,
-    page_title,
+    INK, LINE, Landing, MUTED, Pane, TINT, Trade, back_button, button, icon, page_bar, page_title,
 };
 
-const LINK: u32 = 0x2350c8;
+use crate::text_style::{self, LINK};
 const DONE: u32 = 0x166a30;
 
 #[derive(Default)]
@@ -144,7 +141,7 @@ impl Closed {
                 Self::Complete => {
                     row.child(icon(include_bytes!("../assets/icons/check.svg"), 17., DONE))
                 }
-                Self::NotApplicable => row.child(label("N/A", 13., MUTED)),
+                Self::NotApplicable => row.child(text_style::meta("N/A")),
             })
             .child(disclosure(expanded))
     }
@@ -206,15 +203,9 @@ impl Section<'_> {
             .pb_2()
             .child(trade_icon(self.trade()))
             .child(
-                label(
-                    format!("{} · {}", trade_name(self.trade()), self.name()),
-                    16.,
-                    INK,
-                )
-                .font_weight(FontWeight::SEMIBOLD)
-                .min_w_0()
-                .flex_1()
-                .line_height(px(22.)),
+                text_style::section(format!("{} · {}", trade_name(self.trade()), self.name()))
+                    .min_w_0()
+                    .flex_1(),
             )
     }
 }
@@ -279,7 +270,7 @@ impl Landing {
                         )
                         .gap(px(2.)),
                 )
-                .child(label(name, 14., INK).font_weight(FontWeight::MEDIUM))
+                .child(text_style::action(name, INK))
                 .on_click(cx.listener(|this, _, win, cx| this.open_gallery(win, cx))),
         )
     }
@@ -302,10 +293,7 @@ impl Landing {
                         .px_1()
                         .rounded_md()
                         .hover(|s| s.bg(rgb(TINT)))
-                        .child(
-                            label(format!("{open} open"), 15., LINK)
-                                .font_weight(FontWeight::MEDIUM),
-                        )
+                        .child(text_style::action(format!("{open} open"), LINK))
                         .child(icon(
                             include_bytes!("../assets/icons/chevron-right.svg"),
                             16.,
@@ -314,7 +302,7 @@ impl Landing {
                         .on_click(cx.listener(|this, _, win, cx| this.show_open_fields(win, cx))),
                 )
             })
-            .when(open == 0, |s| s.child(label("Complete", 14., DONE)))
+            .when(open == 0, |s| s.child(text_style::body("Complete", DONE)))
             .when(!split, |s| s.child(self.find_button(cx)))
     }
 
@@ -365,9 +353,9 @@ impl Landing {
                     .count();
                 bar.child(page_title("Open items")).when(!split, |s| {
                     s.child(if open == 0 {
-                        label("Complete", 14., DONE)
+                        text_style::body("Complete", DONE)
                     } else {
-                        label(format!("{open} left"), 14., MUTED)
+                        text_style::body(format!("{open} left"), MUTED)
                     })
                 })
             }
@@ -386,33 +374,17 @@ impl Landing {
                         .flex()
                         .flex_col()
                         .py_2()
-                        .child(
-                            label(section.name().to_owned(), 16., INK)
-                                .font_weight(FontWeight::SEMIBOLD)
-                                .line_height(px(21.)),
-                        )
-                        .child(
-                            label(
-                                if width < 360. {
-                                    format!(
-                                        "{} · {}/{}",
-                                        trade_name(section.trade()),
-                                        n + 1,
-                                        all.len()
-                                    )
-                                } else {
-                                    format!(
-                                        "{} · {} of {}",
-                                        trade_name(section.trade()),
-                                        n + 1,
-                                        all.len()
-                                    )
-                                },
-                                13.,
-                                MUTED,
+                        .child(text_style::title(section.name().to_owned()))
+                        .child(text_style::meta(if width < 360. {
+                            format!("{} · {}/{}", trade_name(section.trade()), n + 1, all.len())
+                        } else {
+                            format!(
+                                "{} · {} of {}",
+                                trade_name(section.trade()),
+                                n + 1,
+                                all.len()
                             )
-                            .line_height(px(18.)),
-                        ),
+                        })),
                 )
                 .when_some(
                     section.next_open(self.checklist_state.target.as_ref().map(|(i, _)| *i)),
@@ -425,7 +397,7 @@ impl Landing {
                             .gap_1()
                             .rounded_md()
                             .hover(|s| s.bg(rgb(TINT)))
-                            .child(label(format!("{count} open"), 14., LINK))
+                            .child(text_style::action(format!("{count} open"), LINK))
                             .child(icon(
                                 include_bytes!("../assets/icons/chevron-down.svg"),
                                 15.,
@@ -456,7 +428,10 @@ impl Landing {
 
     pub(super) fn section_index(&self, phone: bool, cx: &mut Context<Self>) -> Div {
         let mut list = div().flex().flex_col().children(self.priority_link(cx));
-        if phone && self.visit.items.iter().any(crate::departure::outstanding) {
+        if phone
+            && (self.visit.items.iter().any(crate::departure::outstanding)
+                || self.has_site_checks())
+        {
             list = list.child(self.departure_link(cx));
         }
         let all = sections(&self.visit.items);
@@ -487,12 +462,7 @@ impl Landing {
             let header = header
                 .gap_2()
                 .child(trade_icon(trade))
-                .child(
-                    label(name.to_owned(), 17., INK)
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .flex_1()
-                        .min_w_0(),
-                )
+                .child(text_style::section(name.to_owned()).flex_1().min_w_0())
                 .when_some(closed, |s, state| s.child(state.indicator(expanded)));
             list = list.child(
                 div()
@@ -537,59 +507,39 @@ impl Landing {
         } else {
             LINK
         };
-        div()
-            .id(("section-hover", index))
-            .hover(|s| s.bg(rgb(TINT)))
-            .flex()
-            .items_center()
+        // One full-width target: the whole row opens the section at its first open field.
+        let target = jump.map(|i| self.visit.items[i].display_title().to_owned());
+        let description = match &target {
+            Some(field) => format!("{description}. Opens at {field}"),
+            None => description,
+        };
+        button(("section", index), description)
+            .w_full()
+            .pl(px(26.))
+            .gap_2()
             .rounded_md()
             .when(selected, |s| s.bg(rgb(TINT)))
-            .child(
-                button(("section", index), description)
-                    .flex_1()
-                    .min_w_0()
-                    .pl(px(26.))
-                    .gap_2()
-                    .rounded_md()
-                    .child(
-                        label(name, 15., INK)
-                            .line_height(px(20.))
-                            .flex_1()
-                            .min_w_0(),
-                    )
-                    .when_some(closed, |s, state| s.child(state.indicator(false)))
-                    .on_click(cx.listener(move |this, _, win, cx| {
-                        this.checklist_page(Page::Section(index), win, cx)
-                    })),
-            )
-            .when_some(jump, |s, i| {
-                let name = format!(
-                    "Go to {} in {}",
-                    self.visit.items[i].display_title(),
-                    trade_name(trade)
-                );
-                s.child(
-                    button(("section-open", index), name)
-                        .gap_2()
-                        .rounded_md()
-                        .when(mixed, |s| {
-                            s.child(icon(
-                                include_bytes!("../assets/icons/alert.svg"),
-                                15.,
-                                color,
-                            ))
-                        })
-                        .child(label(status, 14., color).font_weight(FontWeight::MEDIUM))
-                        .child(disclosure(false))
-                        .on_click(cx.listener(move |this, _, win, cx| {
-                            if crate::review::needs_review(&this.visit.items[i]) {
-                                this.start_review(i, win, cx);
-                            } else {
-                                this.go_to_field(i, win, cx);
-                            }
-                        })),
-                )
+            .hover(|s| s.bg(rgb(TINT)))
+            .child(text_style::body(name, INK).flex_1().min_w_0())
+            .when_some(closed, |s, state| s.child(state.indicator(false)))
+            .when(jump.is_some(), |s| {
+                s.when(mixed, |s| {
+                    s.child(icon(
+                        include_bytes!("../assets/icons/alert.svg"),
+                        15.,
+                        color,
+                    ))
+                })
+                .child(text_style::action(status, color))
+                .child(disclosure(false))
             })
+            .on_click(cx.listener(move |this, _, win, cx| match jump {
+                Some(i) if crate::review::needs_review(&this.visit.items[i]) => {
+                    this.start_review(i, win, cx)
+                }
+                Some(i) => this.go_to_field(i, win, cx),
+                None => this.checklist_page(Page::Section(index), win, cx),
+            }))
     }
 
     pub(super) fn section_footer(
@@ -615,7 +565,7 @@ impl Landing {
                     .gap_2()
                     .rounded_md()
                     .hover(|s| s.bg(rgb(TINT)))
-                    .child(label(title, 15., LINK).font_weight(FontWeight::MEDIUM))
+                    .child(text_style::action(title, LINK))
                     .child(icon(
                         include_bytes!("../assets/icons/arrow-right.svg"),
                         16.,

@@ -152,6 +152,8 @@ pub struct Observation {
     pub usable_for_reading: Option<bool>,
     pub quality_defects: Option<Vec<String>>,
     pub duplicate_of: Option<String>,
+    /// Unrelated to the installation, e.g. a pocket shot. Not a retake.
+    pub distractor: bool,
     pub hazards: Option<Vec<String>>,
     pub ocr_readings: Option<Vec<Reading>>,
     pub pixel_stats: Option<Quality>,
@@ -159,6 +161,8 @@ pub struct Observation {
 
 pub struct Photo {
     pub id: String,
+    /// The operator chose "Use anyway" for a photo with a quality warning.
+    pub accepted: bool,
     pub quality: Option<Quality>,
     pub observation: Option<Observation>,
     pub key: String,
@@ -241,6 +245,11 @@ impl Item {
         } else {
             &[]
         }
+    }
+
+    /// The answer from the visit itself, before any operator edit or confirmation.
+    pub fn original_values(&self) -> &[String] {
+        &self.original_values
     }
 
     pub fn choices(&self) -> Option<&[String]> {
@@ -742,6 +751,7 @@ mod tests {
         // Identical filenames from two sources must open the correct original.
         visit.photos.push(Photo {
             id: Default::default(),
+            accepted: false,
             quality: None,
             observation: None,
             key: local.id.clone(),

@@ -6,6 +6,7 @@ mod checklist;
 mod checklist_fields;
 mod checklist_navigation;
 mod connection;
+mod customer_reported;
 mod departure;
 mod field_input;
 mod find;
@@ -13,10 +14,13 @@ mod follow_up;
 mod gallery;
 mod gestures;
 mod media;
+mod photo_checks;
 mod photo_details;
+mod references;
 mod review;
 mod schedule;
 mod source_popup;
+mod text_style;
 mod visit;
 mod visit_overview;
 
@@ -115,6 +119,7 @@ struct Landing {
     open_document: Option<usize>,
     photo_notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     photo_checks_open: bool,
+    photo_review: photo_checks::PhotoReview,
     note_anchor: Option<gpui::ScrollAnchor>,
     gallery_scroll: ScrollHandle,
     watching_media: bool,
@@ -234,7 +239,9 @@ fn page_bar() -> Div {
 }
 
 fn page_title(text: impl Into<SharedString>) -> Stateful<Div> {
-    heading("page-title", text, 2, 17.).flex_1().min_w_0()
+    heading("page-title", text, 2, text_style::TITLE)
+        .flex_1()
+        .min_w_0()
 }
 
 impl Landing {
@@ -260,6 +267,7 @@ impl Landing {
             open_document: None,
             photo_notes: Default::default(),
             photo_checks_open: false,
+            photo_review: Default::default(),
             note_anchor: None,
             gallery_scroll: ScrollHandle::new(),
             watching_media: false,

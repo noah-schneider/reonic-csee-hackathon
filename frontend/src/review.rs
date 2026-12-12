@@ -124,17 +124,12 @@ impl Landing {
         .rounded_md()
         .hover(|s| s.bg(rgb(TINT)))
         .child(
-            label(title.to_owned(), 15., INK)
-                .line_height(px(21.))
+            crate::text_style::body(title.to_owned(), INK)
                 .font_weight(FontWeight::MEDIUM)
                 .flex_1()
                 .min_w_0(),
         )
-        .child(
-            label(action, 14., color)
-                .font_weight(FontWeight::MEDIUM)
-                .flex_shrink_0(),
-        )
+        .child(crate::text_style::action(action, color).flex_shrink_0())
         .child(icon(
             include_bytes!("../assets/icons/chevron-right.svg"),
             16.,
@@ -169,12 +164,8 @@ impl Landing {
                     .flex_col()
                     .min_w_0()
                     .flex_1()
-                    .child(
-                        label(title, 17., INK)
-                            .font_weight(FontWeight::SEMIBOLD)
-                            .line_height(px(22.)),
-                    )
-                    .child(label(context, 13., MUTED).truncate().line_height(px(18.))),
+                    .child(crate::text_style::title(title))
+                    .child(crate::text_style::meta(context).truncate()),
             )
             .when(show_jump, |s| {
                 s.child(
@@ -214,10 +205,26 @@ impl Landing {
             .flex_col()
             .gap_2()
             .py_4()
-            .child(crate::heading("review-question", title.to_owned(), 2, 18.).line_height(px(24.)))
-            .when_some(item.note.as_ref(), |s, note| {
-                s.child(label(note.clone(), 15., MUTED).line_height(px(21.)))
-            });
+            .child(
+                crate::heading(
+                    "review-question",
+                    title.to_owned(),
+                    2,
+                    crate::text_style::TITLE,
+                )
+                .line_height(px(crate::text_style::TITLE_LINE)),
+            )
+            .when_some(item.note.clone(), |s, note| {
+                s.child(self.linked_text(
+                    "review-note",
+                    note,
+                    crate::text_style::BODY,
+                    MUTED,
+                    Some(index),
+                    cx,
+                ))
+            })
+            .children(self.reported_notice(index, cx));
         let mut answer = div()
             .id("review-answer")
             .anchor_scroll(Some(review.answer.clone()))
@@ -251,14 +258,10 @@ impl Landing {
                 .rounded_md()
                 .min_h(px(if inline { 44. } else { 48. }))
                 .bg(rgb(if disabled { 0xf4f4f5 } else { INK }))
-                .child(
-                    label(
-                        if inline { "Save" } else { "Save answer" },
-                        15.,
-                        if disabled { MUTED } else { WHITE },
-                    )
-                    .font_weight(FontWeight::SEMIBOLD),
-                )
+                .child(crate::text_style::action(
+                    if inline { "Save" } else { "Save answer" },
+                    if disabled { MUTED } else { WHITE },
+                ))
                 .when(disabled, |s| s.cursor_default().tab_stop(false))
                 .when_some(choice, |s, value| {
                     s.on_click(cx.listener(move |this, _, _, cx| {
@@ -268,7 +271,7 @@ impl Landing {
             answer = answer
                 .when(inline, |s| s.flex_row().items_center().gap_3())
                 .when(!inline, |s| {
-                    s.child(label("Your answer", 15., INK).font_weight(FontWeight::SEMIBOLD))
+                    s.child(crate::text_style::section("Your answer"))
                 })
                 .child(controls)
                 .child(save);
@@ -279,7 +282,7 @@ impl Landing {
                 "Proposed answer"
             };
             answer = answer
-                .child(label(heading, 15., INK).font_weight(FontWeight::SEMIBOLD))
+                .child(crate::text_style::section(heading))
                 .child(self.entry(&item.id, input.clone(), cx));
         }
         div()

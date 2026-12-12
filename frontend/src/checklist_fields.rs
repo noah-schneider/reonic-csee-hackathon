@@ -3,7 +3,7 @@ use gpui::{Context, Div, FontWeight, Role, Stateful, Toggled, div, prelude::*, p
 
 use crate::checklist::{answer, source_count};
 use crate::visit::{AnswerControl, Item, Status};
-use crate::{BLUE, INK, LINE, Landing, MUTED, TINT, WHITE, button, icon, label};
+use crate::{BLUE, INK, LINE, Landing, MUTED, TINT, WHITE, button, icon, text_style};
 
 pub(super) fn detail_title(item: &Item) -> &str {
     match item.title.as_str() {
@@ -110,9 +110,8 @@ impl Landing {
         } else {
             title.clone()
         };
-        let heading = label(prompt, 15., INK)
+        let heading = text_style::body(prompt, INK)
             .font_weight(FontWeight::MEDIUM)
-            .line_height(px(21.))
             .min_w_0()
             .flex_1();
         if let Some(options) = item.choices() {
@@ -124,6 +123,7 @@ impl Landing {
                         .items_center()
                         .gap_2()
                         .child(heading)
+                        .children(self.reported_pill(index))
                         .when(source_count(item) > 0, |s| {
                             s.child(self.source_link(index, cx))
                         }),
@@ -148,14 +148,22 @@ impl Landing {
                         .items_center()
                         .gap_2()
                         .child(heading)
-                        .when(item.uncited(), |s| s.child(label("No source", 12., MUTED)))
+                        .children(self.reported_pill(index))
+                        .when(item.uncited(), |s| s.child(text_style::meta("No source")))
                         .child(icon(
                             include_bytes!("../assets/icons/chevron-right.svg"),
                             16.,
                             MUTED,
                         )),
                 )
-                .child(label(answer(item), 15., INK).w_full().line_height(px(22.)))
+                .child(div().w_full().child(self.linked_text(
+                    ("note-text", index),
+                    answer(item),
+                    text_style::BODY,
+                    INK,
+                    Some(index),
+                    cx,
+                )))
                 .on_click(cx.listener(move |this, ev, win, cx| {
                     this.open_source(index, title.clone(), ev, win, cx)
                 })),
@@ -167,7 +175,7 @@ impl Landing {
         button("answer-sources", format!("Sources for {title}"))
             .rounded_md()
             .hover(|s| s.bg(rgb(TINT)))
-            .child(label("View evidence", 14., 0x2350c8))
+            .child(text_style::action("View evidence", text_style::LINK))
             .on_click(cx.listener(move |this, event, win, cx| {
                 this.open_source(index, title.clone(), event, win, cx)
             }))
@@ -195,7 +203,7 @@ impl Landing {
                 &slot.title
             };
             let stacked = review || files.len() > 1;
-            let heading = label(title.to_owned(), 15., INK).line_height(px(21.));
+            let heading = text_style::body(title.to_owned(), INK);
             // In the review the question already names a single slot.
             let show_label = !review || !single;
             let show_sources =
@@ -216,7 +224,7 @@ impl Landing {
                         .rounded_md()
                         .hover(|s| s.bg(rgb(TINT)))
                         .child(heading)
-                        .child(label("View evidence", 13., 0x2350c8).line_height(px(19.)))
+                        .child(text_style::meta_in("View evidence", text_style::LINK))
                         .on_click(cx.listener(move |this, ev, win, cx| {
                             this.open_source(index, name.clone(), ev, win, cx)
                         }))
@@ -231,12 +239,22 @@ impl Landing {
             if files.is_empty() {
                 field = field.child(self.photo_target(index, slot, false, cx));
             } else {
+                // Several shots of one view: lead with the clearest, keep the rest a tap away.
+                let slot_key = format!("{}/{}", item.id, slot.id);
+                let open = self.photo_review.open_slots.contains(&slot_key);
+                let ranked = self.visit.best_first(files);
+                let shown = if open || ranked.len() <= 1 {
+                    ranked.len()
+                } else {
+                    1
+                };
+                let hidden = ranked.len() - 1;
                 let pictures = div()
                     .flex()
                     .flex_wrap()
                     .items_center()
                     .gap_2()
-                    .children(files.iter().filter_map(|file| {
+                    .children(ranked.into_iter().take(shown).filter_map(|file| {
                         self.photo_answer_button(
                             &slot.title,
                             file,
@@ -244,6 +262,9 @@ impl Landing {
                             cx,
                         )
                     }))
+                    .when(hidden > 0, |s| {
+                        s.child(self.more_photos_toggle(slot_key, hidden, open, cx))
+                    })
                     .when(review && files.len() == 1, |s| {
                         s.justify_between()
                             .child(self.photo_target(index, slot, true, cx))
@@ -261,7 +282,7 @@ impl Landing {
                     .bg(rgb(INK))
                     .min_h(px(48.))
                     .mt_2()
-                    .child(label("Confirm photos", 15., WHITE).font_weight(FontWeight::SEMIBOLD))
+                    .child(text_style::action("Confirm photos", WHITE))
                     .on_click(cx.listener(move |this, _, _, cx| this.save_photo(index, None, cx))),
             );
         }
@@ -277,11 +298,11 @@ impl Landing {
                     .flex()
                     .items_center()
                     .gap_2()
-                    .child(label(format!("Linked · {date}"), 13., MUTED).flex_1())
+                    .child(text_style::meta(format!("Linked · {date}")).flex_1())
                     .when(self.can_save(), |s| {
                         s.child(
                             button("restore-photos", action)
-                                .child(label(action, 14., 0x2350c8))
+                                .child(text_style::action(action, text_style::LINK))
                                 .on_click(cx.listener(move |this, _, _, cx| {
                                     this.save_text_answer(&field, "", cx)
                                 })),
@@ -380,12 +401,7 @@ impl Landing {
                                             ))
                                         }),
                                 )
-                                .child(
-                                    label(short, 15., INK)
-                                        .flex_1()
-                                        .min_w_0()
-                                        .line_height(px(20.)),
-                                );
+                                .child(text_style::body(short, INK).flex_1().min_w_0());
                         } else {
                             let (edge, fill, ink) = match (selected, review.is_some()) {
                                 (true, true) => (BLUE, TINT, 0x2350c8),
@@ -401,8 +417,7 @@ impl Landing {
                                 .bg(rgb(fill))
                                 .when(writable && !selected, |s| s.hover(|s| s.bg(rgb(TINT))))
                                 .child(
-                                    label(short, 14., ink)
-                                        .font_weight(FontWeight::MEDIUM)
+                                    text_style::action(short, ink)
                                         .text_align(gpui::TextAlign::Center),
                                 );
                         }
