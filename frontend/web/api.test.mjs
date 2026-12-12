@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {canShareDraft, copyDraft, requestedVisit, shareDraft, visitKey, visitRequest} from './api.js';
 
-test('07 a visit opens only on an explicit link, independently of practice day', t => {
+test('07 an explicit visit link is parsed independently of practice day', t => {
   const id = 'a1bb9844-2bc0-4025-9d6f-6a2523a12222';
   globalThis.location = {search: '?day=' + id};
   t.after(() => delete globalThis.location);

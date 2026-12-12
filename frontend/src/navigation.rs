@@ -13,10 +13,17 @@ use wasm_bindgen::prelude::*;
 #[cfg(target_family = "wasm")]
 #[wasm_bindgen(module = "/web/history.js")]
 extern "C" {
+    #[wasm_bindgen(js_name = usesDayOverview)]
+    pub(super) fn uses_day_overview() -> bool;
     #[wasm_bindgen(js_name = bindSteps, catch)]
     fn bind_steps(callback: &js_sys::Function) -> Result<(), JsValue>;
     #[wasm_bindgen(js_name = changeStep)]
     fn change_step(action: &str, position: usize);
+}
+
+#[cfg(not(target_family = "wasm"))]
+pub(super) fn uses_day_overview() -> bool {
+    cfg!(any(target_os = "ios", target_os = "android"))
 }
 
 #[cfg(not(target_family = "wasm"))]

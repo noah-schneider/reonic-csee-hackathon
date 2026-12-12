@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {bindSteps, changeStep} from './history.js';
+import {bindSteps, changeStep, usesDayOverview} from './history.js';
 import {visitDraft} from './api.js';
 
 function replace(t, key, value) {
@@ -11,6 +11,17 @@ function replace(t, key, value) {
     else delete globalThis[key];
   });
 }
+
+test('desktop opens the workspace, touch devices and Android keep the day overview', t => {
+  let touch = false;
+  replace(t, 'matchMedia', query => ({matches: touch && query === '(pointer: coarse)'}));
+  assert.equal(usesDayOverview(), false);
+  touch = true;
+  assert.equal(usesDayOverview(), true);
+  touch = false;
+  replace(t, 'ReonicVoice', {});
+  assert.equal(usesDayOverview(), true);
+});
 
 test('back and forward reveal each layer once and add no trap at the visit root', t => {
   const stack = [{app: 'day'}];

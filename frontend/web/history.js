@@ -6,6 +6,11 @@ const session = Math.random().toString(36).slice(2);
 const current = () => history.state?.reonicStep;
 const entry = position => ({ ...history.state, reonicStep: { session, position } });
 
+// Choose once at launch so resizing a desktop window never changes the current visit.
+export function usesDayOverview() {
+  return !!globalThis.ReonicVoice || !!globalThis.matchMedia?.('(pointer: coarse)').matches;
+}
+
 export function bindSteps(onStep) {
   if (listener) window.removeEventListener('popstate', listener);
   listener = event => {

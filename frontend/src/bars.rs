@@ -84,6 +84,12 @@ impl Landing {
         let appointment = self.appointment_for(&self.visit.id);
         let location = appointment.header_address();
         let selectable = !self.talk.open && self.media.mode == "idle" && self.can_save();
+        let brand = if self.day.has_overview {
+            button("return-day", "Day overview")
+                .on_click(cx.listener(|this, _, _, cx| this.go_home(cx)))
+        } else {
+            div().id("brand").flex().items_center()
+        };
         let time = if phone {
             appointment.time_label()
         } else {
@@ -108,12 +114,11 @@ impl Landing {
                     .justify_between()
                     .gap(px(if phone { 8. } else { 16. }))
                     .child(
-                        button("return-day", "Day overview")
+                        brand
                             .justify_center()
                             .flex_col()
                             .gap_1()
                             .flex_shrink_0()
-                            .on_click(cx.listener(|this, _, _, cx| this.go_home(cx)))
                             .child(
                                 svg()
                                     .data(include_bytes!("../../docs/brand/reonic-wordmark.svg"))

@@ -21,6 +21,7 @@ struct Route {
 #[derive(Default)]
 pub(super) struct Day {
     route: Route,
+    pub has_overview: bool,
     pub visible: bool,
     remaining: Option<usize>,
     count: Option<gpui::Task<()>>,
@@ -41,7 +42,7 @@ impl Day {
                 .to_ascii_lowercase();
         }
         let mut day = Self {
-            visible: true,
+            has_overview: navigation::uses_day_overview(),
             route,
             ..Default::default()
         };
@@ -61,6 +62,37 @@ impl Day {
     pub fn update_date(&mut self) {
         self.rollover(talk::local_day().0);
     }
+
+    // A request for a specific customer never falls back to another visit.
+    // Browsing the workspace leaves the active stop unchanged.
+    pub fn visit_to_open<'a>(
+        &self,
+        choices: &'a [VisitChoice],
+        requested: &str,
+        recent: impl FnOnce() -> String,
+    ) -> Option<&'a VisitChoice> {
+        if !requested.is_empty() {
+            return choices.iter().find(|v| v.id == requested);
+        }
+        if self.has_overview {
+            return None;
+        }
+        let recent = recent();
+        choices
+            .iter()
+            .find(|v| v.id == self.active() && v.appointment.attendance == Attendance::Planned)
+            .or_else(|| {
+                choices
+                    .iter()
+                    .find(|v| v.id == recent && !v.appointment.attendance.inactive())
+            })
+            .or_else(|| {
+                let (groups, _) =
+                    attendance::group_visits(choices, self.date().parse().ok(), false, |_| true);
+                groups.into_values().flatten().next().map(|(_, v)| v)
+            })
+    }
+
     fn persist(&self) {
         if let Ok(saved) = serde_json::to_string(&self.route) {
             talk::action("day", &saved);
@@ -155,7 +187,7 @@ impl Landing {
                 .any(|v| v.id == r.active && v.appointment.attendance == Attendance::Planned)
         {
             r.active.clear();
-            self.day.visible = true;
+            self.day.visible = self.day.has_overview;
         }
         if !r.previous.is_empty()
             && !self
@@ -177,6 +209,9 @@ impl Landing {
             .unwrap_or_default();
         self.day.route.destination = next.map(|v| v.client.clone()).unwrap_or_default();
         self.day.persist();
+        if !self.day.has_overview {
+            return;
+        }
         let Some(v) = self
             .schedule
             .choices
@@ -240,36 +275,50 @@ impl Landing {
         if self.talk.open {
             self.stop_talk(cx);
         }
-        self.day.visible = true;
+        self.day.visible = self.day.has_overview;
         self.day.persist();
     }
 
-    pub(super) fn leave_button(&self, cx: &mut Context<Self>) -> Stateful<Div> {
-        let active = self.day.route.active == self.visit.id
-            && self.appointment_for(&self.visit.id).attendance == Attendance::Planned;
+    pub(super) fn visit_action(&self, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+        let planned = self.appointment_for(&self.visit.id).attendance == Attendance::Planned;
+        let active = self.day.active() == self.visit.id && planned;
+        let start = !self.day.has_overview
+            && self.nav.pane == Pane::Visit
+            && planned
+            && self.day.active().is_empty();
         let title = if active {
             "Finish visit"
-        } else {
+        } else if start {
+            "Start visit"
+        } else if self.day.has_overview {
             "Back to day"
+        } else {
+            return None;
         };
+        let id = self.visit.id.clone();
         let enabled = self.can_save() && self.media.mode == "idle" && !self.failed();
-        text_button("leave-visit", title)
-            .when(!enabled, |s| {
-                s.opacity(0.45).cursor_default().tab_stop(false)
-            })
-            .when(enabled, |s| {
-                s.on_click(cx.listener(move |this, _, win, cx| {
-                    win.dismiss_virtual_keyboard();
-                    if active {
-                        this.finish_visit(cx);
-                    } else {
-                        if this.talk.open {
-                            this.stop_talk(cx);
+        Some(
+            text_button("leave-visit", title)
+                .when(start, |s| s.bg(rgb(0xe5ebfc)).px_3().min_h(px(34.)))
+                .when(!enabled, |s| {
+                    s.opacity(0.45).cursor_default().tab_stop(false)
+                })
+                .when(enabled, |s| {
+                    s.on_click(cx.listener(move |this, _, win, cx| {
+                        win.dismiss_virtual_keyboard();
+                        if active {
+                            this.finish_visit(cx);
+                        } else if start {
+                            this.start_visit(&id, cx);
+                        } else {
+                            if this.talk.open {
+                                this.stop_talk(cx);
+                            }
+                            this.go_home(cx);
                         }
-                        this.go_home(cx);
-                    }
-                }))
-            })
+                    }))
+                }),
+        )
     }
 
     pub(super) fn go_home(&mut self, cx: &mut Context<Self>) {
@@ -279,7 +328,7 @@ impl Landing {
             return;
         }
         if self.can_save() && self.media.mode == "idle" && !self.failed() {
-            self.day.visible = true;
+            self.day.visible = self.day.has_overview;
             self.refresh_day(cx);
             self.sync_visits(cx);
             cx.notify();
@@ -666,6 +715,61 @@ mod tests {
                 end: end.into(),
                 ..Default::default()
             },
+        }
+    }
+
+    #[test]
+    fn desktop_opens_the_active_visit_then_the_last_opened_then_the_first_in_the_agenda() {
+        let mut day = Day::default();
+        day.rollover("2026-12-05".into());
+        let mut choices = [
+            stop("late", "15:00", "16:00"),
+            stop("early", "09:00", "10:00"),
+            stop("current", "12:00", "13:00"),
+        ];
+        let open = |day: &Day, recent: &str| {
+            day.visit_to_open(&choices, "", || recent.into())
+                .unwrap()
+                .id
+                .as_str()
+        };
+        assert_eq!(open(&day, "deleted"), "early");
+        assert_eq!(open(&day, "late"), "late");
+        assert!(day.active().is_empty());
+        day.route.active = "current".into();
+        assert_eq!(open(&day, "late"), "current");
+        choices[2].appointment.attendance = Attendance::Cancelled;
+        choices[0].appointment.attendance = Attendance::Missed;
+        choices[1].appointment.attendance = Attendance::Attended;
+        assert_eq!(
+            day.visit_to_open(&choices, "", || "late".into())
+                .unwrap()
+                .id,
+            "early"
+        );
+        assert!(day.visit_to_open(&choices[2..], "", String::new).is_none());
+    }
+
+    #[test]
+    fn mobile_keeps_the_day_and_links_only_open_the_requested_customer_on_either_layout() {
+        let choices = [
+            stop("first", "09:00", "10:00"),
+            stop("linked", "11:00", "12:00"),
+        ];
+        for has_overview in [true, false] {
+            let day = Day {
+                has_overview,
+                ..Day::default()
+            };
+            let no_lookup = || panic!("unexpected lookup of a different customer");
+            if has_overview {
+                assert!(day.visit_to_open(&choices, "", no_lookup).is_none());
+            }
+            assert!(day.visit_to_open(&choices, "missing", no_lookup).is_none());
+            assert_eq!(
+                day.visit_to_open(&choices, "linked", no_lookup).unwrap().id,
+                "linked"
+            );
         }
     }
 

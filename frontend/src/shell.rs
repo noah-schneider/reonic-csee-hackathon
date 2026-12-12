@@ -195,7 +195,9 @@ impl Render for Landing {
                     && !self.follow_up.open
                     && !(self.nav.pane == Pane::Checklist
                         && (self.checklist_state.review.is_some()
-                            || (self.first_capture() && self.checklist_state.is_index())))));
+                            || (!wide
+                                && self.first_capture()
+                                && self.checklist_state.is_index())))));
         let dock_space = if self.talk.open && keyboard_open {
             keyboard_inset(window) - safe.bottom + px(60.)
         } else if keyboard_open {
@@ -350,7 +352,11 @@ impl Render for Landing {
                             })
                             .when(rail, |s| s.child(self.navigation(true, cx)))
                             .when(split, |s| {
-                                s.child(self.directory_panel(directory_width, cx))
+                                // The directory and the open checklist both have a page title.
+                                s.child(
+                                    self.directory_panel(directory_width, cx)
+                                        .id("checklist-directory"),
+                                )
                             })
                             .child(
                                 div()
@@ -407,6 +413,9 @@ impl Render for Landing {
                                 s.child(
                                     div()
                                         .id("gallery-scroll")
+                                        // Size the pane from the layout, even before a photo loads.
+                                        .w(px(gallery_width + 1.))
+                                        .min_w_0()
                                         .track_scroll(&self.gallery.scroll)
                                         .border_l_1()
                                         .border_color(rgb(LINE))

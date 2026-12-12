@@ -1,5 +1,26 @@
 use super::*;
 
+// Checklist items are already in template order with conditional fields removed.
+fn required_shots(items: &[visit::Item]) -> Vec<(usize, &visit::PhotoSlot)> {
+    items
+        .iter()
+        .enumerate()
+        .filter(|(_, item)| {
+            item.missing_required > 0
+                && !matches!(
+                    item.status,
+                    visit::Status::NotApplicable | visit::Status::Conflict
+                )
+        })
+        .flat_map(|(index, item)| {
+            item.slots
+                .iter()
+                .filter(|slot| slot.required && item.slot_files(slot).is_empty())
+                .map(move |slot| (index, slot))
+        })
+        .collect()
+}
+
 #[derive(Default)]
 pub(super) struct GalleryState {
     pub selected: usize,
@@ -205,6 +226,73 @@ impl Landing {
             )
     }
 
+    fn empty_site_photos(&self, width: f32, cx: &mut Context<Self>) -> Div {
+        let items = &self.visit.items;
+        let shots = required_shots(items);
+        let mut panel = div().w(px(width)).flex().flex_col().px_5().pb_4().child(
+            div()
+                .flex()
+                .min_h(px(56.))
+                .items_center()
+                .justify_between()
+                .child(heading("gallery-title", "Site photos", 2, 17.))
+                .when(!shots.is_empty(), |s| {
+                    s.child(label(format!("{} required", shots.len()), 14., MUTED))
+                }),
+        );
+        if shots.is_empty() {
+            return panel.child(label("No site photos yet", 15., MUTED).pt_2());
+        }
+        for group in shots.chunk_by(|(a, _), (b, _)| items[*a].section == items[*b].section) {
+            let section = checklist_navigation::section_name(&items[group[0].0].section);
+            panel = panel.child(
+                label(section.to_owned(), 14., MUTED)
+                    .font_weight(FontWeight::MEDIUM)
+                    .pt_3()
+                    .pb_1(),
+            );
+            for &(index, slot) in group {
+                let name = items[index].capture_title.unwrap_or(&slot.title);
+                panel = panel.child(
+                    self.photo_action(index, slot, "Add photo", cx)
+                        .w_full()
+                        .min_h(px(52.))
+                        .py_1()
+                        .gap_3()
+                        .rounded_md()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(
+                            div()
+                                .size(px(34.))
+                                .flex_shrink_0()
+                                .rounded_lg()
+                                .bg(rgb(TINT))
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .child(icon(
+                                    include_bytes!("../assets/icons/camera.svg"),
+                                    17.,
+                                    0x2350c8,
+                                )),
+                        )
+                        .child(
+                            label(name.to_owned(), 15., INK)
+                                .line_height(px(21.))
+                                .flex_1()
+                                .min_w_0(),
+                        )
+                        .child(
+                            label("Add", 14., 0x2350c8)
+                                .font_weight(FontWeight::MEDIUM)
+                                .px_2(),
+                        ),
+                );
+            }
+        }
+        panel
+    }
+
     pub(super) fn gallery(
         &self,
         width: f32,
@@ -214,6 +302,9 @@ impl Landing {
         cx: &mut Context<Self>,
     ) -> Div {
         let Some(photo) = self.visit.photos.get(self.gallery.selected) else {
+            if self.nav.wide {
+                return self.empty_site_photos(width, cx);
+            }
             return div()
                 .w_full()
                 .h(px(height))
@@ -606,5 +697,41 @@ impl Landing {
                     )
                     .on_click(cx.listener(move |this, _, _, cx| this.select_photo(index, cx)))
             }))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn empty_gallery_offers_only_required_unfilled_views_in_template_order() {
+        let mut visit = Visit::load(0);
+        let roof = visit.items.iter().position(|i| i.slots.len() == 2).unwrap();
+        let item = &mut visit.items[roof];
+        item.photos.clear();
+        item.status = visit::Status::Missing;
+        item.missing_required = 2;
+        let offered = |items: &[visit::Item]| {
+            required_shots(items)
+                .into_iter()
+                .filter(|(index, _)| *index == roof)
+                .map(|(_, slot)| slot.title.clone())
+                .collect::<Vec<_>>()
+        };
+        let first = item.slots[0].title.clone();
+        let second = item.slots[1].title.clone();
+        assert_eq!(offered(&visit.items), [first.clone(), second.clone()]);
+        visit.items[roof]
+            .photos
+            .push((first, vec!["roof.jpg".into()]));
+        assert_eq!(offered(&visit.items), [second]);
+        visit.items[roof].slots[1].required = false;
+        assert!(offered(&visit.items).is_empty());
+        visit.items[roof].slots[1].required = true;
+        for status in [visit::Status::NotApplicable, visit::Status::Conflict] {
+            visit.items[roof].status = status;
+            assert!(offered(&visit.items).is_empty());
+        }
     }
 }

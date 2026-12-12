@@ -411,7 +411,17 @@ impl Landing {
 
     pub(super) fn visit_overview(&self, cx: &mut Context<Self>) -> Div {
         let appointment = self.appointment_for(&self.visit.id);
-        let ready = self.has_results();
+        let wide = self.nav.wide;
+        let show_progress =
+            self.has_results() || (wide && self.visit.items.iter().any(|i| i.missing_required > 0));
+        let detail = |symbol: &'static [u8], value: Div| {
+            div()
+                .flex()
+                .items_center()
+                .gap_3()
+                .when(wide, |s| s.child(icon(symbol, 17., MUTED)))
+                .child(value.flex_1().min_w_0().line_height(px(22.)))
+        };
         let link = |id: &'static str, name: &'static str, value: String| {
             button(id, format!("{name}, {value}"))
                 .w_full()
@@ -441,8 +451,8 @@ impl Landing {
         div()
             .flex()
             .flex_col()
-            .px_4()
-            .py_2()
+            .when(wide, |s| s.px_5())
+            .when(!wide, |s| s.px_4().py_2())
             .children(self.analysis_banner(true))
             .children(self.priority_link(cx))
             .when(!priority_flags.is_empty(), |s| {
@@ -495,10 +505,13 @@ impl Landing {
                 div()
                     .flex()
                     .items_center()
-                    .justify_between()
-                    .min_h(px(44.))
-                    .child(heading("visit-title", "Appointment", 2, 17.))
-                    .child(self.leave_button(cx))
+                    .when(wide, |s| s.gap_2().min_h(px(56.)))
+                    .when(!wide, |s| s.justify_between().min_h(px(44.)))
+                    .child(
+                        heading("appointment-title", "Appointment", 2, 17.)
+                            .when(wide, |s| s.flex_1()),
+                    )
+                    .children(self.visit_action(cx))
                     .when(self.can_save(), |s| {
                         s.child(
                             button("edit-visit", "Edit appointment")
@@ -517,14 +530,18 @@ impl Landing {
                 div()
                     .flex()
                     .flex_col()
-                    .gap_1()
-                    .pb_4()
-                    .child(label(
-                        format!("{} · {}", self.visit.date, appointment.time_label()),
-                        16.,
-                        INK,
+                    .when(wide, |s| s.gap_3().pt_2().pb_5())
+                    .when(!wide, |s| s.gap_1().pb_4())
+                    .child(detail(
+                        include_bytes!("../assets/icons/calendar-days.svg"),
+                        label(
+                            format!("{} · {}", self.visit.date, appointment.time_label()),
+                            16.,
+                            INK,
+                        ),
                     ))
-                    .child(
+                    .child(detail(
+                        include_bytes!("../assets/icons/map-pin.svg"),
                         label(
                             if appointment.address.trim().is_empty() {
                                 appointment.header_address()
@@ -532,24 +549,23 @@ impl Landing {
                                 appointment.address
                             },
                             15.,
-                            MUTED,
-                        )
-                        .line_height(px(22.)),
-                    ),
+                            if wide { INK } else { MUTED },
+                        ),
+                    )),
             )
             .child(
                 div().border_y_1().border_color(rgb(LINE)).child(
                     link(
                         "visit-checklist",
                         "Checklist",
-                        if ready {
+                        if show_progress {
                             crate::departure::progress(&self.visit.items)
                         } else {
                             "View fields".into()
                         },
                     )
                     .on_click(cx.listener(move |this, _, win, cx| {
-                        if ready {
+                        if show_progress {
                             this.show_departure(win, cx);
                         } else {
                             this.show_sections(win, cx);

@@ -151,12 +151,21 @@ impl Landing {
                 }
                 let result: Result<Response, String> = async {
                     let choices = api::list().await?;
-                    // A normal start needs only the list. Never open or download the
-                    // first customer's photos as a fallback for a broken link.
                     if choices.is_empty() && first_visit {
                         return Ok(Response::Empty);
                     }
-                    let Some(choice) = choices.iter().find(|v| v.id == preferred) else {
+                    let choice = entity
+                        .read_with(cx, |this, _| {
+                            // Keep a broken link on the appointment picker across background refreshes.
+                            if this.connection.link_missing && first_visit {
+                                return None;
+                            }
+                            this.day
+                                .visit_to_open(&choices, &preferred, media::preferred_visit)
+                        })
+                        .ok()
+                        .flatten();
+                    let Some(choice) = choice else {
                         return Ok(Response::Schedule(choices));
                     };
                     if matches!(request, Read::Schedule)
@@ -189,12 +198,10 @@ impl Landing {
                                 && !matches!(&response, Response::Opened(..))
                             {
                                 this.connection.link_missing = true;
-                                this.day.visible = true;
+                                this.day.visible = this.day.has_overview;
                             }
                             match response {
-                                Response::Opened(choices, visit)
-                                    if !opening && !this.connection.empty =>
-                                {
+                                Response::Opened(choices, visit) if !opening && !first_visit => {
                                     this.apply_sync(choices, visit, cx);
                                 }
                                 response => this.receive(response, cx),
@@ -734,7 +741,7 @@ impl Landing {
                         self.schedule.editor = None;
                     }
                     self.connection.empty = false;
-                    self.day.visible = true;
+                    self.day.visible = self.day.has_overview;
                 }
                 self.schedule.choices = choices;
             }
@@ -1122,6 +1129,28 @@ impl Landing {
             .items_center()
             .bg(rgb(crate::PAPER))
             .font_family("Geist")
+            .when(
+                !self.connection.loading && !self.connection.saving && !self.connection.empty,
+                |s| {
+                    s.child(label(
+                        if self.connection.link_missing {
+                            "This visit is unavailable in this schedule."
+                        } else {
+                            "No active appointments."
+                        },
+                        16.,
+                        INK,
+                    ))
+                    .child(
+                        button("choose-visit", "Choose appointment")
+                            .rounded_md()
+                            .px_4()
+                            .bg(rgb(INK))
+                            .child(label("Choose appointment", 15., WHITE))
+                            .on_click(cx.listener(|this, _, win, cx| this.open_agenda(win, cx))),
+                    )
+                },
+            )
             .when(self.connection.loading, |s| {
                 s.child(label(
                     if self.connection.reconnecting {

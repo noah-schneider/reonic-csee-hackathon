@@ -769,7 +769,7 @@ impl Landing {
             );
         }
         list.when(
-            !self.day.visible && self.can_save() && query.is_empty(),
+            !self.day.visible && !self.visit.id.is_empty() && self.can_save() && query.is_empty(),
             |s| {
                 s.child(
                     button("edit-appointment", "Edit selected appointment")

@@ -254,7 +254,7 @@ impl Landing {
             analysis: Default::default(),
         };
         let linked = api::requested_visit();
-        view.day.visible = linked.is_empty();
+        view.day.visible = view.day.has_overview && linked.is_empty();
         view.load_visit(linked, cx);
         cx.observe_window_activation(window, |this, window, cx| {
             if window.is_window_active() {

@@ -386,7 +386,9 @@ impl Landing {
                     .on_click(cx.listener(|this, _, win, cx| this.show_open_fields(win, cx))),
             );
         }
-        list.child(div().flex().justify_center().child(self.leave_button(cx)))
+        list.when_some(self.visit_action(cx), |s, action| {
+            s.child(div().flex().justify_center().child(action))
+        })
     }
 
     fn departure_photo(&self, index: usize, cx: &mut Context<Self>) -> Div {
