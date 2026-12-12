@@ -422,7 +422,7 @@ impl Landing {
                                             r.choose(item, &option);
                                             cx.notify();
                                         } else if opens_source {
-                                            if this.source_popup.is_none() {
+                                            if this.nav.source.is_none() {
                                                 this.open_source(
                                                     index,
                                                     item.title.clone(),

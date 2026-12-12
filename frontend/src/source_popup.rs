@@ -74,7 +74,7 @@ impl Landing {
         cx: &mut Context<Self>,
     ) {
         let close_focus = cx.focus_handle().tab_stop(true);
-        self.source_popup = Some(SourcePopup {
+        self.nav.source = Some(SourcePopup {
             index,
             editing: false,
             selected_photo: None,
@@ -90,11 +90,13 @@ impl Landing {
     }
 
     pub(super) fn close_source(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if let Some(popup) = self.source_popup.take() {
+        if let Some(popup) = self.nav.source.take() {
             if popup.editing {
-                self.field_inputs.remove(&self.visit.items[popup.index].id);
+                self.checklist_state
+                    .inputs
+                    .remove(&self.visit.items[popup.index].id);
             }
-            window.focus(popup.trigger.as_ref().unwrap_or(&self.root_focus), cx);
+            window.focus(popup.trigger.as_ref().unwrap_or(&self.focus.root), cx);
             cx.notify();
         }
     }
@@ -129,7 +131,7 @@ impl Landing {
                             button("choose-again", "Choose another photo")
                                 .child(label("Choose another", 14., 0x2350c8))
                                 .on_click(cx.listener(|this, _, _, cx| {
-                                    if let Some(popup) = &mut this.source_popup {
+                                    if let Some(popup) = &mut this.nav.source {
                                         popup.selected_photo = None;
                                     }
                                     cx.notify();
@@ -215,7 +217,7 @@ impl Landing {
                                     .object_fit(ObjectFit::Cover),
                             )
                             .on_click(cx.listener(move |this, _, win, cx| {
-                                if let Some(popup) = &mut this.source_popup {
+                                if let Some(popup) = &mut this.nav.source {
                                     popup.selected_photo = Some(ix);
                                     win.focus(&popup.close_focus, cx);
                                 }
@@ -248,9 +250,9 @@ impl Landing {
         let value = answer(item);
         let has_source = source_count(item) > 0;
         let editable =
-            self.pane == Pane::Checklist && item.status == Status::Filled && self.can_save();
+            self.nav.pane == Pane::Checklist && item.status == Status::Filled && self.can_save();
         let choices = item.choices().filter(|_| {
-            self.pane == Pane::Checklist
+            self.nav.pane == Pane::Checklist
                 && self.can_save()
                 && (item.status == Status::Filled || item.entered_at.is_some())
         });
@@ -274,7 +276,7 @@ impl Landing {
                 s.child(self.choice_controls(popup.index, item, options, cx).mb_2())
             })
             .when(editable && item.text_rows().is_some(), |s| {
-                let Some(input) = self.field_inputs.get(&item.id).cloned() else {
+                let Some(input) = self.checklist_state.inputs.get(&item.id).cloned() else {
                     return s;
                 };
                 if popup.editing {
@@ -284,7 +286,7 @@ impl Landing {
                         button("edit-answer", "Edit answer")
                             .child(label("Edit answer", 14., BLUE))
                             .on_click(cx.listener(move |this, _, win, cx| {
-                                if let Some(popup) = &mut this.source_popup {
+                                if let Some(popup) = &mut this.nav.source {
                                     popup.editing = true;
                                     win.focus(&input.focus_handle(cx), cx);
                                     win.request_virtual_keyboard();
@@ -315,7 +317,7 @@ impl Landing {
                 && item.entered_at.is_some()
                 && item.capture_slot.is_none()
                 && !popup.editing
-                && self.pane == Pane::Checklist
+                && self.nav.pane == Pane::Checklist
                 && self.can_save(),
             |s| {
                 let field = item.id.clone();
@@ -332,7 +334,7 @@ impl Landing {
             },
         );
         let draggable = sheet && !popup.editing;
-        let offset = self.swipe.offset(Surface::Sheet, window, cx);
+        let offset = self.nav.swipe.offset(Surface::Sheet, window, cx);
         let panel = div()
             .id("source-dialog")
             .when(draggable, |s| {
@@ -358,7 +360,7 @@ impl Landing {
             } else {
                 format!("Sources for {}", popup.title)
             })
-            .track_focus(&self.modal_focus)
+            .track_focus(&self.focus.modal)
             .occlude()
             .flex()
             .flex_col()

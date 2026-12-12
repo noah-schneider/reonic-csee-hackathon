@@ -2,7 +2,7 @@
 //! transport differs. Neither build has access to the pipeline's credentials.
 use crate::{
     schedule::Appointment,
-    visit::{AnswerControl, Checklist, Item, Photo, Transcript, Visit, VisitChoice, scope_name},
+    visit::{AnswerControl, Checklist, Item, Photo, Transcript, Visit, VisitChoice},
 };
 use gpui::{Image, ImageFormat};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
@@ -12,66 +12,29 @@ use std::{collections::BTreeMap, sync::Arc};
 type Result<T> = std::result::Result<T, String>;
 const DEFAULT_URL: &str = "http://127.0.0.1:8080/api/v1";
 
-fn endpoint(path: &str) -> String {
+fn base_url() -> String {
     let base = option_env!("VISIT_API_URL").unwrap_or(DEFAULT_URL);
     #[cfg(not(target_family = "wasm"))]
     let base = std::env::var("VISIT_API_URL").unwrap_or_else(|_| base.to_owned());
-    format!("{}/visits{path}", base.trim_end_matches('/'))
+    base.trim_end_matches('/').to_owned()
+}
+
+fn endpoint(path: &str) -> String {
+    format!("{}/visits{path}", base_url())
+}
+
+pub fn voice_url() -> String {
+    format!("{}/talk", base_url().replacen("http", "ws", 1))
+}
+
+pub async fn voice_count(id: &str) -> Result<usize> {
+    json("GET", &format!("/{id}/voice-count"), None).await
 }
 
 #[cfg(not(target_family = "wasm"))]
-async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) -> Result<Vec<u8>> {
-    use std::{sync::LazyLock, time::Duration};
-    static CLIENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
-        ureq::Agent::config_builder()
-            .timeout_global(Some(Duration::from_secs(45)))
-            .max_redirects(0)
-            .http_status_as_error(false)
-            .build()
-            .into()
-    });
-    let url = endpoint(path);
-    let mime = mime.to_owned();
-    let (tx, rx) = futures_channel::oneshot::channel();
-    std::thread::spawn(move || {
-        let response = match method {
-            "GET" => CLIENT.get(&url).call(),
-            "DELETE" => CLIENT.delete(&url).call(),
-            "PATCH" => CLIENT
-                .patch(&url)
-                .header("Content-Type", &mime)
-                .send(&body[..]),
-            "POST" => CLIENT
-                .post(&url)
-                .header("Content-Type", &mime)
-                .send(&body[..]),
-            "PUT" => CLIENT
-                .put(&url)
-                .header("Content-Type", &mime)
-                .send(&body[..]),
-            _ => unreachable!(),
-        }
-        .map_err(|e| e.to_string())
-        .and_then(|mut response| {
-            let status = response.status();
-            let bytes = response
-                .body_mut()
-                .with_config()
-                .limit(50 * 1024 * 1024)
-                .read_to_vec()
-                .map_err(|e| e.to_string())?;
-            if !status.is_success() {
-                let detail = serde_json::from_slice::<Value>(&bytes)
-                    .ok()
-                    .and_then(|v| v["detail"].as_str().map(str::to_owned));
-                return Err(detail.unwrap_or_else(|| format!("Visit API returned HTTP {status}")));
-            }
-            Ok(bytes)
-        });
-        let _ = tx.send(response);
-    });
-    rx.await.map_err(|_| "Request interrupted")?
-}
+mod native;
+#[cfg(not(target_family = "wasm"))]
+use native::request;
 
 #[cfg(target_family = "wasm")]
 async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) -> Result<Vec<u8>> {
@@ -141,7 +104,9 @@ impl Summary {
                 .clone()
                 .filter(|s| !s.trim().is_empty())
                 .unwrap_or_else(|| self.title.clone()),
-            scope: scope_name(details.and_then(|d| d.scope.as_deref()).unwrap_or_default()),
+            scope: crate::Scope::from_code(
+                details.and_then(|d| d.scope.as_deref()).unwrap_or_default(),
+            ),
             date: self
                 .visit_date
                 .as_ref()
@@ -319,10 +284,18 @@ pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<
 
 pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
     let a = &new.appointment;
-    let summary:Summary=json("POST","",Some(json!({
-        "title":new.client,"customerName":new.client,"visitDate":new.date,"address":a.address,
-        "details":{"scope":new.scope,"start":(!a.start.is_empty()).then_some(&a.start),"end":(!a.end.is_empty()).then_some(&a.end)}
-    }))).await?;
+    let body = json!({
+        "title": new.client,
+        "customerName": new.client,
+        "visitDate": new.date,
+        "address": a.address,
+        "details": {
+            "scope": new.scope.code(),
+            "start": (!a.start.is_empty()).then_some(&a.start),
+            "end": (!a.end.is_empty()).then_some(&a.end)
+        }
+    });
+    let summary: Summary = json("POST", "", Some(body)).await?;
     Ok(summary.id)
 }
 

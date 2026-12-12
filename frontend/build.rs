@@ -6,9 +6,11 @@ fn main() {
         return;
     }
     println!("cargo:rerun-if-changed=apple/VisitMedia.m");
+    println!("cargo:rerun-if-changed=apple/VisitTalk.m");
     println!("cargo:rerun-if-changed=apple/VisitTranscription.m");
     cc::Build::new()
         .file("apple/VisitMedia.m")
+        .file("apple/VisitTalk.m")
         .file("apple/VisitTranscription.m")
         .flag("-fobjc-arc")
         .flag("-fmodules")

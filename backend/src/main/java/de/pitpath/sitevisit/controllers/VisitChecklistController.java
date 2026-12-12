@@ -6,7 +6,10 @@ import de.pitpath.sitevisit.pipeline.PipelineModels.FollowUpDraft;
 import de.pitpath.sitevisit.requests.FollowUpRequest;
 import de.pitpath.sitevisit.requests.ItemOverrideRequest;
 import de.pitpath.sitevisit.responses.VisitChecklistResponse;
-import de.pitpath.sitevisit.services.VisitService;
+import de.pitpath.sitevisit.services.VisitChecklistService;
+import de.pitpath.sitevisit.services.VisitOverrideService;
+import de.pitpath.sitevisit.services.VisitFollowUpService;
+import de.pitpath.sitevisit.services.VoiceChecklist;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -20,36 +23,44 @@ import org.springframework.web.bind.annotation.*;
 @Tag(name = "Visit checklists")
 public class VisitChecklistController {
 
-    private final VisitService visits;
+    private final VisitChecklistService checklist;
+    private final VisitOverrideService answers;
+    private final VisitFollowUpService followUp;
+    private final VoiceChecklist voice;
+
+    @GetMapping("/voice-count")
+    public long voiceCount(@PathVariable UUID visitId) {
+        return voice.brief(visitId).fields().stream().filter(field -> field.answer() == null).count();
+    }
 
     @GetMapping("/checklist")
     @Operation(summary = "Get the visit checklist with evidence and completion")
     public VisitChecklistResponse checklist(@PathVariable UUID visitId) {
-        return visits.checklist(visitId);
+        return checklist.checklist(visitId);
     }
 
     @GetMapping("/checklist/export")
     @Operation(summary = "Export the filled checklist in visualizer format")
     public FilledChecklist export(@PathVariable UUID visitId) {
-        return visits.exportChecklist(visitId);
+        return checklist.exportChecklist(visitId);
     }
 
     @PatchMapping("/items/{itemId}")
     @Operation(summary = "Save and lock an operator answer")
     public VisitChecklistResponse override(@PathVariable UUID visitId, @PathVariable String itemId,
                                            @Valid @RequestBody ItemOverrideRequest request) {
-        return visits.override(visitId, itemId, request);
+        return answers.override(visitId, itemId, request);
     }
 
     @DeleteMapping("/items/{itemId}")
     @Operation(summary = "Unlock an answer and restore its value before operator edits")
     public VisitChecklistResponse restore(@PathVariable UUID visitId, @PathVariable String itemId) {
-        return visits.restore(visitId, itemId);
+        return answers.restore(visitId, itemId);
     }
 
     @PostMapping("/follow-up")
     @Operation(summary = "Draft a follow-up about missing visit evidence")
     public FollowUpDraft followUp(@PathVariable UUID visitId, @Valid @RequestBody(required = false) FollowUpRequest request) {
-        return visits.followUp(visitId, request == null ? new FollowUpRequest(null, null, null, null, false) : request);
+        return followUp.followUp(visitId, request == null ? new FollowUpRequest(null, null, null, null, false) : request);
     }
 }

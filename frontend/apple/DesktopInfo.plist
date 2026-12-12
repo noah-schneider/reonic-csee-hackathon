@@ -2,7 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>CFBundleIdentifier</key><string>com.reonic.sitevisits</string>
+  <key>CFBundleExecutable</key><string>reonic-site-visits</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleVersion</key><string>1</string>
   <key>CFBundleName</key><string>Site Visit Copilot</string>
-  <key>NSMicrophoneUsageDescription</key><string>Record a voice note. When you stop, the audio is uploaded to this visit to update the checklist.</string>
-    <key>NSSpeechRecognitionUsageDescription</key><string>Create an on-device transcript for your visit. Recordings also sync to the visit for checklist analysis.</string>
+  <key>NSMicrophoneUsageDescription</key><string>Talk live with the assistant or record a voice note. Only recorded notes upload as audio to the visit.</string>
+  <key>NSSpeechRecognitionUsageDescription</key><string>Create an on-device transcript for your visit. Recordings also sync to the visit for checklist analysis.</string>
 </dict></plist>

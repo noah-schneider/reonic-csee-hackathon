@@ -1,3 +1,5 @@
+import {visitKey} from './api.js';
+
 // Keep a local original before submitting a new recording to the visit.
 let visit, dbPromise, recorder, player;
 let started = 0;
@@ -194,7 +196,7 @@ async function play(id) {
 }
 export function preferredVisit() {
   try {
-    return localStorage.getItem('reonic-current-visit') || '';
+    return localStorage.getItem(visitKey('reonic-current-visit')) || '';
   } catch {
     return '';
   }
@@ -218,7 +220,7 @@ export function mediaAction(action, target, item) {
       state.photos = [];
       state.clips = [];
       try {
-        localStorage.setItem('reonic-current-visit', target);
+        localStorage.setItem(visitKey('reonic-current-visit'), target);
       } catch {
       }
       await reload();

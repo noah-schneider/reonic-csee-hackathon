@@ -55,7 +55,12 @@ impl Group {
             Self::Site
         } else if item.trade == "Step 1 - Grid operator registration" {
             Self::Grid
-        } else if !item.slots.is_empty() || item.section.starts_with("HP: ") {
+        } else if !item.slots.is_empty()
+            || matches!(
+                crate::Trade::section(&item.section),
+                Some((crate::Trade::HeatPump, _))
+            )
+        {
             Self::Site
         } else {
             Self::Other
@@ -244,7 +249,11 @@ impl Landing {
 
     pub(super) fn departure_view(&self, page: &Departure, cx: &mut Context<Self>) -> Div {
         let items = &self.visit.items;
-        let mut list = div().flex().flex_col().children(self.priority_link(cx));
+        let mut list = div()
+            .flex()
+            .flex_col()
+            .child(self.leave_button(cx))
+            .children(self.priority_link(cx));
         let featured = items
             .iter()
             .position(|i| Some(&i.id) == page.featured.as_ref());
@@ -428,8 +437,8 @@ impl Landing {
         let item = &self.visit.items[index];
         let photo = matches!(item.control, AnswerControl::Photos);
         let mut title = detail_title(item).to_owned();
-        if matches!(item.section.as_str(), "PV system" | "Heat pump")
-            && self.visit.scope == "Solar and heat pump"
+        if crate::Trade::from_heading(&item.section).is_some()
+            && self.visit.scope == crate::Scope::Both
         {
             title = format!("{} · {title}", section_name(&item.section));
         }
@@ -502,7 +511,9 @@ impl Landing {
         };
         let symbol = if photo {
             CAMERA
-        } else if item.section == "PV: Meter cabinet" {
+        } else if crate::Trade::section(&item.section)
+            == Some((crate::Trade::Solar, "Meter cabinet"))
+        {
             include_bytes!("../assets/icons/meter.svg")
         } else {
             LIST
@@ -583,7 +594,7 @@ mod tests {
             ]}, "items":answers, "hiddenItemIds":["hidden"], "flags":[]
         });
         let mut visit = Visit {
-            scope: "Solar",
+            scope: crate::Scope::Only(crate::Trade::Solar),
             ..Default::default()
         };
         visit.apply_checklist(serde_json::from_value(wire).unwrap());

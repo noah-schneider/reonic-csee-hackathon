@@ -74,24 +74,24 @@ impl Landing {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let from = self.pane as usize;
+        let from = self.nav.pane as usize;
         let state = &mut self.assistant_state;
-        if !state.transcript || self.pane != Pane::Audio {
-            state.return_to = Some((self.pane, self.pane_scroll[from].offset()));
+        if !state.transcript || self.nav.pane != Pane::Audio {
+            state.return_to = Some((self.nav.pane, self.nav.scroll[from].offset()));
         }
         state.transcript = true;
         state.notes = false;
         state.segment = Some(segment);
-        let anchor = ScrollAnchor::for_handle(self.pane_scroll[Pane::Audio as usize].clone());
+        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Audio as usize].clone());
         state.anchor = Some(anchor.clone());
-        window.focus(&self.root_focus, cx);
+        window.focus(&self.focus.root, cx);
         self.set_pane(Pane::Audio, cx);
         crate::find::scroll_to_anchor(anchor, window);
     }
 
     /// Return to the field or summary that opened a transcript or voice note.
     pub(super) fn leave_transcript(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         let state = &mut self.assistant_state;
         state.transcript = false;
         state.notes = false;
@@ -99,11 +99,11 @@ impl Landing {
         state.anchor = None;
         match state.return_to.take() {
             Some((pane, offset)) => {
-                self.pane_scroll[pane as usize].set_offset(offset);
+                self.nav.scroll[pane as usize].set_offset(offset);
                 self.set_pane(pane, cx);
             }
             None => {
-                self.pane_scroll[Pane::Audio as usize].set_offset(Default::default());
+                self.nav.scroll[Pane::Audio as usize].set_offset(Default::default());
                 cx.notify();
             }
         }
@@ -168,7 +168,9 @@ impl Landing {
                 "Transcript"
             }))
         } else {
-            bar.pl_4().child(crate::page_title("Meeting summary"))
+            bar.pl_4()
+                .child(crate::page_title("Assistant"))
+                .child(self.talk_button(cx))
         };
         bar.child(self.find_button(cx))
     }
@@ -230,8 +232,8 @@ impl Landing {
                                 MUTED,
                             ))
                             .on_click(cx.listener(move |this, _, win, cx| {
-                                win.focus(&this.root_focus, cx);
-                                let scroll = &this.pane_scroll[Pane::Audio as usize];
+                                win.focus(&this.focus.root, cx);
+                                let scroll = &this.nav.scroll[Pane::Audio as usize];
                                 let state = &mut this.assistant_state;
                                 state.return_to = Some((Pane::Audio, scroll.offset()));
                                 state.segment = None;

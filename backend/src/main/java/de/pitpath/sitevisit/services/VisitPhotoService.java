@@ -1,0 +1,110 @@
+package de.pitpath.sitevisit.services;
+
+import de.pitpath.sitevisit.entities.VisitEntity;
+import de.pitpath.sitevisit.entities.VisitPhotoEntity;
+import de.pitpath.sitevisit.exceptions.types.BadRequestException;
+import de.pitpath.sitevisit.exceptions.types.ConflictException;
+import de.pitpath.sitevisit.exceptions.types.ResourceNotFoundException;
+import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoInput;
+import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoObservation;
+import de.pitpath.sitevisit.pipeline.PipelineModels.PixelStats;
+import de.pitpath.sitevisit.pipeline.PipelineOrchestrator;
+import de.pitpath.sitevisit.pipeline.spi.PhotoPreProcessor;
+import de.pitpath.sitevisit.repositories.VisitPhotoRepository;
+import de.pitpath.sitevisit.repositories.VisitRepository;
+import de.pitpath.sitevisit.responses.VisitPhotoResponse;
+import de.pitpath.sitevisit.storage.ImageThumbnailService;
+import java.util.*;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+public class VisitPhotoService {
+    private final VisitRepository visits;
+    private final VisitPhotoRepository photos;
+    private final VisitFiles files;
+    private final ImageThumbnailService images;
+    private final VisitJson json;
+    private final PhotoPreProcessor preProcessor;
+    private final PipelineOrchestrator pipeline;
+
+    @Transactional
+    public VisitPhotoResponse uploadPhoto(UUID id, String filename, String mime, byte[] bytes, boolean updateChecklist) {
+        VisitEntity visit = visits.lock(id);
+        String safeName = VisitFiles.requireFilename(filename);
+        if (mime == null || !mime.matches("image/[a-zA-Z0-9.+-]{1,120}") || bytes.length == 0) {
+            throw new BadRequestException("Upload a nonempty image with an image content type");
+        }
+        String sha256 = images.sha256(bytes);
+        Optional<VisitPhotoEntity> existing = photos.findByVisitIdAndFilename(id, safeName);
+        if (existing.isPresent()) {
+            if (sha256.equals(existing.get().getSha256())) return photoResponse(existing.get());
+            throw new ConflictException("A different photo already uses this filename");
+        }
+
+        ImageThumbnailService.ImageMetadata image = images.inspectAndThumbnail(bytes);
+        if (image.width() == null || image.thumbnailJpeg() == null) {
+            throw new BadRequestException("Could not decode the photo. Upload a JPEG or PNG image");
+        }
+        String key = id + "/photos/" + UUID.randomUUID();
+        files.store(key, bytes, mime);
+        files.store(key + "-thumb", image.thumbnailJpeg(), "image/jpeg");
+        var entity = new VisitPhotoEntity();
+        entity.setVisitId(id);
+        entity.setFilename(safeName);
+        entity.setContentType(mime);
+        entity.setSizeBytes(bytes.length);
+        entity.setSha256(sha256);
+        entity.setStorageKey(key);
+        entity.setThumbnailKey(key + "-thumb");
+        entity.setWidth(image.width());
+        entity.setHeight(image.height());
+        PhotoInput input = new PhotoInput(null, safeName, mime, sha256, () -> bytes, null);
+        PixelStats stats = preProcessor.preProcess(List.of(input)).get(safeName);
+        if (stats != null) {
+            var match = photos.findFirstByVisitIdAndSha256OrderByCreatedAtAsc(id, sha256);
+            if (match.isPresent()) {
+                stats = new PixelStats(stats.width(), stats.height(), stats.sharpnessScore(), stats.meanBrightness(),
+                        stats.dHashHex(), stats.likelyBlurry(), stats.likelyDark(), match.get().getFilename(), true);
+            }
+            entity.setQualityJson(json.write(stats));
+        }
+        if (updateChecklist) pipeline.queueAfterUpload(visit);
+        return photoResponse(photos.save(entity));
+    }
+
+    public List<VisitPhotoResponse> listPhotos(UUID id) {
+        visits.require(id);
+        return responses(id);
+    }
+
+    List<VisitPhotoResponse> responses(UUID id) {
+        return photos.findByVisitIdOrderByFilenameAsc(id).stream().map(this::photoResponse).toList();
+    }
+
+    public PhotoContent photoContent(UUID id, UUID photoId, String variant) {
+        VisitPhotoEntity photo = photos.findByIdAndVisitId(photoId, id)
+                .orElseThrow(() -> new ResourceNotFoundException("Visit photo not found"));
+        return switch (variant) {
+            case "original" -> new PhotoContent(photo.getSha256(), photo.getContentType(), photo.getStorageKey());
+            case "thumb" -> {
+                if (photo.getThumbnailKey() == null) throw new ResourceNotFoundException("Photo thumbnail not found");
+                yield new PhotoContent(photo.getSha256(), "image/jpeg", photo.getThumbnailKey());
+            }
+            default -> throw new BadRequestException("Photo variant must be original or thumb");
+        };
+    }
+
+    public byte[] readPhoto(PhotoContent content) {
+        return files.read(content.key());
+    }
+
+    private VisitPhotoResponse photoResponse(VisitPhotoEntity photo) {
+        return VisitPhotoResponse.from(photo, json.read(photo.getObservationJson(), PhotoObservation.class),
+                json.read(photo.getQualityJson(), PixelStats.class));
+    }
+
+    public record PhotoContent(String sha256, String contentType, String key) {}
+}

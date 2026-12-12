@@ -151,7 +151,7 @@ impl Landing {
                 ))
                 .on_click(cx.listener(|this, _, _, cx| {
                     this.follow_up.open = false;
-                    this.pane_scroll[crate::Pane::Visit as usize].set_offset(Default::default());
+                    this.nav.scroll[crate::Pane::Visit as usize].set_offset(Default::default());
                     this.set_pane(crate::Pane::Visit, cx);
                 })),
         )
@@ -246,6 +246,7 @@ impl Landing {
                     .justify_between()
                     .min_h(px(44.))
                     .child(heading("visit-title", "Appointment", 2, 17.))
+                    .child(self.leave_button(cx))
                     .when(self.can_save(), |s| {
                         s.child(
                             button("edit-visit", "Edit appointment")
@@ -323,7 +324,7 @@ impl Landing {
                     )
                 },
             )
-            .when(!self.wide, |s| {
+            .when(!self.nav.wide, |s| {
                 s.child(
                     div()
                         .flex()

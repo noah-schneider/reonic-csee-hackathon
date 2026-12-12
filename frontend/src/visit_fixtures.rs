@@ -93,7 +93,7 @@ impl Visit {
                     appointment: meta.appointment.clone(),
                     client: homeowner(&meta),
                     date: visit_date(&meta),
-                    scope: scope_name(&meta.scope),
+                    scope: Scope::from_code(&meta.scope),
                 }
             })
             .collect()
@@ -141,7 +141,7 @@ impl Visit {
             id: meta.id.clone(),
             homeowner: homeowner(&meta),
             date: visit_date(&meta),
-            scope: scope_name(&meta.scope),
+            scope: Scope::from_code(&meta.scope),
             cover,
             photos,
             segments,

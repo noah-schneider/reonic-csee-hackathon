@@ -1,5 +1,6 @@
 use std::{collections::BTreeMap, sync::Arc};
 
+use crate::{Scope, Trade};
 use gpui::Image;
 use serde::Deserialize;
 
@@ -278,7 +279,7 @@ impl Item {
 }
 
 /// What a visit switcher shows before a visit is loaded.
-#[derive(PartialEq)]
+#[derive(Clone, PartialEq)]
 pub struct VisitChoice {
     pub appointment: crate::schedule::Appointment,
     pub updated_at: Option<String>,
@@ -286,7 +287,7 @@ pub struct VisitChoice {
     pub id: String,
     pub client: String,
     pub date: String,
-    pub scope: &'static str,
+    pub scope: Scope,
 }
 
 #[derive(Default)]
@@ -294,8 +295,7 @@ pub struct Visit {
     pub id: String,
     pub homeowner: String,
     pub date: String,
-    /// "Solar and heat pump", "Solar" or "Heat pump".
-    pub scope: &'static str,
+    pub scope: Scope,
     pub photos: Vec<Photo>,
     pub cover: usize,
     /// The whole conversation; `Evidence::Transcript.segment` indexes into it.
@@ -308,15 +308,6 @@ pub struct Visit {
     pub run: Option<crate::api::Run>,
     pub items: Vec<Item>,
     pub notes: Vec<Flag>,
-}
-
-pub(super) fn scope_name(scope: &str) -> &'static str {
-    match scope {
-        "pv" => "Solar",
-        "hp" => "Heat pump",
-        "both" => "Solar and heat pump",
-        _ => "Site visit",
-    }
 }
 
 pub(super) fn device_filename(file: &str) -> bool {
@@ -385,11 +376,9 @@ impl Visit {
             }
             // Scope controls the blank workbook. Never hide an existing answer or conflict.
             item.status != Status::Missing
-                || !matches!(
-                    (self.scope, crate::Trade::section(&item.section)),
-                    ("Solar", Some((crate::Trade::HeatPump, _)))
-                        | ("Heat pump", Some((crate::Trade::Solar, _)))
-                )
+                || Trade::from_heading(&item.trade)
+                    .or_else(|| Trade::section(&item.section).map(|(trade, _)| trade))
+                    .is_none_or(|trade| self.scope.includes(trade))
         });
         self.site_checks = checklist
             .site_checks

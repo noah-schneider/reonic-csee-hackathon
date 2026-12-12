@@ -1,6 +1,7 @@
 package de.pitpath.sitevisit.repositories;
 
 import de.pitpath.sitevisit.entities.VisitEntity;
+import de.pitpath.sitevisit.exceptions.types.ResourceNotFoundException;
 import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
@@ -15,5 +16,13 @@ public interface VisitRepository extends JpaRepository<VisitEntity, UUID> {
     @Query("select v from VisitEntity v where v.id = :id")
     Optional<VisitEntity> findForUpdate(@Param("id") UUID id);
 
-    List<VisitEntity> findAllByOrderByCreatedAtDesc();
+    default VisitEntity require(UUID id) {
+        return findById(id).orElseThrow(() -> new ResourceNotFoundException("Visit not found"));
+    }
+
+    default VisitEntity lock(UUID id) {
+        return findForUpdate(id).orElseThrow(() -> new ResourceNotFoundException("Visit not found"));
+    }
+
+    List<VisitEntity> findByPracticeDayOrderByCreatedAtDesc(UUID practiceDay);
 }

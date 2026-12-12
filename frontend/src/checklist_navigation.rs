@@ -73,32 +73,34 @@ pub(super) fn sections(items: &[Item]) -> Vec<Section<'_>> {
 }
 
 pub(super) fn trade_name(trade: &str) -> &str {
-    match trade {
-        "PV" => "Solar",
-        "Step 1 - Grid operator registration" => "Grid registration",
-        other => other,
+    if trade == "Step 1 - Grid operator registration" {
+        return "Grid registration";
+    }
+    match Trade::from_heading(trade) {
+        Some(known) => known.label(),
+        None => trade,
     }
 }
 
 pub(super) fn section_name(section: &str) -> &str {
-    match section {
-        "PV: Basic customer information" => "Customer wishes",
-        "PV: Building and scaffolding" => "Building & scaffolding",
-        "HP: Basic planning information" => "Hot water",
-        "HP: Indoor technical feasibility" => "Indoor unit & access",
-        "HP: Outdoor technical feasibility" => "Outdoor unit",
-        "PV system" => "Solar",
-        "Heat pump" => "Heat pump",
-        _ => Trade::section(section).map_or(section, |(_, name)| name),
+    match Trade::section(section) {
+        Some((Trade::Solar, "Basic customer information")) => "Customer wishes",
+        Some((Trade::Solar, "Building and scaffolding")) => "Building & scaffolding",
+        Some((Trade::HeatPump, "Basic planning information")) => "Hot water",
+        Some((Trade::HeatPump, "Indoor technical feasibility")) => "Indoor unit & access",
+        Some((Trade::HeatPump, "Outdoor technical feasibility")) => "Outdoor unit",
+        Some((trade, "")) => trade.label(),
+        Some((_, name)) => name,
+        None => section,
     }
 }
 
 pub(super) fn trade_icon(trade: &str) -> Div {
     let mark = div().flex().items_center().justify_center().size(px(20.));
-    match trade {
-        "PV" => mark.child(Trade::Solar.mark("solar", 19., INK)),
-        "Heat pump" => mark.child(Trade::HeatPump.mark("heat-pump", 19., INK)),
-        _ => mark.child(icon(
+    match Trade::from_heading(trade) {
+        Some(Trade::Solar) => mark.child(Trade::Solar.mark("solar", 19., INK)),
+        Some(Trade::HeatPump) => mark.child(Trade::HeatPump.mark("heat-pump", 19., INK)),
+        None => mark.child(icon(
             include_bytes!("../assets/icons/clipboard-list.svg"),
             18.,
             INK,
@@ -224,8 +226,8 @@ impl Landing {
         self.checklist_state.review = None;
         self.checklist_state.page = page;
         self.checklist_state.target = None;
-        self.pane_scroll[Pane::Checklist as usize].set_offset(Default::default());
-        win.focus(&self.root_focus, cx);
+        self.nav.scroll[Pane::Checklist as usize].set_offset(Default::default());
+        win.focus(&self.focus.root, cx);
         win.dismiss_virtual_keyboard();
         self.set_pane(Pane::Checklist, cx);
     }
@@ -248,7 +250,7 @@ impl Landing {
     }
 
     fn reveal_field(&mut self, index: usize, win: &mut Window, cx: &mut Context<Self>) {
-        let anchor = ScrollAnchor::for_handle(self.pane_scroll[Pane::Checklist as usize].clone());
+        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Checklist as usize].clone());
         self.checklist_state.target = Some((index, anchor.clone()));
         crate::find::scroll_to_anchor(anchor, win);
         cx.notify();
@@ -293,8 +295,8 @@ impl Landing {
             .count();
         page_bar()
             .pl_4()
-            .when(self.wide, |s| s.child(page_title("Checklist")))
-            .when(!self.wide, |s| s.child(self.gallery_link(width, cx)))
+            .when(self.nav.wide, |s| s.child(page_title("Checklist")))
+            .when(!self.nav.wide, |s| s.child(self.gallery_link(width, cx)))
             .when(open > 0, |s| {
                 s.child(
                     button("open-items", format!("Review {open} open items"))

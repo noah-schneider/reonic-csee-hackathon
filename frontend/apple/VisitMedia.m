@@ -548,6 +548,35 @@ static VisitMedia *shared(void) {
         media = [VisitMedia new];
     return media;
 }
+
+bool reonic_share_draft(const unsigned char *bytes, size_t length, double x, double y) {
+    NSString *text = [[NSString alloc] initWithBytes:bytes length:length encoding:NSUTF8StringEncoding];
+    if (!text.length)
+        return false;
+#if TARGET_OS_IOS
+    UIViewController *presenter = [shared() presenter];
+    if (!presenter.view.window || [presenter isKindOfClass:UIActivityViewController.class])
+        return false;
+    UIActivityViewController *sheet =
+        [[UIActivityViewController alloc] initWithActivityItems:@[ text ] applicationActivities:nil];
+    // On iPad the popover needs an anchor in the presenting view.
+    sheet.popoverPresentationController.sourceView = presenter.view;
+    sheet.popoverPresentationController.sourceRect = CGRectMake(x, y, 1, 1);
+    [presenter presentViewController:sheet animated:YES completion:nil];
+#else
+    NSView *view = NSApp.keyWindow.contentView;
+    if (!view)
+        return false;
+    NSRect anchor = NSMakeRect(x, view.isFlipped ? y : NSHeight(view.bounds) - y, 1, 1);
+    // Let GPUI finish handling the click before AppKit starts tracking the picker.
+    dispatch_async(dispatch_get_main_queue(), ^{
+        NSSharingServicePicker *picker = [[NSSharingServicePicker alloc] initWithItems:@[ text ]];
+        [picker showRelativeToRect:anchor ofView:view preferredEdge:NSRectEdgeMinY];
+    });
+#endif
+    return true;
+}
+
 void reonic_media_action(const char *action, const char *visit, const char *item) {
     [shared() perform:@(action) visit:@(visit) item:@(item)];
 }

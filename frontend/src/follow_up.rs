@@ -12,6 +12,78 @@ use gpui::{
 const MAX_QUESTIONS: usize = 5;
 const CHECK_PREVIEW: usize = 2;
 
+#[cfg(target_family = "wasm")]
+mod web {
+    use wasm_bindgen::prelude::*;
+
+    #[wasm_bindgen(module = "/web/api.js")]
+    extern "C" {
+        #[wasm_bindgen(js_name = canShareDraft)]
+        pub fn can_share() -> bool;
+        #[wasm_bindgen(js_name = shareDraft)]
+        pub fn share(text: &str) -> js_sys::Promise;
+        #[wasm_bindgen(js_name = copyDraft)]
+        pub fn copy(text: &str) -> js_sys::Promise;
+    }
+}
+
+fn can_share() -> bool {
+    #[cfg(target_family = "wasm")]
+    return web::can_share();
+    #[cfg(not(target_family = "wasm"))]
+    cfg!(any(target_os = "ios", target_os = "macos"))
+}
+
+#[cfg(any(target_os = "ios", target_os = "macos"))]
+fn share_native(text: &str, anchor: gpui::Point<gpui::Pixels>) -> bool {
+    unsafe extern "C" {
+        fn reonic_share_draft(bytes: *const u8, length: usize, x: f64, y: f64) -> bool;
+    }
+    // The Apple bridge copies the UTF-8 bytes before returning.
+    unsafe {
+        reonic_share_draft(
+            text.as_ptr(),
+            text.len(),
+            f32::from(anchor.x).into(),
+            f32::from(anchor.y).into(),
+        )
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum DraftAction {
+    Copy,
+    Share,
+}
+
+#[derive(Default, PartialEq, Eq)]
+enum Feedback {
+    #[default]
+    Idle,
+    Copied,
+    Failed(DraftAction),
+}
+
+fn message_button(
+    id: &'static str,
+    name: &'static str,
+    enabled: bool,
+    primary: bool,
+) -> Stateful<Div> {
+    button(id, name)
+        .rounded_md()
+        .justify_center()
+        .gap_2()
+        .min_h(px(48.))
+        .bg(rgb(if primary { INK } else { 0xf4f4f5 }))
+        .when(enabled, |s| {
+            s.hover(|s| s.bg(rgb(if primary { 0x34343a } else { LINE })))
+        })
+        .when(!enabled, |s| {
+            s.opacity(0.45).cursor_default().tab_stop(false)
+        })
+}
+
 fn show_more(id: &'static str, noun: &str, hidden: usize, expanded: bool) -> Stateful<Div> {
     let text = if expanded {
         format!("Show fewer {noun}")
@@ -45,8 +117,9 @@ pub(super) struct FollowUp {
     checks_expanded: bool,
     visit_time: bool,
     stale: bool,
-    copied: bool,
-    copy_failed: bool,
+    feedback: Feedback,
+    #[cfg(target_family = "wasm")]
+    pending_action: Option<Task<()>>,
     error: bool,
 }
 
@@ -84,8 +157,21 @@ impl Landing {
             state.selected.push(first.id.clone());
         }
         state.scroll.set_offset(Default::default());
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         cx.notify();
+    }
+
+    pub(super) fn install_draft(&mut self, text: String, cx: &mut Context<Self>) {
+        let body =
+            cx.new(|cx| FieldInput::new("WhatsApp message", "Message", text, cx).with_rows(4));
+        cx.observe(&body, |this, _, cx| {
+            this.follow_up.feedback = Feedback::Idle;
+            cx.notify();
+        })
+        .detach();
+        self.follow_up.draft = Some(body);
+        self.follow_up.open = true;
+        self.follow_up.choosing = false;
     }
 
     fn generate_follow_up(&mut self, cx: &mut Context<Self>) {
@@ -95,8 +181,7 @@ impl Landing {
         let english = state.english;
         let visit_time = state.visit_time;
         state.error = false;
-        state.copied = false;
-        state.copy_failed = false;
+        state.feedback = Feedback::Idle;
         state.stale = false;
         state.scroll.set_offset(Default::default());
         state.task = Some(cx.spawn(async move |entity, cx| {
@@ -107,18 +192,7 @@ impl Landing {
                 if let Ok(reply) = result
                     && !reply.message.trim().is_empty()
                 {
-                    let body = cx.new(|cx| {
-                        FieldInput::new("WhatsApp message", "Message", reply.message, cx)
-                            .with_rows(4)
-                    });
-                    cx.observe(&body, |this, _, cx| {
-                        this.follow_up.copied = false;
-                        this.follow_up.copy_failed = false;
-                        cx.notify();
-                    })
-                    .detach();
-                    state.draft = Some(body);
-                    state.choosing = false;
+                    this.install_draft(reply.message, cx);
                 } else {
                     state.error = true;
                     this.sync_visits(cx);
@@ -268,19 +342,6 @@ impl Landing {
                 .child(name)
                 .child(label("Writing message…", 15., MUTED));
         }
-        let primary = |id, name: &'static str, enabled| {
-            button(id, name)
-                .rounded_md()
-                .justify_center()
-                .w_full()
-                .min_h(px(48.))
-                .bg(rgb(INK))
-                .when(enabled, |s| s.hover(|s| s.bg(rgb(0x34343a))))
-                .when(!enabled, |s| {
-                    s.opacity(0.45).cursor_default().tab_stop(false)
-                })
-                .child(label(name, 15., WHITE).font_weight(FontWeight::MEDIUM))
-        };
         if let Some(field) = state.draft.clone()
             && !state.choosing
         {
@@ -294,30 +355,8 @@ impl Landing {
                         0x855307,
                     ))
                 })
-                .child(field.clone())
-                .when(state.copy_failed, |s| {
-                    s.child(label(
-                        "Clipboard unavailable. Select the message to copy it.",
-                        13.,
-                        0x855307,
-                    ))
-                })
-                .child(
-                    primary(
-                        "copy-draft",
-                        if state.copied {
-                            "Copied"
-                        } else {
-                            "Copy message"
-                        },
-                        enabled,
-                    )
-                    .when(enabled, |s| {
-                        s.on_click(
-                            cx.listener(move |this, _, _, cx| this.copy_draft(field.clone(), cx)),
-                        )
-                    }),
-                )
+                .child(field)
+                .child(self.draft_actions(enabled, cx))
                 .when(self.visit.has_follow_up(), |s| {
                     s.child(
                         button("change-questions", "Change questions or language")
@@ -360,6 +399,11 @@ impl Landing {
             .filter(|(i, q)| !visible(*i, q))
             .count();
         let enabled = (1..=MAX_QUESTIONS).contains(&state.count()) && self.can_save();
+        let generate = if state.draft.is_some() {
+            "Replace draft"
+        } else {
+            "Create message"
+        };
         page = page
             .child(
                 div().flex().items_center().gap_1().child(name).children(
@@ -436,18 +480,12 @@ impl Landing {
                 ))
             })
             .child(
-                primary(
-                    "draft-message",
-                    if state.draft.is_some() {
-                        "Replace draft"
-                    } else {
-                        "Create message"
-                    },
-                    enabled,
-                )
-                .when(enabled, |s| {
-                    s.on_click(cx.listener(|this, _, _, cx| this.generate_follow_up(cx)))
-                }),
+                message_button("draft-message", generate, enabled, true)
+                    .w_full()
+                    .child(label(generate, 15., WHITE).font_weight(FontWeight::MEDIUM))
+                    .when(enabled, |s| {
+                        s.on_click(cx.listener(|this, _, _, cx| this.generate_follow_up(cx)))
+                    }),
             )
             .when(state.draft.is_some(), |s| {
                 s.child(
@@ -465,39 +503,115 @@ impl Landing {
         page.when(has_checks, |s| s.child(self.site_checks(cx)))
     }
 
-    fn copy_draft(&mut self, field: Entity<FieldInput>, cx: &mut Context<Self>) {
+    fn draft_actions(&self, enabled: bool, cx: &mut Context<Self>) -> Div {
+        let share = can_share();
+        let copied = self.follow_up.feedback == Feedback::Copied;
+        let copy_name = if copied { "Copied" } else { "Copy message" };
+        let copy_label = if share && !copied { "Copy" } else { copy_name };
+        let ink = if share { INK } else { WHITE };
+        let copy = message_button("copy-draft", copy_name, enabled, !share)
+            .flex_1()
+            .when(share, |s| {
+                s.child(icon(
+                    if copied {
+                        include_bytes!("../assets/icons/check.svg")
+                    } else {
+                        include_bytes!("../assets/icons/copy.svg")
+                    },
+                    17.,
+                    ink,
+                ))
+            })
+            .child(label(copy_label, 15., ink).font_weight(FontWeight::MEDIUM))
+            .when(enabled, |s| {
+                s.on_click(cx.listener(|this, event, win, cx| {
+                    this.use_draft(DraftAction::Copy, event, win, cx)
+                }))
+            });
+        let buttons = div().flex().gap_2().child(copy).when(share, |s| {
+            s.child(
+                message_button("share-draft", "Share WhatsApp message", enabled, true)
+                    .flex_1()
+                    .child(icon(
+                        include_bytes!("../assets/icons/share.svg"),
+                        18.,
+                        WHITE,
+                    ))
+                    .child(label("Share", 15., WHITE).font_weight(FontWeight::MEDIUM))
+                    .when(enabled, |s| {
+                        s.on_click(cx.listener(|this, event, win, cx| {
+                            this.use_draft(DraftAction::Share, event, win, cx)
+                        }))
+                    }),
+            )
+        });
+        let mut row = div().flex().flex_col().gap_2().child(buttons);
+        if let Feedback::Failed(action) = self.follow_up.feedback {
+            let message = match action {
+                DraftAction::Copy => "Clipboard unavailable. Select the message to copy it.",
+                DraftAction::Share => "Couldn’t open sharing. Copy the message instead.",
+            };
+            row = row.child(label(message, 14., 0x855307));
+        }
+        row
+    }
+
+    fn use_draft(
+        &mut self,
+        action: DraftAction,
+        _event: &gpui::ClickEvent,
+        win: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let Some(field) = self.follow_up.draft.clone() else {
+            return;
+        };
         let text = field.read(cx).text().to_owned();
-        self.follow_up.copied = false;
-        self.follow_up.copy_failed = false;
+        if text.trim().is_empty() {
+            return;
+        }
+        if action == DraftAction::Share {
+            win.dismiss_virtual_keyboard();
+        }
         #[cfg(not(target_family = "wasm"))]
         {
-            cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
-            self.follow_up.copied = true;
+            self.follow_up.feedback = match action {
+                DraftAction::Copy => {
+                    cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
+                    Feedback::Copied
+                }
+                #[cfg(any(target_os = "ios", target_os = "macos"))]
+                DraftAction::Share if share_native(&text, _event.position()) => Feedback::Idle,
+                DraftAction::Share => Feedback::Failed(action),
+            };
         }
         #[cfg(target_family = "wasm")]
         {
-            use wasm_bindgen::prelude::*;
-            #[wasm_bindgen(module = "/web/api.js")]
-            extern "C" {
-                #[wasm_bindgen(catch,js_name=copyDraft)]
-                async fn copy_draft(text: &str) -> Result<(), JsValue>;
+            if self.follow_up.pending_action.is_some() {
+                return;
             }
-            cx.spawn(async move |entity, cx| {
-                let ok = copy_draft(&text).await.is_ok();
+            // Start the platform action in the click handler while user activation is live.
+            let promise = match action {
+                DraftAction::Copy => web::copy(&text),
+                DraftAction::Share => web::share(&text),
+            };
+            self.follow_up.feedback = Feedback::Idle;
+            self.follow_up.pending_action = Some(cx.spawn(async move |entity, cx| {
+                let result = wasm_bindgen_futures::JsFuture::from(promise).await;
                 let _ = entity.update(cx, |this, cx| {
+                    this.follow_up.pending_action = None;
                     if this.follow_up.draft.as_ref().is_some_and(|d| *d == field)
                         && field.read(cx).text() == text
                     {
-                        if ok {
-                            this.follow_up.copied = true;
-                        } else {
-                            this.follow_up.copy_failed = true;
-                        }
+                        this.follow_up.feedback = match (result, action) {
+                            (Err(_), _) => Feedback::Failed(action),
+                            (Ok(_), DraftAction::Copy) => Feedback::Copied,
+                            (Ok(_), DraftAction::Share) => Feedback::Idle,
+                        };
                         cx.notify();
                     }
                 });
-            })
-            .detach();
+            }));
         }
         cx.notify();
     }
@@ -506,7 +620,7 @@ impl Landing {
         self.follow_up.open = false;
         self.follow_up.choosing = false;
         win.dismiss_virtual_keyboard();
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         self.set_pane(Pane::Visit, cx);
     }
 }

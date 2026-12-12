@@ -49,7 +49,7 @@ fn matches_field(item: &Item, terms: &str) -> bool {
 
 impl Landing {
     pub(super) fn find_button(&self, cx: &mut Context<Self>) -> gpui::Stateful<Div> {
-        let name = if self.pane == Pane::Audio {
+        let name = if self.nav.pane == Pane::Audio {
             "Search transcript"
         } else {
             "Search checklist"
@@ -65,19 +65,19 @@ impl Landing {
     }
 
     pub(super) fn start_find(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        if self.switcher_open
-            || self.source_popup.is_some()
-            || self.enlarged.is_some()
-            || !matches!(self.pane, Pane::Checklist | Pane::Audio)
+        if self.schedule.open
+            || self.nav.source.is_some()
+            || self.gallery.enlarged.is_some()
+            || !matches!(self.nav.pane, Pane::Checklist | Pane::Audio)
         {
             return;
         }
-        if let Some(find) = &self.find {
+        if let Some(find) = &self.nav.find {
             win.focus(&find.input.focus_handle(cx), cx);
             win.request_virtual_keyboard();
             return;
         }
-        let hint = if self.pane == Pane::Audio {
+        let hint = if self.nav.pane == Pane::Audio {
             "Search words or speakers"
         } else {
             "Search fields and answers"
@@ -91,20 +91,20 @@ impl Landing {
         })
         .detach();
         cx.subscribe_in(&input, win, |this, _, _: &Submit, win, cx| {
-            win.focus(&this.root_focus, cx);
+            win.focus(&this.focus.root, cx);
             win.dismiss_virtual_keyboard();
         })
         .detach();
         win.focus(&input.focus_handle(cx), cx);
         win.request_virtual_keyboard();
-        self.find = Some(Find { input, scroll });
+        self.nav.find = Some(Find { input, scroll });
         cx.notify();
     }
 
     pub(super) fn stop_find(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        self.find = None;
+        self.nav.find = None;
         win.dismiss_virtual_keyboard();
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         cx.notify();
     }
 
@@ -127,7 +127,7 @@ impl Landing {
 
     pub(super) fn find_results(&self, find: &Find, cx: &mut Context<Self>) -> Div {
         let terms = find.input.read(cx).text().trim();
-        let transcript = self.pane == Pane::Audio;
+        let transcript = self.nav.pane == Pane::Audio;
         let results: Vec<_> = if transcript {
             self.visit
                 .segments

@@ -1,0 +1,11 @@
+{
+  "pv": "PV",
+  "pv system": "PV",
+  "photovoltaics": "PV",
+  "photovoltaik": "PV",
+  "pv-anlage": "PV",
+  "hp": "HEAT_PUMP",
+  "heat pump": "HEAT_PUMP",
+  "heat pump system": "HEAT_PUMP",
+  "wärmepumpe": "HEAT_PUMP"
+}

@@ -26,6 +26,10 @@ public class VisitEntity extends BaseEntity {
     @Column(name = "title", nullable = false)
     private String title;
 
+    // Null is the shared operator schedule. Rehearsals use one isolated appointment list per link.
+    @Column(name = "practice_day", updatable = false)
+    private UUID practiceDay;
+
     @Column(name = "visit_date")
     private LocalDate visitDate;
 

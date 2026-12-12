@@ -14,8 +14,17 @@ const NEUTRAL: u32 = 0xf4f4f5;
 const CHECK_TEXT: u32 = 0x7a5a0a;
 const PLACEHOLDER: &str = "Type the answer";
 
+// A short recovery window after completing an outstanding field.
+pub(super) struct Completed {
+    pub index: usize,
+    pub previous: Option<serde_json::Value>,
+    pub _expiry: gpui::Task<()>,
+}
+
 #[derive(Default)]
 pub struct ChecklistState {
+    pub(super) inputs: std::collections::HashMap<String, Entity<FieldInput>>,
+    pub(super) completed: Option<Completed>,
     pub(super) page: Page,
     pub(super) review: Option<crate::review::Review>,
     pub(super) index_scroll: gpui::ScrollHandle,
@@ -26,6 +35,19 @@ pub struct ChecklistState {
 }
 
 impl ChecklistState {
+    /// A change in the visible fields invalidates positions but leaves unsaved text keyed by ID.
+    pub(super) fn return_to_field(&mut self, items: &[Item], field: &str) {
+        *self = Self {
+            inputs: std::mem::take(&mut self.inputs),
+            page: items
+                .iter()
+                .position(|i| i.id == field)
+                .map(Page::Section)
+                .unwrap_or_default(),
+            ..Default::default()
+        };
+    }
+
     /// Keep a section or open-items snapshot anchored to field IDs as conditions change.
     pub(super) fn reconcile(&mut self, before: &[Item], after: &[Item]) {
         self.forget_reopened_trades(after);
@@ -134,15 +156,16 @@ impl Landing {
     pub(super) fn reveal_editor(&mut self, win: &mut gpui::Window, cx: &mut Context<Self>) {
         use gpui::Focusable;
         let editing = if win.insets().ime.bottom > win.insets().safe_area.bottom
-            && self.pane == crate::Pane::Checklist
-            && self.source_popup.is_none()
-            && self.find.is_none()
+            && self.nav.pane == crate::Pane::Checklist
+            && self.nav.source.is_none()
+            && self.nav.find.is_none()
             && !self.checklist_state.is_index()
         {
             self.visit.items.iter().position(|item| {
                 is_open(item.status)
                     && self
-                        .field_inputs
+                        .checklist_state
+                        .inputs
                         .get(&item.id)
                         .is_some_and(|input| input.focus_handle(cx).is_focused(win))
             })
@@ -156,7 +179,7 @@ impl Landing {
                     review.reveal_answer(win);
                     return;
                 }
-                let scroll = self.pane_scroll[crate::Pane::Checklist as usize].clone();
+                let scroll = self.nav.scroll[crate::Pane::Checklist as usize].clone();
                 let anchor = gpui::ScrollAnchor::for_handle(scroll);
                 self.checklist_state.target = Some((index, anchor.clone()));
                 crate::find::scroll_to_anchor(anchor, win);
@@ -170,7 +193,7 @@ impl Landing {
             let Some(rows) = item.text_rows() else {
                 continue;
             };
-            if self.field_inputs.contains_key(&item.id) {
+            if self.checklist_state.inputs.contains_key(&item.id) {
                 continue;
             }
             let value = item.values.first().cloned().unwrap_or_default();
@@ -191,7 +214,7 @@ impl Landing {
                 }
             })
             .detach();
-            self.field_inputs.insert(item.id.clone(), input);
+            self.checklist_state.inputs.insert(item.id.clone(), input);
         }
     }
 
@@ -206,7 +229,7 @@ impl Landing {
         if !unchanged || is_open(item.status) {
             self.save_text_answer(field, value, cx);
         }
-        if let Some(popup) = &mut self.source_popup {
+        if let Some(popup) = &mut self.nav.source {
             popup.editing = false;
         }
 
@@ -334,7 +357,7 @@ impl Landing {
         .when(enabled, |s| {
             s.on_click(cx.listener(move |this, event, win, cx| {
                 this.open_source(index, name.clone(), event, win, cx);
-                if let Some(popup) = &mut this.source_popup {
+                if let Some(popup) = &mut this.nav.source {
                     popup.slot = Some(id.clone());
                 }
             }))
@@ -355,9 +378,10 @@ impl Landing {
                 .font_weight(FontWeight::MEDIUM)
                 .line_height(px(22.)),
         );
-        row.when_some(self.field_inputs.get(&item.id).cloned(), |s, input| {
-            s.child(self.entry(&item.id, input, cx))
-        })
+        row.when_some(
+            self.checklist_state.inputs.get(&item.id).cloned(),
+            |s, input| s.child(self.entry(&item.id, input, cx)),
+        )
     }
 
     /// The text field with its save button.
@@ -368,7 +392,7 @@ impl Landing {
         cx: &mut Context<Self>,
     ) -> Div {
         let disabled = input.read(cx).text().trim().is_empty() || !self.can_save();
-        let review = self.checklist_state.review.is_some() && self.source_popup.is_none();
+        let review = self.checklist_state.review.is_some() && self.nav.source.is_none();
         let multiline = input.read(cx).multiline() || review;
         let field = field.to_owned();
         let read = input.clone();
@@ -431,7 +455,7 @@ impl Landing {
                     };
                     let key = photo.key.clone();
                     // The gallery already displays the full photo next to the decision.
-                    if self.wide && files.len() == 1 && self.source_popup.is_none() {
+                    if self.nav.wide && files.len() == 1 && self.nav.source.is_none() {
                         return crate::button(
                             "inspect-evidence",
                             format!("Enlarge {}", photo.file),
@@ -451,14 +475,14 @@ impl Landing {
                         }))
                         .into_any_element();
                     }
-                    let selected = self.wide && position == self.photo;
+                    let selected = self.nav.wide && position == self.gallery.selected;
                     crate::button(
                         SharedString::from(format!("evidence-{index}-{key}")),
                         format!("Open photo {}", photo.file),
                     )
                     .flex_1()
                     .min_w_0()
-                    .h(px(if self.wide { 96. } else { 132. }))
+                    .h(px(if self.nav.wide { 96. } else { 132. }))
                     .rounded_lg()
                     .bg(rgb(NEUTRAL))
                     .when(selected, |s| s.border_color(rgb(crate::BLUE)))
@@ -545,7 +569,19 @@ impl Landing {
             .flex()
             .flex_col()
             .when_some(item.entered_at.clone(), |s, date| {
-                s.child(label(format!("Operator entry · {date}"), 13., MUTED))
+                let quote = item
+                    .note
+                    .as_deref()
+                    .filter(|n| n.starts_with("Voice answer · "))
+                    .and_then(|n| n.split_once('\n'))
+                    .map(|(_, q)| q.to_owned());
+                let source = if quote.is_some() {
+                    "Voice answer"
+                } else {
+                    "Operator entry"
+                };
+                s.child(label(format!("{source} · {date}"), 13., MUTED))
+                    .when_some(quote, |s, q| s.child(label(q, 15., INK).pt_1()))
                     .when(source_count(item) > 1, |s| {
                         s.child(
                             label("Original visit evidence", 13., MUTED)

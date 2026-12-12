@@ -1,4 +1,5 @@
 **
+!backend/src/main/resources/checklist-trades.json
 !docs/brand/reonic-wordmark.svg
 !frontend/Cargo.toml
 !frontend/Cargo.lock

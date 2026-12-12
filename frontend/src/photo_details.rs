@@ -104,7 +104,7 @@ impl Landing {
         if let Some(other) = dupe {
             details.push(format!("Compare with {}", self.visit.photo_label(other)));
         }
-        let open = self.photo_checks_open;
+        let open = self.gallery.checks_open;
         let color = if warning.is_some() { CAUTION } else { MUTED };
         let message = warning.unwrap_or(if !details.is_empty() {
             "View photo limitations"
@@ -158,7 +158,7 @@ impl Landing {
                             MUTED,
                         ))
                         .on_click(cx.listener(move |this, _, _, cx| {
-                            this.photo_checks_open = !open;
+                            this.gallery.checks_open = !open;
                             cx.notify();
                         })),
                 )
@@ -173,14 +173,14 @@ impl Landing {
         let file = photo.file.clone();
         let id = photo.id.clone();
         let enabled = self.can_save() && self.media.mode == "idle";
-        let note = self.photo_notes.get(&photo.file);
+        let note = self.gallery.notes.get(&photo.file);
         if let Some(input) = note {
             let text = input.read(cx).text().trim().to_owned();
             let ready = enabled && !text.is_empty();
             content = content.child(
                 div()
                     .id("edit-note")
-                    .anchor_scroll(self.note_anchor.clone())
+                    .anchor_scroll(self.gallery.note_anchor.clone())
                     .flex()
                     .flex_col()
                     .gap_1()
@@ -199,9 +199,9 @@ impl Landing {
                                     .hover(|s| s.bg(rgb(TINT)))
                                     .child(label("Cancel", 14., MUTED))
                                     .on_click(cx.listener(move |this, _, win, cx| {
-                                        this.photo_notes.remove(&file);
+                                        this.gallery.notes.remove(&file);
                                         win.dismiss_virtual_keyboard();
-                                        win.focus(&this.photo_focus, cx);
+                                        win.focus(&this.focus.photo, cx);
                                         cx.notify();
                                     })),
                             )
@@ -218,7 +218,7 @@ impl Landing {
                                         s.hover(|s| s.bg(rgb(0x36363d))).on_click(cx.listener(
                                             move |this, _, win, cx| {
                                                 win.dismiss_virtual_keyboard();
-                                                win.focus(&this.photo_focus, cx);
+                                                win.focus(&this.focus.photo, cx);
                                                 this.add_source(
                                                     api::Upload {
                                                         transcript: None,
@@ -267,14 +267,14 @@ impl Landing {
                                     });
                                     cx.observe(&input, |_, _, cx| cx.notify()).detach();
                                     win.focus(&input.focus_handle(cx), cx);
-                                    this.photo_notes.insert(file.clone(), input);
-                                    let handle = if this.wide {
-                                        &this.gallery_scroll
+                                    this.gallery.notes.insert(file.clone(), input);
+                                    let handle = if this.nav.wide {
+                                        &this.gallery.scroll
                                     } else {
-                                        &this.pane_scroll[Pane::Photos as usize]
+                                        &this.nav.scroll[Pane::Photos as usize]
                                     };
                                     let anchor = ScrollAnchor::for_handle(handle.clone());
-                                    this.note_anchor = Some(anchor.clone());
+                                    this.gallery.note_anchor = Some(anchor.clone());
                                     crate::find::scroll_to_anchor(anchor, win);
                                     cx.notify();
                                 })),

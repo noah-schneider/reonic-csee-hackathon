@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import de.pitpath.sitevisit.checklist.ChecklistEngine;
 import de.pitpath.sitevisit.checklist.ChecklistModels.Checklist;
 import de.pitpath.sitevisit.checklist.ChecklistModels.FilledChecklist;
+import de.pitpath.sitevisit.checklist.Trade;
 import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.exceptions.types.BadRequestException;
 import de.pitpath.sitevisit.exceptions.types.ConflictException;
@@ -140,7 +141,7 @@ public class WhatsAppQuestions {
             String label = siteCheck(item.title());
             if (label == null) continue;
             if ("Connection to the control box".equals(item.title())) {
-                label += "Heat pump".equals(index.segmentName()) ? " (heat pump)" : " (solar)";
+                label += Trade.from(index.segmentName()) == Trade.HEAT_PUMP ? " (heat pump)" : " (solar)";
             }
             checks.add(new SiteCheck(item.id(), label));
         }

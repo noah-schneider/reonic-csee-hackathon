@@ -5,7 +5,7 @@ use crate::{
     schedule::Appointment,
     visit::{Checklist, Photo, Status, Visit, VisitChoice},
 };
-use gpui::{Context, Div, FontWeight, ScrollHandle, div, prelude::*, rgb};
+use gpui::{Context, Div, FontWeight, div, prelude::*, rgb};
 use std::time::Duration;
 
 #[derive(Default)]
@@ -85,7 +85,8 @@ impl Landing {
         };
         let first_visit = self.visit.id.is_empty();
         let version = self
-            .visit_choices
+            .schedule
+            .choices
             .iter()
             .find(|v| v.id == preferred)
             .and_then(|v| v.updated_at.clone());
@@ -114,7 +115,8 @@ impl Landing {
                     && first_visit
                     && entity
                         .read_with(cx, |this, app| {
-                            this.appointment_editor
+                            this.schedule
+                                .editor
                                 .as_ref()
                                 .is_some_and(|editor| !editor.untouched(app))
                         })
@@ -169,6 +171,7 @@ impl Landing {
                                 }
                                 response => this.receive(response, cx),
                             }
+                            this.refresh_day(cx);
                             this.watch_schedule(cx);
                             cx.notify();
                         });
@@ -196,7 +199,8 @@ impl Landing {
 
     fn defer_sync(&self, visit: &Visit, cx: &gpui::App) -> bool {
         if self
-            .appointment_editor
+            .schedule
+            .editor
             .as_ref()
             .is_some_and(|editor| !editor.untouched(cx))
         {
@@ -206,17 +210,17 @@ impl Landing {
             return false;
         }
         if self.media.mode != "idle"
-            || self.source_popup.is_some()
-            || self.enlarged.is_some()
-            || self.find.is_some()
+            || self.nav.source.is_some()
+            || self.gallery.enlarged.is_some()
+            || self.nav.find.is_some()
             || self.checklist_state.review.is_some()
-            || self.completed.is_some()
+            || self.checklist_state.completed.is_some()
         {
             return true;
         }
         // A remote change must not replace text while the operator is entering it.
         for old in &self.visit.items {
-            if let Some(editor) = self.field_inputs.get(&old.id)
+            if let Some(editor) = self.checklist_state.inputs.get(&old.id)
                 && editor.read(cx).text() != old.values.first().map_or("", String::as_str)
                 && !visit.items.iter().any(|new| {
                     new.id == old.id && new.status == old.status && new.values == old.values
@@ -231,17 +235,17 @@ impl Landing {
     // Only the first successful open resets navigation. Later reads preserve scroll,
     // the selected photo and any in-progress note or customer message.
     fn apply_sync(&mut self, choices: Vec<VisitChoice>, visit: Visit, cx: &mut Context<Self>) {
-        self.field_inputs.retain(|id, _| {
+        self.checklist_state.inputs.retain(|id, _| {
             let old = self.visit.items.iter().find(|item| item.id == *id);
             let new = visit.items.iter().find(|item| item.id == *id);
             old.zip(new).is_some_and(|(a, b)| a.values == b.values)
         });
         self.checklist_state
             .reconcile(&self.visit.items, &visit.items);
-        self.photo = self
+        self.gallery.selected = self
             .visit
             .photos
-            .get(self.photo)
+            .get(self.gallery.selected)
             .and_then(|old| visit.photos.iter().position(|photo| photo.id == old.id))
             .unwrap_or_else(|| visit.lead_photo());
         self.open_document = self.open_document.and_then(|index| {
@@ -254,7 +258,7 @@ impl Landing {
         if self.visit.questions != visit.questions || self.visit.site_checks != visit.site_checks {
             self.follow_up.changed(&visit);
         }
-        self.visit_choices = choices;
+        self.schedule.choices = choices;
         self.visit = visit;
         self.resume_analysis(cx);
     }
@@ -392,7 +396,7 @@ impl Landing {
         self.connection.read = None;
         self.connection.saving = true;
         self.connection.retry = None;
-        self.completed = None;
+        self.checklist_state.completed = None;
         cx.notify();
 
         cx.spawn(async move |entity, cx| {
@@ -462,30 +466,30 @@ impl Landing {
 
     fn receive(&mut self, response: Response, cx: &mut Context<Self>) {
         match response {
-            Response::Created(id) => self.load_visit(id, cx),
+            Response::Created(id) => {
+                self.day.visible = false;
+                self.load_visit(id, cx)
+            }
             Response::Empty => self.connection.empty = true,
-            Response::Schedule(choices) => self.visit_choices = choices,
+            Response::Schedule(choices) => self.schedule.choices = choices,
             Response::Opened(choices, visit) => {
                 self.connection.empty = false;
-                self.appointment_editor = None;
-                self.visit_choices = choices;
+                self.schedule.editor = None;
+                self.schedule.choices = choices;
                 self.visit = visit;
                 self.open_document = None;
                 self.follow_up = Default::default();
-                self.photo_checks_open = false;
-                self.photo_notes.clear();
-                self.gallery_scroll = ScrollHandle::new();
+                self.gallery = crate::gallery::GalleryState {
+                    selected: self.visit.lead_photo(),
+                    ..Default::default()
+                };
                 self.resume_analysis(cx);
-                self.photo = self.visit.lead_photo();
                 self.checklist_state = Default::default();
-                self.photo_origin = Pane::Checklist;
-                self.field_inputs.clear();
                 self.media = Default::default();
-                self.pane_scroll = Default::default();
-                self.strip_scroll = ScrollHandle::new();
+                self.nav.scroll = Default::default();
                 self.assistant_state = Default::default();
-                self.enlarged = None;
                 self.set_pane(Pane::Checklist, cx);
+                self.apply_voice_draft(cx);
                 self.media_action("load", "", cx);
             }
             Response::Source(source) => {
@@ -501,12 +505,13 @@ impl Landing {
                     self.visit.documents.push(source);
                 }
                 if !voice && let Some(file) = &photo {
-                    self.photo_notes.remove(file);
+                    self.gallery.notes.remove(file);
                 }
                 self.analysis = crate::visit_overview::Analysis::Syncing;
             }
             Response::Scheduled(visit) => {
-                if let Some(selected) = self.visit_choices.iter_mut().find(|v| v.id == visit.id) {
+                if let Some(selected) = self.schedule.choices.iter_mut().find(|v| v.id == visit.id)
+                {
                     *selected = visit;
                 }
             }
@@ -525,7 +530,7 @@ impl Landing {
                 }
                 if let Some((field, checklist)) = linked {
                     self.update_answers(&field, checklist, cx);
-                    if flagged.is_some() && !self.wide {
+                    if flagged.is_some() && !self.nav.wide {
                         self.set_pane(Pane::Photos, cx);
                     }
                 } else {
@@ -540,7 +545,7 @@ impl Landing {
         self.visit.apply_checklist(checklist);
         self.follow_up.changed(&self.visit);
         self.checklist_state.reconcile(&before, &self.visit.items);
-        self.field_inputs.remove(field);
+        self.checklist_state.inputs.remove(field);
         if !self
             .visit
             .items
@@ -550,8 +555,8 @@ impl Landing {
         {
             // A conditional answer can change which fields exist. Do not retain
             // positional references to different questions.
-            self.source_popup = None;
-            self.find = None;
+            self.nav.source = None;
+            self.nav.find = None;
             if matches!(
                 self.checklist_state.page,
                 crate::checklist_navigation::Page::Departure(_)
@@ -559,14 +564,8 @@ impl Landing {
                 self.checklist_state.review = None;
                 return;
             }
-            self.checklist_state = Default::default();
-            self.checklist_state.page = self
-                .visit
-                .items
-                .iter()
-                .position(|i| i.id == field)
-                .map(crate::checklist_navigation::Page::Section)
-                .unwrap_or_default();
+            self.checklist_state
+                .return_to_field(&self.visit.items, field);
             return;
         }
         let reviewing = self
@@ -581,7 +580,7 @@ impl Landing {
             // Return only after the backend has accepted this decision.
             self.checklist_state.review = None;
         }
-        if self.pane == Pane::Checklist
+        if self.nav.pane == Pane::Checklist
             && (reviewing || !self.checklist_state.is_index())
             && let Some(index) = before
                 .iter()
@@ -593,11 +592,11 @@ impl Landing {
             let expiry = cx.spawn(async move |entity, cx| {
                 cx.background_executor().timer(Duration::from_secs(6)).await;
                 let _ = entity.update(cx, |this, cx| {
-                    this.completed = None;
+                    this.checklist_state.completed = None;
                     cx.notify();
                 });
             });
-            self.completed = Some(Completed {
+            self.checklist_state.completed = Some(Completed {
                 index,
                 previous,
                 _expiry: expiry,
@@ -663,7 +662,7 @@ impl Landing {
         if self.connection.empty
             && !self.connection.loading
             && !self.connection.saving
-            && let Some(editor) = &self.appointment_editor
+            && let Some(editor) = &self.schedule.editor
         {
             return div()
                 .size_full()

@@ -4,6 +4,7 @@ import de.pitpath.sitevisit.constants.AppUrls;
 import de.pitpath.sitevisit.requests.*;
 import de.pitpath.sitevisit.responses.VisitResponse;
 import de.pitpath.sitevisit.services.VisitService;
+import de.pitpath.sitevisit.services.VisitImportService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -22,11 +23,12 @@ import org.springframework.web.bind.annotation.*;
 public class VisitController {
 
     private final VisitService visits;
+    private final VisitImportService imports;
 
-    @GetMapping
+    @GetMapping({"", "/days/{day}"})
     @Operation(summary = "List visits")
-    public List<VisitResponse> list() {
-        return visits.list();
+    public List<VisitResponse> list(@PathVariable(required = false) UUID day) {
+        return visits.list(day);
     }
 
     @GetMapping("/{visitId}")
@@ -35,10 +37,11 @@ public class VisitController {
         return VisitResponse.from(visits.get(visitId));
     }
 
-    @PostMapping
+    @PostMapping({"", "/days/{day}"})
     @Operation(summary = "Create a visit")
-    public ResponseEntity<VisitResponse> create(@Valid @RequestBody VisitRequest request) {
-        return created(visits.create(request));
+    public ResponseEntity<VisitResponse> create(@Valid @RequestBody VisitRequest request,
+                                                @PathVariable(required = false) UUID day) {
+        return created(visits.create(request, day));
     }
 
     @PutMapping("/{visitId}")
@@ -57,7 +60,7 @@ public class VisitController {
     @PostMapping("/import-folder")
     @Operation(summary = "Import a visit from the configured visit import directory")
     public ResponseEntity<VisitResponse> importFolder(@Valid @RequestBody FolderImportRequest request) {
-        return created(visits.importFolder(request));
+        return created(imports.importFolder(request));
     }
 
     private static ResponseEntity<VisitResponse> created(VisitResponse visit) {

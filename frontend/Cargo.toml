@@ -19,6 +19,7 @@ wasm-bindgen-futures = "=0.4.79"
 js-sys = "0.3"
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
+async-channel = "2.5"
 futures-channel = "0.3"
 ureq = "3.5"
 

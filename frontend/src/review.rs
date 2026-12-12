@@ -80,9 +80,9 @@ impl Landing {
         if let Some(photo) = first {
             self.select_photo(photo, cx);
         }
-        self.find = None;
-        self.completed = None;
-        window.focus(&self.root_focus, cx);
+        self.nav.find = None;
+        self.checklist_state.completed = None;
+        window.focus(&self.focus.root, cx);
         window.dismiss_virtual_keyboard();
         cx.notify();
     }
@@ -90,7 +90,7 @@ impl Landing {
     pub(super) fn leave_review(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.checklist_state.review = None;
         window.dismiss_virtual_keyboard();
-        window.focus(&self.root_focus, cx);
+        window.focus(&self.focus.root, cx);
         cx.notify();
     }
 
@@ -272,7 +272,7 @@ impl Landing {
                 })
                 .child(controls)
                 .child(save);
-        } else if let Some(input) = self.field_inputs.get(&item.id) {
+        } else if let Some(input) = self.checklist_state.inputs.get(&item.id) {
             let heading = if item.values.is_empty() {
                 "Your answer"
             } else {
