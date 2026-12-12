@@ -143,7 +143,7 @@ impl Landing {
                         button(
                             "select-visit",
                             format!(
-                                "Search visits. {time}, {}, {}, {location}",
+                                "Choose appointment. {time}, {}, {}, {location}",
                                 self.visit.homeowner,
                                 self.visit.scope.label()
                             ),

@@ -4,12 +4,14 @@
 
 The submission uses recordings and stills from our Langfuse Cloud project. The opening and closing shots show the full Site Visit Copilot window during a scripted visit. After Effects highlights the customer's correction, the two draft calls, and the measured results. The 1080p video includes optional English captions and a short end credit. Both voices are AI-generated. OpenAI’s Ash plays the homeowner and Marin narrates.
 
-- **0:06** The production dashboard shows seven runs and three replacements.
-- **0:15** The original trace opens. The timeline shows two draft calls that started after the correction.
-- **0:28** The updated build stops drafting when new evidence arrives.
-- **0:34** The replay shows zero obsolete draft calls and a 2.1-second wait for the next run.
-- **0:40** The Sessions table shows total estimated cost for each replay. The code evaluator and the resulting scores follow.
-- **0:47** The installer sees the quoted correction and the overlapping ranges.
+- **0:07** The production dashboard shows that new evidence replaced three of seven checklist runs.
+- **0:15** The original trace shows two calls that started drafting the old checklist after the correction arrived.
+- **0:23** The agent now checks for changed evidence before drafting. In the replay, the wait for the next run fell from 30.8 seconds to 2.1.
+- **0:29** Langfuse estimated 37% lower model cost for the updated session than for the original.
+- **0:32** Our online evaluator scores each checklist run in code without another model call.
+- **0:38** The replaced run scored zero wasted drafts.
+- **0:43** The published checklist passed validation and left one field for review.
+- **0:49** The checklist shows why that review matters. The customer asked for 10 kWp, which fits both 7–10 and 10–15. The agent cited the correction and left the choice to the installer.
 
 ## How a correction exposed two wasted model calls
 
