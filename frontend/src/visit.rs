@@ -64,6 +64,7 @@ pub struct Segment {
 
 #[derive(Deserialize)]
 pub(super) struct Checklist {
+    template: Option<crate::templates::Template>,
     #[serde(default, rename = "cachedAnalysisOnly")]
     cached_only: bool,
     #[serde(default, rename = "followUpQuestions")]
@@ -330,6 +331,7 @@ pub struct VisitChoice {
 
 #[derive(Default)]
 pub struct Visit {
+    pub template_name: Option<String>,
     pub photo_details: Vec<crate::project_details::Detail>,
     pub retired_photo_links: BTreeMap<String, String>,
     pub id: String,
@@ -431,6 +433,7 @@ impl Visit {
     }
 
     pub(super) fn apply_checklist(&mut self, mut checklist: Checklist) {
+        self.template_name = checklist.template.filter(|t| !t.is_default).map(|t| t.name);
         self.photo_details = checklist.photo_details;
         self.retired_photo_links = checklist.retired_photo_links;
         self.cached_only = checklist.cached_only;

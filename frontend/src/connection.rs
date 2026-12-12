@@ -1087,7 +1087,13 @@ impl Landing {
                 )
                 .child(
                     div()
-                        .id("first-visit-form")
+                        .id(if editor.picker.open {
+                            "first-template-form"
+                        } else if editor.month.is_some() {
+                            "first-date-form"
+                        } else {
+                            "first-visit-form"
+                        })
                         .flex_1()
                         .min_h_0()
                         .overflow_y_scroll()

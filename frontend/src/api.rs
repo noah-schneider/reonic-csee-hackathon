@@ -27,6 +27,13 @@ pub(super) const PRACTICE_DAY: &str = match option_env!("REONIC_PRACTICE_DAY") {
 };
 
 fn visit_path(path: &str, day: &str) -> String {
+    if path == "/checklists" {
+        return if day.is_empty() {
+            path.to_owned()
+        } else {
+            format!("{path}/days/{day}")
+        };
+    }
     if path.is_empty() && !day.is_empty() {
         format!("/visits/days/{day}")
     } else {
@@ -337,9 +344,14 @@ pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<
     Ok(visit)
 }
 
-pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
+pub async fn templates() -> Result<Vec<crate::templates::Template>> {
+    json("GET", "/checklists", None).await
+}
+
+fn appointment_payload(new: &crate::schedule::NewVisit) -> Value {
     let a = &new.appointment;
-    let body = json!({
+    json!({
+        "checklistTemplateId": new.template_id,
         "title": new.client,
         "customerName": new.client,
         "visitDate": new.date,
@@ -350,8 +362,11 @@ pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
             "start": (!a.start.is_empty()).then_some(&a.start),
             "end": (!a.end.is_empty()).then_some(&a.end)
         }
-    });
-    let summary: Summary = json("POST", "", Some(body)).await?;
+    })
+}
+
+pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
+    let summary: Summary = json("POST", "", Some(appointment_payload(new))).await?;
     Ok(summary.id)
 }
 
@@ -675,7 +690,26 @@ mod tests {
     use crate::visit::{Evidence, Status};
 
     #[test]
+    fn new_visit_sends_the_selected_template_with_trade_and_time() {
+        let mut new = crate::schedule::NewVisit {
+            client: "Müller".into(),
+            date: "2026-12-17".into(),
+            scope: crate::Scope::Only(crate::Trade::Solar),
+            template_id: None,
+            appointment: Appointment::from_fields("9:00", "10:00", "").unwrap(),
+        };
+        assert!(appointment_payload(&new)["checklistTemplateId"].is_null());
+        new.template_id = Some("selected".into());
+        let body = appointment_payload(&new);
+        assert_eq!(body["checklistTemplateId"], "selected");
+        assert_eq!(body["details"]["scope"], "pv");
+        assert_eq!(body["details"]["start"], "09:00");
+    }
+
+    #[test]
     fn only_list_and_create_use_the_day_collection() {
+        assert_eq!(visit_path("/checklists", ""), "/checklists");
+        assert_eq!(visit_path("/checklists", "d"), "/checklists/days/d");
         assert_eq!(visit_path("", ""), "/visits");
         assert_eq!(visit_path("", "day-id"), "/visits/days/day-id");
         assert_eq!(

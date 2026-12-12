@@ -493,9 +493,27 @@ impl Landing {
                 .filter(|i| crate::departure::outstanding(i))
                 .count();
             list = list.child(
-                label(format!("Full checklist · {open} open in total"), 13., MUTED)
-                    .pt_2()
-                    .pb_1(),
+                label(
+                    format!(
+                        "{} · {open} open in total",
+                        self.visit
+                            .template_name
+                            .as_deref()
+                            .unwrap_or("Full checklist")
+                    ),
+                    13.,
+                    MUTED,
+                )
+                .line_height(px(19.))
+                .pt_2()
+                .pb_1(),
+            );
+        } else if let Some(name) = &self.visit.template_name {
+            list = list.child(
+                label(name.clone(), 15., INK)
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .line_height(px(21.))
+                    .pt_2(),
             );
         }
         let all = sections(&self.visit.items);

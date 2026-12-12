@@ -36,6 +36,7 @@ mod schedule;
 mod shell;
 mod source_popup;
 mod talk;
+mod templates;
 mod terminology;
 mod trade;
 mod visit;

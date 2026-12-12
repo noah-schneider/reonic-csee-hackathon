@@ -22,7 +22,7 @@ export function visitKey(key) {
 
 export async function visitRequest(url, method, mime, bytes) {
   const day = practiceDay();
-  if (day && url.endsWith('/visits')) url += '/days/' + day;
+  if (day && (url.endsWith('/visits') || url.endsWith('/checklists'))) url += '/days/' + day;
   const response = await fetch(url, {
     method,
     redirect: 'error',

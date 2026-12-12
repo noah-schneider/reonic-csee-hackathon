@@ -127,7 +127,9 @@ impl Landing {
             .child(action("first-record", "record", "Record conversation", include_bytes!("../assets/icons/mic.svg"), true))
             .child(action("first-photos", "photos", "Add photos", include_bytes!("../assets/icons/photos.svg"), true))
             .child(action("first-import", "document", "Import file", include_bytes!("../assets/icons/upload.svg"), false))
-            .child(label("Full checklist", 15., INK).font_weight(FontWeight::SEMIBOLD).pt_2())
+            .when(self.visit.template_name.is_none(), |s| {
+                s.child(label("Full checklist", 15., INK).font_weight(FontWeight::SEMIBOLD).pt_2())
+            })
     }
 
     pub(super) fn analysis_banner(&self, always: bool) -> Option<Div> {

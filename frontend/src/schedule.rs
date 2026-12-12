@@ -15,6 +15,7 @@ pub(super) struct Schedule {
     pub open: bool,
     pub search: Option<Entity<FieldInput>>,
     pub editor: Option<AppointmentEditor>,
+    pub templates: crate::templates::Library,
     recent: String,
     show_inactive: bool,
 }
@@ -108,6 +109,7 @@ impl Appointment {
 
 #[derive(Clone)]
 pub struct NewVisit {
+    pub template_id: Option<String>,
     pub client: String,
     pub date: String,
     pub scope: Scope,
@@ -140,6 +142,7 @@ fn matches_customer(choice: &crate::visit::VisitChoice, query: &str) -> bool {
 
 #[derive(Clone)]
 pub struct AppointmentEditor {
+    pub(super) picker: crate::templates::Picker,
     pub(super) date: Entity<FieldInput>,
     pub(super) month: Option<jiff::civil::Date>,
     new: Option<NewFields>,
@@ -153,6 +156,8 @@ impl AppointmentEditor {
     pub(super) fn untouched(&self, cx: &gpui::App) -> bool {
         self.new.as_ref().is_some_and(|new| {
             new.scope.is_none()
+                && !self.picker.open
+                && self.picker.selected.is_none()
                 && self.month.is_none()
                 && self.address.is_empty(cx)
                 && [&new.client, &self.date, &self.start, &self.end]
@@ -212,6 +217,8 @@ impl Landing {
                     .is_some_and(|e| e.month.is_some())
                 {
                     "pick-date-panel"
+                } else if self.schedule.editor.as_ref().is_some_and(|e| e.picker.open) {
+                    "choose-template-panel"
                 } else if self.schedule.editor.is_some() {
                     "edit-appointment-panel"
                 } else {
@@ -261,6 +268,8 @@ impl Landing {
                             .is_some_and(|e| e.month.is_some())
                         {
                             this.pick_date(None, win, cx);
+                        } else if this.schedule.editor.as_ref().is_some_and(|e| e.picker.open) {
+                            this.toggle_templates(false, win, cx);
                         } else {
                             this.close_calendar(win, cx);
                         }
@@ -354,6 +363,7 @@ impl Landing {
         })
         .detach();
         self.schedule.editor = Some(AppointmentEditor {
+            picker: Default::default(),
             date,
             month: None,
             new,
@@ -362,6 +372,9 @@ impl Landing {
             address,
             error: None,
         });
+        if create {
+            self.load_templates(cx);
+        }
         cx.notify();
     }
 
@@ -369,6 +382,9 @@ impl Landing {
         let Some(editor) = &mut self.schedule.editor else {
             return;
         };
+        if editor.picker.open || editor.month.is_some() {
+            return;
+        }
         let (address, parts) = match editor.address.read(cx) {
             Ok(value) => value,
             Err(error) => {
@@ -410,6 +426,7 @@ impl Landing {
                         return;
                     };
                     let values = NewVisit {
+                        template_id: editor.picker.selected.as_ref().map(|t| t.id.clone()),
                         client,
                         date: appointment.date.clone().unwrap_or_default(),
                         scope,
@@ -440,6 +457,9 @@ impl Landing {
         compact: bool,
         cx: &mut Context<Self>,
     ) -> Div {
+        if editor.picker.open {
+            return self.template_list(&editor.picker, cx);
+        }
         if let Some(month) = editor.month {
             return self.calendar_grid(month, visit_date(editor.date.read(cx).text()), cx);
         }
@@ -519,6 +539,9 @@ impl Landing {
                                 }))
                         })),
                 )
+            })
+            .when(editor.new.is_some(), |s| {
+                s.child(self.template_control(&editor.picker, cx))
             })
             .when(editor.new.is_none(), |s| {
                 s.child(

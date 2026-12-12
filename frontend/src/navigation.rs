@@ -26,6 +26,7 @@ fn change_step(_: &str, _: usize) {}
 enum Screen {
     Day,
     PickDate,
+    PickTemplate,
     Root(Pane),
     Departure,
     Section,
@@ -273,6 +274,9 @@ impl Landing {
             .is_some_and(|e| e.month.is_some())
         {
             return Screen::PickDate;
+        }
+        if self.schedule.editor.as_ref().is_some_and(|e| e.picker.open) {
+            return Screen::PickTemplate;
         }
         if self.day.visible && !self.schedule.open {
             return Screen::Day;
