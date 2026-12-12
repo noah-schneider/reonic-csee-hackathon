@@ -1,6 +1,9 @@
 package de.pitpath.sitevisit.entities;
 
 import de.pitpath.sitevisit.entities.base.BaseEntity;
+import de.pitpath.sitevisit.requests.VisitDetails;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -34,6 +37,10 @@ public class VisitEntity extends BaseEntity {
 
     @Column(name = "notes", columnDefinition = "TEXT")
     private String notes;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = "jsonb")
+    private VisitDetails details;
 
     @Column(name = "latest_run_id")
     private UUID latestRunId;

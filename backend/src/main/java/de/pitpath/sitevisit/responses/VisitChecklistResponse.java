@@ -16,5 +16,5 @@ public record VisitChecklistResponse(
         List<ChecklistFlag> flags,
         CompletionStats completion
 ) {
-    public record LockedOverride(boolean locked, Instant updatedAt) {}
+    public record LockedOverride(boolean locked, Instant updatedAt, FilledItem original) {}
 }

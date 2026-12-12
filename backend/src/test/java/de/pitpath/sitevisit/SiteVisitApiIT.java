@@ -151,6 +151,16 @@ class SiteVisitApiIT {
         mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"recipient\":\"customer@example.com\",\"language\":\"en\"}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.subject").value("Visit follow-up"));
+        // A second edit must not replace the original, cited pipeline answer.
+        String field = path + "/items/" + PROPERTY;
+        mvc.perform(patch(field).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"status\":\"missing\"}")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.lockedOverrides['" + PROPERTY + "'].original.evidence[0].quote")
+                        .value("It's a single-family house."));
+        mvc.perform(delete(field)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.lockedOverrides").isEmpty());
+        assertThat(body(mvc.perform(get(path + "/checklist/export")).andReturn()).path("items").path(PROPERTY))
+                .isEqualTo(baseline.path("items").path(PROPERTY));
         mvc.perform(delete(path)).andExpect(status().isNoContent());
         mvc.perform(get(path)).andExpect(status().isNotFound());
         try (var files = java.nio.file.Files.walk(storageDir)) {
@@ -202,6 +212,30 @@ class SiteVisitApiIT {
         assertThat(body(mvc.perform(get(path + "/photos")).andExpect(status().isOk()).andReturn()).size()).isEqualTo(5);
         mvc.perform(post(API + "/visits/import-folder").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"folder\":\"../\"}")).andExpect(status().isBadRequest());
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void persistsVisitDetailsAndCanRemoveAnEntryWithoutAPriorAnswer() throws Exception {
+        JsonNode visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Roof inspection","details":{"scope":"pv","start":"09:00","end":"10:00",
+                  "speakers":{"Speaker 1":"Installer"}}}
+                """)).andExpect(status().isCreated()).andReturn());
+        String path = API + "/visits/" + visit.path("id").asText();
+        mvc.perform(put(path).contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Roof inspection","address":"Main Street 1"}
+                """)).andExpect(status().isOk());
+        mvc.perform(get(path)).andExpect(jsonPath("$.details.start").value("09:00"))
+                .andExpect(jsonPath("$.details.speakers['Speaker 1']").value("Installer"));
+        mvc.perform(put(path).contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Roof inspection","details":{"start":"24:30"}}
+                """)).andExpect(status().isBadRequest());
+        String field = path + "/items/" + PROPERTY;
+        mvc.perform(patch(field).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"status\":\"filled\",\"value\":\"Semi-detached house\"}")).andExpect(status().isOk());
+        mvc.perform(delete(field)).andExpect(status().isOk()).andExpect(jsonPath("$.lockedOverrides").isEmpty());
+        mvc.perform(delete(field)).andExpect(status().isOk());
+        mvc.perform(get(path + "/checklist/export")).andExpect(jsonPath("$.items['" + PROPERTY + "']").doesNotExist());
         mvc.perform(delete(path)).andExpect(status().isNoContent());
     }
 

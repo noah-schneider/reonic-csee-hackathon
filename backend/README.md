@@ -2,6 +2,31 @@
 
 Java 21 / Spring Boot 3.5 backend implementing the swappable 5-stage multimodal checklist-filling pipeline, REST + SSE API, S3/MinIO photo proxy, Langfuse OTLP tracing, and the 30-case evaluation runner.
 
+## Local operator API
+
+Run from `backend/` with Docker Compose and Node 24.
+
+```sh
+docker compose -f compose.yaml -f compose.api.yaml up -d --build --wait api
+node scripts/ingest-visits.mjs
+```
+
+The API binds to `127.0.0.1:8080`. It shares the local Redis evaluation cache, uses the separate PostgreSQL schema `operator` and stores files in the `operator_media` volume. Tracing is disabled. Browser origins default to `http://localhost:8000` and `http://127.0.0.1:8000`. Override them with `OPERATOR_ORIGINS`.
+
+By default the API has no model credentials. Ingestion needs an existing Redis cache for the same inputs, pipeline version and model configuration. Cache misses fail the run. Only if the visit data is approved for external processing, setting `OPERATOR_OPENAI_API_KEY` when starting the API enables live requests for missing stages. Keep credentials out of the frontend. Ordinary reads and edits of saved visits need no model access.
+
+The importer defaults to cases 02, 08, 16 and 25, plus case 38 when present. To choose visits explicitly, pass distinct IDs such as `node scripts/ingest-visits.mjs case-02 case-08`. With all five visits imported, run `(cd ../frontend && cargo test --locked read_five_ingested_visits -- --ignored)` to check the frontend against the API.
+
+The importer uses `VISIT_API_URL` (default `http://127.0.0.1:8080/api/v1`). It uploads original photos, transcript and text documents via the visit endpoints. Appointment and speaker labels are display metadata. No answer key is uploaded. Repeating the command matches visits by date and meeting title, resumes missing uploads, waits for active runs and checks existing completed results. It verifies photo bytes, source text, citations, exported answers and required-task counts using the visualizer rules.
+
+`POST /visits` and `PUT /visits/{id}` accept optional `details` with `scope` (pv, hp or both), `start`, `end` (HH:mm) and a `speakers` map. Omit details to retain them on update. `PATCH /visits/{id}/items/{itemId}` keeps the original value and sources in `lockedOverrides`. `DELETE` on the same path restores that answer or clears an originally empty field. Overrides created before migration V2 have no original snapshot and cannot be restored automatically.
+
+Use `node scripts/ingest-visits.mjs --appointments-only` to fill missing addresses
+and time slots on previously imported visits. Supply case IDs after the flag
+to limit it to those visits. It checks the date, title and transcript before
+updating metadata. It skips unimported visits and cases without appointment
+metadata, preserves existing scheduling values and leaves pipeline runs and media alone.
+
 ## Coolify production
 
 Use the Dockerfile build pack on branch `main` with repository root

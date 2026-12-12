@@ -22,6 +22,9 @@ public class ItemOverrideEntity extends BaseEntity {
     @Column(name = "item_id", nullable = false, length = 128)
     private String itemId;
 
+    @Column(name = "original_item_json", columnDefinition = "TEXT")
+    private String originalItemJson;
+
     @Column(name = "value_json", columnDefinition = "TEXT")
     private String valueJson;
 

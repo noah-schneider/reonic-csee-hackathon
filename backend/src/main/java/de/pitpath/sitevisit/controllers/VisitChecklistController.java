@@ -41,6 +41,12 @@ public class VisitChecklistController {
         return visits.override(visitId, itemId, request);
     }
 
+    @DeleteMapping("/items/{itemId}")
+    @Operation(summary = "Unlock an answer and restore its value before operator edits")
+    public VisitChecklistResponse restore(@PathVariable UUID visitId, @PathVariable String itemId) {
+        return visits.restore(visitId, itemId);
+    }
+
     @PostMapping("/follow-up")
     @Operation(summary = "Draft a follow-up about missing visit evidence")
     public FollowUpDraft followUp(@PathVariable UUID visitId, @Valid @RequestBody(required = false) FollowUpRequest request) {

@@ -70,6 +70,7 @@ public class VisitService {
                 ? templates.getDefault() : templates.get(request.checklistTemplateId());
         var visit = new VisitEntity();
         visit.setChecklistTemplateId(template.getId());
+        if (request.details() != null) visit.setDetails(request.details());
         updateFields(visit, request.title(), request.visitDate(), request.customerName(), request.address(), request.notes());
         return VisitResponse.from(visits.save(visit));
     }
@@ -77,6 +78,7 @@ public class VisitService {
     @Transactional
     public VisitResponse update(UUID id, VisitUpdateRequest request) {
         VisitEntity visit = lock(id);
+        if (request.details() != null) visit.setDetails(request.details());
         updateFields(visit, request.title(), request.visitDate(), request.customerName(), request.address(), request.notes());
         return VisitResponse.from(visits.saveAndFlush(visit));
     }
@@ -257,7 +259,8 @@ public class VisitService {
         FilledChecklist fill = json.filled(visit.getFilledChecklistJson());
         Map<String, VisitChecklistResponse.LockedOverride> locked = new LinkedHashMap<>();
         overrides.findByVisitId(visit.getId()).stream().filter(ItemOverrideEntity::isLocked).forEach(override ->
-                locked.put(override.getItemId(), new VisitChecklistResponse.LockedOverride(true, override.getUpdatedAt())));
+                locked.put(override.getItemId(), new VisitChecklistResponse.LockedOverride(true, override.getUpdatedAt(),
+                        json.read(override.getOriginalItemJson(), FilledItem.class))));
         List<VisitPhotoResponse> responses = photos.findByVisitIdOrderByFilenameAsc(visit.getId()).stream()
                 .map(this::photoResponse).toList();
         return new VisitChecklistResponse(ChecklistTemplateResponse.Summary.from(entity), checklist, fill.items(),
@@ -277,6 +280,9 @@ public class VisitService {
         if (!errors.isEmpty()) throw new BadRequestException("Invalid checklist answer. " + errors);
         validateOperatorEvidence(id, indexed.item(), value);
         ItemOverrideEntity entry = overrides.findByVisitIdAndItemId(id, itemId).orElseGet(ItemOverrideEntity::new);
+        if (entry.getId() == null) {
+            entry.setOriginalItemJson(json.write(json.filled(visit.getFilledChecklistJson()).items().get(itemId)));
+        }
         entry.setVisitId(id);
         entry.setItemId(itemId);
         entry.setLocked(true);
@@ -287,6 +293,29 @@ public class VisitService {
         overrides.saveAndFlush(entry);
         FilledChecklist updated = state.apply(checklist, json.filled(visit.getFilledChecklistJson()), state.locked(id));
         visit.setFilledChecklistJson(json.write(updated));
+        visits.save(visit);
+        return checklist(visit);
+    }
+
+    @Transactional
+    public VisitChecklistResponse restore(UUID id, String itemId) {
+        VisitEntity visit = lock(id);
+        var existing = overrides.findByVisitIdAndItemId(id, itemId);
+        if (existing.isEmpty()) return checklist(visit);
+        if (runs.existsByVisitIdAndStatusIn(id, List.of(RunStatus.QUEUED, RunStatus.RUNNING))) {
+            throw new ConflictException("Wait for the current run to finish before restoring the visit answer");
+        }
+        ItemOverrideEntity entry = existing.get();
+        if (entry.getOriginalItemJson() == null) throw new ConflictException("Original answer unavailable");
+        FilledItem original = json.read(entry.getOriginalItemJson(), FilledItem.class);
+        Checklist template = templates.read(templates.get(visit.getChecklistTemplateId()));
+        FilledChecklist current = json.filled(visit.getFilledChecklistJson());
+        Map<String, FilledItem> items = new LinkedHashMap<>(current.items());
+        if (original == null) items.remove(itemId);
+        else items.put(itemId, original);
+        overrides.delete(entry);
+        overrides.flush();
+        visit.setFilledChecklistJson(json.write(state.apply(template, new FilledChecklist(items, current.flags()), state.locked(id))));
         visits.save(visit);
         return checklist(visit);
     }
@@ -358,7 +387,7 @@ public class VisitService {
             if (visitRequest == null) {
                 String title = input.transcript() == null ? null : input.transcript().meetingName();
                 if (title == null || title.isBlank()) title = "Site visit";
-                visitRequest = new VisitRequest(title.substring(0, Math.min(title.length(), 255)), null, null, null, null, null);
+                visitRequest = new VisitRequest(title.substring(0, Math.min(title.length(), 255)), null, null, null, null, null, null);
             }
             VisitResponse visit = create(visitRequest);
             if (input.transcript() != null) uploadTranscript(visit.id(), input.transcript());
