@@ -182,6 +182,7 @@ impl Landing {
         window.dismiss_virtual_keyboard();
         window.focus(&self.focus.agenda, cx);
         self.schedule.open = false;
+        self.reset_builder();
         self.schedule.editor = None;
         cx.notify();
     }
@@ -217,8 +218,10 @@ impl Landing {
                     .is_some_and(|e| e.month.is_some())
                 {
                     "pick-date-panel"
-                } else if self.schedule.editor.as_ref().is_some_and(|e| e.picker.open) {
-                    "choose-template-panel"
+                } else if let Some(editor) = &self.schedule.editor
+                    && editor.picker.open
+                {
+                    editor.picker.page.panel()
                 } else if self.schedule.editor.is_some() {
                     "edit-appointment-panel"
                 } else {
@@ -238,6 +241,13 @@ impl Landing {
             .w(px(menu_width))
             .max_h(px((height - top - 12.).max(100.)))
             .overflow_y_scroll()
+            .when_some(
+                self.schedule
+                    .editor
+                    .as_ref()
+                    .and_then(|e| self.schedule.templates.page_scroll(&e.picker)),
+                |s, handle| s.track_scroll(handle),
+            )
             .bg(rgb(WHITE))
             .border_1()
             .border_color(rgb(LINE))
@@ -269,7 +279,7 @@ impl Landing {
                         {
                             this.pick_date(None, win, cx);
                         } else if this.schedule.editor.as_ref().is_some_and(|e| e.picker.open) {
-                            this.toggle_templates(false, win, cx);
+                            this.template_back(win, cx);
                         } else {
                             this.close_calendar(win, cx);
                         }
@@ -372,6 +382,7 @@ impl Landing {
             address,
             error: None,
         });
+        self.reset_builder();
         if create {
             self.load_templates(cx);
         }

@@ -22,7 +22,10 @@ export function visitKey(key) {
 
 export async function visitRequest(url, method, mime, bytes) {
   const day = practiceDay();
-  if (day && (url.endsWith('/visits') || url.endsWith('/checklists'))) url += '/days/' + day;
+  if (day) {
+    if (url.endsWith('/visits') || url.endsWith('/checklists')) url += '/days/' + day;
+    else url = url.replace(/\/checklists\/([a-f0-9-]{36})$/i, '/checklists/days/' + day + '/$1');
+  }
   const response = await fetch(url, {
     method,
     redirect: 'error',

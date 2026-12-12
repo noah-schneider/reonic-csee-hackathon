@@ -27,11 +27,14 @@ pub(super) const PRACTICE_DAY: &str = match option_env!("REONIC_PRACTICE_DAY") {
 };
 
 fn visit_path(path: &str, day: &str) -> String {
-    if path == "/checklists" {
+    if matches!(path, "/checklists/draft" | "/checklists/transcribe") {
+        return path.to_owned();
+    }
+    if path == "/checklists" || path.starts_with("/checklists/") {
         return if day.is_empty() {
             path.to_owned()
         } else {
-            format!("{path}/days/{day}")
+            path.replacen("/checklists", &format!("/checklists/days/{day}"), 1)
         };
     }
     if path.is_empty() && !day.is_empty() {
@@ -346,6 +349,68 @@ pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<
 
 pub async fn templates() -> Result<Vec<crate::templates::Template>> {
     json("GET", "/checklists", None).await
+}
+
+pub(super) async fn save_template(
+    draft: crate::templates::tasks::Draft,
+    original_id: Option<String>,
+) -> Result<crate::templates::Template> {
+    #[derive(Deserialize)]
+    struct Response {
+        summary: crate::templates::Template,
+        checklist: Value,
+    }
+    let original = if let Some(id) = original_id {
+        if id.len() != 36 || !id.bytes().all(|c| c == b'-' || c.is_ascii_hexdigit()) {
+            return Err("Invalid original checklist.".into());
+        }
+        let base: Response = json("GET", &format!("/checklists/{id}"), None).await?;
+        if base.summary.id != id
+            || !base.summary.is_default
+            || base
+                .checklist
+                .get("blocks")
+                .and_then(Value::as_array)
+                .is_none_or(|b| b.is_empty())
+        {
+            return Err("Couldn’t load the original checklist.".into());
+        }
+        Some(base.checklist)
+    } else {
+        None
+    };
+    let body = draft.payload(original, timestamp())?;
+    let created: Response = json("POST", "/checklists", Some(body)).await?;
+    if created.summary.is_default || created.summary.id.is_empty() {
+        return Err("Couldn’t verify the new checklist. Check the list of templates.".into());
+    }
+    Ok(created.summary)
+}
+
+pub(super) async fn draft_tasks(prompt: String) -> Result<crate::templates::tasks::Draft> {
+    let draft: crate::templates::tasks::Draft =
+        json("POST", "/checklists/draft", Some(json!({"prompt":prompt}))).await?;
+    draft.validate()?;
+    Ok(draft)
+}
+
+#[cfg(target_family = "wasm")]
+pub(super) async fn draft_transcript(bytes: &[u8]) -> Result<String> {
+    #[derive(Deserialize)]
+    struct Transcript {
+        text: String,
+    }
+    let data = multipart(
+        "/checklists/transcribe",
+        "request.audio",
+        "application/octet-stream",
+        bytes,
+        None,
+    )
+    .await?;
+    serde_json::from_slice::<Transcript>(&data)
+        .map(|t| t.text)
+        .map_err(|_| "Could not read the transcript. Try again.".to_string())
 }
 
 fn appointment_payload(new: &crate::schedule::NewVisit) -> Value {
@@ -710,6 +775,12 @@ mod tests {
     fn only_list_and_create_use_the_day_collection() {
         assert_eq!(visit_path("/checklists", ""), "/checklists");
         assert_eq!(visit_path("/checklists", "d"), "/checklists/days/d");
+        assert_eq!(visit_path("/checklists/id", "d"), "/checklists/days/d/id");
+        assert_eq!(visit_path("/checklists/draft", "d"), "/checklists/draft");
+        assert_eq!(
+            visit_path("/checklists/transcribe", "d"),
+            "/checklists/transcribe"
+        );
         assert_eq!(visit_path("", ""), "/visits");
         assert_eq!(visit_path("", "day-id"), "/visits/days/day-id");
         assert_eq!(

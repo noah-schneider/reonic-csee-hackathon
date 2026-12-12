@@ -23,6 +23,7 @@ struct Section {
 
 #[derive(Deserialize)]
 struct Field {
+    description: Option<String>,
     #[serde(default)]
     required: bool,
     #[serde(default, rename = "isSingleLine")]
@@ -204,6 +205,7 @@ pub struct PhotoSlot {
 
 /// One checklist answer in template order with its choices and cited sources.
 pub struct Item {
+    pub instructions: Option<String>,
     pub reminder: Option<Reminder>,
     pub trade: String,
     pub control: AnswerControl,
@@ -662,6 +664,9 @@ fn map_items(
             };
             let (required, missing_required) = field.requirements(&answer);
             items.push(Item {
+                instructions: field
+                    .description
+                    .filter(|s| field.id.starts_with("custom-") && !s.trim().is_empty()),
                 trade: block.clone(),
                 required,
                 missing_required,

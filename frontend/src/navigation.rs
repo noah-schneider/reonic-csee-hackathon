@@ -33,7 +33,7 @@ fn change_step(_: &str, _: usize) {}
 enum Screen {
     Day,
     PickDate,
-    PickTemplate,
+    PickTemplate(crate::templates::Page),
     Root(Pane),
     Departure,
     Section,
@@ -185,6 +185,7 @@ impl Step {
         app.schedule.open = self.calendar;
         app.schedule.search = self.agenda_search;
         app.schedule.editor = self.appointment;
+        app.restore_template_page();
         app.checklist_state.restore_position(self.checklist);
         app.nav.scroll = self.scroll;
         app.follow_up.open = self.follow_up;
@@ -282,8 +283,10 @@ impl Landing {
         {
             return Screen::PickDate;
         }
-        if self.schedule.editor.as_ref().is_some_and(|e| e.picker.open) {
-            return Screen::PickTemplate;
+        if let Some(editor) = &self.schedule.editor
+            && editor.picker.open
+        {
+            return Screen::PickTemplate(editor.picker.page);
         }
         if self.day.visible && !self.schedule.open {
             return Screen::Day;

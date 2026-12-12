@@ -27,7 +27,11 @@ impl Landing {
         in_sheet: bool,
         cx: &mut Context<Self>,
     ) -> Option<Div> {
-        let (title, body) = guide(&item.title)?;
+        let (title, body) = item
+            .instructions
+            .as_deref()
+            .map(|text| ("Instructions", text))
+            .or_else(|| guide(&item.title))?;
         let key = (item.id.clone(), in_sheet);
         let open = self.checklist_state.help_for.as_ref() == Some(&key);
         let action = if open { "Hide help" } else { title };
@@ -37,19 +41,22 @@ impl Landing {
                 .flex_col()
                 .items_start()
                 .child(
-                    button("field-help", action)
-                        .aria_expanded(open)
-                        .rounded_md()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(label(action, 14., 0x2350c8))
-                        .on_click(cx.listener(move |this, _, _, cx| {
-                            this.checklist_state.help_for = (!open).then(|| key.clone());
-                            cx.notify();
-                        })),
+                    button(
+                        gpui::SharedString::from(format!("field-help-{}-{in_sheet}", item.id)),
+                        action,
+                    )
+                    .aria_expanded(open)
+                    .rounded_md()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(label(action, 14., 0x2350c8))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        this.checklist_state.help_for = (!open).then(|| key.clone());
+                        cx.notify();
+                    })),
                 )
                 .when(open, |s| {
                     s.child(
-                        label(body, 14., INK)
+                        label(body.to_owned(), 14., INK)
                             .line_height(px(20.))
                             .rounded_md()
                             .bg(rgb(TINT))

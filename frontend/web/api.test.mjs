@@ -70,6 +70,13 @@ test('a practice day scopes list, creation, and local navigation to the link', a
   }
   await visitRequest(base + '/id/checklist', 'GET', '', []);
   assert.equal(fetch.mock.calls.at(-1).arguments[0], base + '/id/checklist');
+  const templates = 'https://example.test/api/v1/checklists';
+  await visitRequest(templates + '/' + day, 'GET', '', []);
+  assert.equal(fetch.mock.calls.at(-1).arguments[0], templates + '/days/' + day + '/' + day);
+  for (const action of ['draft', 'transcribe']) {
+    await visitRequest(templates + '/' + action, 'POST', '', []);
+    assert.equal(fetch.mock.calls.at(-1).arguments[0], templates + '/' + action);
+  }
   location.search = '';
   assert.equal(visitKey('current'), 'current');
   await visitRequest(base, 'GET', '', []);

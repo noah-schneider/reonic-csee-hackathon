@@ -164,7 +164,9 @@ impl Landing {
 
         let title = detail_title(item).to_owned();
         if matches!(item.control, AnswerControl::Photos) {
-            return row.child(self.photo_fields(index, item, false, cx));
+            return row
+                .child(self.photo_fields(index, item, false, cx))
+                .children(self.field_help(item, false, cx));
         }
         let prompt = if item.title == "Desired system size in kWp" {
             "System size (kWp)".to_owned()

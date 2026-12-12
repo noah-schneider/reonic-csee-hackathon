@@ -6,6 +6,41 @@ use crate::{
 use gpui::{Context, Div, FontWeight, Window, div, prelude::*, px, rgb};
 use serde::Deserialize;
 
+#[cfg(target_family = "wasm")]
+mod audio;
+mod builder;
+mod form;
+pub(super) mod tasks;
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(super) enum Page {
+    #[default]
+    Library,
+    Build,
+    Presets,
+    Describe,
+    Task,
+}
+
+impl Page {
+    pub(super) fn panel(self) -> &'static str {
+        match self {
+            Self::Library => "template-library",
+            Self::Build => "template-build",
+            Self::Presets => "template-presets",
+            Self::Describe => "template-describe",
+            Self::Task => "template-task",
+        }
+    }
+
+    fn parent(self) -> Self {
+        match self {
+            Self::Library | Self::Build => Self::Library,
+            _ => Self::Build,
+        }
+    }
+}
+
 const LINK: u32 = 0x2350c8;
 const ORIGINAL: &str = "Reonic Hackathon";
 
@@ -29,6 +64,7 @@ impl Template {
 
 #[derive(Default)]
 pub(super) struct Library {
+    builder: Option<builder::Builder>,
     entries: Vec<Template>,
     pending: Option<gpui::Task<()>>,
     failed: bool,
@@ -37,6 +73,7 @@ pub(super) struct Library {
 #[derive(Default, Clone)]
 pub(super) struct Picker {
     pub open: bool,
+    pub page: Page,
     pub selected: Option<Template>,
 }
 
@@ -89,6 +126,7 @@ impl Landing {
             return;
         };
         editor.picker.open = open;
+        editor.picker.page = Page::Library;
         win.dismiss_virtual_keyboard();
         win.focus(
             if self.schedule.open {
@@ -133,12 +171,31 @@ impl Landing {
 
     pub(super) fn template_list(&self, picker: &Picker, cx: &mut Context<Self>) -> Div {
         let library = &self.schedule.templates;
+        if picker.page != Page::Library
+            && let Some(builder) = library.builder.as_ref()
+        {
+            return self.render_builder(picker.page, builder, cx);
+        }
         let mut list = div().flex().flex_col().py_2().px_2().child(
             page_bar()
                 .child(back_button("Back to appointment").on_click(
                     cx.listener(|this, _, win, cx| this.toggle_templates(false, win, cx)),
                 ))
                 .child(page_title("Choose checklist")),
+        );
+        let new = if library.builder.as_ref().is_some_and(|b| b.started(cx)) {
+            "Continue draft"
+        } else {
+            "+ New checklist"
+        };
+        list = list.child(
+            button("new-template", new)
+                .w_full()
+                .rounded_lg()
+                .px_3()
+                .hover(|s| s.bg(rgb(TINT)))
+                .child(label(new, 15., LINK).font_weight(FontWeight::MEDIUM))
+                .on_click(cx.listener(|this, _, win, cx| this.open_builder(win, cx))),
         );
         if library.pending.is_some() && library.entries.is_empty() {
             list = list.child(label("Loading checklists…", 14., MUTED).p_3());

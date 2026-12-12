@@ -1095,7 +1095,7 @@ impl Landing {
                 .child(
                     div()
                         .id(if editor.picker.open {
-                            "first-template-form"
+                            editor.picker.page.panel()
                         } else if editor.month.is_some() {
                             "first-date-form"
                         } else {
@@ -1104,6 +1104,10 @@ impl Landing {
                         .flex_1()
                         .min_h_0()
                         .overflow_y_scroll()
+                        .when_some(
+                            self.schedule.templates.page_scroll(&editor.picker),
+                            |s, handle| s.track_scroll(handle),
+                        )
                         .child(
                             div()
                                 .w_full()
