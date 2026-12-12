@@ -504,10 +504,10 @@ impl Landing {
     ) -> Div {
         let name = offer.name.en.clone();
         let (main_price, extra_price) = price_lines(offer);
-        // Name, price and dismiss share one centred line.
+        // Name, price and dismiss start on one line; a monthly add-on goes beneath the price.
         let header = div()
             .flex()
-            .items_center()
+            .items_start()
             .gap_2()
             .child(
                 label(name.clone(), 15., INK)
@@ -551,6 +551,8 @@ impl Landing {
                 )
                 .w(px(36.))
                 .min_h(px(36.))
+                // Centre the 36 px target on the 20 px first line.
+                .mt(px(-8.))
                 .flex_shrink_0()
                 .justify_center()
                 .rounded_md()
@@ -587,7 +589,7 @@ impl Landing {
             .child(body)
     }
 
-    /// Why we suggest it, linked to where it was found: "Customer asked about a battery · 2:48 ›".
+    /// Why we suggest it. With a source the reason itself links there: "Customer asked about a battery ›".
     fn offer_reason(&self, index: usize, offer: &Offer, cx: &mut Context<Self>) -> Div {
         let reason = offer
             .reason
@@ -595,9 +597,8 @@ impl Landing {
             .map(|r| r.en.clone())
             .unwrap_or_default();
         let line = div().flex().items_center();
-        let text = label(reason, 13., MUTED).line_height(px(18.)).min_w_0();
         let source = offer.evidence.first().cloned();
-        let link = match &source {
+        let target = match &source {
             Some(Evidence::Photo { file }) => {
                 let shown = self
                     .visit
@@ -605,29 +606,32 @@ impl Landing {
                     .iter()
                     .find(|p| p.key == *file)
                     .map_or(file.clone(), |p| p.file.clone());
-                Some(("Photo".to_owned(), format!("Open photo {shown}")))
+                Some(format!("Open photo {shown}"))
             }
             Some(Evidence::Transcript { segment, .. }) => segment
                 .and_then(|n| self.visit.segments.get(n))
                 .map(|said| {
                     let time = crate::timecode(said.time_seconds as u32);
-                    (time.clone(), format!("Open transcript at {time}"))
+                    format!("Open transcript at {time}")
                 }),
             None => None,
         };
-        let (Some(source), Some((shown, target))) = (source, link) else {
-            return line.child(text);
+        let (Some(source), Some(target)) = (source, target) else {
+            return line.child(label(reason, 13., MUTED).line_height(px(18.)));
         };
         line.child(
-            button(("upsell-evidence", index), target)
+            button(("upsell-evidence", index), format!("{reason}. {target}"))
                 .min_h(px(32.))
                 .min_w_0()
-                .gap_1()
+                .gap(px(2.))
                 .rounded_md()
                 .hover(|s| s.bg(rgb(TINT)))
-                .child(text.truncate())
-                .child(label("·", 13., MUTED).flex_shrink_0())
-                .child(label(shown, 13., LINK).line_height(px(18.)).flex_shrink_0())
+                .child(
+                    label(reason, 13., LINK)
+                        .line_height(px(18.))
+                        .min_w_0()
+                        .truncate(),
+                )
                 .child(icon(
                     include_bytes!("../assets/icons/chevron-right.svg"),
                     13.,
