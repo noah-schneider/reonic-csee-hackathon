@@ -243,6 +243,27 @@ class VoiceChecklistTest {
         assertThat(read.exportChecklist(id).items().get(energy).note()).isEqualTo("checked after disconnect");
     }
 
+    @Test void routineAnswersRefreshQuietlyButPartialChangesStillWarn() throws Exception {
+        var events = new ArrayList<Map<String, ?>>();
+        var tools = new LiveTools(voice, visits, mapper, events::add,
+                mapper.valueToTree(Map.of("visit", id, "date", LocalDate.now())));
+        tools.heard("Yes");
+        var answer = mapper.valueToTree(tools.call("save", mapper.valueToTree(Map.of("edits",
+                List.of(new Edit(energy, List.of("Yes"), "Yes"))))));
+        assertThat(answer.path("operation").asText()).isEqualTo("Saved");
+        assertThat(answer.path("upNext").get(0).path("question").asText()).endsWith("?");
+        assertThat(events).containsExactly(Map.of("type","pending","visit",id,"fields",List.of(energy)),
+                Map.of("type","change","visit",id));
+
+        events.clear();
+        tools.heard("Actually no");
+        tools.call("save", mapper.valueToTree(Map.of("edits", List.of(
+                new Edit(energy, List.of("No"), "no"), new Edit(competing, List.of("Yes"), "yes")))));
+        assertThat(events).extracting(e -> e.get("type").toString()).containsExactly("pending","change","notice");
+        assertThat(read.exportChecklist(id).items().get(energy).value()).isEqualTo("No");
+        assertThat(read.exportChecklist(id).items()).doesNotContainKey(competing);
+    }
+
     @Test void confirmReplacementOnlyWithFreshSpeech() throws Exception {
         edits.override(id,energy,new ItemOverrideRequest("Yes",FillStatus.FILLED,null,"operator"));
         var tools=new LiveTools(voice,visits,mapper,event->{},mapper.valueToTree(Map.of("visit",id,"date",LocalDate.now())));

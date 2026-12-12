@@ -90,6 +90,8 @@ pub(super) struct Talk {
     notice: String,
     level: f32,
     output: f32,
+    last_playback: Option<Instant>,
+    last_interruption: Option<Instant>,
     customer: String,
     editing: String,
     directions: Option<String>,
@@ -99,6 +101,70 @@ pub(super) struct Talk {
     watch: Option<gpui::Task<()>>,
     draft: Option<(String, String)>,
     review_draft: bool,
+}
+
+impl Talk {
+    // The avatar follows syllables. The label follows a whole phrase, including
+    // the quiet parts between words and gaps in the incoming audio stream.
+    fn update_playback(&mut self, now: Instant, level: f32, interrupted: bool) {
+        self.output = 0.62 * self.output + 0.38 * level;
+        if interrupted {
+            self.last_interruption = Some(now);
+        }
+        // Audio meters decay for a few frames after the operator cuts in.
+        let yielding = self
+            .last_interruption
+            .is_some_and(|last| now.duration_since(last) < Duration::from_millis(220));
+        if self.status != "listening" || yielding {
+            self.last_playback = None;
+            return;
+        }
+        let continuing = self
+            .last_playback
+            .is_some_and(|last| now.duration_since(last) < Duration::from_millis(650));
+        let threshold = if continuing { 0.025 } else { 0.06 };
+        if level >= threshold {
+            self.last_playback = Some(now);
+        } else if !continuing {
+            self.last_playback = None;
+        }
+    }
+
+    fn status_label(&self) -> &'static str {
+        match self.status.as_str() {
+            "connecting" => "Connecting…",
+            "muted" => "Muted",
+            "error" => "Conversation paused",
+            "ended" => "Call ended",
+            _ if self.last_playback.is_some() => "Speaking",
+            _ => "Listening",
+        }
+    }
+}
+
+fn call_button(
+    id: &'static str,
+    title: &'static str,
+    background: u32,
+    symbol: Option<&'static [u8]>,
+) -> Stateful<Div> {
+    let color = if background == TINT { INK } else { WHITE };
+    button(id, title)
+        .min_h(px(54.))
+        .flex_1()
+        .rounded_full()
+        .justify_center()
+        .gap_2()
+        .bg(rgb(background))
+        .hover(move |s| {
+            if background == TINT {
+                s.bg(rgb(LINE))
+            } else {
+                s.opacity(0.9)
+            }
+        })
+        .when_some(symbol, |s, data| s.child(icon(data, 20., color)))
+        .child(label(title, 16., color).font_weight(FontWeight::MEDIUM))
 }
 
 impl Landing {
@@ -182,13 +248,16 @@ impl Landing {
                         this.talk.status = data.state;
                     }
                     this.talk.level = 0.56 * this.talk.level + 0.44 * data.level;
-                    this.talk.output = 0.62 * this.talk.output + 0.38 * data.output;
+                    let mut interrupted = false;
                     for event in data.events {
                         let val = |k: &str| event[k].as_str().unwrap_or("").to_string();
                         let text = val("text");
                         match val("type").as_str() {
                             "assistant" | "user" => {
                                 let speaker = val("type");
+                                if !text.trim().is_empty() {
+                                    interrupted = speaker == "user";
+                                }
                                 if this.talk.speaker != speaker
                                     || this.talk.caption.chars().count() > 135
                                 {
@@ -210,7 +279,7 @@ impl Landing {
                             "change" => {
                                 this.talk.pending.clear();
                                 this.talk.nodded = Some(Instant::now());
-                                this.talk.notice = text;
+                                this.talk.notice.clear();
                                 this.sync_visits(cx);
                             }
                             "notice" | "error" => this.talk.notice = text,
@@ -227,6 +296,8 @@ impl Landing {
                             _ => {}
                         }
                     }
+                    this.talk
+                        .update_playback(Instant::now(), data.output, interrupted);
                     let stopped = matches!(this.talk.status.as_str(), "ended" | "error");
                     if stopped {
                         this.talk.compact = false;
@@ -286,13 +357,6 @@ impl Landing {
         let t = &self.talk;
         let muted = t.status == "muted";
         let mic = if muted { "Unmute" } else { "Mute" };
-        let status = if muted {
-            "Muted"
-        } else if t.output > 0.035 {
-            "Speaking"
-        } else {
-            "Listening"
-        };
         let moving = !muted && !cx.reduce_motion();
         div()
             .flex()
@@ -317,7 +381,7 @@ impl Landing {
                             ..Default::default()
                         },
                     ))
-                    .child(label(status, 14., INK).font_weight(FontWeight::MEDIUM))
+                    .child(label(t.status_label(), 14., INK).font_weight(FontWeight::MEDIUM))
                     .on_click(cx.listener(|this, _, _, cx| {
                         this.talk.compact = false;
                         cx.notify();
@@ -372,14 +436,6 @@ impl Landing {
         let t = &self.talk;
         let muted = t.status == "muted";
         let ready = t.status == "listening" || muted;
-        let status = match t.status.as_str() {
-            "connecting" => "Connecting…",
-            "muted" => "Muted",
-            "error" => "Conversation paused",
-            "ended" => "Call ended",
-            _ if t.output > 0.035 => "Speaking",
-            _ => "Listening",
-        };
         let size = (width * 0.62).min(height * 0.36).clamp(116., 274.);
         let moving = !cx.reduce_motion() && !muted && (ready || t.status == "connecting");
         let time = if moving {
@@ -436,16 +492,18 @@ impl Landing {
                     .py(px(((height - 530.) * 0.055).clamp(0., 32.)))
                     .child(avatar::assistant(size, pose)),
             )
-            .child(heading("talk-status", status, 1, 22.))
-            .child(
-                div()
-                    .min_h(px(if height < 530. { 44. } else { 104. }))
-                    .child(
-                        label(t.caption.trim().to_owned(), 17., INK)
-                            .line_height(px(23.))
-                            .text_center(),
-                    ),
-            )
+            .child(heading("talk-status", t.status_label(), 1, 22.))
+            .when(ready || t.status == "connecting", |s| {
+                s.child(
+                    div()
+                        .min_h(px(if height < 530. { 44. } else { 104. }))
+                        .child(
+                            label(t.caption.trim().to_owned(), 17., INK)
+                                .line_height(px(23.))
+                                .text_center(),
+                        ),
+                )
+            })
             .when(!t.notice.is_empty(), |s| {
                 s.child(
                     label(
@@ -469,42 +527,24 @@ impl Landing {
                     .mt_2()
                     .when(ready, |s| {
                         s.child(
-                            button("voice-mute", mic)
-                                .min_h(px(54.))
-                                .flex_1()
-                                .rounded_full()
-                                .justify_center()
-                                .gap_2()
-                                .bg(rgb(TINT))
-                                .hover(|s| s.bg(rgb(LINE)))
-                                .child(icon(include_bytes!("../assets/icons/mic.svg"), 20., INK))
-                                .child(label(mic, 16., INK))
-                                .on_click(cx.listener(|_, _, _, _| action("mute", ""))),
+                            call_button(
+                                "voice-mute",
+                                mic,
+                                TINT,
+                                Some(include_bytes!("../assets/icons/mic.svg")),
+                            )
+                            .on_click(cx.listener(|_, _, _, _| action("mute", ""))),
                         )
                     })
                     .when(t.status == "error", |s| {
-                        s.child(
-                            button("voice-retry", "Restart")
-                                .min_h(px(54.))
-                                .flex_1()
-                                .rounded_full()
-                                .justify_center()
-                                .bg(rgb(TINT))
-                                .child(label("Restart", 16., INK))
-                                .on_click(cx.listener(|this, _, win, cx| {
-                                    this.start_talk(this.talk.from_visit, win, cx)
-                                })),
-                        )
+                        s.child(call_button("voice-retry", "Restart", TINT, None).on_click(
+                            cx.listener(|this, _, win, cx| {
+                                this.start_talk(this.talk.from_visit, win, cx)
+                            }),
+                        ))
                     })
                     .child(
-                        button("voice-end", close)
-                            .min_h(px(54.))
-                            .flex_1()
-                            .rounded_full()
-                            .justify_center()
-                            .bg(rgb(if ready { 0xc42936 } else { INK }))
-                            .hover(|s| s.opacity(0.9))
-                            .child(label(close, 16., WHITE).font_weight(FontWeight::MEDIUM))
+                        call_button("voice-end", close, if ready { 0xc42936 } else { INK }, None)
                             .on_click(cx.listener(|this, _, _, cx| this.stop_talk(cx))),
                     ),
             )
@@ -533,11 +573,15 @@ impl Landing {
             })
             .when_some(t.directions.clone(), |s, address| {
                 s.child(
-                    div()
-                        .flex()
-                        .w_full()
-                        .max_w(px(362.))
-                        .child(self.drive_button(address, cx)),
+                    div().flex().w_full().max_w(px(362.)).child(
+                        call_button(
+                            "directions",
+                            "Directions",
+                            INK,
+                            Some(include_bytes!("../assets/icons/directions.svg")),
+                        )
+                        .on_click(cx.listener(move |_, _, _, _| action("directions", &address))),
+                    ),
                 )
             })
             .when_some(t.draft.as_ref(), |s, (id, _)| {
@@ -556,5 +600,61 @@ impl Landing {
                         })),
                 )
             })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn speech_survives_pauses_but_quiet_audio_cannot_restart_it() {
+        let mut call = Talk {
+            status: "listening".into(),
+            ..Default::default()
+        };
+        let start = Instant::now();
+        for (ms, output, label) in [
+            (0, 0.04, "Listening"),
+            (32, 0.3, "Speaking"),
+            (420, 0., "Speaking"),
+            (600, 0.04, "Speaking"),
+            (1150, 0., "Speaking"),
+            (1300, 0.04, "Listening"),
+            (1400, 0.2, "Speaking"),
+        ] {
+            call.update_playback(start + Duration::from_millis(ms), output, false);
+            assert_eq!(call.status_label(), label, "at {ms} ms");
+        }
+    }
+
+    #[test]
+    fn interruptions_and_call_controls_take_priority_over_playback() {
+        let mut call = Talk {
+            status: "listening".into(),
+            ..Default::default()
+        };
+        let now = Instant::now();
+        call.update_playback(now, 0.5, false);
+        call.update_playback(now, 0.5, true);
+        assert_eq!(call.status_label(), "Listening");
+        call.update_playback(now + Duration::from_millis(64), 0.2, false);
+        assert_eq!(call.status_label(), "Listening");
+        let now = now + Duration::from_millis(350);
+        for (state, label) in [
+            ("muted", "Muted"),
+            ("connecting", "Connecting…"),
+            ("error", "Conversation paused"),
+            ("ended", "Call ended"),
+        ] {
+            call.update_playback(now, 0.5, false);
+            assert_eq!(call.status_label(), "Speaking");
+            call.status = state.into();
+            call.update_playback(now, 0.5, false);
+            assert_eq!(call.status_label(), label);
+            call.status = "listening".into();
+            call.update_playback(now, 0., false);
+            assert_eq!(call.status_label(), "Listening");
+        }
     }
 }
