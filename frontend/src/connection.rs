@@ -580,6 +580,9 @@ impl Landing {
                 self.analysis = crate::visit_overview::Analysis::Syncing;
             }
             Response::Scheduled(visit) => {
+                if self.visit.id == visit.id {
+                    self.visit.date.clone_from(&visit.date);
+                }
                 if let Some(selected) = self.schedule.choices.iter_mut().find(|v| v.id == visit.id)
                 {
                     *selected = visit;

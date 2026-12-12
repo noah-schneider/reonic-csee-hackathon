@@ -129,6 +129,7 @@ impl Summary {
                 .map(|d| d.strftime("%-d %b %Y").to_string())
                 .unwrap_or_else(|| "Unscheduled".into()),
             appointment: Appointment {
+                date: self.visit_date.clone(),
                 start: details.and_then(|d| d.start.clone()).unwrap_or_default(),
                 end: details.and_then(|d| d.end.clone()).unwrap_or_default(),
                 address: self.address.clone().unwrap_or_default(),
@@ -330,6 +331,7 @@ pub async fn schedule(id: &str, appointment: Appointment) -> Result<VisitChoice>
     let details = current.details.get_or_insert_default();
     details.start = (!appointment.start.is_empty()).then_some(appointment.start);
     details.end = (!appointment.end.is_empty()).then_some(appointment.end);
+    current.visit_date = appointment.date;
     current.address = Some(appointment.address);
     let updated: Summary = json("PUT", &path, Some(json!(current))).await?;
     Ok(updated.choice())

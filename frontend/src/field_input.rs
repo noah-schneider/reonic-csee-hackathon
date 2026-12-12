@@ -113,6 +113,15 @@ impl FieldInput {
         &self.content
     }
 
+    pub(super) fn set_text(&mut self, value: String, cx: &mut Context<Self>) {
+        self.replace(0..self.content.len(), &value);
+        self.selected_range = value.len()..value.len();
+        self.selection_reversed = false;
+        self.marked_range = None;
+        self.scroll_x = px(0.);
+        cx.notify();
+    }
+
     pub fn with_rows(mut self, rows: usize) -> Self {
         self.rows = rows;
         self
