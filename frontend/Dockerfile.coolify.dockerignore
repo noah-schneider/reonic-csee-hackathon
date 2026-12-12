@@ -1,0 +1,11 @@
+**
+!docs/brand/reonic-wordmark.svg
+!frontend/Cargo.toml
+!frontend/Cargo.lock
+!frontend/build.rs
+!frontend/build-web.sh
+!frontend/index.html
+!frontend/assets/**
+!frontend/src/**
+!frontend/web/**
+!frontend/nginx.conf
