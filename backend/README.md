@@ -49,7 +49,7 @@ metadata, preserves existing scheduling values and leaves pipeline runs and medi
 
 ### Floor plans
 
-A visit can hold any number of uploaded floor plans or sketches. They live in their own table (`visit_floor_plans`, migration V8), so photo analysis, checklist runs and the photo list never see them. There is no measurement or 3D processing.
+A visit can hold any number of uploaded floor plans or sketches. They live in their own table (`visit_floor_plans`, migration V7), so photo analysis, checklist runs and the photo list never see them. There is no measurement or 3D processing.
 
 | Method | Path | Result |
 | --- | --- | --- |
