@@ -214,12 +214,6 @@ impl Render for Landing {
         } else {
             px(0.)
         };
-        let dock_space = dock_space
-            + if self.checklist_state.completed.is_some() && !keyboard_open {
-                px(52.)
-            } else {
-                px(0.)
-            };
         let gallery_height = if wide {
             (height - 495.).clamp(gallery_width * 0.40, gallery_width * 0.81)
         } else {
@@ -291,6 +285,15 @@ impl Render for Landing {
                         .child(self.render_checklist(phone, window, cx)),
                 }
             })
+            // The six-second Undo action floats above the dock. Give the
+            // last field room to scroll clear of it without resizing the
+            // viewport and moving the tap target when the notice expires.
+            .when(
+                !keyboard_open
+                    && self.nav.find.is_none()
+                    && matches!(pane, Pane::Checklist | Pane::Visit),
+                |s| s.child(div().h(px(52.)).flex_shrink_0()),
+            )
             .mb(dock_space);
         div()
             .id("site-visits")
