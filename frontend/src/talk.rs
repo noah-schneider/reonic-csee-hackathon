@@ -261,7 +261,12 @@ impl Landing {
         {
             return;
         }
-        if self.talk.compact && self.visit.id == id && self.nav.pane == Pane::Checklist {
+        // The transcript shortcut and the model tool can request the same checklist
+        // before its photos arrive. Keep the existing read and its progress visible.
+        if self.talk.compact
+            && (self.connection.loading
+                || (self.visit.id == id && self.nav.pane == Pane::Checklist))
+        {
             return;
         }
         if self.connection.loading
@@ -504,6 +509,14 @@ impl Landing {
                     ),
             )
             .when(ready && !t.editing.is_empty(), |s| {
+                if self.connection.loading {
+                    let text = if self.connection.reconnecting {
+                        "Reconnecting to checklist…"
+                    } else {
+                        "Opening checklist…"
+                    };
+                    return s.child(label(text, 16., MUTED).py_3());
+                }
                 let id = t.editing.clone();
                 s.child(
                     button("open-voice-checklist", "Open checklist")
