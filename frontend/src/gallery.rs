@@ -5,6 +5,7 @@ pub(super) struct GalleryState {
     pub selected: usize,
     pub origin: Pane,
     pub reference: Option<String>,
+    pub editor: Option<crate::marks::Editor>,
     pub enlarged: Option<Viewer>,
     pub notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     pub checks_open: bool,
@@ -227,16 +228,9 @@ impl Landing {
             |item| format!("Evidence · {}", crate::checklist_fields::detail_title(item)),
         );
         let inset = if compact { 16. } else { 20. };
-        let main_image = img(photo.image.clone())
-            .w(px(width))
-            .h(px(height))
-            .aspect_ratio(width / height)
-            .object_fit(ObjectFit::Contain)
-            .relative()
-            .left(self.nav.swipe.offset(Surface::Photo, window, cx).x)
-            .id("visit-photo")
-            .role(Role::Image)
-            .aria_label(photo.caption.clone());
+        let main_image = photo
+            .marked_image(width, height, "visit-photo")
+            .left(self.nav.swipe.offset(Surface::Photo, window, cx).x);
         let page_control = |next: bool| {
             let (id, name, arrow, step) = if next {
                 (
@@ -550,17 +544,14 @@ impl Landing {
                         }
                     }))
                     .child(
-                        img(photo.image.clone())
-                            .relative()
+                        photo
+                            .marked_image(
+                                f32::from(width) * zoom,
+                                f32::from(height) * zoom,
+                                "zoom-image",
+                            )
                             .left(offset.x)
-                            .top(offset.y)
-                            .w(width * zoom)
-                            .h(height * zoom)
-                            .aspect_ratio(f32::from(width) / f32::from(height))
-                            .object_fit(ObjectFit::Contain)
-                            .id("zoom-image")
-                            .role(Role::Image)
-                            .aria_label(photo.caption.clone()),
+                            .top(offset.y),
                     ),
             )
     }

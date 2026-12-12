@@ -36,6 +36,7 @@ enum Screen {
     Gallery,
     LinkedPhoto(usize),
     Viewer,
+    Mark,
     Find,
     Source(usize),
     Edit(usize),
@@ -56,6 +57,7 @@ struct Step {
     document: Option<String>,
     document_anchor: Option<gpui::ScrollAnchor>,
     viewer: Option<Viewer>,
+    mark: Option<crate::marks::Editor>,
     find: Option<Find>,
     popup: Option<SourcePopup>,
     day: bool,
@@ -84,6 +86,7 @@ impl Step {
                 .map(|d| d.filename.clone()),
             document_anchor: app.document_anchor.clone(),
             viewer: app.gallery.enlarged.clone(),
+            mark: app.gallery.editor.clone(),
             find: app.nav.find.clone(),
             popup: app.nav.source.clone(),
             day: app.day.visible,
@@ -144,6 +147,7 @@ impl Step {
         });
         app.document_anchor = self.document_anchor;
         app.gallery.selected = self.photo.min(app.visit.photos.len().saturating_sub(1));
+        app.gallery.editor = self.mark.filter(|e| e.current(&app.visit));
         app.gallery.enlarged = self.viewer.filter(|_| !app.visit.photos.is_empty());
         app.nav.find = self.find;
         app.nav.source = self
@@ -160,7 +164,11 @@ impl Step {
         app.nav.swipe = Default::default();
         win.dismiss_virtual_keyboard();
         win.focus(
-            if app.schedule.open || app.nav.source.is_some() || app.gallery.enlarged.is_some() {
+            if app.schedule.open
+                || app.nav.source.is_some()
+                || app.gallery.enlarged.is_some()
+                || app.gallery.editor.is_some()
+            {
                 &app.focus.modal
             } else {
                 &app.focus.root
@@ -247,6 +255,9 @@ impl Landing {
         }
         if self.day.visible && !self.schedule.open {
             return Screen::Day;
+        }
+        if self.gallery.editor.is_some() {
+            return Screen::Mark;
         }
         if self.gallery.enlarged.is_some() {
             return Screen::Viewer;

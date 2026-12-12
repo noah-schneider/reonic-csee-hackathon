@@ -22,6 +22,7 @@ mod follow_up;
 mod gallery;
 mod gestures;
 mod guidance;
+mod marks;
 mod media;
 mod navigation;
 mod photo_details;

@@ -37,6 +37,7 @@ enum Operation {
     Schedule(Appointment),
     Attendance(Attendance, Attendance, bool),
     Check(String),
+    Marks(String, u64, Vec<crate::marks::Mark>),
     Photos(Vec<media::ImportedPhoto>),
     Source(std::sync::Arc<api::Upload>),
 }
@@ -52,6 +53,7 @@ enum Response {
     Empty,
     Created(String),
     Checked(String, crate::visit::Quality),
+    Marked(String, crate::marks::Annotations),
     Uploaded(
         Option<String>,
         Option<(String, Checklist)>,
@@ -67,6 +69,7 @@ impl Operation {
             Self::Schedule(_) | Self::Create(_) => "Appointment not saved.",
             Self::Attendance(..) => "Status not saved.",
             Self::Source(_) => "File not saved.",
+            Self::Marks(..) => "Photo mark not saved.",
             Self::Check(_) => "Photo saved. Check failed.",
             Self::Photos(_) => "Photo saved on this device only.",
         }
@@ -427,6 +430,18 @@ impl Landing {
         cx.notify();
     }
 
+    pub(super) fn save_marks(
+        &mut self,
+        photo: String,
+        version: u64,
+        marks: Vec<crate::marks::Mark>,
+        cx: &mut Context<Self>,
+    ) {
+        if self.can_save() && !self.failed() {
+            self.connect(Operation::Marks(photo, version, marks), cx);
+        }
+    }
+
     pub(super) fn check_photo(&mut self, id: String, cx: &mut Context<Self>) {
         self.connect(Operation::Check(id), cx);
     }
@@ -501,6 +516,10 @@ impl Landing {
                     Operation::Remind(field, reminder) => Ok(Response::Reminded(
                         field.clone(),
                         api::remind(&id, field, reminder.clone()).await?,
+                    )),
+                    Operation::Marks(photo, version, marks) => Ok(Response::Marked(
+                        photo.clone(),
+                        api::save_marks(&id, photo, *version, marks).await?,
                     )),
                     Operation::Check(photo) => Ok(Response::Checked(
                         photo.clone(),
@@ -606,6 +625,18 @@ impl Landing {
                             this.watch_schedule(cx);
                         }
                     }
+                    Err(error)
+                        if matches!(op, Operation::Marks(..)) && this.gallery.editor.is_some() =>
+                    {
+                        if let Some(editor) = this.gallery.editor.as_mut() {
+                            editor.error = Some(if error.len() <= 150 {
+                                error
+                            } else {
+                                "Mark not saved. Check the connection and try again.".into()
+                            });
+                        }
+                        this.sync_visits(cx);
+                    }
                     Err(error) => {
                         eprintln!("{} {error}", op.error());
                         if matches!(
@@ -701,6 +732,27 @@ impl Landing {
             Response::Edited(field, checklist) => self.update_answers(&field, checklist, false, cx),
             Response::Reminded(field, checklist) => {
                 self.update_answers(&field, checklist, true, cx)
+            }
+            Response::Marked(id, annotations) => {
+                if let Some(photo) = self.visit.photos.iter_mut().find(|p| p.id == id) {
+                    photo.annotations = annotations;
+                    if self
+                        .gallery
+                        .editor
+                        .as_ref()
+                        .is_some_and(|e| e.photo_id == id && e.from_note)
+                    {
+                        self.gallery.notes.remove(&photo.file);
+                    }
+                }
+                if self
+                    .gallery
+                    .editor
+                    .as_ref()
+                    .is_some_and(|e| e.photo_id == id)
+                {
+                    self.gallery.editor = None;
+                }
             }
             Response::Checked(id, quality) => {
                 if let Some(photo) = self.visit.photos.iter_mut().find(|p| p.id == id) {

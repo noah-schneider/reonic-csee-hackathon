@@ -41,7 +41,10 @@ impl Landing {
             } else {
                 window.focus_prev(cx);
             }
-            if !(self.schedule.open || self.nav.source.is_some() || self.gallery.enlarged.is_some())
+            if !(self.schedule.open
+                || self.nav.source.is_some()
+                || self.gallery.enlarged.is_some()
+                || self.gallery.editor.is_some())
                 || self.focus.modal.contains_focused(window, cx)
             {
                 return;
@@ -236,8 +239,10 @@ impl Render for Landing {
             }
         };
         let page_offset = self.nav.swipe.offset(Surface::Work, window, cx);
-        let browsing =
-            self.gallery.enlarged.is_none() && !self.schedule.open && self.nav.source.is_none();
+        let browsing = self.gallery.editor.is_none()
+            && self.gallery.enlarged.is_none()
+            && !self.schedule.open
+            && self.nav.source.is_none();
         let body = div()
             .id(("work-scroll", pane as usize))
             .min_h_0()
@@ -294,7 +299,11 @@ impl Render for Landing {
             .pr(safe.right)
             .track_focus(&self.focus.root)
             .key_context("SiteVisits")
-            .on_action(cx.listener(|this, _: &FindInVisit, window, cx| this.start_find(window, cx)))
+            .on_action(cx.listener(|this, _: &FindInVisit, window, cx| {
+                if this.gallery.editor.is_none() {
+                    this.start_find(window, cx)
+                }
+            }))
             .on_action(cx.listener(|this, _: &Dismiss, win, cx| this.go_back(win, cx)))
             .when(browsing && self.has_detail() && !split, |s| {
                 s.on_back_gesture(cx.listener(Self::edge_back))
@@ -498,6 +507,9 @@ impl Render for Landing {
             })
             .when_some(self.gallery.enlarged.as_ref(), |s, viewer| {
                 s.child(self.viewer(viewer, window, cx))
+            })
+            .when_some(self.gallery.editor.as_ref(), |s, editor| {
+                s.child(self.mark_editor(editor, window, cx))
             })
             .into_any_element()
     }

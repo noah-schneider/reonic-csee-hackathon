@@ -39,7 +39,9 @@ impl Visit {
 impl Landing {
     pub(super) fn photo_details(&self, photo: &Photo, cx: &mut Context<Self>) -> Div {
         let mut content = div().flex().flex_col().pb_4().pt_1();
-        content = content.child(self.photo_check(photo, cx));
+        content = content
+            .child(self.photo_check(photo, cx))
+            .child(self.photo_marks(photo, cx));
         let file = photo.file.clone();
         let id = photo.id.clone();
         let enabled = self.can_save() && self.media.mode == "idle";
@@ -56,6 +58,7 @@ impl Landing {
                     .gap_1()
                     .pt_1()
                     .child(input.clone())
+                    .children(self.mark_action(photo, enabled, cx))
                     .child(
                         div()
                             .flex()
@@ -150,6 +153,7 @@ impl Landing {
                                 })),
                         )
                     })
+                    .children(self.mark_action(photo, enabled, cx))
                     .when(self.connection.saving, |s| {
                         s.child(label("Saving…", 14., MUTED))
                     }),

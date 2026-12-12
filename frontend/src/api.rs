@@ -173,6 +173,8 @@ pub(super) struct Source {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct PhotoInfo {
+    #[serde(flatten)]
+    annotations: crate::marks::Annotations,
     #[serde(default)]
     sha256: Option<String>,
     id: String,
@@ -195,6 +197,7 @@ impl PhotoInfo {
 
     fn photo(self, image: Arc<Image>) -> Photo {
         Photo {
+            annotations: self.annotations,
             sha256: self.sha256,
             key: self.filename.clone(),
             file: self.filename.clone(),
@@ -452,6 +455,24 @@ pub async fn save(id: &str, field: &str, value: Option<Value>) -> Result<Checkli
         value,
     )
     .await
+}
+
+pub async fn save_marks(
+    id: &str,
+    photo: &str,
+    version: u64,
+    marks: &[crate::marks::Mark],
+) -> Result<crate::marks::Annotations> {
+    let saved: PhotoInfo = json(
+        "PUT",
+        &format!("/{id}/photos/{photo}/marks"),
+        Some(json!({"expectedVersion":version,"marks":marks})),
+    )
+    .await?;
+    if saved.id != photo {
+        return Err("Photo changed. Refresh the visit.".into());
+    }
+    Ok(saved.annotations)
 }
 
 pub async fn recheck(id: &str, photo: &str) -> Result<crate::visit::Quality> {

@@ -168,6 +168,7 @@ pub struct SeriesCheck {
 }
 
 pub struct Photo {
+    pub annotations: crate::marks::Annotations,
     pub series_check: Option<SeriesCheck>,
     pub source_filename: Option<String>,
     pub sha256: Option<String>,
@@ -801,6 +802,7 @@ mod tests {
         };
         // Identical filenames from two sources must open the correct original.
         visit.photos.push(Photo {
+            annotations: Default::default(),
             series_check: None,
             source_filename: None,
             sha256: None,
