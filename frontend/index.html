@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fdfdfb" />
+    <title>Site visits · Reonic</title>
+    <style>
+      html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fdfdfb; }
+      #status { position: absolute; inset: 40% 24px auto; text-align: center; color: #1b1d20; font: 16px system-ui, sans-serif; }
+      body:has(canvas) #status { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="status" role="status">Opening site visits…</div>
+    <script type="module">
+      import init from './reonic-site-visits.js';
+      init().catch(() => {
+        document.getElementById('status').textContent = 'Site visits could not open. Reload in a browser with WebGPU or WebGL 2 enabled.';
+      });
+    </script>
+  </body>
+</html>

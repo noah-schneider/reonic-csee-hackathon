@@ -1,0 +1,217 @@
+// Originals and recordings stay local. The Rust client uploads the JPEG for each new visit photo.
+let visit, dbPromise, recorder, player;
+let started = 0;
+const previews = new Map();
+const state = {
+  mode: 'idle',
+  message: '',
+  clips: [],
+  photos: [],
+  playing: '',
+  seconds: 0
+};
+function database() {
+  if (!dbPromise)
+    dbPromise = new Promise((resolve, reject) => {
+      const request = indexedDB.open('reonic-visit-material', 1);
+      request.onupgradeneeded = () =>
+          request.result.createObjectStore('material', {keyPath: 'id'}).createIndex('visit', 'visit');
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  return dbPromise;
+}
+async function request(mode, operation) {
+  const db = await database();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('material', mode);
+    const result = operation(tx.objectStore('material'));
+    tx.oncomplete = () => resolve(result.result);
+    tx.onabort = tx.onerror = () => reject(tx.error);
+  });
+}
+async function reload() {
+  const assets = await request('readonly', store => store.index('visit').getAll(visit));
+  state.clips = [];
+  state.photos = [];
+  previews.clear();
+  for (const asset of assets) {
+    if (asset.kind === 'audio')
+      state.clips.push({
+        id: asset.id,
+        duration: asset.duration,
+        created: new Date(Number(asset.id.split('-')[0]))
+                     .toLocaleString(undefined, {dateStyle: 'medium', timeStyle: 'short'})
+      });
+    else if (asset.kind === 'photo') {
+      previews.set(asset.id, new Uint8Array(await asset.preview.arrayBuffer()));
+      state.photos.push(
+          {id: asset.id, name: asset.name, field: asset.field || '', preview: asset.id});
+    }
+  }
+}
+function idle(message = '') {
+  Object.assign(state, {mode: 'idle', message, playing: '', seconds: 0});
+}
+async function importPhoto(file, field) {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 2048 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  const preview = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
+  if (!preview) throw new Error('Photo could not be decoded.');
+  await request(
+      'readwrite',
+      store => store.add(
+          {id: uniqueID(), visit, kind: 'photo', field, name: file.name, original: file, preview}));
+}
+function uniqueID() {
+  return Date.now() + '-' +
+      Array.from(crypto.getRandomValues(new Uint32Array(4)), x => x.toString(16).padStart(8, '0'))
+          .join('');
+}
+function pickPhotos(field) {
+  state.mode = 'picking';
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.multiple = !field;
+  input.accept = 'image/*';
+  input.oncancel = () => idle();
+  input.onchange = async () => {
+    let failed = false;
+    for (const file of input.files) {
+      try {
+        await importPhoto(file, field);
+      } catch {
+        failed = true;
+      }
+    }
+    try {
+      await reload();
+      idle(failed ? 'Some photos could not be added.' : '');
+    } catch {
+      idle('Unable to read the saved photos.');
+    }
+  };
+  input.click();
+}
+async function record() {
+  state.mode = 'requesting';
+  if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder !== 'function') {
+    idle('Microphone recording requires a supported browser and a secure connection.');
+    return;
+  }
+  const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+  let chunks = [];
+  try {
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = event => {
+      if (event.data.size) chunks.push(event.data);
+    };
+    recorder.onstop = async () => {
+      stream.getTracks().forEach(track => track.stop());
+      const duration = Math.floor((performance.now() - started) / 1000);
+      const original = new Blob(chunks, {type: recorder.mimeType});
+      recorder = null;
+      chunks = [];
+      try {
+        if (!original.size) throw new Error('Empty recording');
+        await request(
+            'readwrite',
+            store => store.add({id: uniqueID(), kind: 'audio', visit, duration, original}));
+        await reload();
+        idle();
+      } catch {
+        idle('The recording could not be saved on this device.');
+      }
+    };
+    recorder.start();
+    started = performance.now();
+    state.mode = 'recording';
+  } catch (error) {
+    stream.getTracks().forEach(track => track.stop());
+    throw error;
+  }
+}
+function stopPlayer() {
+  if (player) {
+    player.pause();
+    URL.revokeObjectURL(player.src);
+    player = null;
+  }
+  idle();
+}
+async function play(id) {
+  state.mode = 'loading';
+  const clip = await request('readonly', store => store.get(id));
+  if (clip?.visit !== visit || clip.kind !== 'audio') throw new Error('Recording unavailable.');
+  player = new Audio(URL.createObjectURL(clip.original));
+  player.onended = stopPlayer;
+  player.onerror = () => {
+    stopPlayer();
+    idle('Unable to play this recording.');
+  };
+  try {
+    await player.play();
+    state.mode = 'playing';
+    state.playing = id;
+  } catch (error) {
+    stopPlayer();
+    throw error;
+  }
+}
+export function preferredVisit() {
+  try {
+    return localStorage.getItem('reonic-current-visit') || '';
+  } catch {
+    return '';
+  }
+}
+export function mediaAction(action, target, item) {
+  if (action === 'stop') {
+    if (state.mode === 'recording') {
+      state.mode = 'saving';
+      recorder.stop();
+    } else if (state.mode === 'playing')
+      stopPlayer();
+    return;
+  }
+  if (state.mode !== 'idle') return;
+  state.message = '';
+  async function run() {
+    if (action === 'load') {
+      visit = target;
+      state.mode = 'loading';
+      previews.clear();
+      state.photos = [];
+      state.clips = [];
+      try {
+        localStorage.setItem('reonic-current-visit', target);
+      } catch {
+      }
+      await reload();
+      idle();
+      return;
+    }
+    if (target !== visit) return;
+    if (action === 'photos') pickPhotos(item);
+    if (action === 'record') await record();
+    if (action === 'play') await play(item);
+  }
+  run().catch(
+      error => idle(
+          error.name === 'NotAllowedError' ? 'Allow microphone access to record this visit.' :
+                                             error.message));
+}
+export function mediaSnapshot() {
+  state.seconds = state.mode === 'recording' ? Math.floor((performance.now() - started) / 1000) :
+      state.mode === 'playing'               ? Math.floor(player.currentTime) :
+                                               0;
+  return JSON.stringify(state);
+}
+export function photoBytes(id) {
+  return previews.get(id) || new Uint8Array();
+}

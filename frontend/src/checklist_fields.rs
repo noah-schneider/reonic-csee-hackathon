@@ -1,0 +1,445 @@
+//! Checklist controls follow the configured question type.
+use gpui::{Context, Div, FontWeight, Role, Stateful, Toggled, div, prelude::*, px, rgb};
+
+use crate::checklist::{answer, source_count};
+use crate::visit::{AnswerControl, Item, Status};
+use crate::{BLUE, INK, LINE, Landing, MUTED, TINT, WHITE, button, icon, label};
+
+pub(super) fn detail_title(item: &Item) -> &str {
+    match item.title.as_str() {
+        "Desired system size in kWp" => "System size",
+        "Does the customer want smart energy management?" => "Smart energy",
+        "When should the project be carried out?" => "Timing",
+        "Competing offer received?" => "Competing offer",
+        "Other customer wishes" => "Additional requests",
+        "Is the building listed (heritage protection)?" => "Listed building",
+        "Can scaffolding be put up?" => "Scaffolding possible",
+        "More information about the building" => "Building notes",
+        "Meter cabinet replacement" => "Replace cabinet",
+        "Meter cabinet number" => "Cabinet number",
+        "How is hot water supplied?" => "Hot water supply",
+        "Is there a solar thermal system?" => "Solar thermal",
+        "More information about the hot water" => "Hot water notes",
+        title if title.starts_with("What are the dimensions of the narrowest") => {
+            "Narrowest passage"
+        }
+        "Anything else noticeable" => "Access notes",
+        "How far is the heat pump's location from neighbouring buildings?" => "Neighbour distance",
+        "More information about the outdoor area" => "Outdoor notes",
+        "Customer's date of birth" => "Date of birth",
+        "Option for reduced grid fees (§ 14a EnWG)" => "Grid fees (§ 14a)",
+        "Connection to the control box" => "Control box",
+        "Existing PV system (incl. balcony solar)" => "Existing PV",
+        "Details of the existing system (kWp, inverter type, year installed)" => "System details",
+        "If meters are merged: both meter numbers" => "Merged meter numbers",
+        "Photos of the solar thermal system" => "Solar thermal exterior",
+        "Photo or file of the power of attorney" => "Power of attorney",
+        "Photos of the roof surfaces" => "Roof surfaces",
+        "Photos of the current heating system" => "Heating system",
+        "Photo of the service connection box" => "Service connection box",
+        "Photos of the meter cabinet" => "Cabinet interior",
+        "Photo of a roof tile" => "Roof tile",
+        "Location of the new heat pump's indoor unit" => "Indoor unit location",
+        "Heat pump location outdoors" => "Outdoor unit location",
+        title if title.starts_with("Photo of meter 1.8.0") => "Meter 1.8.0",
+        title if title.starts_with("Photo of meter 2.8.0") => "Meter 2.8.0",
+        title => title,
+    }
+}
+
+pub(super) fn compact_answer(item: &Item, remaining: bool) -> bool {
+    item.status == Status::Filled
+        && !matches!(item.control, AnswerControl::Photos)
+        && !item.text_rows().is_some_and(|rows| rows > 1)
+        && !item.values.iter().any(|v| v.contains('\n'))
+        // Keep choices in the open-items working set editable in place.
+        && !(remaining && item.choices().is_some())
+        && !(matches!(item.control, AnswerControl::Checkboxes(_)) && item.recorded_values().is_empty())
+}
+
+fn option_label(title: &str, value: &str) -> String {
+    if title.ends_with("in kWp") {
+        return value
+            .strip_suffix(" kWp")
+            .unwrap_or(if value == "As much as possible" {
+                "Max"
+            } else {
+                value
+            })
+            .replace('-', "–");
+    }
+    if let Some(months) = value
+        .strip_prefix("In ")
+        .and_then(|v| v.strip_suffix(" months"))
+    {
+        return format!("{} mo", months.replace('-', "–"));
+    }
+    if value == "As soon as possible" {
+        "ASAP".into()
+    } else {
+        value.to_owned()
+    }
+}
+
+impl Landing {
+    pub(super) fn typed_checklist_row(
+        &self,
+        index: usize,
+        item: &Item,
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let row = div()
+            .id(("checklist-row", index))
+            .w_full()
+            .flex()
+            .flex_col();
+        let remaining = matches!(
+            self.checklist_state.page,
+            crate::checklist_navigation::Page::Remaining(_)
+        );
+        if compact_answer(item, remaining) {
+            return row.child(self.detail_row(index, detail_title(item), cx));
+        }
+
+        let title = detail_title(item).to_owned();
+        if matches!(item.control, AnswerControl::Photos) {
+            return row.child(self.photo_fields(index, item, false, cx));
+        }
+        let prompt = if item.title == "Desired system size in kWp" {
+            "System size (kWp)".to_owned()
+        } else {
+            title.clone()
+        };
+        let heading = label(prompt, 15., INK)
+            .font_weight(FontWeight::MEDIUM)
+            .line_height(px(21.))
+            .min_w_0()
+            .flex_1();
+        if let Some(options) = item.choices() {
+            return row
+                .gap_2()
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .gap_2()
+                        .child(heading)
+                        .when(source_count(item) > 0, |s| {
+                            s.child(self.source_link(index, cx))
+                        }),
+                )
+                .child(self.choice_controls(index, item, options, cx));
+        }
+        // Notes are one tappable answer. Keep the text full width and the
+        // source details behind the same control as for short answers.
+        row.child(
+            button("note-value", format!("{title}. View answer and source"))
+                .w_full()
+                .flex_col()
+                .items_start()
+                .gap_1()
+                .py_2()
+                .rounded_md()
+                .hover(|s| s.bg(rgb(TINT)))
+                .child(
+                    div()
+                        .w_full()
+                        .flex()
+                        .items_center()
+                        .gap_2()
+                        .child(heading)
+                        .when(item.uncited(), |s| s.child(label("No source", 12., MUTED)))
+                        .child(icon(
+                            include_bytes!("../assets/icons/chevron-right.svg"),
+                            16.,
+                            MUTED,
+                        )),
+                )
+                .child(label(answer(item), 15., INK).w_full().line_height(px(22.)))
+                .on_click(cx.listener(move |this, ev, win, cx| {
+                    this.open_source(index, title.clone(), ev, win, cx)
+                })),
+        )
+    }
+
+    pub(super) fn source_link(&self, index: usize, cx: &mut Context<Self>) -> Stateful<Div> {
+        let title = detail_title(&self.visit.items[index]).to_owned();
+        button("answer-sources", format!("Sources for {title}"))
+            .rounded_md()
+            .hover(|s| s.bg(rgb(TINT)))
+            .child(label("View evidence", 14., 0x2350c8))
+            .on_click(cx.listener(move |this, event, win, cx| {
+                this.open_source(index, title.clone(), event, win, cx)
+            }))
+    }
+
+    pub(super) fn photo_fields(
+        &self,
+        index: usize,
+        item: &Item,
+        review: bool,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let mut row = div().flex().flex_col().gap_2();
+        let mut complete = true;
+        for (n, slot) in item.slots.iter().enumerate() {
+            let files = item
+                .photos
+                .iter()
+                .find(|(name, _)| *name == slot.title)
+                .map(|(_, files)| files.as_slice())
+                .unwrap_or_default();
+            if files.is_empty() && item.status == Status::Filled {
+                continue;
+            }
+            complete &= !(slot.required && files.is_empty());
+            let single = item.slots.len() == 1;
+            let title = if single {
+                detail_title(item)
+            } else {
+                &slot.title
+            };
+            let stacked = review || files.len() > 1;
+            let heading = label(title.to_owned(), 15., INK).line_height(px(21.));
+            // In the review the question already names a single slot.
+            let show_label = !review || !single;
+            let show_sources =
+                !review && single && item.entered_at.is_none() && source_count(item) > 0;
+            let mut field = div()
+                .id(("answer-slot", n))
+                .flex()
+                .gap_2()
+                .when(stacked, |s| s.flex_col())
+                .when(!stacked, |s| s.items_center());
+            if show_label {
+                let name = if show_sources {
+                    let name = slot.title.clone();
+                    button("photo-evidence", format!("Evidence for {name}"))
+                        .flex_col()
+                        .items_start()
+                        .justify_center()
+                        .rounded_md()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(heading)
+                        .child(label("View evidence", 13., 0x2350c8).line_height(px(19.)))
+                        .on_click(cx.listener(move |this, ev, win, cx| {
+                            this.open_source(index, name.clone(), ev, win, cx)
+                        }))
+                        .into_any_element()
+                } else {
+                    heading
+                        .when(stacked, |s| s.font_weight(FontWeight::MEDIUM))
+                        .into_any_element()
+                };
+                field = field.child(div().min_w_0().when(!stacked, |s| s.flex_1()).child(name));
+            }
+            if files.is_empty() {
+                field = field.child(self.photo_target(index, slot, false, cx));
+            } else {
+                let pictures = div()
+                    .flex()
+                    .flex_wrap()
+                    .items_center()
+                    .gap_2()
+                    .children(files.iter().filter_map(|file| {
+                        self.photo_answer_button(
+                            &slot.title,
+                            file,
+                            if review { 116. } else { 60. },
+                            cx,
+                        )
+                    }))
+                    .when(review && files.len() == 1, |s| {
+                        s.justify_between()
+                            .child(self.photo_target(index, slot, true, cx))
+                    });
+                field = field.child(pictures);
+            }
+            row = row.child(field);
+        }
+        if review && complete && !item.photos.is_empty() && self.can_save() {
+            row = row.child(
+                button("confirm-photos", "Confirm assigned photos")
+                    .w_full()
+                    .justify_center()
+                    .rounded_lg()
+                    .bg(rgb(INK))
+                    .min_h(px(48.))
+                    .mt_2()
+                    .child(label("Confirm photos", 15., WHITE).font_weight(FontWeight::SEMIBOLD))
+                    .on_click(cx.listener(move |this, _, _, cx| this.save_photo(index, None, cx))),
+            );
+        }
+        if let Some(date) = &item.entered_at {
+            let field = item.id.clone();
+            let action = if item.capture_slot.is_some() {
+                "Unlink photo"
+            } else {
+                "Restore visit photos"
+            };
+            row = row.child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap_2()
+                    .child(label(format!("Linked · {date}"), 13., MUTED).flex_1())
+                    .when(self.can_save(), |s| {
+                        s.child(
+                            button("restore-photos", action)
+                                .child(label(action, 14., 0x2350c8))
+                                .on_click(cx.listener(move |this, _, _, cx| {
+                                    this.save_text_answer(&field, "", cx)
+                                })),
+                        )
+                    }),
+            );
+        } else if !review && item.slots.len() > 1 && source_count(item) > 0 {
+            row = row.child(self.source_link(index, cx).self_end());
+        }
+        row
+    }
+
+    pub(super) fn choice_controls(
+        &self,
+        index: usize,
+        item: &Item,
+        options: &[String],
+        cx: &mut Context<Self>,
+    ) -> Stateful<Div> {
+        let multi = matches!(item.control, AnswerControl::Checkboxes(_));
+        let labels: Vec<_> = options
+            .iter()
+            .map(|o| option_label(&item.title, o))
+            .collect();
+        let compact = !multi && options.len() <= 5 && labels.iter().all(|l| l.chars().count() <= 9);
+        let writable = self.can_save();
+        let review = self
+            .checklist_state
+            .review
+            .as_ref()
+            .filter(|r| r.index == index);
+        div()
+            .id("options")
+            .role(if multi { Role::Group } else { Role::RadioGroup })
+            .aria_label(item.title.clone())
+            .flex()
+            .gap_1()
+            .when(multi, |s| s.flex_col())
+            .when(!multi, |s| s.flex_wrap())
+            .children(
+                options
+                    .iter()
+                    .zip(labels)
+                    .enumerate()
+                    .map(|(n, (option, short))| {
+                        // A proposed answer is not an operator decision.
+                        let selected = review.map_or_else(
+                            || {
+                                item.values.contains(option)
+                                    && (multi || item.status == Status::Filled)
+                            },
+                            |r| r.selected.contains(option),
+                        );
+                        let mut control = div()
+                            .id(("option", n))
+                            .role(if multi {
+                                Role::CheckBox
+                            } else {
+                                Role::RadioButton
+                            })
+                            .aria_label(option.clone())
+                            .aria_toggled(if selected {
+                                Toggled::True
+                            } else {
+                                Toggled::False
+                            })
+                            .focusable()
+                            .tab_stop(true)
+                            .flex()
+                            .items_center()
+                            .gap_2()
+                            .min_h(px(44.))
+                            .min_w(px(44.))
+                            .border_1()
+                            .rounded_md()
+                            .focus_visible(|s| s.border_2().border_color(rgb(BLUE)));
+                        if multi {
+                            control = control
+                                .border_color(gpui::transparent_black())
+                                .hover(|s| s.bg(rgb(TINT)))
+                                .child(
+                                    div()
+                                        .size(px(19.))
+                                        .flex_shrink_0()
+                                        .rounded_sm()
+                                        .border_1()
+                                        .border_color(rgb(if selected { INK } else { MUTED }))
+                                        .flex()
+                                        .items_center()
+                                        .justify_center()
+                                        .when(selected, |s| {
+                                            s.bg(rgb(INK)).child(icon(
+                                                include_bytes!("../assets/icons/check.svg"),
+                                                15.,
+                                                WHITE,
+                                            ))
+                                        }),
+                                )
+                                .child(
+                                    label(short, 15., INK)
+                                        .flex_1()
+                                        .min_w_0()
+                                        .line_height(px(20.)),
+                                );
+                        } else {
+                            let (edge, fill, ink) = match (selected, review.is_some()) {
+                                (true, true) => (BLUE, TINT, 0x2350c8),
+                                (true, false) => (INK, INK, WHITE),
+                                (false, _) => (LINE, WHITE, INK),
+                            };
+                            control = control
+                                .justify_center()
+                                .px(px(if compact { 3. } else { 10. }))
+                                .py_1()
+                                .when(compact, |s| s.flex_1())
+                                .border_color(rgb(edge))
+                                .bg(rgb(fill))
+                                .when(!selected, |s| s.hover(|s| s.bg(rgb(TINT))))
+                                .child(
+                                    label(short, 14., ink)
+                                        .font_weight(FontWeight::MEDIUM)
+                                        .text_align(gpui::TextAlign::Center),
+                                );
+                        }
+                        let opens_source = !multi && selected && item.status == Status::Filled;
+                        let option = option.clone();
+                        control.when(writable || opens_source, |s| {
+                            s.cursor_pointer()
+                                .on_click(cx.listener(move |this, event, win, cx| {
+                                    let item = &this.visit.items[index];
+                                    if let Some(r) = &mut this.checklist_state.review
+                                        && r.index == index
+                                    {
+                                        r.choose(item, &option);
+                                        cx.notify();
+                                    } else if opens_source {
+                                        if this.source_popup.is_none() {
+                                            this.open_source(
+                                                index,
+                                                item.title.clone(),
+                                                event,
+                                                win,
+                                                cx,
+                                            );
+                                        }
+                                    } else {
+                                        let field = item.id.clone();
+                                        let value = item.choice_entry(&option);
+                                        this.save_text_answer(&field, &value, cx);
+                                    }
+                                }))
+                        })
+                    }),
+            )
+    }
+}
