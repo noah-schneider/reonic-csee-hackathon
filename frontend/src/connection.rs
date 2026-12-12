@@ -38,6 +38,7 @@ enum Operation {
     Attendance(Attendance, Attendance, bool),
     Check(String),
     Marks(String, u64, Vec<crate::marks::Mark>),
+    Remove(String, String, Option<String>),
     Photos(Vec<media::ImportedPhoto>),
     Source(std::sync::Arc<api::Upload>),
 }
@@ -54,6 +55,7 @@ enum Response {
     Created(String),
     Checked(String, crate::visit::Quality),
     Marked(String, crate::marks::Annotations),
+    Removed(String, Checklist),
     Uploaded(
         Option<String>,
         Option<(String, Checklist)>,
@@ -69,6 +71,7 @@ impl Operation {
             Self::Schedule(_) | Self::Create(_) => "Appointment not saved.",
             Self::Attendance(..) => "Status not saved.",
             Self::Source(_) => "File not saved.",
+            Self::Remove(..) => "Check photo links again.",
             Self::Marks(..) => "Photo mark not saved.",
             Self::Check(_) => "Photo saved. Check failed.",
             Self::Photos(_) => "Photo saved on this device only.",
@@ -417,6 +420,12 @@ impl Landing {
                 .filter(|local| {
                     !self
                         .visit
+                        .retired_photo_links
+                        .contains_key(&local.filename())
+                })
+                .filter(|local| {
+                    !self
+                        .visit
                         .photos
                         .iter()
                         .any(|photo| photo.key == local.filename())
@@ -428,6 +437,18 @@ impl Landing {
             }
         }
         cx.notify();
+    }
+
+    pub(super) fn delete_photo(
+        &mut self,
+        photo: String,
+        version: String,
+        target: Option<String>,
+        cx: &mut Context<Self>,
+    ) {
+        if self.can_save() && !self.failed() {
+            self.connect(Operation::Remove(photo, version, target), cx);
+        }
     }
 
     pub(super) fn save_marks(
@@ -446,14 +467,19 @@ impl Landing {
         self.connect(Operation::Check(id), cx);
     }
 
-    fn connect(&mut self, op: Operation, cx: &mut Context<Self>) {
+    fn connect(&mut self, mut op: Operation, cx: &mut Context<Self>) {
         if self.connection.loading || self.connection.saving {
             return;
         }
         let id = self.visit.id.clone();
         let mut fields = std::collections::BTreeMap::new();
         let mut linked_hashes = std::collections::HashSet::new();
-        if let Operation::Photos(imports) = &op {
+        if let Operation::Photos(imports) = &mut op {
+            imports.retain(|p| !self.visit.retired_photo_links.contains_key(&p.filename()));
+            if imports.is_empty() {
+                self.connection.retry = None;
+                return;
+            }
             for photo in &self.visit.photos {
                 if let Some(sha) = &photo.sha256
                     && photo.slot.is_some()
@@ -484,6 +510,7 @@ impl Landing {
             Operation::Source(file) => Some(format!("Uploading · {}", file.name)),
             Operation::Photos(_) => Some("Preparing photos…".into()),
             Operation::Check(_) => Some("Checking photo…".into()),
+            Operation::Remove(..) => Some("Updating visit photos…".into()),
             _ => None,
         };
         self.connection.retry = None;
@@ -516,6 +543,10 @@ impl Landing {
                     Operation::Remind(field, reminder) => Ok(Response::Reminded(
                         field.clone(),
                         api::remind(&id, field, reminder.clone()).await?,
+                    )),
+                    Operation::Remove(photo, version, target) => Ok(Response::Removed(
+                        photo.clone(),
+                        api::remove_photo(&id, photo, version, target.as_deref()).await?,
                     )),
                     Operation::Marks(photo, version, marks) => Ok(Response::Marked(
                         photo.clone(),
@@ -625,6 +656,12 @@ impl Landing {
                             this.watch_schedule(cx);
                         }
                     }
+                    Err(error) if matches!(op, Operation::Remove(..)) => {
+                        if let Operation::Remove(photo, ..) = &op {
+                            this.removal_failed(photo, error);
+                        }
+                        this.sync_visits(cx);
+                    }
                     Err(error)
                         if matches!(op, Operation::Marks(..)) && this.gallery.editor.is_some() =>
                     {
@@ -733,6 +770,7 @@ impl Landing {
             Response::Reminded(field, checklist) => {
                 self.update_answers(&field, checklist, true, cx)
             }
+            Response::Removed(id, checklist) => self.removed_photo(&id, checklist, cx),
             Response::Marked(id, annotations) => {
                 if let Some(photo) = self.visit.photos.iter_mut().find(|p| p.id == id) {
                     photo.annotations = annotations;

@@ -177,7 +177,7 @@ pub(super) struct PhotoInfo {
     annotations: crate::marks::Annotations,
     #[serde(default)]
     sha256: Option<String>,
-    id: String,
+    pub(super) id: String,
     filename: String,
     content_type: String,
     observation: Option<crate::visit::Observation>,
@@ -195,7 +195,7 @@ impl PhotoInfo {
         Arc::new(Image::from_bytes(format, bytes))
     }
 
-    fn photo(self, image: Arc<Image>) -> Photo {
+    pub(super) fn photo(self, image: Arc<Image>) -> Photo {
         Photo {
             annotations: self.annotations,
             sha256: self.sha256,
@@ -411,6 +411,18 @@ pub fn answer(item: &Item, input: &str) -> Result<Option<Value>> {
 /// Keep sibling slots intact. A partially documented roof or heating system
 /// stays in the work list until its other required view has been supplied.
 pub fn photo_answer(item: &Item, change: Option<(&str, &str)>) -> Value {
+    revised_photos(item, change, None)
+}
+
+pub(super) fn unlink_photo(item: &Item, field: &str, file: &str) -> Value {
+    revised_photos(item, None, Some((field, file)))
+}
+
+fn revised_photos(
+    item: &Item,
+    change: Option<(&str, &str)>,
+    unlink: Option<(&str, &str)>,
+) -> Value {
     let mut values = BTreeMap::new();
     let mut evidence = std::collections::BTreeSet::new();
     let mut missing = false;
@@ -420,13 +432,20 @@ pub fn photo_answer(item: &Item, change: Option<(&str, &str)>) -> Value {
         {
             vec![file.to_owned()]
         } else {
-            item.slot_files(slot).to_vec()
+            item.slot_files(slot)
+                .iter()
+                .filter(|file| unlink != Some((slot.id.as_str(), file.as_str())))
+                .cloned()
+                .collect()
         };
         missing |= slot.required && files.is_empty();
         if !files.is_empty() {
             evidence.extend(files.iter().cloned());
             values.insert(slot.id.clone(), files);
         }
+    }
+    if values.is_empty() && unlink.is_some() {
+        return json!({"status":"missing","value":null,"evidence":[]});
     }
     let evidence: Vec<_> = evidence
         .into_iter()
@@ -473,6 +492,27 @@ pub async fn save_marks(
         return Err("Photo changed. Refresh the visit.".into());
     }
     Ok(saved.annotations)
+}
+
+pub(super) async fn photo_usage(id: &str, photo: &str) -> Result<crate::photo_removal::Usage> {
+    json("GET", &format!("/{id}/photos/{photo}/usage"), None).await
+}
+
+pub(super) async fn remove_photo(
+    id: &str,
+    photo: &str,
+    version: &str,
+    target: Option<&str>,
+) -> Result<Checklist> {
+    let extra = target
+        .map(|p| format!("&replacementId={p}"))
+        .unwrap_or_default();
+    json(
+        "DELETE",
+        &format!("/{id}/photos/{photo}?version={version}{extra}"),
+        None,
+    )
+    .await
 }
 
 pub async fn recheck(id: &str, photo: &str) -> Result<crate::visit::Quality> {
@@ -652,6 +692,18 @@ mod tests {
         assert_eq!(complete["value"][&first.id][0], "roof.jpg");
         assert_eq!(complete["value"][&second.id][0], "eaves.jpg");
         assert_eq!(complete["evidence"].as_array().unwrap().len(), 2);
+        let empty = unlink_photo(&item, &first.id, "roof.jpg");
+        assert_eq!(empty["status"], "missing");
+        assert!(empty["value"].is_null());
+        item.photos.push((
+            second.title.clone(),
+            vec!["eaves.jpg".into(), "roof.jpg".into()],
+        ));
+        let rest = unlink_photo(&item, &first.id, "roof.jpg");
+        assert_eq!(rest["status"], "needs_human");
+        assert_eq!(rest["value"][&second.id], json!(["eaves.jpg", "roof.jpg"]));
+        assert!(rest["value"].get(&first.id).is_none());
+        assert_eq!(rest["evidence"].as_array().unwrap().len(), 2);
     }
 
     #[test]

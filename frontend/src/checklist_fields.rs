@@ -432,8 +432,21 @@ impl Landing {
         }
         if let Some(date) = &item.entered_at {
             let field = item.id.clone();
-            let action = if item.capture_slot.is_some() {
-                "Unlink photo"
+            let current = item
+                .capture_slot
+                .as_ref()
+                .and_then(|_| item.slots.first())
+                .and_then(|slot| {
+                    let key = item.slot_files(slot).first()?;
+                    Some((slot.id.clone(), slot.title.clone(), key.clone()))
+                });
+            let status = if item.photos.is_empty() {
+                "Unlinked"
+            } else {
+                "Linked"
+            };
+            let action = if current.is_some() {
+                "Manage photo"
             } else {
                 "Restore visit photos"
             };
@@ -442,13 +455,25 @@ impl Landing {
                     .flex()
                     .items_center()
                     .gap_2()
-                    .child(label(format!("Linked · {date}"), 13., MUTED).flex_1())
+                    .child(
+                        label(format!("{status} · {date}"), 13., MUTED)
+                            .flex_1()
+                            .min_w_0(),
+                    )
                     .when(self.can_save(), |s| {
                         s.child(
-                            button("restore-photos", action)
+                            button("manage-photos", action)
                                 .child(label(action, 14., 0x2350c8))
-                                .on_click(cx.listener(move |this, _, _, cx| {
-                                    this.save_text_answer(&field, "", cx)
+                                .on_click(cx.listener(move |this, event, win, cx| {
+                                    if let Some((id, title, key)) = &current {
+                                        this.open_source(index, title.clone(), event, win, cx);
+                                        if let Some(popup) = &mut this.nav.source {
+                                            popup.slot = Some(id.clone());
+                                            popup.selected_photo = Some(key.clone());
+                                        }
+                                    } else {
+                                        this.save_answer(field.clone(), None, cx)
+                                    }
                                 })),
                         )
                     }),

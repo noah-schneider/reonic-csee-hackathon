@@ -60,6 +60,9 @@ impl Visit {
                 matches(&p.key)
                     || matches(&p.file)
                     || p.source_filename.as_deref().is_some_and(matches)
+                    || self.retired_photo_links.iter().any(|(old, current)| {
+                        !current.is_empty() && *current == p.key && matches(old)
+                    })
             })
             .map(|p| Target::Photo(p.key.clone()));
         let mut files = photos.chain(
@@ -101,6 +104,7 @@ impl Visit {
             .iter()
             .flat_map(|p| [Some(p.file.as_str()), p.source_filename.as_deref()])
             .flatten()
+            .chain(self.retired_photo_links.keys().map(String::as_str))
             .chain(self.documents.iter().map(|d| clean(&d.filename)));
         for name in names.filter(|s| s.contains('.') && text.contains(*s)) {
             for (p, _) in text.match_indices(name) {
@@ -352,6 +356,32 @@ mod tests {
             assert_eq!(visit.file_reference("not-found.zip"), Err(MISSING));
         }
     }
+    #[test]
+    fn replacement_14_routes_a_quoted_filename_to_the_correct_visit_photo() {
+        let mut visit = Visit::load(0);
+        let target = visit.photos[1].key.clone();
+        visit
+            .retired_photo_links
+            .insert("Former meter.png".into(), target.clone());
+        visit
+            .retired_photo_links
+            .insert("Gone.png".into(), String::new());
+        assert_eq!(
+            visit.file_reference("former meter.png"),
+            Ok(Target::Photo(target))
+        );
+        assert_eq!(visit.file_reference("Gone.png"), Err(MISSING));
+        let quote = "See Former meter.png.";
+        assert_eq!(
+            &quote[visit.file_ranges(quote)[0].clone()],
+            "Former meter.png"
+        );
+        assert_eq!(
+            Visit::load(1).file_reference("Former meter.png"),
+            Err(MISSING)
+        );
+    }
+
     #[test]
     fn references_06a_open_timecodes_inside_the_transcript() {
         let visit = Visit::load(0);

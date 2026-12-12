@@ -42,6 +42,7 @@ enum Screen {
     Source(usize),
     Edit(usize),
     Preview(usize),
+    Removal(usize),
     Agenda,
     Appointment,
     FollowUp,
@@ -53,7 +54,7 @@ struct Step {
     screen: Screen,
     pane: Pane,
     photo_origin: Pane,
-    photo: usize,
+    photo: Option<String>,
     reference: Option<String>,
     document: Option<String>,
     document_anchor: Option<gpui::ScrollAnchor>,
@@ -80,7 +81,11 @@ impl Step {
             screen: app.screen(split),
             pane: app.nav.pane,
             photo_origin: app.gallery.origin,
-            photo: app.gallery.selected,
+            photo: app
+                .visit
+                .photos
+                .get(app.gallery.selected)
+                .map(|p| p.key.clone()),
             reference: app.gallery.reference.clone(),
             document: app
                 .open_document
@@ -141,7 +146,8 @@ impl Step {
         app.assistant_state = self.conversation;
         app.nav.pane = self.pane;
         app.gallery.origin = self.photo_origin;
-        app.gallery.reference = self.reference;
+        let available = |key: &str| app.visit.photos.iter().position(|p| p.key == key);
+        app.gallery.reference = self.reference.filter(|key| available(key).is_some());
         app.open_document = self.document.and_then(|name| {
             app.visit
                 .documents
@@ -149,14 +155,21 @@ impl Step {
                 .position(|doc| doc.filename == name)
         });
         app.document_anchor = self.document_anchor;
-        app.gallery.selected = self.photo.min(app.visit.photos.len().saturating_sub(1));
+        let photo = self.photo.as_deref().and_then(available);
+        app.gallery.selected = photo.unwrap_or_else(|| app.visit.lead_photo());
         app.gallery.comparison = self.comparison.filter(|p| p.available(&app.visit));
         app.gallery.editor = self.mark.filter(|e| e.current(&app.visit));
-        app.gallery.enlarged = self.viewer.filter(|_| !app.visit.photos.is_empty());
+        app.gallery.enlarged = self.viewer.filter(|_| photo.is_some());
         app.nav.find = self.find;
-        app.nav.source = self
-            .popup
-            .filter(|p| p.selected_photo.is_none_or(|i| i < app.visit.photos.len()));
+        app.nav.source = self.popup.filter(|p| {
+            p.selected_photo
+                .as_deref()
+                .is_none_or(|key| available(key).is_some())
+        });
+        if let Some(popup) = &mut app.nav.source {
+            // Moving forward must never revive a pending destructive request.
+            popup.removal = None;
+        }
         app.day.visible = self.day;
         app.schedule.open = self.calendar;
         app.schedule.search = self.agenda_search;
@@ -280,6 +293,8 @@ impl Landing {
         if let Some(p) = &self.nav.source {
             return if p.editing {
                 Screen::Edit(p.index)
+            } else if p.removal.is_some() {
+                Screen::Removal(p.index)
             } else if p.selected_photo.is_some() {
                 Screen::Preview(p.index)
             } else {
