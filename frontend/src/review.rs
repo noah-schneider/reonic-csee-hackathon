@@ -662,8 +662,10 @@ impl Landing {
             content =
                 content.child(editor.child(self.answer_content(index, review.editing_answer, cx)));
         } else if photos {
-            content =
-                content.child(self.photo_fields(index, item, item.status != Status::Filled, cx));
+            let (fields, action) =
+                self.photo_fields(index, item, item.status != Status::Filled, cx);
+            content = content.child(fields);
+            decision = action;
         } else if let Some(options) = item.choices() {
             let field = item.id.clone();
             let choice = review.choice(item).filter(|_| self.can_save());
@@ -757,7 +759,9 @@ impl Landing {
             content = content.children(self.field_details(review, cx));
         }
         content = content.when(
-            self.can_save() && crate::departure::outstanding(item),
+            self.can_save()
+                && crate::departure::outstanding(item)
+                && (!photos || item.reminder.is_some()),
             |s| {
                 s.child(
                     self.reminder_actions(item, cx)

@@ -162,9 +162,8 @@ impl Landing {
 
         let title = detail_title(item).to_owned();
         if matches!(item.control, AnswerControl::Photos) {
-            return row
-                .child(self.photo_fields(index, item, false, cx))
-                .children(self.field_help(item, false, cx));
+            let (fields, _) = self.photo_fields(index, item, false, cx);
+            return row.child(fields).children(self.field_help(item, false, cx));
         }
         let prompt = if item.title == "Desired system size in kWp" {
             "System size (kWp)".to_owned()
@@ -246,8 +245,9 @@ impl Landing {
         item: &Item,
         review: bool,
         cx: &mut Context<Self>,
-    ) -> Div {
+    ) -> (Div, Option<Div>) {
         let mut row = div().flex().flex_col().gap_2();
+        let mut action = None;
         let needs_view = item
             .slots
             .iter()
@@ -301,12 +301,15 @@ impl Landing {
                 field = field.child(div().min_w_0().when(!stacked, |s| s.flex_1()).child(name));
             }
             if files.is_empty() {
-                field = field.child(self.photo_target(index, slot, false, cx));
+                let add = self.photo_target(index, slot, false, cx);
+                if review && single {
+                    action = Some(div().child(add));
+                    continue;
+                }
+                field = field.child(add);
             } else if review && item.retake_needed() && single {
-                // Both the reason for retaking and the action belong to the
-                // task. Leave the right pane free for a full-size inspection.
-                field = field
-                    .child(
+                action = Some(
+                    div().child(
                         self.photo_action(index, slot, "Retake photo", cx)
                             .w_full()
                             .min_h(px(48.))
@@ -322,15 +325,16 @@ impl Landing {
                             .child(
                                 label("Retake photo", 15., WHITE).font_weight(FontWeight::SEMIBOLD),
                             ),
+                    ),
+                );
+                field = field.child(
+                    label(
+                        "Choose a new photo for this field. The originals stay in the visit.",
+                        13.,
+                        MUTED,
                     )
-                    .child(
-                        label(
-                            "Choose a new photo for this field. The originals stay in the visit.",
-                            13.,
-                            MUTED,
-                        )
-                        .line_height(px(19.)),
-                    );
+                    .line_height(px(19.)),
+                );
                 for (i, key) in files.iter().enumerate() {
                     let Some(photo) = self.visit.photos.iter().find(|p| &p.key == key) else {
                         field = field.child(self.linked_text(
@@ -414,18 +418,28 @@ impl Landing {
             }
             row = row.child(field);
         }
-        if review && complete && !item.photos.is_empty() && self.can_save() && !item.retake_needed()
+        if review
+            && action.is_none()
+            && complete
+            && !item.photos.is_empty()
+            && self.can_save()
+            && !item.retake_needed()
         {
-            row = row.child(
-                button("confirm-photos", "Confirm assigned photos")
-                    .w_full()
-                    .justify_center()
-                    .rounded_lg()
-                    .bg(rgb(INK))
-                    .min_h(px(48.))
-                    .mt_2()
-                    .child(label("Confirm photos", 15., WHITE).font_weight(FontWeight::SEMIBOLD))
-                    .on_click(cx.listener(move |this, _, _, cx| this.save_photo(index, None, cx))),
+            action = Some(
+                div().child(
+                    button("confirm-photos", "Confirm assigned photos")
+                        .w_full()
+                        .justify_center()
+                        .rounded_lg()
+                        .bg(rgb(INK))
+                        .min_h(px(48.))
+                        .child(
+                            label("Confirm photos", 15., WHITE).font_weight(FontWeight::SEMIBOLD),
+                        )
+                        .on_click(
+                            cx.listener(move |this, _, _, cx| this.save_photo(index, None, cx)),
+                        ),
+                ),
             );
         }
         if let Some(date) = &item.entered_at {
@@ -479,7 +493,7 @@ impl Landing {
         } else if !review && item.slots.len() > 1 && source_count(item) > 0 {
             row = row.child(self.source_link(index, cx).self_end());
         }
-        row
+        (row, action)
     }
 
     pub(super) fn choice_controls(
