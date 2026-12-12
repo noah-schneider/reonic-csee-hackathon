@@ -22,6 +22,7 @@ mod schedule;
 mod shell;
 mod source_popup;
 mod talk;
+mod terminology;
 mod trade;
 mod visit;
 mod visit_overview;
