@@ -44,6 +44,7 @@ public class VisitService {
     private static final Logger log = LoggerFactory.getLogger(VisitService.class);
     private final VisitRepository visits;
     private final VisitPhotoRepository photos;
+    private final VisitFloorPlanRepository floorPlans;
     private final VisitSourceRepository sources;
     private final PipelineRunRepository runs;
     private final ItemOverrideRepository overrides;
@@ -104,6 +105,7 @@ public class VisitService {
         sources.findByVisitIdOrderByCreatedAtAsc(id).forEach(source -> {
             if (source.getStorageKey() != null) keys.add(source.getStorageKey());
         });
+        floorPlans.findByVisitIdOrderByCreatedAtAsc(id).forEach(plan -> keys.add(plan.getStorageKey()));
         visits.delete(visit);
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override

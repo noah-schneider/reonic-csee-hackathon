@@ -297,6 +297,7 @@ pub struct Visit {
     /// "Solar and heat pump", "Solar" or "Heat pump".
     pub scope: &'static str,
     pub photos: Vec<Photo>,
+    pub floor_plans: Vec<crate::floor_plan::FloorPlan>,
     pub cover: usize,
     /// The whole conversation; `Evidence::Transcript.segment` indexes into it.
     pub segments: Vec<Segment>,

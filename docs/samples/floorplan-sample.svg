@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" font-family="Geist, Helvetica, Arial, sans-serif">
+  <title>Sample floor plan · ground floor, 1:100</title>
+  <rect width="1000" height="720" fill="#ffffff"/>
+  <!-- Rooms (1 m = 80 px). Outer wall 10.0 m × 7.5 m -->
+  <g stroke="#1b1d20" stroke-width="3" stroke-linejoin="round">
+    <rect x="100" y="80" width="800" height="600" fill="#fdfdfb" stroke-width="8"/>
+    <rect x="100" y="80" width="400" height="360" fill="#f1f5fd"/>
+    <rect x="500" y="80" width="400" height="280" fill="#fdfdfb"/>
+    <rect x="500" y="360" width="240" height="320" fill="#fdfdfb"/>
+    <rect x="740" y="360" width="160" height="200" fill="#e5ebfc"/>
+    <rect x="740" y="560" width="160" height="120" fill="#fcEEC8"/>
+    <rect x="100" y="440" width="400" height="240" fill="#fdfdfb"/>
+  </g>
+  <!-- Doors -->
+  <g fill="#ffffff" stroke="none">
+    <rect x="280" y="436" width="70" height="8"/>
+    <rect x="496" y="200" width="8" height="70"/>
+    <rect x="600" y="356" width="70" height="8"/>
+    <rect x="736" y="600" width="8" height="60"/>
+    <rect x="380" y="676" width="80" height="8"/>
+  </g>
+  <!-- Windows -->
+  <g stroke="#374be6" stroke-width="5">
+    <line x1="180" y1="80" x2="320" y2="80"/>
+    <line x1="620" y1="80" x2="780" y2="80"/>
+    <line x1="900" y1="160" x2="900" y2="280"/>
+    <line x1="100" y1="520" x2="100" y2="620"/>
+  </g>
+  <!-- Room labels -->
+  <g fill="#1b1d20" text-anchor="middle">
+    <text x="300" y="250" font-size="26" font-weight="600">Living room</text>
+    <text x="300" y="282" font-size="20" fill="#52525b">5.00 × 4.50 m · 22.5 m²</text>
+    <text x="700" y="210" font-size="26" font-weight="600">Kitchen</text>
+    <text x="700" y="242" font-size="20" fill="#52525b">5.00 × 3.50 m</text>
+    <text x="620" y="510" font-size="24" font-weight="600">Hallway</text>
+    <text x="620" y="540" font-size="20" fill="#52525b">3.00 × 4.00 m</text>
+    <text x="820" y="450" font-size="22" font-weight="600">Bath</text>
+    <text x="820" y="478" font-size="18" fill="#52525b">2.00 × 2.50 m</text>
+    <text x="820" y="615" font-size="20" font-weight="600">Utility</text>
+    <text x="820" y="642" font-size="16" fill="#7a5a0a">Meter cabinet</text>
+    <text x="300" y="555" font-size="26" font-weight="600">Bedroom</text>
+    <text x="300" y="587" font-size="20" fill="#52525b">5.00 × 3.00 m</text>
+  </g>
+  <!-- Meter cabinet marker -->
+  <rect x="868" y="652" width="24" height="18" fill="#fceec8" stroke="#7a5a0a" stroke-width="2"/>
+  <!-- Dimension lines -->
+  <g stroke="#62626b" stroke-width="1.5" fill="#62626b" font-size="20" text-anchor="middle">
+    <line x1="100" y1="40" x2="900" y2="40"/>
+    <line x1="100" y1="30" x2="100" y2="50"/>
+    <line x1="900" y1="30" x2="900" y2="50"/>
+    <text x="500" y="32" stroke="none">10.00 m</text>
+    <line x1="950" y1="80" x2="950" y2="680"/>
+    <line x1="940" y1="80" x2="960" y2="80"/>
+    <line x1="940" y1="680" x2="960" y2="680"/>
+    <text x="0" y="0" stroke="none" transform="translate(975 380) rotate(90)">7.50 m</text>
+  </g>
+  <text x="100" y="712" font-size="16" fill="#62626b">Ground floor · 1:100 · sample plan</text>
+</svg>

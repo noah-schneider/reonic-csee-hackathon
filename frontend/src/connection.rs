@@ -94,6 +94,12 @@ impl Landing {
             .photos
             .iter()
             .map(|p| (p.id.clone(), p.image.clone()))
+            .chain(
+                self.visit
+                    .floor_plans
+                    .iter()
+                    .map(|p| (p.id.clone(), p.image.clone())),
+            )
             .collect();
         if opening {
             self.connection = Connection {
@@ -318,6 +324,11 @@ impl Landing {
             if let Some(attachment) = self.media.attachment.take() {
                 let bytes = media::preview(&attachment.preview);
                 media::action("consume", &self.visit.id, "");
+                if attachment.kind == "floorplan" {
+                    self.upload_floor_plan(attachment.name, bytes, cx);
+                    cx.notify();
+                    return;
+                }
                 let transcript = self
                     .media
                     .clips

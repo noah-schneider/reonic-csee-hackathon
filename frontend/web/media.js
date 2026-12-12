@@ -98,12 +98,28 @@ function pickPhotos(field) {
   };
   input.click();
 }
-async function attach(file, name, photo = '') {
+async function attach(file, name, photo = '', kind = '') {
   if (file.size > 50 * 1024 * 1024) return idle('Choose a file under 50 MB.');
   const preview = uniqueID();
   previews.set(preview, new Uint8Array(await file.arrayBuffer()));
-  state.attachment = {preview, name, photo};
+  state.attachment = {preview, name, photo, kind};
   idle();
+}
+// Floor plans go to their own endpoint and are never imported as visit photos.
+function pickFloorPlan() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg';
+  input.oncancel = () => idle();
+  input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return idle();
+    if (file.size > 15 * 1024 * 1024) return idle('Choose a floor plan under 15 MB.');
+    state.mode = 'saving';
+    attach(file, file.name, '', 'floorplan').catch(() => idle('Unable to read this file.'));
+  };
+  state.mode = 'picking';
+  input.click();
 }
 function pickDocument() {
   const input = document.createElement('input');
@@ -228,6 +244,7 @@ export function mediaAction(action, target, item) {
     if (target !== visit) return;
     if (action === 'photos') pickPhotos(item);
     if (action === 'document') pickDocument();
+    if (action === 'floorplan') pickFloorPlan();
     if (action === 'consume') {
       previews.delete(state.attachment?.preview);
       state.attachment = null;

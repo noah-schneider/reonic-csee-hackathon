@@ -4,7 +4,7 @@ use crate::{
     schedule::Appointment,
     visit::{AnswerControl, Checklist, Item, Photo, Transcript, Visit, VisitChoice, scope_name},
 };
-use gpui::{Image, ImageFormat};
+use gpui::Image;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
 use std::{collections::BTreeMap, sync::Arc};
@@ -20,7 +20,12 @@ fn endpoint(path: &str) -> String {
 }
 
 #[cfg(not(target_family = "wasm"))]
-async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) -> Result<Vec<u8>> {
+pub(crate) async fn request(
+    method: &'static str,
+    path: &str,
+    mime: &str,
+    body: Vec<u8>,
+) -> Result<Vec<u8>> {
     use std::{sync::LazyLock, time::Duration};
     static CLIENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
         ureq::Agent::config_builder()
@@ -74,7 +79,12 @@ async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) ->
 }
 
 #[cfg(target_family = "wasm")]
-async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) -> Result<Vec<u8>> {
+pub(crate) async fn request(
+    method: &'static str,
+    path: &str,
+    mime: &str,
+    body: Vec<u8>,
+) -> Result<Vec<u8>> {
     use wasm_bindgen::prelude::*;
     #[wasm_bindgen(module = "/web/api.js")]
     extern "C" {
@@ -96,7 +106,7 @@ async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) ->
         })
 }
 
-async fn json<T: DeserializeOwned>(
+pub(crate) async fn json<T: DeserializeOwned>(
     method: &'static str,
     path: &str,
     data: Option<Value>,
@@ -178,12 +188,7 @@ pub(super) struct PhotoInfo {
 }
 impl PhotoInfo {
     fn image(&self, bytes: Vec<u8>) -> Arc<Image> {
-        let format = if self.content_type == "image/png" {
-            ImageFormat::Png
-        } else {
-            ImageFormat::Jpeg
-        };
-        Arc::new(Image::from_bytes(format, bytes))
+        crate::floor_plan::image(&self.content_type, bytes)
     }
 
     fn photo(self, image: Arc<Image>) -> Photo {
@@ -302,7 +307,10 @@ pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<
         };
         photos.push(photo.photo(image));
     }
+    // Floor plans are optional. A server without them still opens the visit.
+    let floor_plans = crate::floor_plan::load(id, &mut images).await;
     let mut visit = Visit {
+        floor_plans,
         id: choice.id,
         homeowner: choice.client,
         date: choice.date,
@@ -420,7 +428,7 @@ pub fn timestamp() -> u128 {
         .as_nanos()
 }
 
-async fn multipart(
+pub(crate) async fn multipart(
     path: &str,
     name: &str,
     mime: &str,
