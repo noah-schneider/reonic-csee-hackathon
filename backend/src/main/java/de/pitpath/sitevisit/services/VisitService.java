@@ -40,7 +40,7 @@ public class VisitService {
     @Transactional
     public VisitResponse create(VisitRequest request, UUID practiceDay) {
         ChecklistTemplateEntity template = request.checklistTemplateId() == null
-                ? templates.getDefault() : templates.get(request.checklistTemplateId());
+                ? templates.getDefault() : templates.forSchedule(request.checklistTemplateId(), practiceDay);
         var visit = new VisitEntity();
         visit.setChecklistTemplateId(template.getId());
         visit.setPracticeDay(practiceDay);

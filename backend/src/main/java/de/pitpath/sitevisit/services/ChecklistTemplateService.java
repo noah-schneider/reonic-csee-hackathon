@@ -12,11 +12,11 @@ import de.pitpath.sitevisit.repositories.ChecklistTemplateRepository;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -29,12 +29,20 @@ public class ChecklistTemplateService {
     private final ObjectMapper mapper;
     private final VisitJson json;
 
-    public List<ChecklistTemplateEntity> list() {
-        return repository.findAll(Sort.by("createdAt", "id"));
+    public List<ChecklistTemplateEntity> list(UUID day) {
+        return repository.findByPracticeDayOrIsDefaultTrueOrderByCreatedAtAscIdAsc(day);
     }
 
     public ChecklistTemplateEntity get(UUID id) {
         return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Checklist template not found"));
+    }
+
+    public ChecklistTemplateEntity forSchedule(UUID id, UUID day) {
+        ChecklistTemplateEntity entity = get(id);
+        if (!entity.isDefault() && !Objects.equals(entity.getPracticeDay(), day)) {
+            throw new ResourceNotFoundException("Checklist template not found in this schedule");
+        }
+        return entity;
     }
 
     public ChecklistTemplateEntity getDefault() {
@@ -46,8 +54,8 @@ public class ChecklistTemplateService {
         return json.read(entity.getTemplateJson(), Checklist.class);
     }
 
-    public ChecklistTemplateEntity create(String name, Checklist checklist) {
-        return create(name, checklist, false);
+    public ChecklistTemplateEntity create(String name, Checklist checklist, UUID day) {
+        return create(name, checklist, false, day);
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -55,10 +63,10 @@ public class ChecklistTemplateService {
         if (!properties.seedDefaultChecklist() || repository.findFirstByIsDefaultTrueOrderByCreatedAtAsc().isPresent()) return;
         Checklist checklist = mapper.readValue(Path.of(properties.datasetsDir(), "checklist", "checklist.example.en.json").toFile(),
                 Checklist.class);
-        create(checklist.name() == null || checklist.name().isBlank() ? "Site visit checklist" : checklist.name(), checklist, true);
+        create(checklist.name() == null || checklist.name().isBlank() ? "Site visit checklist" : checklist.name(), checklist, true, null);
     }
 
-    private ChecklistTemplateEntity create(String name, Checklist checklist, boolean isDefault) {
+    private ChecklistTemplateEntity create(String name, Checklist checklist, boolean isDefault, UUID day) {
         List<ValidationIssue> errors = engine.validateChecklist(checklist).stream()
                 .filter(issue -> "error".equals(issue.level())).toList();
         if (!errors.isEmpty()) throw new BadRequestException("Invalid checklist template. " + errors);
@@ -70,6 +78,7 @@ public class ChecklistTemplateService {
         entity.setName(displayName);
         entity.setParentType(checklist.type());
         entity.setDefault(isDefault);
+        entity.setPracticeDay(day);
         entity.setTemplateJson(json.write(checklist));
         return repository.save(entity);
     }

@@ -363,6 +363,40 @@ class SiteVisitApiIT {
     }
 
     @Test
+    void customTemplatesStayWithTheScheduleAndTheOriginalRemainsAvailable() throws Exception {
+        String day = "/days/" + java.util.UUID.randomUUID();
+        String other = "/days/" + java.util.UUID.randomUUID();
+        String collection = API + "/checklists";
+        JsonNode before = body(mvc.perform(get(collection + day)).andExpect(status().isOk()).andReturn());
+        assertThat(before.size()).isOne();
+        assertThat(before.get(0).path("isDefault").asBoolean()).isTrue();
+        String original = before.get(0).path("id").asText();
+        JsonNode item = body(mvc.perform(post(collection + day).contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsBytes(Map.of("name", "Meter survey", "checklist", conditionalChecklist()))))
+                .andExpect(status().isCreated()).andReturn()).path("summary");
+        String id = item.path("id").asText();
+        assertThat(item.path("isDefault").asBoolean()).isFalse();
+        String create = json.writeValueAsString(Map.of("title", "Site visit", "checklistTemplateId", id));
+        for (String elsewhere : List.of("", other)) {
+            JsonNode choices = body(mvc.perform(get(collection + elsewhere)).andExpect(status().isOk()).andReturn());
+            assertThat(choices.valueStream().map(n -> n.path("id").asText())).contains(original).doesNotContain(id);
+            mvc.perform(get(collection + elsewhere + "/" + id)).andExpect(status().isNotFound());
+            mvc.perform(post(API + "/visits" + elsewhere).contentType(MediaType.APPLICATION_JSON)
+                    .content(create)).andExpect(status().isNotFound());
+        }
+        mvc.perform(get(collection + day + "/" + id)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.summary.name").value("Meter survey"));
+        mvc.perform(get(collection + day + "/" + original)).andExpect(status().isOk());
+        String calendar = API + "/visits" + day;
+        String visitId = body(mvc.perform(post(calendar).contentType(MediaType.APPLICATION_JSON)
+                .content(create)).andExpect(status().isCreated()).andReturn()).path("id").asText();
+        mvc.perform(get(API + "/visits/" + visitId + "/checklist")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.completion.totalRequiredTasks").value(1));
+        assertThat(body(mvc.perform(get(collection + day)).andReturn()).size()).isEqualTo(2);
+        mvc.perform(delete(API + "/visits/" + visitId)).andExpect(status().isNoContent());
+    }
+
+    @Test
     void validatesTemplatesAndUpdatesVisibleTasksAfterAnOverride() throws Exception {
         mvc.perform(post(API + "/checklists").contentType(MediaType.APPLICATION_JSON).content("""
                 {"name":"Invalid","checklist":{"type":"h360Request","blocks":[null]}}

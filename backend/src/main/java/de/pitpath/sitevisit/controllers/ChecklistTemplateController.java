@@ -22,23 +22,24 @@ public class ChecklistTemplateController {
 
     private final ChecklistTemplateService templates;
 
-    @GetMapping
+    @GetMapping({"", "/days/{day}"})
     @Operation(summary = "List checklist templates")
-    public List<ChecklistTemplateResponse.Summary> list() {
-        return templates.list().stream().map(ChecklistTemplateResponse.Summary::from).toList();
+    public List<ChecklistTemplateResponse.Summary> list(@PathVariable(required = false) UUID day) {
+        return templates.list(day).stream().map(ChecklistTemplateResponse.Summary::from).toList();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping({"/{id}", "/days/{day}/{id}"})
     @Operation(summary = "Get a checklist template")
-    public ChecklistTemplateResponse get(@PathVariable UUID id) {
-        ChecklistTemplateEntity entity = templates.get(id);
+    public ChecklistTemplateResponse get(@PathVariable UUID id, @PathVariable(required = false) UUID day) {
+        ChecklistTemplateEntity entity = templates.forSchedule(id, day);
         return ChecklistTemplateResponse.from(entity, templates.read(entity));
     }
 
-    @PostMapping
+    @PostMapping({"", "/days/{day}"})
     @Operation(summary = "Validate and create a checklist template")
-    public ResponseEntity<ChecklistTemplateResponse> create(@Valid @RequestBody ChecklistTemplateRequest request) {
-        ChecklistTemplateEntity entity = templates.create(request.name(), request.checklist());
+    public ResponseEntity<ChecklistTemplateResponse> create(@Valid @RequestBody ChecklistTemplateRequest request,
+                                                              @PathVariable(required = false) UUID day) {
+        ChecklistTemplateEntity entity = templates.create(request.name(), request.checklist(), day);
         return ResponseEntity.created(AppUrls.location("checklists", entity.getId()))
                 .body(ChecklistTemplateResponse.from(entity, templates.read(entity)));
     }

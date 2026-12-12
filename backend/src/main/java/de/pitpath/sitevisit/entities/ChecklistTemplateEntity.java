@@ -4,6 +4,7 @@ import de.pitpath.sitevisit.entities.base.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import java.util.UUID;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -23,6 +24,9 @@ public class ChecklistTemplateEntity extends BaseEntity {
 
     @Column(name = "is_default", nullable = false)
     private boolean isDefault;
+
+    @Column(name = "practice_day", updatable = false)
+    private UUID practiceDay;
 
     @Column(name = "template_json", nullable = false, columnDefinition = "TEXT")
     private String templateJson;
