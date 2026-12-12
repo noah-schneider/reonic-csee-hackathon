@@ -451,6 +451,7 @@ impl Landing {
 
     pub(super) fn section_index(&self, phone: bool, cx: &mut Context<Self>) -> Div {
         let mut list = div().flex().flex_col();
+        let mut departure = false;
         if self.first_capture() && crate::media::SUPPORTED {
             list = list.child(self.capture_intro(cx));
         } else {
@@ -464,20 +465,12 @@ impl Landing {
             }
             if self.has_results() && !in_departure {
                 list = list.child(self.departure_link(cx));
+                departure = true;
             }
         }
-        if self.has_results() {
-            let open = self
-                .visit
-                .items
-                .iter()
-                .filter(|i| crate::departure::outstanding(i))
-                .count();
-            list = list.child(
-                label(format!("Full checklist · {open} open in total"), 13., MUTED)
-                    .pt_2()
-                    .pb_1(),
-            );
+        // A quiet line separates "Before leaving" from the full checklist below it.
+        if departure {
+            list = list.child(div().mt_2().mb_1().border_t_1().border_color(rgb(LINE)));
         }
         let all = sections(&self.visit.items);
         for group in all.chunk_by(|a, b| a.trade() == b.trade()) {
