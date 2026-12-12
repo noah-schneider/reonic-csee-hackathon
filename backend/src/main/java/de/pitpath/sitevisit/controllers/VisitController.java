@@ -7,6 +7,8 @@ import de.pitpath.sitevisit.services.VisitService;
 import de.pitpath.sitevisit.services.VisitImportService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import de.pitpath.sitevisit.enums.Attendance;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
@@ -48,6 +50,14 @@ public class VisitController {
     @Operation(summary = "Update visit details")
     public VisitResponse update(@PathVariable UUID visitId, @Valid @RequestBody VisitUpdateRequest request) {
         return visits.update(visitId, request);
+    }
+
+    public record AttendanceChange(@NotNull Attendance previous, @NotNull Attendance attendance) {}
+
+    @PutMapping("/{visitId}/attendance")
+    @Operation(summary = "Mark attendance or reopen an appointment without deleting visit data")
+    public VisitResponse attendance(@PathVariable UUID visitId, @Valid @RequestBody AttendanceChange change) {
+        return visits.attendance(visitId, change.previous(), change.attendance());
     }
 
     @DeleteMapping("/{visitId}")

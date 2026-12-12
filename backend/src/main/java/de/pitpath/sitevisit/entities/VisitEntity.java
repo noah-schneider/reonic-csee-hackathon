@@ -7,6 +7,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import de.pitpath.sitevisit.enums.Attendance;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -32,6 +35,10 @@ public class VisitEntity extends BaseEntity {
     // Null is the shared operator schedule. Rehearsals use one isolated appointment list per link.
     @Column(name = "practice_day", updatable = false)
     private UUID practiceDay;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private Attendance attendance = Attendance.PLANNED;
 
     @Column(name = "visit_date")
     private LocalDate visitDate;

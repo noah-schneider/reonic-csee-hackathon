@@ -2,6 +2,7 @@ package de.pitpath.sitevisit.services;
 
 import de.pitpath.sitevisit.entities.ChecklistTemplateEntity;
 import de.pitpath.sitevisit.entities.VisitEntity;
+import de.pitpath.sitevisit.enums.Attendance;
 import de.pitpath.sitevisit.enums.RunStatus;
 import de.pitpath.sitevisit.exceptions.types.ConflictException;
 import de.pitpath.sitevisit.repositories.PipelineRunRepository;
@@ -62,6 +63,17 @@ public class VisitService {
         }
         visit.setDetails(details);
         updateFields(visit, request.title(), request.visitDate(), request.customerName(), request.address(), request.notes());
+        return VisitResponse.from(visits.saveAndFlush(visit));
+    }
+
+    @Transactional
+    public VisitResponse attendance(UUID id, Attendance previous, Attendance next) {
+        VisitEntity visit = visits.lock(id);
+        if (visit.getAttendance() == next) return VisitResponse.from(visit);
+        if (visit.getAttendance() != previous) {
+            throw new ConflictException("The appointment status has changed. Check it before updating.");
+        }
+        visit.setAttendance(next);
         return VisitResponse.from(visits.saveAndFlush(visit));
     }
 

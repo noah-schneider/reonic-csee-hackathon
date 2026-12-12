@@ -2,6 +2,7 @@ package de.pitpath.sitevisit.services;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import de.pitpath.sitevisit.enums.Attendance;
 import de.pitpath.sitevisit.responses.VisitResponse;
 import de.pitpath.sitevisit.services.VoiceChecklist.*;
 import java.time.LocalDate;
@@ -36,12 +37,13 @@ final class LiveTools {
         this.mapper = mapper;
         this.send = send;
         last = uuid(start.path("visit"));
-        next = uuid(start.path("next"));
+        UUID requested = uuid(start.path("next"));
         practiceDay = uuid(start.path("practiceDay"));
-        for (UUID id : new UUID[]{last, next}) {
+        for (UUID id : new UUID[]{last, requested}) {
             if (id != null && !Objects.equals(practiceDay, visits.get(id).getPracticeDay()))
                 throw new IllegalArgumentException("The selected visit belongs to another schedule.");
         }
+        next = requested != null && visits.get(requested).getAttendance() == Attendance.PLANNED ? requested : null;
         today = LocalDate.parse(start.path("date").asText());
         selected = last != null ? last : next;
         resuming = start.path("resume").asBoolean();
@@ -72,9 +74,12 @@ final class LiveTools {
                 d == null ? "" : d.start(), d == null ? "" : d.end(), v.address(), d == null ? "" : d.scope());
     }
     private Object schedule() {
-        var day = visits.list(practiceDay).stream().filter(v -> today.equals(v.visitDate())).map(this::stop)
+        var day = visits.list(practiceDay).stream()
+                .filter(v -> v.attendance() == Attendance.PLANNED && today.equals(v.visitDate())).map(this::stop)
                 .sorted(Comparator.comparing(Stop::start, Comparator.nullsLast(Comparator.naturalOrder()))).limit(50).toList();
-        return Map.of("today", day, "next", next == null ? "No selected stop" : stop(VisitResponse.from(visits.get(next))));
+        var destination = next == null ? null : visits.get(next);
+        return Map.of("today", day, "next", destination == null || destination.getAttendance() != Attendance.PLANNED
+                ? "No selected stop" : stop(VisitResponse.from(destination)));
     }
     private List<Field> questions() {
         if (current == null) return List.of();
@@ -212,10 +217,12 @@ final class LiveTools {
                 return "Goodbye";
             }
             case "schedule" -> { return schedule(); }
-            case "brief_next" -> { return next == null ? "Choose a stop first" : checklist.brief(next); }
+            case "brief_next" -> { return next == null || visits.get(next).getAttendance() != Attendance.PLANNED ? "Choose a stop first" : checklist.brief(next); }
             case "directions" -> {
-                if (next == null || visits.get(next).getAddress() == null || visits.get(next).getAddress().isBlank()) return "No selected address";
-                send.accept(Map.of("type","directions","address",visits.get(next).getAddress()));
+                var destination = next == null ? null : visits.get(next);
+                if (destination == null || destination.getAttendance() != Attendance.PLANNED
+                        || destination.getAddress() == null || destination.getAddress().isBlank()) return "No selected address";
+                send.accept(Map.of("type","directions","address",destination.getAddress()));
                 return "Requested directions on device";
             }
             case "switch_visit", "open_checklist" -> {

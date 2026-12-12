@@ -3,6 +3,7 @@ package de.pitpath.sitevisit.services;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import de.pitpath.sitevisit.enums.Attendance;
 import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.requests.*;
 import de.pitpath.sitevisit.services.VoiceChecklist.*;
@@ -50,6 +51,18 @@ class VoiceChecklistTest {
         start.put("next", id.toString());
         assertThatThrownBy(() -> new LiveTools(voice, visits, mapper, e -> {}, start))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test void schedule17IgnoresCancelledAndMissedNextStops() throws Exception {
+        var other = add("Cancelled");
+        var planned = Attendance.PLANNED;
+        visits.attendance(other, planned, Attendance.CANCELLED);
+        visits.attendance(id, planned, Attendance.MISSED);
+        var start = mapper.valueToTree(Map.of("next", other, "date", LocalDate.now()));
+        var tools = new LiveTools(voice, visits, mapper, e -> {}, start);
+        assertThat(tools.editing()).isNull();
+        assertThat(tools.call("schedule", start).toString())
+                .contains("No selected stop").doesNotContain("Alex", "Cancelled");
     }
 
     @Test void appointmentPlanning10IsReadOnlyEvenWithExplicitSpokenConfirmation() throws Exception {
