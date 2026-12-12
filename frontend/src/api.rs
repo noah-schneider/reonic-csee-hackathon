@@ -12,7 +12,7 @@ use std::{collections::BTreeMap, sync::Arc};
 type Result<T> = std::result::Result<T, String>;
 const DEFAULT_URL: &str = "http://127.0.0.1:8080/api/v1";
 
-fn endpoint(path: &str) -> String {
+pub(crate) fn endpoint(path: &str) -> String {
     let base = option_env!("VISIT_API_URL").unwrap_or(DEFAULT_URL);
     #[cfg(not(target_family = "wasm"))]
     let base = std::env::var("VISIT_API_URL").unwrap_or_else(|_| base.to_owned());
@@ -236,34 +236,10 @@ impl Run {
     }
 }
 
-#[derive(Deserialize)]
-pub struct FollowUpDraft {
-    pub message: String,
-}
-
 #[derive(Deserialize, PartialEq)]
 pub struct FollowUpItem {
     pub id: String,
     pub label: String,
-}
-
-pub async fn follow_up(
-    id: &str,
-    english: bool,
-    selected: Vec<String>,
-    visit_time: bool,
-) -> Result<FollowUpDraft> {
-    json(
-        "POST",
-        &format!("/{id}/follow-up"),
-        Some(json!({
-            "language": if english { "en" } else { "de" },
-            "channel": "whatsapp",
-            "itemIds": selected,
-            "requestVisitTime": visit_time
-        })),
-    )
-    .await
 }
 
 pub async fn poll(id: &str, run: &str) -> Result<Run> {

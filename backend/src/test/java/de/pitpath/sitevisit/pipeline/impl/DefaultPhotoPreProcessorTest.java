@@ -74,6 +74,31 @@ class DefaultPhotoPreProcessorTest {
     }
 
     @Test
+    void aDimPhotoWithSomeDetailIsStillDark() throws Exception {
+        var dim = new BufferedImage(300, 400, BufferedImage.TYPE_INT_RGB);
+        var graphics = dim.createGraphics();
+        graphics.setColor(new Color(6, 6, 6));
+        graphics.fillRect(0, 0, 300, 400);
+        graphics.setColor(new Color(14, 14, 14));
+        graphics.fillRect(50, 80, 200, 230);
+        graphics.setColor(new Color(30, 30, 30));
+        graphics.drawString("1.8.0 012345,6", 70, 170);
+        graphics.dispose();
+        var dusk = new BufferedImage(60, 60, BufferedImage.TYPE_INT_RGB);
+        graphics = dusk.createGraphics();
+        graphics.setColor(new Color(70, 70, 70));
+        graphics.fillRect(0, 0, 60, 60);
+        graphics.dispose();
+
+        var stats = new DefaultPhotoPreProcessor().preProcess(List.of(photo("dim.png", "d", dim), photo("dusk.png", "e", dusk)));
+
+        assertThat(stats.get("dim.png").meanBrightness()).isLessThan(15);
+        assertThat(stats.get("dim.png").likelyDark()).isTrue();
+        assertThat(stats.get("dusk.png").meanBrightness()).isBetween(69.0, 71.0);
+        assertThat(stats.get("dusk.png").likelyDark()).isFalse();
+    }
+
+    @Test
     void aSmallDisplayChangeSurvivesAPerceptualHashCollision() throws Exception {
         var screen = new BufferedImage(200, 200, BufferedImage.TYPE_INT_RGB);
         var first = photo("first.png", "a", screen);

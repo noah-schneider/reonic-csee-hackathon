@@ -305,7 +305,7 @@ impl Landing {
                 s.child(text_style::body(reason, 0x9b390b).py_2())
             })
             .when(
-                self.visit.has_follow_up() || self.follow_up.draft.is_some(),
+                self.visit.has_follow_up() || self.follow_up.visible(&self.visit),
                 |s| {
                     s.child(
                         div().border_b_1().border_color(rgb(LINE)).child(

@@ -73,6 +73,38 @@ The response carries `asOf`, `placeholder` and a `priceNote`. Prices are placeho
 mvn -q test -Dtest=UpsellEvalTest -Dupsell.fills=/path/to/fills   # writes target/upsell-eval-replay.json
 ```
 
+## Customer WhatsApp survey
+
+After a visit the consultant (or the voice assistant via the same API) asks the customer for open points over WhatsApp. Nothing is sent until the consultant approves the first message. After that the server's assistant answers the customer on its own.
+
+1. Pick up to five item IDs from `followUpQuestions` in the visit checklist, optionally with the funding check, and create a draft:
+   `POST /visits/{id}/customer-chat` with `{"topics":["…"],"includeFunding":true,"language":"de","phone":"+49…","plannedHeatPumpCostEur":32000}`. Only `topics` or `includeFunding` is required. `language` is `de` (default) or `en`. Returns `201` with `draftMessage`.
+2. `POST /visits/{id}/customer-chat/{chatId}/approve` with an optional edited `{"message":"…"}` sends it.
+3. `GET /visits/{id}/customer-chat` returns the latest chat (`204` when there is none). `GET …/{chatId}` returns one chat. `POST …/{chatId}/close` discards a draft or stops a running chat and hands over what has arrived.
+
+The view lists each topic as `waiting`, `asked_again`, `answered`, `missing` or `needs_review` (with `reason`), the messages, and `funding.line`, for example "Funding check completed · approx. €19,600". Only one chat per visit can run at a time.
+
+**Assistant.** The first message asks all selected questions at once. The customer can answer in any order, in several messages, with photos. Replies are collected for `APP_CUSTOMER_CHAT_REPLY_DELAY_SECONDS` (default 4) and then read by the assistant: `APP_CUSTOMER_CHAT_AGENT=auto` uses the model service when `OPENAI_API_KEY` is set and otherwise a deterministic keyword agent (`rules`). A failed model call falls back to the rules. The assistant returns structured updates only. The server composes every outgoing message itself, accepts follow-up questions only for selected, still-open topics and replaces any question that mentions prices, costs, funding, advice, links or internal wording with the built-in question. It asks back at most twice, then thanks the customer and stops. Visit notes and checklist values are never sent to the model.
+
+**Checklist.** When the topics are done, the answers become the visit source `extra/Customer WhatsApp answers, <date>.txt` with each answer quoted verbatim and the customer's messages appended, and an incremental pipeline run is queued. Photos are stored as visit photos (`whatsapp-…`) and go through the normal photo processing. Unanswered points are listed as "no answer from the customer". Unusable photos and unclear answers are listed as "needs review" with the reason. There is no further round with the customer.
+
+**Funding check (KfW 458).** With `includeFunding`, a heat pump visit (`scope` `hp`, `both` or unset) gets up to eight numbered questions after the topics: ownership and residence, building permit older than five years, number of homes, current heating (type, age, still working), household income band and child with Kindergeld. Questions that cannot change the result are skipped. The customer receives an estimate such as "Ihre Förderung: ca. 19.600 € (70 %). Unverbindliche Schätzung, verbindlich ist nur die Zusage der KfW." A PV-only visit gets "Für PV gibt es keinen Bundeszuschuss; regionale Programme sind möglich." The rules, including the climate bonus dropping from 16 % to 12 % on 1 Feb 2027, live in `src/main/resources/customerchat/funding-rules.json` with `asOf` and the KfW source URL. Without `plannedHeatPumpCostEur` the estimate uses the labelled assumption from that file.
+
+**Privacy.** Funding replies are parsed on arrival by fixed rules and never stored as text or sent to the model. Only the structured answers (income as a band) are kept, in `customer_funding_answers`. No endpoint returns them. The consultant's chat view replaces the funding block with one line ("Funding check answered · answers hidden") and shows only the estimated total. Back-office code reads the answers through `FundingBackOfficeService.answersFor(chatId)`. `CustomerChatIT` asserts that the visit, checklist, export, source, photo and chat APIs never contain the band or the raw reply.
+
+**Demo page.** With the default simulated channel, `GET /demo/whatsapp/{chatId}` (served by this API, not under `/api/v1`) plays the customer's phone: type replies, attach photos or add a dark or readable test photo. It is a presentation tool, clearly labelled, and not a page for customers. Disable it with `APP_CUSTOMER_CHAT_DEMO_ENABLED=false`.
+
+### Real WhatsApp (Meta Cloud API)
+
+No credentials exist for this project yet, so this adapter is untested against the live API. To enable it:
+
+1. Create a Meta app with the WhatsApp product, add a business phone number and create a permanent system user token with `whatsapp_business_messaging`.
+2. Start the API with `APP_WHATSAPP_MODE=meta`, `APP_WHATSAPP_PHONE_NUMBER_ID`, `APP_WHATSAPP_ACCESS_TOKEN`, `APP_WHATSAPP_APP_SECRET` (for the `X-Hub-Signature-256` check) and a random `APP_WHATSAPP_VERIFY_TOKEN`. The API refuses to start in this mode if one is missing. Optional: `APP_WHATSAPP_GRAPH_URL` (default `https://graph.facebook.com/v21.0`).
+3. Point the app's webhook to `https://<api>/webhooks/whatsapp` with the same verify token and subscribe to `messages`. The webhook matches the sender to the running chat by the `phone` given in the draft request. Text, image captions and images are supported.
+4. Pass `phone` in E.164 format when creating the draft.
+
+WhatsApp only delivers free-form business messages within 24 hours of the customer's last message. Outside that window the first message needs a pre-approved template, which is not implemented yet. Disable the demo page in production.
+
 ## Coolify production
 
 Use the Dockerfile build pack on branch `main` with repository root

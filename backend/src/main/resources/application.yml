@@ -115,3 +115,16 @@ app:
     secret-key: ${LANGFUSE_SECRET_KEY:}
     environment: ${DEPLOYMENT_ENVIRONMENT:local}
     release: ${APP_REVISION:dev}
+
+  # Customer WhatsApp survey. Simulated channel by default (demo page at /demo/whatsapp/{id}).
+  customer-chat:
+    agent: ${APP_CUSTOMER_CHAT_AGENT:auto}
+    reply-delay-seconds: ${APP_CUSTOMER_CHAT_REPLY_DELAY_SECONDS:4}
+    demo-enabled: ${APP_CUSTOMER_CHAT_DEMO_ENABLED:true}
+  whatsapp:
+    mode: ${APP_WHATSAPP_MODE:simulated}
+    graph-url: ${APP_WHATSAPP_GRAPH_URL:https://graph.facebook.com/v21.0}
+    phone-number-id: ${APP_WHATSAPP_PHONE_NUMBER_ID:}
+    access-token: ${APP_WHATSAPP_ACCESS_TOKEN:}
+    app-secret: ${APP_WHATSAPP_APP_SECRET:}
+    verify-token: ${APP_WHATSAPP_VERIFY_TOKEN:}

@@ -98,15 +98,12 @@ public class DefaultPhotoPreProcessor implements PhotoPreProcessor {
         BufferedImage small = resizeGray(original, targetW, targetH);
 
         int[][] gray = new int[targetH][targetW];
-        double sumBright = 0;
         for (int y = 0; y < targetH; y++) {
             for (int x = 0; x < targetW; x++) {
-                int v = small.getRGB(x, y) & 0xFF;
-                gray[y][x] = v;
-                sumBright += v;
+                gray[y][x] = small.getRGB(x, y) & 0xFF;
             }
         }
-        double meanBright = sumBright / (targetW * (double) targetH);
+        double meanBright = meanLuma(original, targetW, targetH);
 
         double sumLap = 0;
         double sumLapSq = 0;
@@ -127,6 +124,29 @@ public class DefaultPhotoPreProcessor implements PhotoPreProcessor {
             variance = Math.max(0.0, (sumLapSq / count) - (mean * mean));
         }
         return new double[]{variance, meanBright};
+    }
+
+    /**
+     * Mean sRGB luma (0..255). Drawing into TYPE_BYTE_GRAY goes through a linear grey colour space and
+     * lifts dark pixels (an image with luma 9 reads as ~51), so brightness is measured on RGB instead.
+     */
+    private static double meanLuma(BufferedImage original, int w, int h) {
+        BufferedImage rgb = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = rgb.createGraphics();
+        try {
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g.drawImage(original, 0, 0, w, h, null);
+        } finally {
+            g.dispose();
+        }
+        double sum = 0;
+        for (int y = 0; y < h; y++) {
+            for (int x = 0; x < w; x++) {
+                int p = rgb.getRGB(x, y);
+                sum += 0.299 * ((p >> 16) & 0xFF) + 0.587 * ((p >> 8) & 0xFF) + 0.114 * (p & 0xFF);
+            }
+        }
+        return sum / (w * (double) h);
     }
 
     private long computeDHash(BufferedImage original) {

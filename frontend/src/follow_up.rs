@@ -1,13 +1,18 @@
-//! Drafts are visit-specific and stay editable across background updates.
-//! The follow-up endpoint only drafts text. It never contacts a customer.
+//! WhatsApp survey of the customer. The consultant picks open points (and the
+//! funding check), reviews the first message and approves it. Only then does the
+//! server send it; afterwards its assistant answers the customer on its own.
 use crate::{
     INK, LINE, Landing, MUTED, Pane, TINT, WHITE, api, back_button, button,
-    field_input::FieldInput, heading, icon, label, page_bar, page_title, visit::Visit,
+    customer_chat::{self, ChatView, ghost},
+    field_input::FieldInput,
+    heading, icon, label, page_bar, page_title,
+    visit::Visit,
 };
 use gpui::{
     Context, Div, Entity, FontWeight, ScrollHandle, Stateful, Task, Window, div, prelude::*, px,
     rgb,
 };
+use std::time::Duration;
 
 const MAX_QUESTIONS: usize = 5;
 const CHECK_PREVIEW: usize = 2;
@@ -26,9 +31,33 @@ fn show_more(id: &'static str, noun: &str, hidden: usize, expanded: bool) -> Sta
         .child(label(text, 14., 0x2350c8))
 }
 
+fn checkbox(checked: bool) -> Div {
+    div()
+        .size(px(20.))
+        .flex()
+        .flex_shrink_0()
+        .items_center()
+        .justify_center()
+        .border_1()
+        .rounded_sm()
+        .border_color(rgb(if checked { INK } else { MUTED }))
+        .when(checked, |s| {
+            s.bg(rgb(INK)).child(icon(
+                include_bytes!("../assets/icons/check.svg"),
+                15.,
+                WHITE,
+            ))
+        })
+}
+
 impl Visit {
     pub fn has_follow_up(&self) -> bool {
         !self.questions.is_empty() || !self.site_checks.is_empty()
+    }
+
+    /// KfW 458 applies to heat pumps; a PV-only visit gets the "no federal grant" note.
+    fn heat_pump(&self) -> bool {
+        self.scope.contains("Heat pump") || self.scope == "Site visit"
     }
 }
 
@@ -36,39 +65,67 @@ impl Visit {
 pub(super) struct FollowUp {
     pub open: bool,
     pub scroll: ScrollHandle,
+    /// Editable first message of a drafted chat.
     pub draft: Option<Entity<FieldInput>>,
+    pub chat: Option<ChatView>,
+    pub composing: bool,
+    loaded: bool,
     task: Option<Task<()>>,
+    poll: Option<Task<()>>,
     selected: Vec<String>,
     english: bool,
-    choosing: bool,
+    funding: bool,
     expanded: bool,
     checks_expanded: bool,
-    visit_time: bool,
     stale: bool,
     copied: bool,
     copy_failed: bool,
-    error: bool,
+    error: Option<String>,
+}
+
+#[derive(Debug, PartialEq)]
+enum Mode {
+    Choose,
+    Preview,
+    Conversation,
 }
 
 impl FollowUp {
     fn count(&self) -> usize {
-        self.selected.len() + usize::from(self.visit_time)
+        self.selected.len()
     }
 
     pub fn changed(&mut self, visit: &Visit) {
         self.selected
             .retain(|id| visit.questions.iter().any(|q| &q.id == id));
-        self.visit_time &= !visit.site_checks.is_empty();
         self.stale = self.task.is_some() || self.draft.is_some();
+    }
+
+    fn mode(&self) -> Mode {
+        match &self.chat {
+            _ if self.composing => Mode::Choose,
+            Some(chat) if chat.status == "draft" && self.draft.is_some() => Mode::Preview,
+            Some(chat) if chat.started() => Mode::Conversation,
+            _ => Mode::Choose,
+        }
+    }
+
+    /// Shown in the visit overview, even after every question has been answered.
+    pub fn visible(&self, visit: &Visit) -> bool {
+        self.draft.is_some()
+            || self.chat.as_ref().is_some_and(ChatView::started)
+            || visit.heat_pump()
     }
 
     pub fn action(&self) -> &'static str {
         if self.task.is_some() {
-            "Writing…"
-        } else if self.draft.is_some() {
-            "View draft"
-        } else {
-            "Create"
+            return "Working…";
+        }
+        match self.chat.as_ref().map(|c| c.status.as_str()) {
+            Some("draft") if self.draft.is_some() => "Review message",
+            Some("active") | Some("funding") => "Waiting for reply",
+            Some("completed") => "Answered",
+            _ => "Ask customer",
         }
     }
 }
@@ -77,7 +134,6 @@ impl Landing {
     pub(super) fn open_follow_up(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         let state = &mut self.follow_up;
         state.open = true;
-        state.choosing = state.draft.is_none();
         if state.count() == 0
             && let Some(first) = self.visit.questions.first()
         {
@@ -85,43 +141,156 @@ impl Landing {
         }
         state.scroll.set_offset(Default::default());
         win.focus(&self.root_focus, cx);
+        self.refresh_chat(cx);
         cx.notify();
     }
 
-    fn generate_follow_up(&mut self, cx: &mut Context<Self>) {
+    fn refresh_chat(&mut self, cx: &mut Context<Self>) {
+        let visit = self.visit.id.clone();
+        cx.spawn(async move |entity, cx| {
+            let result = customer_chat::latest(&visit).await;
+            let _ = entity.update(cx, |this, cx| {
+                if this.visit.id != visit {
+                    return;
+                }
+                if let Ok(chat) = result {
+                    this.show_chat(chat, cx);
+                }
+                this.follow_up.loaded = true;
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn show_chat(&mut self, chat: Option<ChatView>, cx: &mut Context<Self>) {
+        let state = &mut self.follow_up;
+        if let Some(view) = &chat {
+            if view.status == "draft" && state.draft.is_none() {
+                let text = view.draft_message.clone().unwrap_or_default();
+                state.draft = Some(cx.new(|cx| {
+                    FieldInput::new("WhatsApp message", "Message", text, cx).with_rows(8)
+                }));
+            }
+            if view.status != "draft" {
+                state.draft = None;
+            }
+        }
+        state.chat = chat;
+        self.watch_chat(cx);
+    }
+
+    /// Polls a running chat so new replies and the funding status appear without a reload.
+    fn watch_chat(&mut self, cx: &mut Context<Self>) {
+        let running = self.follow_up.chat.as_ref().is_some_and(ChatView::running);
+        if !running || self.follow_up.poll.is_some() {
+            return;
+        }
+        let visit = self.visit.id.clone();
+        self.follow_up.poll = Some(cx.spawn(async move |entity, cx| {
+            loop {
+                cx.background_executor().timer(Duration::from_secs(3)).await;
+                let result = customer_chat::latest(&visit).await;
+                let keep = entity
+                    .update(cx, |this, cx| {
+                        if this.visit.id != visit {
+                            return false;
+                        }
+                        if let Ok(Some(chat)) = result
+                            && this.follow_up.chat.as_ref() != Some(&chat)
+                        {
+                            this.follow_up.chat = Some(chat);
+                            cx.notify();
+                        }
+                        let running = this.follow_up.chat.as_ref().is_some_and(ChatView::running);
+                        if !running {
+                            this.follow_up.poll = None;
+                            // The answers were added as a source: pick up the checklist update.
+                            this.sync_visits(cx);
+                        }
+                        running
+                    })
+                    .unwrap_or(false);
+                if !keep {
+                    break;
+                }
+            }
+        }));
+    }
+
+    fn preview_chat(&mut self, cx: &mut Context<Self>) {
         let visit = self.visit.id.clone();
         let state = &mut self.follow_up;
         let ids = state.selected.clone();
         let english = state.english;
-        let visit_time = state.visit_time;
-        state.error = false;
+        let funding = state.funding;
+        state.error = None;
         state.copied = false;
         state.copy_failed = false;
         state.stale = false;
         state.scroll.set_offset(Default::default());
         state.task = Some(cx.spawn(async move |entity, cx| {
-            let result = api::follow_up(&visit, english, ids, visit_time).await;
+            let result = customer_chat::draft(&visit, ids, funding, english).await;
             let _ = entity.update(cx, |this, cx| {
-                let state = &mut this.follow_up;
-                state.task = None;
-                if let Ok(reply) = result
-                    && !reply.message.trim().is_empty()
-                {
-                    let body = cx.new(|cx| {
-                        FieldInput::new("WhatsApp message", "Message", reply.message, cx)
-                            .with_rows(4)
-                    });
-                    cx.observe(&body, |this, _, cx| {
-                        this.follow_up.copied = false;
-                        this.follow_up.copy_failed = false;
-                        cx.notify();
-                    })
-                    .detach();
-                    state.draft = Some(body);
-                    state.choosing = false;
-                } else {
-                    state.error = true;
-                    this.sync_visits(cx);
+                this.follow_up.task = None;
+                match result {
+                    Ok(chat) => {
+                        this.follow_up.draft = None;
+                        this.follow_up.composing = false;
+                        this.show_chat(Some(chat), cx);
+                    }
+                    Err(e) => {
+                        this.follow_up.error = Some(e);
+                        this.sync_visits(cx);
+                    }
+                }
+                cx.notify();
+            });
+        }));
+        cx.notify();
+    }
+
+    fn approve_chat(&mut self, cx: &mut Context<Self>) {
+        let (Some(chat), Some(field)) = (self.follow_up.chat.clone(), self.follow_up.draft.clone())
+        else {
+            return;
+        };
+        let visit = self.visit.id.clone();
+        let message = field.read(cx).text().trim().to_owned();
+        self.follow_up.error = None;
+        self.follow_up.task = Some(cx.spawn(async move |entity, cx| {
+            let result = customer_chat::approve(&visit, &chat.id, message).await;
+            let _ = entity.update(cx, |this, cx| {
+                this.follow_up.task = None;
+                match result {
+                    Ok(chat) => {
+                        this.follow_up.scroll.set_offset(Default::default());
+                        this.show_chat(Some(chat), cx);
+                    }
+                    Err(e) => this.follow_up.error = Some(e),
+                }
+                cx.notify();
+            });
+        }));
+        cx.notify();
+    }
+
+    pub(super) fn close_customer_chat(&mut self, cx: &mut Context<Self>) {
+        let Some(chat) = self.follow_up.chat.clone() else {
+            return;
+        };
+        let visit = self.visit.id.clone();
+        self.follow_up.task = Some(cx.spawn(async move |entity, cx| {
+            let result = customer_chat::close(&visit, &chat.id).await;
+            let _ = entity.update(cx, |this, cx| {
+                this.follow_up.task = None;
+                match result {
+                    Ok(chat) => {
+                        this.follow_up.poll = None;
+                        this.show_chat(Some(chat), cx);
+                        this.sync_visits(cx);
+                    }
+                    Err(e) => this.follow_up.error = Some(e),
                 }
                 cx.notify();
             });
@@ -142,13 +311,11 @@ impl Landing {
         &self,
         index: usize,
         title: &str,
-        id: Option<String>,
+        id: String,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
         let state = &self.follow_up;
-        let checked = id
-            .as_ref()
-            .map_or(state.visit_time, |id| state.selected.contains(id));
+        let checked = state.selected.contains(&id);
         let active = checked || state.count() < MAX_QUESTIONS;
         button(("ask", index), title.to_owned())
             .role(gpui::Role::CheckBox)
@@ -167,37 +334,56 @@ impl Landing {
                     .min_w_0()
                     .line_height(px(20.)),
             )
-            .child(
-                div()
-                    .size(px(20.))
-                    .flex()
-                    .flex_shrink_0()
-                    .items_center()
-                    .justify_center()
-                    .border_1()
-                    .rounded_sm()
-                    .border_color(rgb(if checked { INK } else { MUTED }))
-                    .when(checked, |s| {
-                        s.bg(rgb(INK)).child(icon(
-                            include_bytes!("../assets/icons/check.svg"),
-                            15.,
-                            WHITE,
-                        ))
-                    }),
-            )
+            .child(checkbox(checked))
             .when(!active, |s| s.tab_stop(false).opacity(0.5).cursor_default())
             .when(active, |s| {
                 s.hover(|s| s.bg(rgb(TINT)))
                     .on_click(cx.listener(move |this, _, _, cx| {
                         let state = &mut this.follow_up;
-                        match &id {
-                            Some(id) if checked => state.selected.retain(|v| v != id),
-                            Some(id) => state.selected.push(id.clone()),
-                            None => state.visit_time = !checked,
+                        if checked {
+                            state.selected.retain(|v| v != &id);
+                        } else {
+                            state.selected.push(id.clone());
                         }
                         cx.notify();
                     }))
             })
+    }
+
+    fn funding_row(&self, cx: &mut Context<Self>) -> Stateful<Div> {
+        let checked = self.follow_up.funding;
+        let detail = if self.visit.heat_pump() {
+            "KfW 458 for the heat pump, asked last. Answers stay private. You only see the estimated total."
+        } else {
+            "PV only: tells the customer there is no federal grant."
+        };
+        button("include-funding", "Include funding check")
+            .role(gpui::Role::CheckBox)
+            .aria_toggled(if checked {
+                gpui::Toggled::True
+            } else {
+                gpui::Toggled::False
+            })
+            .w_full()
+            .gap_2()
+            .rounded_md()
+            .px_1()
+            .py_1()
+            .hover(|s| s.bg(rgb(TINT)))
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .flex_1()
+                    .min_w_0()
+                    .child(label("Include funding check", 15., INK).line_height(px(20.)))
+                    .child(label(detail, 13., MUTED).line_height(px(18.))),
+            )
+            .child(checkbox(checked))
+            .on_click(cx.listener(move |this, _, _, cx| {
+                this.follow_up.funding = !checked;
+                cx.notify();
+            }))
     }
 
     fn site_checks(&self, cx: &mut Context<Self>) -> Div {
@@ -261,93 +447,155 @@ impl Landing {
             .min_w_0()
             .flex_1()
             .line_height(px(22.));
-        let mut page = div().flex().flex_col().p_4().gap_3();
+        let page = div().flex().flex_col().w_full().min_w_0().p_4().gap_3();
         let has_checks = !self.visit.site_checks.is_empty();
+        if !state.loaded {
+            return page.child(name).child(label("Loading…", 15., MUTED));
+        }
+        let error = state.error.clone().map(|e| {
+            label(format!("Couldn’t reach the server. {e}"), 14., 0xa81d12).line_height(px(20.))
+        });
+        let page = match state.mode() {
+            Mode::Conversation => {
+                let chat = state.chat.clone().unwrap_or_default();
+                page.child(name)
+                    .children(error)
+                    .child(self.customer_chat_view(&chat, cx))
+            }
+            Mode::Preview => page
+                .child(name)
+                .children(error)
+                .child(self.preview_page(cx)),
+            Mode::Choose => page
+                .children(error)
+                .child(self.choose_page(name, height, has_checks, cx)),
+        };
+        page.when(has_checks, |s| s.child(self.site_checks(cx)))
+    }
+
+    fn primary(id: &'static str, name: &'static str, enabled: bool) -> Stateful<Div> {
+        button(id, name)
+            .rounded_full()
+            .justify_center()
+            .w_full()
+            .min_h(px(48.))
+            .bg(rgb(INK))
+            .when(enabled, |s| s.hover(|s| s.bg(rgb(0x34343a))))
+            .when(!enabled, |s| {
+                s.opacity(0.45).cursor_default().tab_stop(false)
+            })
+            .child(label(name, 15., WHITE).font_weight(FontWeight::MEDIUM))
+    }
+
+    fn preview_page(&self, cx: &mut Context<Self>) -> Div {
+        let state = &self.follow_up;
+        let Some(field) = state.draft.clone() else {
+            return div();
+        };
+        let busy = state.task.is_some();
+        let enabled = !busy && !field.read(cx).text().trim().is_empty();
+        let funding = state.chat.as_ref().is_some_and(|c| c.funding.requested);
+        div()
+            .flex()
+            .flex_col()
+            .gap_3()
+            .child(heading("first-message", "First message", 3, 16.))
+            .when(state.stale, |s| {
+                s.child(label(
+                    "The checklist changed. Review the questions before sending.",
+                    14.,
+                    0x855307,
+                ))
+            })
+            .child(field.clone())
+            .child(
+                div()
+                    .flex()
+                    .flex_col()
+                    .gap_1()
+                    .px_3()
+                    .py_2()
+                    .rounded_xl()
+                    .bg(rgb(TINT))
+                    .child(
+                        label("After you approve", 13., 0x071b71).font_weight(FontWeight::SEMIBOLD),
+                    )
+                    .child(
+                        label(
+                            "The assistant answers the customer on its own. It asks again only about the selected points, at most twice, then thanks them. No prices, no advice.",
+                            13.,
+                            INK,
+                        )
+                        .line_height(px(18.)),
+                    )
+                    .when(funding, |s| {
+                        s.child(
+                            label(
+                                "Funding answers stay private. You see only the estimated total.",
+                                13.,
+                                INK,
+                            )
+                            .line_height(px(18.)),
+                        )
+                    }),
+            )
+            .when(state.copy_failed, |s| {
+                s.child(label(
+                    "Clipboard unavailable. Select the message to copy it.",
+                    13.,
+                    0x855307,
+                ))
+            })
+            .child(
+                Self::primary(
+                    "approve-send",
+                    if busy { "Sending…" } else { "Approve and send" },
+                    enabled,
+                )
+                .when(enabled, |s| {
+                    s.on_click(cx.listener(|this, _, win, cx| {
+                        win.dismiss_virtual_keyboard();
+                        this.approve_chat(cx);
+                    }))
+                }),
+            )
+            .child(
+                div()
+                    .flex()
+                    .flex_wrap()
+                    .justify_center()
+                    .gap_2()
+                    .child(ghost("change-questions", "Change selection").on_click(
+                        cx.listener(|this, _, win, cx| {
+                            win.dismiss_virtual_keyboard();
+                            this.follow_up.composing = true;
+                            this.follow_up.scroll.set_offset(Default::default());
+                            cx.notify();
+                        }),
+                    ))
+                    .child(
+                        ghost(
+                            "copy-draft",
+                            if state.copied {
+                                "Copied, not tracked"
+                            } else {
+                                "Copy text instead"
+                            },
+                        )
+                        .on_click(
+                            cx.listener(move |this, _, _, cx| this.copy_draft(field.clone(), cx)),
+                        ),
+                    ),
+            )
+    }
+
+    fn choose_page(&self, name: Div, height: f32, has_checks: bool, cx: &mut Context<Self>) -> Div {
+        let state = &self.follow_up;
+        let mut page = div().flex().flex_col().gap_3();
         if state.task.is_some() {
             return page
                 .child(name)
                 .child(label("Writing message…", 15., MUTED));
-        }
-        let primary = |id, name: &'static str, enabled| {
-            button(id, name)
-                .rounded_md()
-                .justify_center()
-                .w_full()
-                .min_h(px(48.))
-                .bg(rgb(INK))
-                .when(enabled, |s| s.hover(|s| s.bg(rgb(0x34343a))))
-                .when(!enabled, |s| {
-                    s.opacity(0.45).cursor_default().tab_stop(false)
-                })
-                .child(label(name, 15., WHITE).font_weight(FontWeight::MEDIUM))
-        };
-        if let Some(field) = state.draft.clone()
-            && !state.choosing
-        {
-            let enabled = !field.read(cx).text().trim().is_empty();
-            return page
-                .child(name)
-                .when(state.stale, |s| {
-                    s.child(label(
-                        "The checklist changed. Review the questions before sharing.",
-                        14.,
-                        0x855307,
-                    ))
-                })
-                .child(field.clone())
-                .when(state.copy_failed, |s| {
-                    s.child(label(
-                        "Clipboard unavailable. Select the message to copy it.",
-                        13.,
-                        0x855307,
-                    ))
-                })
-                .child(
-                    primary(
-                        "copy-draft",
-                        if state.copied {
-                            "Copied"
-                        } else {
-                            "Copy message"
-                        },
-                        enabled,
-                    )
-                    .when(enabled, |s| {
-                        s.on_click(
-                            cx.listener(move |this, _, _, cx| this.copy_draft(field.clone(), cx)),
-                        )
-                    }),
-                )
-                .when(self.visit.has_follow_up(), |s| {
-                    s.child(
-                        button("change-questions", "Change questions or language")
-                            .rounded_md()
-                            .justify_center()
-                            .hover(|s| s.bg(rgb(TINT)))
-                            .child(label("Change questions or language", 14., 0x2350c8))
-                            .on_click(cx.listener(|this, _, win, cx| {
-                                win.dismiss_virtual_keyboard();
-                                this.follow_up.choosing = true;
-                                this.follow_up.scroll.set_offset(Default::default());
-                                cx.notify();
-                            })),
-                    )
-                })
-                .when(has_checks, |s| s.child(self.site_checks(cx)));
-        }
-        if !self.visit.has_follow_up() {
-            return page.child(name).child(label(
-                "No open customer questions or site checks.",
-                15.,
-                MUTED,
-            ));
-        }
-        if state.error {
-            page = page.child(label(
-                "Couldn’t create the draft. Check your selection and try again.",
-                14.,
-                0xa81d12,
-            ));
         }
         let available = &self.visit.questions;
         // Leave room for the first installer checks above the capture toolbar.
@@ -359,7 +607,10 @@ impl Landing {
             .enumerate()
             .filter(|(i, q)| !visible(*i, q))
             .count();
-        let enabled = (1..=MAX_QUESTIONS).contains(&state.count()) && self.can_save();
+        let enabled = (state.count() <= MAX_QUESTIONS)
+            && (state.count() > 0 || state.funding)
+            && self.can_save();
+        let running = state.chat.as_ref().is_some_and(ChatView::running);
         page = page
             .child(
                 div().flex().items_center().gap_1().child(name).children(
@@ -408,7 +659,7 @@ impl Landing {
                             .iter()
                             .enumerate()
                             .filter(|(i, q)| hidden <= 1 || state.expanded || visible(*i, q))
-                            .map(|(i, q)| self.question_row(i, &q.label, Some(q.id.clone()), cx)),
+                            .map(|(i, q)| self.question_row(i, &q.label, q.id.clone(), cx)),
                     )
                     .when(hidden > 1, |s| {
                         s.child(
@@ -419,50 +670,47 @@ impl Landing {
                                 })),
                         )
                     })
-                    .when(has_checks, |s| {
-                        s.child(self.question_row(
-                            available.len(),
-                            "When a specialist can visit",
-                            None,
-                            cx,
-                        ))
-                    }),
+                    .child(div().border_t_1().border_color(rgb(LINE)).mt_1().pt_1().child(self.funding_row(cx))),
             )
             .when(!self.visit.cached_only, |s| {
                 s.child(label(
-                    "The model service receives the first name and selected questions.",
+                    "The assistant reads the customer’s replies with the model service. Funding replies are never sent to it.",
                     13.,
                     MUTED,
+                ).line_height(px(18.)))
+            })
+            .when(running, |s| {
+                s.child(label(
+                    "A chat with this customer is still running. Stop it before starting another.",
+                    14.,
+                    0x855307,
                 ))
             })
             .child(
-                primary(
-                    "draft-message",
-                    if state.draft.is_some() {
-                        "Replace draft"
-                    } else {
-                        "Create message"
-                    },
-                    enabled,
-                )
-                .when(enabled, |s| {
-                    s.on_click(cx.listener(|this, _, _, cx| this.generate_follow_up(cx)))
-                }),
-            )
-            .when(state.draft.is_some(), |s| {
-                s.child(
-                    button("keep-draft", "Keep draft")
-                        .rounded_md()
-                        .justify_center()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(label("Keep draft", 14., INK))
-                        .on_click(cx.listener(|this, _, _, cx| {
-                            this.follow_up.choosing = false;
-                            cx.notify();
-                        })),
-                )
-            });
-        page.when(has_checks, |s| s.child(self.site_checks(cx)))
+                Self::primary("draft-message", "Preview message", enabled && !running).when(
+                    enabled && !running,
+                    |s| s.on_click(cx.listener(|this, _, _, cx| this.preview_chat(cx))),
+                ),
+            );
+        if state.composing
+            && state
+                .chat
+                .as_ref()
+                .is_some_and(|c| c.started() || c.status == "draft")
+        {
+            let back = if self.follow_up.chat.as_ref().is_some_and(|c| c.running()) {
+                "Back to the running chat"
+            } else {
+                "Back to the last chat"
+            };
+            page = page.child(ghost("back-to-chat", back).on_click(cx.listener(
+                |this, _, _, cx| {
+                    this.follow_up.composing = false;
+                    cx.notify();
+                },
+            )));
+        }
+        page
     }
 
     fn copy_draft(&mut self, field: Entity<FieldInput>, cx: &mut Context<Self>) {
@@ -504,7 +752,7 @@ impl Landing {
 
     pub(super) fn leave_follow_up(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         self.follow_up.open = false;
-        self.follow_up.choosing = false;
+        self.follow_up.composing = false;
         win.dismiss_virtual_keyboard();
         win.focus(&self.root_focus, cx);
         self.set_pane(Pane::Visit, cx);
@@ -517,7 +765,7 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn resolving_questions_and_checks_updates_the_draft_choices_independently() {
+    fn resolving_questions_updates_the_choices() {
         let mut wire = json!({
             "checklist": {"blocks":[{"name":"PV","segments":[{"name":"Roof","items":[
                 {"id":"hidden","type":"Freetext","title":"Hidden"},
@@ -533,21 +781,41 @@ mod tests {
         assert_eq!(visit.site_checks, vec![(1, "Roof pitch".into())]);
         let mut follow = FollowUp {
             selected: vec!["customer".into()],
-            visit_time: true,
             ..Default::default()
         };
-        assert_eq!(follow.count(), 2);
+        assert_eq!(follow.count(), 1);
         wire["followUpQuestions"] = json!([]);
         wire["items"]["customer"] = json!({"status":"filled","value":"123"});
         visit.apply_checklist(serde_json::from_value(wire.clone()).unwrap());
         follow.changed(&visit);
         assert!(visit.has_follow_up());
         assert!(follow.selected.is_empty());
-        assert!(follow.visit_time);
         wire["items"]["check"] = json!({"status":"filled","value":"30°"});
         visit.apply_checklist(serde_json::from_value(wire).unwrap());
         follow.changed(&visit);
         assert!(!visit.has_follow_up());
         assert_eq!(follow.count(), 0);
+    }
+
+    #[test]
+    fn a_sent_chat_shows_the_conversation_until_a_new_survey_is_started() {
+        let mut follow = FollowUp::default();
+        assert_eq!(follow.mode(), Mode::Choose);
+        assert_eq!(follow.action(), "Ask customer");
+        follow.chat = Some(ChatView {
+            status: "active".into(),
+            approved_at: Some("2026-12-12T10:00:00Z".into()),
+            ..Default::default()
+        });
+        assert_eq!(follow.mode(), Mode::Conversation);
+        assert_eq!(follow.action(), "Waiting for reply");
+        follow.composing = true;
+        assert_eq!(follow.mode(), Mode::Choose);
+        follow.composing = false;
+        follow.chat = Some(ChatView {
+            status: "closed".into(),
+            ..Default::default()
+        });
+        assert_eq!(follow.mode(), Mode::Choose);
     }
 }
