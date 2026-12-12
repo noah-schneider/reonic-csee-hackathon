@@ -13,6 +13,7 @@ type CaptureCamera = NonNullable<ReconstructionJob['view']> & { name?: string }
 
 type SplatViewerProps = {
   url: string
+  fileName: string
   sceneUrl?: string
   view?: ReconstructionJob['view']
   visible?: boolean
@@ -26,7 +27,7 @@ type SplatViewerProps = {
   onCameraChange?: (index: number) => void
 }
 
-export default function SplatViewer({ url, sceneUrl, view, visible = true, measurementMode = false, measurementPoints = [], measurements = [], metersPerUnit, onMeasurePoint, onMeasurementModeChange, cameraRequest, onCameraChange }: SplatViewerProps) {
+export default function SplatViewer({ url, fileName, sceneUrl, view, visible = true, measurementMode = false, measurementPoints = [], measurements = [], metersPerUnit, onMeasurePoint, onMeasurementModeChange, cameraRequest, onCameraChange }: SplatViewerProps) {
   const hostRef = useRef<HTMLDivElement>(null)
   const overlayRef = useRef<HTMLDivElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
@@ -194,7 +195,7 @@ export default function SplatViewer({ url, sceneUrl, view, visible = true, measu
         cancel() { return reader.cancel().catch(() => {}) },
       })
       if (disposed) { await reader.cancel().catch(() => {}); return undefined }
-      const model = new SplatMesh({ stream, streamLength: total || undefined, fileName: 'model.ply', extSplats: true, minRaycastOpacity: 0.09 })
+      const model = new SplatMesh({ stream, streamLength: total || undefined, fileName, extSplats: true, minRaycastOpacity: 0.09 })
       splats = model
       scene.add(model)
       await model.initialized
@@ -482,7 +483,7 @@ export default function SplatViewer({ url, sceneUrl, view, visible = true, measu
     // start a second large download, decoder, or WebGL context.
     queueMicrotask(() => { if (!disposed) release = initialize() || (() => {}) })
     return () => { disposed = true; abort.abort(); release() }
-  }, [url, sceneUrl, poseKey, retryKey])
+  }, [url, fileName, sceneUrl, poseKey, retryKey])
 
   const changeMode = (next: Mode) => {
     if (modeRef.current === next) { modeChangeRef.current(next); return }

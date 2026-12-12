@@ -1,0 +1,5 @@
+*.spz binary
+*.mp4 binary
+*.json text eol=lf
+plan.json linguist-generated=true
+scene.json linguist-generated=true

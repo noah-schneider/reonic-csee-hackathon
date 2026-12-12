@@ -1,0 +1,36 @@
+{
+  "id": "d0b8164a-1650-4042-bbb6-97364d453ee3",
+  "title": "Haus 27 · Rundgang",
+  "createdAt": "2026-12-12T06:51:22.005237+00:00",
+  "source": {
+    "name": "haus-27.mp4",
+    "bytes": 13763750,
+    "sha256": "0ebaa9668aba3c86812f9c1fa72797dc04750140c27c3b20913764ba7e2e412c",
+    "durationSeconds": 96.333333,
+    "author": "Lokale Blender-Simulation mit Materialien von Poly Haven",
+    "sourceUrl": "https://polyhaven.com/a/meadow",
+    "licenseUrl": "https://polyhaven.com/license",
+    "description": "Synthetische Aufnahme mit metrischer Kameraspur. Der Weg führt von der Fassade durch den Wohnraum in den Technikraum und zurück. Das Video ist für die Demo komprimiert."
+  },
+  "metrics": {
+    "framesExtracted": 289,
+    "framesRegistered": 289,
+    "cameraCount": 289,
+    "sparsePoints": 94721,
+    "meanReprojectionError": 0.5059077508634757,
+    "meanTrackLength": 7.025580388720559,
+    "iterations": 30000,
+    "iteration": 30000,
+    "splatCount": 1545896,
+    "psnr": 27.56275,
+    "ssim": 0.8962,
+    "heldOutViews": 37,
+    "evaluationRenders": 37
+  },
+  "warnings": [
+    {
+      "code": "CAPTURED_SURFACES_ONLY",
+      "message": "Das Modell zeigt aufgenommene Oberflächen. Verdeckte oder nicht gefilmte Bereiche sind nicht verifiziert."
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Challenge materials for the Reonic track of the 2026 CSEE × OpenAI Hackathon. B
 
 ## Video reconstruction
 
+**Try Haus 27** — [Download the standalone 3D walkthrough](https://github.com/noah-schneider/reonic-csee-hackathon/releases/download/3dgs-haus27-v1/Reonic-Haus27-3DGS.html) and open the HTML file in a browser with WebGL 2. To build it yourself, use Node.js 24 and run `npm ci` followed by `npm run demo` in `visualizer/` on this branch. See [running and packaging the demo](reconstruction/demo/README.md#run-the-pretrained-demo) for the offline build and controls.
+
 The [local video-to-3D workflow](reconstruction/README.md) reconstructs visible exterior and interior surfaces from moving video using COLMAP and 3D Gaussian Splatting. Open the reconstruction tab in the visualizer to upload a capture, inspect the recovered views and compare rendered details to held-out camera images. Use the checklist tab for the existing checklist demo.
 
 The [connected walkthrough demo](reconstruction/demo/README.md) includes an automatically derived floor plan, room areas and two-point measurements in the plan and 3D model. Ordinary uploads need a known length to obtain metric scale.

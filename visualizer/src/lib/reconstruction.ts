@@ -33,7 +33,7 @@ export interface ReconstructionJob {
     evaluationRenders?: number | null
   }
   warnings?: Array<{ code: string; message: string; action?: string }>
-  artifacts?: { splatUrl?: string; sceneUrl?: string; sourceUrl?: string; previewUrl?: string; referenceUrl?: string; logUrl?: string; planUrl?: string }
+  artifacts?: { splatUrl?: string; splatFormat?: 'ply' | 'spz'; sceneUrl?: string; sourceUrl?: string; previewUrl?: string; referenceUrl?: string; logUrl?: string; planUrl?: string }
   view?: { position: Vector3Tuple; target: Vector3Tuple; up?: Vector3Tuple; fov?: number; aspect?: number }
   error?: { message?: string; stage?: string } | string | null
 }

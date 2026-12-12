@@ -2,6 +2,31 @@
 
 This synthetic capture follows one continuous camera path from the facade through the living room and equipment room, then back toward the entrance. Reconstruction receives RGB images and an optional metric camera track. The renderer's meshes and room dimensions are not supplied to reconstruction.
 
+## Run the pretrained demo
+
+For a presentation, sign into GitHub with repository access and [download Reonic-Haus27-3DGS.html](https://github.com/noah-schneider/reonic-csee-hackathon/releases/download/3dgs-haus27-v1/Reonic-Haus27-3DGS.html) (about 66 MB). Open the downloaded file in a current desktop browser with WebGL 2 and hardware acceleration. The video, model, floor plan, fonts and viewer are bundled together. The demo runs without a reconstruction service, CUDA, API keys or an internet connection. If your browser restricts local HTML, use the local server below.
+
+To run from source, install Git and Node.js 24 with npm. Run these commands from a new directory.
+
+```sh
+git clone --depth 1 --single-branch --branch experimental/video-to-3d https://github.com/noah-schneider/reonic-csee-hackathon.git
+cd reonic-csee-hackathon/visualizer
+npm ci
+npm run demo
+```
+
+The development server opens [the viewer](http://127.0.0.1:4173/) on this computer. Stop it with Ctrl+C. If port 4173 is busy, use `npm run demo -- --port 4175`. On Windows, `npm.cmd` also works if PowerShell blocks `npm.ps1`.
+
+Run `npm run build:demo` in `visualizer/` to create **one portable file**, `dist-demo/index.html`. Copy or rename that file freely. The regular `npm run build` still targets the local reconstruction service and excludes the demo assets.
+
+- **Rundgang starten** follows the 289 recorded camera positions. Drag the slider to jump to a view.
+- **Grundriss** shows the two inferred rooms. Pick a room to open it in 3D.
+- **Messen** in 3D or **Strecke messen** in the plan measures between two points. Saved measurements belong to the browser. Use **SVG exportieren** to take the annotated plan with you.
+
+The [fixture](../../visualizer/fixtures/haus-27/) contains a lossy Spark SPZ v3 export of all 1,545,896 splats and a smaller H.264 video with the same 289 views. Quality scores and the reference comparison describe the original training run. Dimensions are estimates. Uploading new video and training another model require the [full reconstruction service](../README.md).
+
+## Regenerate the synthetic capture
+
 Complete the [reconstruction setup](../README.md) first. Generation also needs Blender on PATH, an NVIDIA GPU supported by Cycles OptiX, and FFmpeg on PATH. The renderer uses AgX, the Blender 4+ Principled BSDF inputs, GPU rendering, and OptiX denoising. `setup.ps1` does not install Blender. The encoding script needs Python 3.11 or newer.
 
 Run these commands from the repository root. Rendering all frames can take substantial time and uses the GPU.

@@ -3,6 +3,9 @@ import { ArrowDownToLine, ArrowRight, ArrowUpRight, Box, Camera, Check, ChevronR
 import { fetchReconstruction, formatBytes, isActiveJob, stageLabels, uploadReconstruction, type CaptureType, type ReconstructionHealth, type ReconstructionJob, type ReconstructionStage } from '@/lib/reconstruction'
 import PlanWorkspace from './PlanWorkspace'
 
+// Vite drops the dynamic import and all capture assets from normal builds.
+const demo = import.meta.env.MODE === 'demo' ? (await import('@/lib/haus27')).default : undefined
+
 const number = (value?: number | null, digits = 0) => value == null || !Number.isFinite(value) ? '–' : value.toLocaleString('de-DE', { maximumFractionDigits: digits })
 const captureLabels = { interior: 'Innenraum', exterior: 'Außenansicht', mixed: 'Innen & außen' }
 const statusLabels = { queued: 'Wartet', running: 'In Arbeit', complete: 'Bereit zur Prüfung', failed: 'Fehlgeschlagen', cancelled: 'Abgebrochen' }
@@ -120,7 +123,7 @@ function QualityEvidence({ job }: { job: ReconstructionJob }) {
       <div><span>Strukturvergleich · SSIM</span><strong>{number(m.ssim, 3)}</strong><p>{m.ssim == null ? 'Noch keine Messung verfügbar.' : 'Ähnlichkeit zur Aufnahme; 1 ist identisch.'}</p></div>
     </div>
     <details className="quality-details"><summary>Weitere Messwerte<ChevronRight size={14} /></summary><dl><div><dt>Kamerapositionen</dt><dd>{number(m.cameraCount)}</dd></div><div><dt>Reprojektionsfehler</dt><dd>{number(m.meanReprojectionError, 3)} px</dd></div><div><dt>Mittlere Track-Länge</dt><dd>{number(m.meanTrackLength, 2)}</dd></div><div><dt>Geometrische Stützpunkte</dt><dd>{number(m.sparsePoints)}</dd></div><div><dt>Zurückgehaltene Ansichten</dt><dd>{number(m.heldOutViews)}</dd></div><div><dt>Gerenderte Prüfbilder</dt><dd>{number(m.evaluationRenders)}</dd></div></dl></details>
-    <p className="evidence-note"><Info size={15} />Diese Werte bewerten die Bildrekonstruktion. Sie bestätigen weder vollständige Abdeckung noch maßhaltige Geometrie.</p>
+    <p className="evidence-note"><Info size={15} />{demo && 'Die Werte stammen aus dem Training vor der SPZ-Komprimierung. '}Diese Werte bewerten die Bildrekonstruktion. Sie bestätigen weder vollständige Abdeckung noch maßhaltige Geometrie.</p>
   </section>
 }
 
@@ -134,30 +137,31 @@ function ImageComparison({ job }: { job: ReconstructionJob }) {
 function SourcePanel({ job }: { job: ReconstructionJob }) {
   const sourceUrl = safeExternalUrl(job.source?.sourceUrl)
   const licenseUrl = safeExternalUrl(job.source?.licenseUrl)
-  return <section className="panel source-panel"><div className="panel-heading"><h3>Originalaufnahme</h3><Film size={18} /></div>{job.artifacts?.sourceUrl ? <video key={job.artifacts.sourceUrl} src={job.artifacts.sourceUrl} controls preload="metadata" /> : <p className="muted">Video noch nicht verfügbar.</p>}<strong className="source-name">{job.source?.name || job.source?.filename || job.title}</strong><p className="source-meta">{formatBytes(job.source?.bytes)}{job.source?.durationSeconds != null && <> · {Math.round(job.source.durationSeconds)} Sekunden</>}{job.captureType && <> · {captureLabels[job.captureType]}</>}</p>{job.source?.description && <p className="source-description">{job.source.description}</p>}{(sourceUrl || job.source?.author || job.source?.licenseNote || licenseUrl) && <div className="source-provenance">{job.source?.author && <span>Quelle: {job.source.author}</span>}<div>{sourceUrl && <a href={sourceUrl} target="_blank" rel="noreferrer">Originalquelle<ArrowUpRight size={12} /></a>}{licenseUrl && <a href={licenseUrl} target="_blank" rel="noreferrer">Lizenz<ArrowUpRight size={12} /></a>}</div>{job.source?.licenseNote && <p>{job.source.licenseNote}</p>}</div>}</section>
+  return <section className="panel source-panel"><div className="panel-heading"><h3>{demo ? 'Video zum Rundgang' : 'Originalaufnahme'}</h3><Film size={18} /></div>{job.artifacts?.sourceUrl ? <video key={job.artifacts.sourceUrl} src={job.artifacts.sourceUrl} controls preload="metadata" /> : <p className="muted">Video noch nicht verfügbar.</p>}<strong className="source-name">{job.source?.name || job.source?.filename || job.title}</strong><p className="source-meta">{formatBytes(job.source?.bytes)}{job.source?.durationSeconds != null && <> · {Math.round(job.source.durationSeconds)} Sekunden</>}{job.captureType && <> · {captureLabels[job.captureType]}</>}</p>{job.source?.description && <p className="source-description">{job.source.description}</p>}{(sourceUrl || job.source?.author || job.source?.licenseNote || licenseUrl) && <div className="source-provenance">{job.source?.author && <span>Quelle: {job.source.author}</span>}<div>{sourceUrl && <a href={sourceUrl} target="_blank" rel="noreferrer">Originalquelle<ArrowUpRight size={12} /></a>}{licenseUrl && <a href={licenseUrl} target="_blank" rel="noreferrer">Lizenz<ArrowUpRight size={12} /></a>}</div>{job.source?.licenseNote && <p>{job.source.licenseNote}</p>}</div>}</section>
 }
 
 function Downloads({ job }: { job: ReconstructionJob }) {
   const links = [
-    { url: job.artifacts?.splatUrl, label: '3D-Modell', detail: 'Gaussian Splat · PLY', icon: Box },
-    { url: job.artifacts?.sceneUrl, label: 'Szenendaten', detail: 'Kameras & Messwerte · JSON', icon: Layers3 },
+    { url: job.artifacts?.splatUrl, name: demo && 'haus-27.spz', label: '3D-Modell', detail: `Gaussian Splat · ${job.artifacts?.splatFormat?.toUpperCase() ?? 'PLY'}`, icon: Box },
+    { url: job.artifacts?.sceneUrl, name: demo && 'scene.json', label: 'Szenendaten', detail: 'Kameras & Messwerte · JSON', icon: Layers3 },
     { url: job.artifacts?.logUrl, label: 'Verarbeitungsprotokoll', detail: 'Ablauf & Fehlermeldungen · TXT', icon: Film },
   ]
-  return <section className="panel download-panel"><div className="panel-heading"><h3>Dateien</h3><ArrowDownToLine size={18} /></div>{links.filter((link) => link.url).map(({ url, label, detail, icon: Icon }) => <a key={label} href={url} download><span className="download-icon"><Icon size={18} /></span><span><strong>{label}</strong><small>{detail}</small></span><ArrowDownToLine size={15} /></a>)}{!links.some((link) => link.url) && <p className="muted">Nach der Verarbeitung verfügbar.</p>}</section>
+  return <section className="panel download-panel"><div className="panel-heading"><h3>Dateien</h3><ArrowDownToLine size={18} /></div>{links.filter((link) => link.url).map(({ url, name, label, detail, icon: Icon }) => <a key={label} href={url} download={name ?? true}><span className="download-icon"><Icon size={18} /></span><span><strong>{label}</strong><small>{detail}</small></span><ArrowDownToLine size={15} /></a>)}{!links.some((link) => link.url) && <p className="muted">Nach der Verarbeitung verfügbar.</p>}</section>
 }
 
 export default function ReconstructionWorkspace() {
-  const [jobs, setJobs] = useState<ReconstructionJob[]>([])
-  const [selectedId, setSelectedId] = useState<string | undefined>(() => new URLSearchParams(location.search).get('job') || undefined)
+  const [jobs, setJobs] = useState<ReconstructionJob[]>(demo ? [demo] : [])
+  const [selectedId, setSelectedId] = useState<string | undefined>(() => demo?.id || new URLSearchParams(location.search).get('job') || undefined)
   const [composing, setComposing] = useState(false)
   const [health, setHealth] = useState<ReconstructionHealth>()
   const [connectionError, setConnectionError] = useState<string>()
   const [healthError, setHealthError] = useState<string>()
   const [actionError, setActionError] = useState<string>()
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(!demo)
   const [busy, setBusy] = useState(false)
   const [refreshKey, setRefreshKey] = useState(0)
   useEffect(() => {
+    if (demo) return
     const abort = new AbortController()
     let timer: ReturnType<typeof setTimeout>
     const refresh = async () => {
@@ -193,6 +197,7 @@ export default function ReconstructionWorkspace() {
     setSelectedId(job.id)
     setComposing(false)
     setActionError(undefined)
+    if (location.protocol === 'file:') return
     const url = new URL(location.href)
     if (selected?.id !== job.id) url.searchParams.delete('view')
     url.searchParams.set('job', job.id)
@@ -212,14 +217,14 @@ export default function ReconstructionWorkspace() {
     finally { setBusy(false) }
   }
   return <main className="reconstruction-workspace">
-    <div className="workspace-intro"><h1>Gebäude in 3D erkunden</h1><button className="primary-button" type="button" onClick={() => { setComposing(true); setActionError(undefined) }}><Plus size={17} />Neue Aufnahme</button></div>
+    <div className="workspace-intro"><h1>Gebäude in 3D erkunden</h1>{demo ? <span className="eyebrow">Demo · Haus 27</span> : <button className="primary-button" type="button" onClick={() => { setComposing(true); setActionError(undefined) }}><Plus size={17} />Neue Aufnahme</button>}</div>
     {(connectionError || healthError || (health && health.status !== 'ok')) && <div className="service-notice" role="status"><Info size={18} /><div><strong>{connectionError || healthError ? 'Lokale Verarbeitung nicht erreichbar' : 'Lokale Verarbeitung noch nicht bereit'}</strong><p>{connectionError || healthError || 'Vorhandene Aufnahmen kannst du ansehen. Neue Rekonstruktionen starten, sobald alle Verarbeitungsschritte verfügbar sind.'}</p>{health?.tools && <details><summary>Dienststatus</summary><span>{Object.entries(health.tools).map(([tool, available]) => `${tool}: ${available ? 'bereit' : 'fehlt'}`).join(' · ')}</span></details>}</div><button className="icon-button" type="button" aria-label="Verbindung erneut prüfen" onClick={() => setRefreshKey((key) => key + 1)}><RefreshCw size={17} /></button></div>}
     {actionError && <p className="inline-error action-error" role="alert"><TriangleAlert size={17} />{actionError}</p>}
     <div className="workspace-grid">
       <aside className="workspace-sidebar">
         <section className="panel job-list-panel"><div className="panel-heading"><h2>Deine Aufnahmen</h2><span className="count-badge">{jobs.length}</span></div>{loading && <p className="list-placeholder"><LoaderCircle className="spin" size={17} />Aufnahmen laden …</p>}{!loading && !jobs.length && <div className="empty-job-list"><Camera size={24} /><p>Noch keine Aufnahme.<br />Lade dein erstes Video hoch.</p></div>}<div className="job-list">{jobs.map((job) => <button type="button" key={job.id} className={`job-card ${!composing && selectedId === job.id ? 'selected' : ''}`} aria-pressed={!composing && selectedId === job.id} onClick={() => choose(job)}><span className="job-icon">{job.captureType === 'interior' ? <Layers3 size={20} /> : <House size={20} />}</span><span className="job-card-body"><strong>{job.title || job.source?.name || 'Unbenannte Aufnahme'}</strong><span>{job.captureType ? captureLabels[job.captureType] : 'Videoaufnahme'} · {new Date(job.createdAt).toLocaleDateString('de-DE', { day: '2-digit', month: 'short' })}</span><Status job={job} /></span><ChevronRight size={15} /></button>)}</div></section>
         {selected && !showUpload ? <><SourcePanel job={selected} /><Downloads job={selected} /></> : <CaptureGuide />}
-        <div className="local-processing-note"><span><Box size={15} />Auf deinem Computer</span><p>Video, Training und Ergebnis bleiben in der lokalen Rekonstruktionsumgebung.</p></div>
+        <div className="local-processing-note"><span><Box size={15} />Auf deinem Computer</span><p>{demo ? 'Die Demo enthält das fertige Modell. Messungen bleiben in diesem Browser.' : 'Video, Training und Ergebnis bleiben in der lokalen Rekonstruktionsumgebung.'}</p></div>
       </aside>
       <div className="workspace-content">
         {showUpload ? <section className="panel new-capture-panel"><UploadForm ready={Boolean(ready)} onCreated={onCreated} /><div className="capture-explainer"><div className="explainer-symbol"><ScanLine size={42} /></div><span className="eyebrow">Vom Video zum Raum</span><h2>Entdecke die Aufnahme<br />aus neuen Blickwinkeln.</h2><p>Aus überlappenden Videobildern werden Kamerapositionen und eine räumliche Ansicht rekonstruiert.</p><div><span><Camera size={16} />Video aufnehmen</span><ChevronRight size={14} /><span><Box size={16} />3D erkunden</span></div><p className="capture-limitation"><CircleHelp size={17} />Nur aufgenommene Bereiche können rekonstruiert werden. Eine Außenaufnahme zeigt keine Innenräume.</p></div></section> : selected ? <>
