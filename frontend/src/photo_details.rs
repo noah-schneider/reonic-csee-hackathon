@@ -189,59 +189,12 @@ impl Landing {
                     ),
             );
         }
-        let related = self
-            .visit
-            .items
-            .iter()
-            .enumerate()
-            .filter(|(_, item)| self.visit.cited_by(photo, item))
-            .collect::<Vec<_>>();
         let heading = |title| {
             label(title, 15., INK)
                 .font_weight(FontWeight::SEMIBOLD)
                 .pt_3()
                 .pb_1()
         };
-        if !related.is_empty() {
-            content = content.child(heading("Checklist answers"));
-        }
-        for (index, item) in related {
-            let title = checklist_fields::detail_title(item).to_owned();
-            let value = match item.status {
-                Status::Filled if !item.values.is_empty() => checklist::answer(item),
-                Status::Conflict => "Resolve conflict".into(),
-                _ => "Check on site".into(),
-            };
-            content = content.child(
-                button(("photo-answer", index), format!("{title}, {value}"))
-                    .w_full()
-                    .gap_2()
-                    .py_1()
-                    .rounded_md()
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(
-                        label(title, 14., INK)
-                            .flex_1()
-                            .min_w_0()
-                            .line_height(px(19.)),
-                    )
-                    .child(
-                        label(value, 14., LINK)
-                            .max_w(gpui::relative(0.52))
-                            .min_w_0()
-                            .line_height(px(19.))
-                            .text_align(gpui::TextAlign::Right),
-                    )
-                    .child(icon(
-                        include_bytes!("../assets/icons/chevron-right.svg"),
-                        14.,
-                        MUTED,
-                    ))
-                    .on_click(
-                        cx.listener(move |this, _, win, cx| this.go_to_field(index, win, cx)),
-                    ),
-            );
-        }
         let mut first = true;
         if let Some(readings) = photo
             .observation
@@ -283,14 +236,119 @@ impl Landing {
                 );
             }
         }
-        if !photo.hazards().is_empty() {
-            content = content.child(heading("Site risks")).children(
-                photo.hazards().iter().enumerate().map(|(i, text)| {
-                    self.linked_text(("photo-hazard", i), text, 14., CAUTION, cx)
-                        .line_height(px(20.))
-                        .py_1()
-                }),
+        // While resolving a field, keep the photo pane about this file. The
+        // task column gathers the context of *all* photos for that field.
+        if !(self.nav.wide
+            && self.nav.pane == Pane::Checklist
+            && self.checklist_state.review.is_some())
+        {
+            content = content.child(self.photo_context(&[photo], None, cx));
+        }
+        content
+    }
+
+    pub(super) fn review_photo_context(&self, index: usize, cx: &mut Context<Self>) -> Div {
+        let item = &self.visit.items[index];
+        let files = checklist::photo_sources(item);
+        let photos = self
+            .visit
+            .photos
+            .iter()
+            .filter(|photo| {
+                files.contains(&photo.key.as_str())
+                    || item
+                        .photos
+                        .iter()
+                        .any(|(_, names)| names.contains(&photo.key))
+            })
+            .collect::<Vec<_>>();
+        self.photo_context(&photos, Some(index), cx)
+    }
+
+    fn photo_context(
+        &self,
+        photos: &[&Photo],
+        field: Option<usize>,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let mut content = div().flex().flex_col();
+        if photos.is_empty() {
+            return content;
+        }
+        let related = self
+            .visit
+            .items
+            .iter()
+            .enumerate()
+            .filter(|(ix, item)| {
+                Some(*ix) != field
+                    && item.title != "Photo quality check"
+                    && photos.iter().any(|photo| self.visit.cited_by(photo, item))
+            })
+            .collect::<Vec<_>>();
+        let heading = |title| {
+            label(title, 15., INK)
+                .font_weight(FontWeight::SEMIBOLD)
+                .pt_3()
+                .pb_1()
+        };
+        if !related.is_empty() {
+            content = content.child(heading("Related fields"));
+        }
+        for (index, item) in related {
+            let title = checklist_fields::detail_title(item).to_owned();
+            let value = match item.status {
+                Status::Filled if !item.values.is_empty() => checklist::answer(item),
+                Status::Conflict => "Resolve conflict".into(),
+                _ => "Check on site".into(),
+            };
+            content = content.child(
+                button(("photo-answer", index), format!("{title}, {value}"))
+                    .w_full()
+                    .gap_2()
+                    .py_1()
+                    .rounded_md()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(
+                        label(title, 14., INK)
+                            .flex_1()
+                            .min_w_0()
+                            .line_height(px(19.)),
+                    )
+                    .child(
+                        label(value, 14., LINK)
+                            .max_w(gpui::relative(0.52))
+                            .min_w_0()
+                            .line_height(px(19.))
+                            .text_align(gpui::TextAlign::Right),
+                    )
+                    .child(icon(
+                        include_bytes!("../assets/icons/chevron-right.svg"),
+                        14.,
+                        MUTED,
+                    ))
+                    .on_click(
+                        cx.listener(move |this, _, win, cx| this.go_to_field(index, win, cx)),
+                    ),
             );
+        }
+        let mut hazards = Vec::new();
+        for photo in photos {
+            for text in photo.hazards() {
+                if !hazards.contains(&text) {
+                    hazards.push(text)
+                }
+            }
+        }
+        if !hazards.is_empty() {
+            content =
+                content
+                    .child(heading("Site risks"))
+                    .children(hazards.into_iter().enumerate().map(|(i, text)| {
+                        self.linked_text(("photo-hazard", i), text, 14., CAUTION, cx)
+                            .line_height(px(20.))
+                            .py_1()
+                    }));
         }
         content
     }

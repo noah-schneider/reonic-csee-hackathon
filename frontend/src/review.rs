@@ -417,6 +417,7 @@ impl Landing {
                 self.can_save() && crate::departure::outstanding(item),
                 |s| s.child(self.reminder_actions(item, cx)),
             )
+            .child(self.review_photo_context(index, cx))
     }
 }
 

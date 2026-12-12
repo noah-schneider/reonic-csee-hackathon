@@ -298,6 +298,98 @@ impl Landing {
             }
             if files.is_empty() {
                 field = field.child(self.photo_target(index, slot, false, cx));
+            } else if review && item.retake_needed() && single {
+                // Both the reason for retaking and the action belong to the
+                // task. Leave the right pane free for a full-size inspection.
+                field = field
+                    .child(
+                        self.photo_action(index, slot, "Retake photo", cx)
+                            .w_full()
+                            .min_h(px(48.))
+                            .gap_2()
+                            .rounded_md()
+                            .justify_center()
+                            .bg(rgb(INK))
+                            .child(icon(
+                                include_bytes!("../assets/icons/camera.svg"),
+                                18.,
+                                WHITE,
+                            ))
+                            .child(
+                                label("Retake photo", 15., WHITE).font_weight(FontWeight::SEMIBOLD),
+                            ),
+                    )
+                    .child(
+                        label(
+                            "Choose a new photo for this field. The originals stay in the visit.",
+                            13.,
+                            MUTED,
+                        )
+                        .line_height(px(19.)),
+                    );
+                for (i, key) in files.iter().enumerate() {
+                    let Some(photo) = self.visit.photos.iter().find(|p| &p.key == key) else {
+                        field = field.child(self.linked_text(
+                            ("missing-retake", i),
+                            key,
+                            14.,
+                            MUTED,
+                            cx,
+                        ));
+                        continue;
+                    };
+                    let selected = self.nav.wide
+                        && self
+                            .visit
+                            .photos
+                            .get(self.gallery.selected)
+                            .is_some_and(|p| &p.key == key);
+                    let name = self.visit.photo_label(&photo.file);
+                    let issue = photo.check_label();
+                    let key = key.clone();
+                    field = field.child(
+                        button(("inspect-retake", i), format!("Open {name}, {issue}"))
+                            .w_full()
+                            .py_1()
+                            .px_1()
+                            .gap_3()
+                            .rounded_md()
+                            .when(selected, |s| s.bg(rgb(TINT)))
+                            .hover(|s| s.bg(rgb(TINT)))
+                            .child(
+                                gpui::img(photo.image.clone())
+                                    .size(px(56.))
+                                    .flex_shrink_0()
+                                    .rounded_md()
+                                    .object_fit(gpui::ObjectFit::Cover),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .flex_col()
+                                    .gap_1()
+                                    .child(label(name, 14., INK).truncate())
+                                    .child(
+                                        div()
+                                            .flex()
+                                            .items_center()
+                                            .gap_2()
+                                            .child(photo.format_badge())
+                                            .child(label(issue, 13., crate::review::CONFLICT)),
+                                    ),
+                            )
+                            .child(icon(
+                                include_bytes!("../assets/icons/chevron-right.svg"),
+                                16.,
+                                MUTED,
+                            ))
+                            .on_click(cx.listener(move |this, _, win, cx| {
+                                this.open_photo_file(&key, win, cx)
+                            })),
+                    );
+                }
             } else {
                 let pictures = div()
                     .flex()
