@@ -426,6 +426,22 @@ impl Landing {
         }
         for (ix, item) in unresolved {
             let seg = cited_segment(item, segments);
+            // Open the item's photo beside the conversation; without a photo, open the field.
+            let photo = item
+                .photos
+                .iter()
+                .flat_map(|(_, files)| files.iter())
+                .chain(item.evidence.iter().filter_map(|e| match e {
+                    Evidence::Photo { file } => Some(file),
+                    _ => None,
+                }))
+                .find(|file| self.visit.photos.iter().any(|p| &p.key == *file))
+                .cloned();
+            let target = if photo.is_some() {
+                format!("Show the photo for {}", item.title)
+            } else {
+                format!("Review {} in checklist", item.title)
+            };
             body = body.child(
                 div()
                     .flex()
@@ -440,11 +456,32 @@ impl Landing {
                             .items_center()
                             .gap_2()
                             .child(
-                                label(item.title.clone(), 15., INK).font_weight(FontWeight::MEDIUM),
+                                label(item.title.clone(), 15., INK)
+                                    .font_weight(FontWeight::MEDIUM)
+                                    .flex_1()
+                                    .min_w_0(),
                             )
                             .when(item.status == Status::Conflict, |s| {
                                 s.child(label("Conflict", 12., WARN_TEXT))
-                            }),
+                            })
+                            .child(
+                                action(("review-field", ix), target)
+                                    .w(px(36.))
+                                    .min_h(px(36.))
+                                    .flex_shrink_0()
+                                    .justify_center()
+                                    .rounded_md()
+                                    .hover(|s| s.bg(rgb(TINT)))
+                                    .child(icon(
+                                        include_bytes!("../assets/icons/chevron-right.svg"),
+                                        16.,
+                                        0x2350c8,
+                                    ))
+                                    .on_click(cx.listener(move |this, _, win, cx| match &photo {
+                                        Some(key) => this.open_photo_file(key, win, cx),
+                                        None => this.go_to_field(ix, win, cx),
+                                    })),
+                            ),
                     )
                     .when_some(item.note.clone(), |s, note| {
                         s.child(
@@ -452,24 +489,7 @@ impl Landing {
                                 .line_height(px(20.)),
                         )
                     })
-                    .when_some(seg, |s, seg| s.child(passage_link(ix, seg, cx)))
-                    .child(
-                        action(
-                            ("review-field", ix),
-                            format!("Review {} in checklist", item.title),
-                        )
-                        .self_start()
-                        .gap_1()
-                        .child(label("Review in checklist", 14., 0x2350c8))
-                        .child(icon(
-                            include_bytes!("../assets/icons/chevron-right.svg"),
-                            16.,
-                            0x2350c8,
-                        ))
-                        .on_click(
-                            cx.listener(move |this, _, win, cx| this.go_to_field(ix, win, cx)),
-                        ),
-                    ),
+                    .when_some(seg, |s, seg| s.child(passage_link(ix, seg, cx))),
             );
         }
         body
