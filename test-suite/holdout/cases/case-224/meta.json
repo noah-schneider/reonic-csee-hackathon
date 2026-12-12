@@ -1,0 +1,93 @@
+{
+  "id": "case-224",
+  "category": "holdout",
+  "language": "de",
+  "trades": "ph",
+  "registration": "limited",
+  "visit_date": "2026-10-22",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration_pending",
+        "field": "p14a",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration_pending",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "9e12a18f-4a87-439c-832d-68523f0de05f"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "7443579d-68df-4ac1-8c02-c115758950b0"
+      },
+      {
+        "item_id": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+        "title": "Is the building listed (heritage protection)?",
+        "group": "gap",
+        "field": "listed",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "409f7ad8-414c-4014-9461-a28450eae8d7",
+        "title": "Wall penetration, inside",
+        "group": "view",
+        "field": "wall_in_ph",
+        "trade": "h",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+        "title": "Competing offer received?",
+        "group": "control",
+        "field": "competitor",
+        "trade": "p",
+        "status": "filled",
+        "value": "c780a948-ab37-458a-91f4-1f64c5536bdb"
+      },
+      {
+        "item_id": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+        "title": "Wall penetration, outside",
+        "group": "view_context",
+        "field": "wall_out_ph",
+        "trade": "h",
+        "status": "missing",
+        "value": {}
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

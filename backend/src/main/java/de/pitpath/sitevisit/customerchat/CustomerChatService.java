@@ -17,7 +17,10 @@ import de.pitpath.sitevisit.exceptions.types.ConflictException;
 import de.pitpath.sitevisit.exceptions.types.ResourceNotFoundException;
 import de.pitpath.sitevisit.responses.VisitChecklistResponse;
 import de.pitpath.sitevisit.responses.VisitPhotoResponse;
+import de.pitpath.sitevisit.services.VisitChecklistService;
+import de.pitpath.sitevisit.services.VisitPhotoService;
 import de.pitpath.sitevisit.services.VisitService;
+import de.pitpath.sitevisit.services.VisitSourceService;
 import de.pitpath.sitevisit.services.WhatsAppQuestions;
 import jakarta.annotation.PreDestroy;
 import java.time.Clock;
@@ -56,6 +59,9 @@ public class CustomerChatService {
     private final CustomerMessageRepository messages;
     private final CustomerFundingAnswersRepository fundingAnswers;
     private final VisitService visits;
+    private final VisitChecklistService checklists;
+    private final VisitSourceService sources;
+    private final VisitPhotoService photos;
     private final ChecklistEngine engine;
     private final WhatsAppChannel channel;
     private final CustomerChatAgents agents;
@@ -72,13 +78,18 @@ public class CustomerChatService {
     });
 
     public CustomerChatService(CustomerConversationRepository conversations, CustomerMessageRepository messages,
-                               CustomerFundingAnswersRepository fundingAnswers, VisitService visits, ChecklistEngine engine,
+                               CustomerFundingAnswersRepository fundingAnswers, VisitService visits,
+                               VisitChecklistService checklists, VisitSourceService sources,
+                               VisitPhotoService photos, ChecklistEngine engine,
                                WhatsAppChannel channel, CustomerChatAgents agents, FundingCalculator calculator,
                                CustomerChatProperties properties, ObjectMapper json, Clock clock, TransactionTemplate tx) {
         this.conversations = conversations;
         this.messages = messages;
         this.fundingAnswers = fundingAnswers;
         this.visits = visits;
+        this.checklists = checklists;
+        this.sources = sources;
+        this.photos = photos;
         this.engine = engine;
         this.channel = channel;
         this.agents = agents;
@@ -98,7 +109,7 @@ public class CustomerChatService {
 
     public View draft(UUID visitId, DraftRequest request) {
         VisitEntity visit = visits.get(visitId);
-        VisitChecklistResponse checklist = visits.checklist(visitId);
+        VisitChecklistResponse checklist = checklists.checklist(visitId);
         List<String> ids = request.topics() == null ? List.of() : request.topics().stream().distinct().toList();
         if (ids.size() > MAX_TOPICS) throw new BadRequestException("Select up to five open points");
         if (ids.isEmpty() && !request.includeFunding()) {
@@ -375,9 +386,9 @@ public class CustomerChatService {
         String title = "Customer WhatsApp answers, " + SOURCE_DATE.format(today);
         String text = sourceText(title, finished, replies, c.german());
         String filename = title + ".txt";
-        var existing = visits.listSources(c.getVisitId()).stream().map(s -> s.filename()).toList();
+        var existing = sources.listSources(c.getVisitId()).stream().map(s -> s.filename()).toList();
         for (int n = 2; existing.contains("extra/" + filename); n++) filename = title + " (" + n + ").txt";
-        visits.uploadDocument(c.getVisitId(), filename, text, null, true);
+        sources.uploadDocument(c.getVisitId(), filename, text, null, true);
         c.setSourceFilename("extra/" + filename);
     }
 
@@ -547,7 +558,7 @@ public class CustomerChatService {
             String type = file.contentType() == null ? "image/jpeg" : file.contentType();
             String extension = type.contains("png") ? ".png" : type.contains("webp") ? ".webp" : ".jpg";
             String name = prefix + (existing + out.size() + 1) + extension;
-            VisitPhotoResponse photo = visits.uploadPhoto(c.getVisitId(), name, type, file.bytes(), false);
+            VisitPhotoResponse photo = photos.uploadPhoto(c.getVisitId(), name, type, file.bytes(), false);
             boolean dark = photo.quality() != null && photo.quality().likelyDark();
             boolean blurry = photo.quality() != null && photo.quality().likelyBlurry();
             out.add(new PhotoInfo(photo.filename(), dark, blurry));
@@ -613,7 +624,7 @@ public class CustomerChatService {
                 .orElseThrow(() -> new ResourceNotFoundException("Conversation not found"));
         if (c.getStatus() == ConversationStatus.DRAFT) throw new ResourceNotFoundException("Conversation not sent yet");
         Map<String, String> urls = new HashMap<>();
-        visits.listPhotos(c.getVisitId()).forEach(p -> urls.put(p.filename(),
+        photos.listPhotos(c.getVisitId()).forEach(p -> urls.put(p.filename(),
                 p.thumbnailUrl() != null ? p.thumbnailUrl() : p.originalUrl()));
         List<CustomerMessageEntity> all = messages.findByConversationIdOrderByCreatedAtAsc(conversationId);
         List<PhoneMessage> out = all.stream().map(m -> new PhoneMessage(m.getId(),

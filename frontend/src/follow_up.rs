@@ -1,6 +1,7 @@
 //! WhatsApp survey of the customer. The consultant picks open points (and the
 //! funding check), reviews the first message and approves it. Only then does the
 //! server send it; afterwards its assistant answers the customer on its own.
+//! A message drafted by voice stays a local draft to copy or share by hand.
 use crate::{
     INK, LINE, Landing, MUTED, Pane, TINT, WHITE, api, back_button, button,
     customer_chat::{self, ChatView, ghost},
@@ -14,8 +15,81 @@ use gpui::{
 };
 use std::time::Duration;
 
-const MAX_QUESTIONS: usize = 5;
+use crate::drafts::{Basis, Saved, Selection};
+
+pub(super) const MAX_QUESTIONS: usize = 5;
 const CHECK_PREVIEW: usize = 2;
+#[cfg(target_family = "wasm")]
+mod web {
+    use wasm_bindgen::prelude::*;
+
+    #[wasm_bindgen(module = "/web/api.js")]
+    extern "C" {
+        #[wasm_bindgen(js_name = canShareDraft)]
+        pub fn can_share() -> bool;
+        #[wasm_bindgen(js_name = shareDraft)]
+        pub fn share(text: &str) -> js_sys::Promise;
+        #[wasm_bindgen(js_name = copyDraft)]
+        pub fn copy(text: &str) -> js_sys::Promise;
+    }
+}
+
+fn can_share() -> bool {
+    #[cfg(target_family = "wasm")]
+    return web::can_share();
+    #[cfg(not(target_family = "wasm"))]
+    cfg!(any(target_os = "ios", target_os = "macos"))
+}
+
+#[cfg(any(target_os = "ios", target_os = "macos"))]
+fn share_native(text: &str, anchor: gpui::Point<gpui::Pixels>) -> bool {
+    unsafe extern "C" {
+        fn reonic_share_draft(bytes: *const u8, length: usize, x: f64, y: f64) -> bool;
+    }
+    // The Apple bridge copies the UTF-8 bytes before returning.
+    unsafe {
+        reonic_share_draft(
+            text.as_ptr(),
+            text.len(),
+            f32::from(anchor.x).into(),
+            f32::from(anchor.y).into(),
+        )
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum DraftAction {
+    Copy,
+    Share,
+}
+
+#[derive(Default, PartialEq, Eq)]
+enum Feedback {
+    #[default]
+    Idle,
+    Copied,
+    Failed(DraftAction),
+}
+
+fn message_button(
+    id: &'static str,
+    name: &'static str,
+    enabled: bool,
+    primary: bool,
+) -> Stateful<Div> {
+    button(id, name)
+        .rounded_md()
+        .justify_center()
+        .gap_2()
+        .min_h(px(48.))
+        .bg(rgb(if primary { INK } else { 0xf4f4f5 }))
+        .when(enabled, |s| {
+            s.hover(|s| s.bg(rgb(if primary { 0x34343a } else { LINE })))
+        })
+        .when(!enabled, |s| {
+            s.opacity(0.45).cursor_default().tab_stop(false)
+        })
+}
 
 fn show_more(id: &'static str, noun: &str, hidden: usize, expanded: bool) -> Stateful<Div> {
     let text = if expanded {
@@ -58,7 +132,7 @@ impl Visit {
     /// KfW 458 applies to heat pumps; a PV-only visit gets the "no federal grant" note.
     /// Same rule as the API: every scope except solar only includes a heat pump.
     fn heat_pump(&self) -> bool {
-        self.scope != crate::visit::scope_name("pv")
+        self.scope != crate::Scope::Only(crate::Trade::Solar)
     }
 }
 
@@ -68,8 +142,10 @@ pub(super) struct FollowUp {
     pub scroll: ScrollHandle,
     /// Editable first message of a drafted chat.
     pub draft: Option<Entity<FieldInput>>,
+    /// The draft came from voice or this device, not from a server chat.
+    local: bool,
     pub chat: Option<ChatView>,
-    pub composing: bool,
+    pub(super) choosing: bool,
     loaded: bool,
     task: Option<Task<()>>,
     poll: Option<Task<()>>,
@@ -79,19 +155,39 @@ pub(super) struct FollowUp {
     expanded: bool,
     checks_expanded: bool,
     stale: bool,
-    copied: bool,
-    copy_failed: bool,
+    feedback: Feedback,
+    #[cfg(target_family = "wasm")]
+    pending_action: Option<Task<()>>,
+    basis: Basis,
+    original: Selection,
+    stored: Option<Saved>,
+    storage_error: bool,
     error: Option<String>,
 }
 
 #[derive(Debug, PartialEq)]
 enum Mode {
     Choose,
+    /// A message drafted by voice or restored from this device. Copy or share it by hand.
+    Local,
     Preview,
     Conversation,
 }
 
 impl FollowUp {
+    fn selection(&self) -> Selection {
+        Selection {
+            selected: self.selected.clone(),
+            english: self.english,
+            visit_time: false,
+        }
+    }
+
+    fn set_selection(&mut self, selection: &Selection) {
+        self.selected.clone_from(&selection.selected);
+        self.english = selection.english;
+    }
+
     fn count(&self) -> usize {
         self.selected.len()
     }
@@ -99,12 +195,14 @@ impl FollowUp {
     pub fn changed(&mut self, visit: &Visit) {
         self.selected
             .retain(|id| visit.questions.iter().any(|q| &q.id == id));
-        self.stale = self.task.is_some() || self.draft.is_some();
+        self.stale = (self.task.is_some() || self.draft.is_some())
+            && self.basis.changed(visit, &self.original);
     }
 
     fn mode(&self) -> Mode {
         match &self.chat {
-            _ if self.composing => Mode::Choose,
+            _ if self.choosing => Mode::Choose,
+            _ if self.local && self.draft.is_some() => Mode::Local,
             Some(chat) if chat.status == "draft" && self.draft.is_some() => Mode::Preview,
             Some(chat) if chat.started() => Mode::Conversation,
             _ => Mode::Choose,
@@ -122,6 +220,9 @@ impl FollowUp {
         if self.task.is_some() {
             return "Working…";
         }
+        if self.local && self.draft.is_some() {
+            return "View draft";
+        }
         match self.chat.as_ref().map(|c| c.status.as_str()) {
             Some("draft") if self.draft.is_some() => "Review message",
             Some("active") | Some("funding") => "Waiting for answers",
@@ -135,15 +236,147 @@ impl Landing {
     pub(super) fn open_follow_up(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         let state = &mut self.follow_up;
         state.open = true;
-        if state.count() == 0
-            && let Some(first) = self.visit.questions.first()
-        {
-            state.selected.push(first.id.clone());
+        state.choosing = false;
+        if state.mode() == Mode::Choose && state.task.is_none() {
+            state.selected.clear();
         }
         state.scroll.set_offset(Default::default());
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         self.refresh_chat(cx);
         cx.notify();
+    }
+
+    pub(super) fn questions_ready(&self) -> bool {
+        self.visit.analysis_id.is_some()
+            && matches!(self.analysis, crate::visit_overview::Analysis::Idle)
+    }
+
+    fn draft_input(message: String, cx: &mut Context<Self>) -> Entity<FieldInput> {
+        let field =
+            cx.new(|cx| FieldInput::new("WhatsApp message", "Message", message, cx).with_rows(4));
+        cx.observe(&field, |this, _, cx| {
+            this.follow_up.feedback = Feedback::Idle;
+            cx.notify();
+        })
+        .detach();
+        field
+    }
+
+    pub(super) fn restore_draft(&mut self, cx: &mut Context<Self>) {
+        self.follow_up = Default::default();
+        if let Some(saved) = Saved::read(&self.visit.id) {
+            let state = &mut self.follow_up;
+            state.draft = Some(Self::draft_input(saved.message.clone(), cx));
+            state.local = true;
+            state.set_selection(&saved.selection);
+            state.original = saved.selection.clone();
+            state.basis = saved.basis.clone();
+            state.stored = Some(saved);
+            state.changed(&self.visit);
+        }
+    }
+
+    fn persist_draft(&mut self, cx: &mut Context<Self>) {
+        let state = &mut self.follow_up;
+        let Some(field) = &state.draft else {
+            return;
+        };
+        let saved = Saved {
+            visit: self.visit.id.clone(),
+            message: field.read(cx).text().to_owned(),
+            selection: state.original.clone(),
+            basis: state.basis.clone(),
+        };
+        state.storage_error = !saved.write();
+        if !state.storage_error {
+            state.stored = Some(saved);
+        }
+        cx.notify();
+    }
+
+    fn storage_actions(&self, cx: &mut Context<Self>) -> Div {
+        let state = &self.follow_up;
+        let body = state
+            .draft
+            .as_ref()
+            .map(|f| f.read(cx).text())
+            .unwrap_or_default();
+        let same = state
+            .stored
+            .as_ref()
+            .is_some_and(|s| s.message == body && s.basis == state.basis);
+        let hint = if state.storage_error {
+            "Storage unavailable. Copy your message before leaving."
+        } else if same {
+            "Saved for this visit in this browser until removed or site data is cleared."
+        } else if state.stored.is_some() {
+            "Unsaved edits. Your previous version is still saved in this browser."
+        } else {
+            "Temporary. Switching visits or reloading discards this message."
+        };
+        let can_store = !body.trim().is_empty() && !same;
+        div()
+            .flex()
+            .flex_col()
+            .gap_1()
+            .child(
+                label(
+                    hint,
+                    13.,
+                    if state.storage_error { 0x855307 } else { MUTED },
+                )
+                .line_height(px(18.)),
+            )
+            .when(cfg!(target_family = "wasm"), |s| {
+                s.child(
+                    div()
+                        .flex()
+                        .flex_wrap()
+                        .items_center()
+                        .justify_between()
+                        .child(
+                            button("save-local-draft", "Save draft on this device")
+                                .px_1()
+                                .child(label(
+                                    if same {
+                                        "Saved on this device"
+                                    } else {
+                                        "Save draft on this device"
+                                    },
+                                    14.,
+                                    if can_store { 0x2350c8 } else { MUTED },
+                                ))
+                                .when(!can_store, |s| s.cursor_default().tab_stop(false))
+                                .when(can_store, |s| {
+                                    s.on_click(cx.listener(|this, _, _, cx| this.persist_draft(cx)))
+                                }),
+                        )
+                        .when(state.stored.is_some(), |s| {
+                            s.child(
+                                button("remove-local-draft", "Remove saved copy")
+                                    .child(label("Remove saved copy", 14., 0x2350c8))
+                                    .on_click(cx.listener(|this, _, _, cx| {
+                                        this.follow_up.storage_error =
+                                            !Saved::remove(&this.visit.id);
+                                        if !this.follow_up.storage_error {
+                                            this.follow_up.stored = None;
+                                        }
+                                        cx.notify();
+                                    })),
+                            )
+                        }),
+                )
+            })
+    }
+
+    pub(super) fn install_draft(&mut self, text: String, cx: &mut Context<Self>) {
+        self.follow_up.draft = Some(Self::draft_input(text, cx));
+        self.follow_up.local = true;
+        self.follow_up.basis = Basis::from_visit(&self.visit);
+        self.follow_up.original = self.follow_up.selection();
+        self.follow_up.stale = false;
+        self.follow_up.open = true;
+        self.follow_up.choosing = false;
     }
 
     /// Loads the visit's latest customer chat, so the overview row shows the survey state.
@@ -167,12 +400,16 @@ impl Landing {
 
     fn show_chat(&mut self, chat: Option<ChatView>, cx: &mut Context<Self>) {
         let state = &mut self.follow_up;
-        if let Some(view) = &chat {
+        if let Some(view) = &chat
+            && !state.local
+        {
             if view.status == "draft" && state.draft.is_none() {
                 let text = view.draft_message.clone().unwrap_or_default();
                 state.draft = Some(cx.new(|cx| {
                     FieldInput::new("WhatsApp message", "Message", text, cx).with_rows(8)
                 }));
+                state.basis = Basis::from_visit(&self.visit);
+                state.original = state.selection();
             }
             if view.status != "draft" {
                 state.draft = None;
@@ -227,8 +464,7 @@ impl Landing {
         let english = state.english;
         let funding = state.funding;
         state.error = None;
-        state.copied = false;
-        state.copy_failed = false;
+        state.feedback = Feedback::Idle;
         state.stale = false;
         state.scroll.set_offset(Default::default());
         state.task = Some(cx.spawn(async move |entity, cx| {
@@ -238,7 +474,8 @@ impl Landing {
                 match result {
                     Ok(chat) => {
                         this.follow_up.draft = None;
-                        this.follow_up.composing = false;
+                        this.follow_up.local = false;
+                        this.follow_up.choosing = false;
                         this.show_chat(Some(chat), cx);
                     }
                     Err(e) => {
@@ -450,7 +687,7 @@ impl Landing {
             .flex_1()
             .line_height(px(22.));
         let page = div().flex().flex_col().w_full().min_w_0().p_4().gap_3();
-        let has_checks = !self.visit.site_checks.is_empty();
+        let has_checks = self.questions_ready() && !self.visit.site_checks.is_empty();
         if !state.loaded {
             return page.child(name).child(label("Loading…", 15., MUTED));
         }
@@ -468,6 +705,7 @@ impl Landing {
                 .child(name)
                 .children(error)
                 .child(self.preview_page(cx)),
+            Mode::Local => page.child(name).child(self.local_draft_page(cx)),
             Mode::Choose => page
                 .children(error)
                 .child(self.choose_page(name, height, has_checks, cx)),
@@ -541,7 +779,7 @@ impl Landing {
                         )
                     }),
             )
-            .when(state.copy_failed, |s| {
+            .when(state.feedback == Feedback::Failed(DraftAction::Copy), |s| {
                 s.child(label(
                     "Clipboard unavailable. Select the message to copy it.",
                     13.,
@@ -570,7 +808,7 @@ impl Landing {
                     .child(ghost("change-questions", "Change selection").on_click(
                         cx.listener(|this, _, win, cx| {
                             win.dismiss_virtual_keyboard();
-                            this.follow_up.composing = true;
+                            this.follow_up.choosing = true;
                             this.follow_up.scroll.set_offset(Default::default());
                             cx.notify();
                         }),
@@ -578,17 +816,81 @@ impl Landing {
                     .child(
                         ghost(
                             "copy-draft",
-                            if state.copied {
+                            if state.feedback == Feedback::Copied {
                                 "Copied, not tracked"
                             } else {
                                 "Copy text instead"
                             },
                         )
-                        .on_click(
-                            cx.listener(move |this, _, _, cx| this.copy_draft(field.clone(), cx)),
-                        ),
+                        .on_click(cx.listener(|this, event, win, cx| {
+                            this.use_draft(DraftAction::Copy, event, win, cx)
+                        })),
                     ),
             )
+    }
+
+    /// Main's local draft: review, keep on this device, copy or share by hand.
+    fn local_draft_page(&self, cx: &mut Context<Self>) -> Div {
+        let state = &self.follow_up;
+        let Some(field) = state.draft.clone() else {
+            return div();
+        };
+        let ready = self.questions_ready();
+        let enabled = ready && !state.stale && !field.read(cx).text().trim().is_empty();
+        let removed = state.basis.removed(&self.visit, &state.original);
+        let change = if removed.is_empty() {
+            "The visit changed. Review your selection and the message before copying.".to_owned()
+        } else {
+            format!(
+                "Review changed or answered questions · {}",
+                removed.join(", ")
+            )
+        };
+        div()
+            .flex()
+            .flex_col()
+            .gap_3()
+            .when(!ready, |s| {
+                s.child(label(
+                    "Wait for a completed analysis before copying.",
+                    14.,
+                    0x855307,
+                ))
+            })
+            .when(state.stale, |s| s.child(label(change, 14., 0x855307)))
+            .child(field)
+            .when(state.stale && ready, |s| {
+                s.child(
+                    button("review-draft", "I reviewed the updated message")
+                        .justify_center()
+                        .rounded_md()
+                        .bg(rgb(TINT))
+                        .child(label("I reviewed the updated message", 14., 0x2350c8))
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.follow_up.basis = Basis::from_visit(&this.visit);
+                            this.follow_up.original = this.follow_up.selection();
+                            this.follow_up.stale = false;
+                            cx.notify();
+                        })),
+                )
+            })
+            .child(self.storage_actions(cx))
+            .child(self.draft_actions(enabled, cx))
+            .when(ready && self.visit.has_follow_up(), |s| {
+                s.child(
+                    button("change-questions", "Change questions or language")
+                        .rounded_md()
+                        .justify_center()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(label("Change questions or language", 14., 0x2350c8))
+                        .on_click(cx.listener(|this, _, win, cx| {
+                            win.dismiss_virtual_keyboard();
+                            this.follow_up.choosing = true;
+                            this.follow_up.scroll.set_offset(Default::default());
+                            cx.notify();
+                        })),
+                )
+            })
     }
 
     fn choose_page(&self, name: Div, height: f32, has_checks: bool, cx: &mut Context<Self>) -> Div {
@@ -598,6 +900,16 @@ impl Landing {
             return page
                 .child(name)
                 .child(label("Writing message…", 15., MUTED));
+        }
+        if !self.questions_ready() {
+            return page
+                .child(name)
+                .child(label(
+                    "Customer questions will appear after analysis.",
+                    15.,
+                    MUTED,
+                ))
+                .children(self.analysis_banner(false));
         }
         let available = &self.visit.questions;
         // Leave room for the first installer checks above the capture toolbar.
@@ -694,7 +1006,17 @@ impl Landing {
                     |s| s.on_click(cx.listener(|this, _, _, cx| this.preview_chat(cx))),
                 ),
             );
-        if state.composing
+        if state.choosing && state.local && state.draft.is_some() {
+            page = page.child(ghost("keep-draft", "Keep draft").on_click(cx.listener(
+                |this, _, _, cx| {
+                    let selection = this.follow_up.original.clone();
+                    this.follow_up.set_selection(&selection);
+                    this.follow_up.changed(&this.visit);
+                    this.follow_up.choosing = false;
+                    cx.notify();
+                },
+            )));
+        } else if state.choosing
             && state
                 .chat
                 .as_ref()
@@ -707,7 +1029,7 @@ impl Landing {
             };
             page = page.child(ghost("back-to-chat", back).on_click(cx.listener(
                 |this, _, _, cx| {
-                    this.follow_up.composing = false;
+                    this.follow_up.choosing = false;
                     cx.notify();
                 },
             )));
@@ -715,48 +1037,132 @@ impl Landing {
         page
     }
 
-    fn copy_draft(&mut self, field: Entity<FieldInput>, cx: &mut Context<Self>) {
+    fn draft_actions(&self, enabled: bool, cx: &mut Context<Self>) -> Div {
+        let share = can_share();
+        let copied = self.follow_up.feedback == Feedback::Copied;
+        let copy_name = if copied { "Copied" } else { "Copy message" };
+        let copy_label = if share && !copied { "Copy" } else { copy_name };
+        let ink = if share { INK } else { WHITE };
+        let copy = message_button("copy-draft", copy_name, enabled, !share)
+            .flex_1()
+            .when(share, |s| {
+                s.child(icon(
+                    if copied {
+                        include_bytes!("../assets/icons/check.svg")
+                    } else {
+                        include_bytes!("../assets/icons/copy.svg")
+                    },
+                    17.,
+                    ink,
+                ))
+            })
+            .child(label(copy_label, 15., ink).font_weight(FontWeight::MEDIUM))
+            .when(enabled, |s| {
+                s.on_click(cx.listener(|this, event, win, cx| {
+                    this.use_draft(DraftAction::Copy, event, win, cx)
+                }))
+            });
+        let buttons = div().flex().gap_2().child(copy).when(share, |s| {
+            s.child(
+                message_button("share-draft", "Share WhatsApp message", enabled, true)
+                    .flex_1()
+                    .child(icon(
+                        include_bytes!("../assets/icons/share.svg"),
+                        18.,
+                        WHITE,
+                    ))
+                    .child(label("Share", 15., WHITE).font_weight(FontWeight::MEDIUM))
+                    .when(enabled, |s| {
+                        s.on_click(cx.listener(|this, event, win, cx| {
+                            this.use_draft(DraftAction::Share, event, win, cx)
+                        }))
+                    }),
+            )
+        });
+        let mut row = div().flex().flex_col().gap_2().child(buttons);
+        if let Feedback::Failed(action) = self.follow_up.feedback {
+            let message = match action {
+                DraftAction::Copy => "Clipboard unavailable. Select the message to copy it.",
+                DraftAction::Share => "Couldn’t open sharing. Copy the message instead.",
+            };
+            row = row.child(label(message, 14., 0x855307));
+        }
+        row
+    }
+
+    fn use_draft(
+        &mut self,
+        action: DraftAction,
+        _event: &gpui::ClickEvent,
+        win: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if !self.questions_ready() || self.follow_up.stale {
+            return;
+        }
+        let Some(field) = self.follow_up.draft.clone() else {
+            return;
+        };
         let text = field.read(cx).text().to_owned();
-        self.follow_up.copied = false;
-        self.follow_up.copy_failed = false;
+        if text.trim().is_empty() {
+            return;
+        }
+        if action == DraftAction::Share {
+            win.dismiss_virtual_keyboard();
+        }
         #[cfg(not(target_family = "wasm"))]
         {
-            cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
-            self.follow_up.copied = true;
+            self.follow_up.feedback = match action {
+                DraftAction::Copy => {
+                    cx.write_to_clipboard(gpui::ClipboardItem::new_string(text));
+                    Feedback::Copied
+                }
+                #[cfg(any(target_os = "ios", target_os = "macos"))]
+                DraftAction::Share if share_native(&text, _event.position()) => Feedback::Idle,
+                DraftAction::Share => Feedback::Failed(action),
+            };
         }
         #[cfg(target_family = "wasm")]
         {
-            use wasm_bindgen::prelude::*;
-            #[wasm_bindgen(module = "/web/api.js")]
-            extern "C" {
-                #[wasm_bindgen(catch,js_name=copyDraft)]
-                async fn copy_draft(text: &str) -> Result<(), JsValue>;
+            if self.follow_up.pending_action.is_some() {
+                return;
             }
-            cx.spawn(async move |entity, cx| {
-                let ok = copy_draft(&text).await.is_ok();
+            // Start the platform action in the click handler while user activation is live.
+            let promise = match action {
+                DraftAction::Copy => web::copy(&text),
+                DraftAction::Share => web::share(&text),
+            };
+            self.follow_up.feedback = Feedback::Idle;
+            self.follow_up.pending_action = Some(cx.spawn(async move |entity, cx| {
+                let result = wasm_bindgen_futures::JsFuture::from(promise).await;
                 let _ = entity.update(cx, |this, cx| {
+                    this.follow_up.pending_action = None;
                     if this.follow_up.draft.as_ref().is_some_and(|d| *d == field)
                         && field.read(cx).text() == text
                     {
-                        if ok {
-                            this.follow_up.copied = true;
-                        } else {
-                            this.follow_up.copy_failed = true;
-                        }
+                        this.follow_up.feedback = match (result, action) {
+                            (Err(_), _) => Feedback::Failed(action),
+                            (Ok(_), DraftAction::Copy) => Feedback::Copied,
+                            (Ok(_), DraftAction::Share) => Feedback::Idle,
+                        };
                         cx.notify();
                     }
                 });
-            })
-            .detach();
+            }));
         }
         cx.notify();
     }
 
     pub(super) fn leave_follow_up(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         self.follow_up.open = false;
-        self.follow_up.composing = false;
+        if self.follow_up.choosing && self.follow_up.draft.is_some() {
+            let selection = self.follow_up.original.clone();
+            self.follow_up.set_selection(&selection);
+            self.follow_up.changed(&self.visit);
+        }
+        self.follow_up.choosing = false;
         win.dismiss_virtual_keyboard();
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         self.set_pane(Pane::Visit, cx);
     }
 }
@@ -816,9 +1222,9 @@ mod tests {
         follow.chat.as_mut().unwrap().status = "completed".into();
         assert_eq!(follow.action(), "Answers received");
         follow.chat.as_mut().unwrap().status = "active".into();
-        follow.composing = true;
+        follow.choosing = true;
         assert_eq!(follow.mode(), Mode::Choose);
-        follow.composing = false;
+        follow.choosing = false;
         follow.chat = Some(ChatView {
             status: "closed".into(),
             ..Default::default()
@@ -830,7 +1236,7 @@ mod tests {
     fn only_a_solar_visit_gets_the_pv_note() {
         let mut visit = Visit::default();
         for (scope, heat_pump) in [("pv", false), ("hp", true), ("both", true), ("", true)] {
-            visit.scope = crate::visit::scope_name(scope);
+            visit.scope = crate::Scope::from_code(scope);
             assert_eq!(visit.heat_pump(), heat_pump, "{scope}");
         }
     }

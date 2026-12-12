@@ -1,0 +1,88 @@
+{
+  "id": "case-221",
+  "category": "holdout",
+  "language": "de",
+  "trades": "p",
+  "registration": "absent",
+  "visit_date": "2026-09-24",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration_absent",
+        "field": "p14a",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration_absent",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "group": "gap",
+        "field": "cab_replace",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "9b1143a1-f60c-4c6a-8344-c20a9f6817ee",
+        "title": "Photos of the meter cabinet",
+        "group": "view",
+        "field": "cab_ph",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+        "title": "Is the building listed (heritage protection)?",
+        "group": "control",
+        "field": "listed",
+        "trade": "p",
+        "status": "filled",
+        "value": "5f14b66f-ab89-4d37-acaa-bddc0666d4fd"
+      },
+      {
+        "item_id": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+        "title": "Can scaffolding be put up?",
+        "group": "pending",
+        "field": "scaffold",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+        "title": "Photo of a roof tile",
+        "group": "attachment",
+        "field": "tile_ph",
+        "trade": "p",
+        "status": "filled",
+        "value": {
+          "a21f5534-2048-4635-9a47-4786677b58da": [
+            "20260924_095342.jpg"
+          ]
+        }
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

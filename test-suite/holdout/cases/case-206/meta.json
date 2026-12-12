@@ -1,0 +1,88 @@
+{
+  "id": "case-206",
+  "category": "holdout",
+  "language": "de",
+  "trades": "p",
+  "registration": "single",
+  "visit_date": "2026-03-25",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "38985898-169d-44b2-8b58-20e571e8765e"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97"
+      },
+      {
+        "item_id": "adf45a2f-3f33-4c4f-a737-c1ea25e40034",
+        "title": "Meter cabinet number",
+        "group": "gap",
+        "field": "cab_no",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "c53e0089-f574-4d16-87e6-12e4046ac946",
+        "title": "Photo or file of the power of attorney",
+        "group": "view",
+        "field": "poa",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+        "title": "Can scaffolding be put up?",
+        "group": "control",
+        "field": "scaffold",
+        "trade": "p",
+        "status": "filled",
+        "value": "72cf61ad-64b0-4b5b-bdcb-c8d599cfcc67"
+      },
+      {
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "group": "consistent",
+        "field": "meter_no",
+        "trade": "p",
+        "status": "filled",
+        "value": "1HAG20675931"
+      },
+      {
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "attachment",
+        "field": "m180",
+        "trade": "p",
+        "status": "filled",
+        "value": {
+          "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f": [
+            "PXL_20260325_143158390.jpg"
+          ]
+        }
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

@@ -1,17 +1,20 @@
 //! Keep the template order, including when a finished trade folds in the directory.
-use gpui::{Context, Div, ObjectFit, ScrollAnchor, Window, div, img, prelude::*, px, rgb};
+use gpui::{
+    Context, Div, FontWeight, ObjectFit, ScrollAnchor, Window, div, img, prelude::*, px, rgb,
+};
 use std::ops::Range;
 
 use crate::checklist::is_open;
 use crate::visit::{Item, Status};
 use crate::{
-    INK, LINE, Landing, MUTED, Pane, TINT, Trade, back_button, button, icon, page_bar, page_title,
+    INK, LINE, Landing, MUTED, Pane, TINT, Trade, back_button, button, icon, label, page_bar,
+    page_title,
 };
 
 use crate::text_style::{self, LINK};
 const DONE: u32 = 0x166a30;
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub(super) enum Page {
     #[default]
     Index,
@@ -28,6 +31,7 @@ impl Page {
     pub(super) fn initial_detail(items: &[Item]) -> Self {
         match Self::remaining(items) {
             Self::Index if !items.is_empty() => Self::Section(0),
+            Self::Remaining(_) => Self::Departure(crate::departure::Departure::new(items)),
             page => page,
         }
     }
@@ -72,32 +76,34 @@ pub(super) fn sections(items: &[Item]) -> Vec<Section<'_>> {
 }
 
 pub(super) fn trade_name(trade: &str) -> &str {
-    match trade {
-        "PV" => "Solar",
-        "Step 1 - Grid operator registration" => "Grid registration",
-        other => other,
+    if trade == "Step 1 - Grid operator registration" {
+        return "Grid registration";
+    }
+    match Trade::from_heading(trade) {
+        Some(known) => known.label(),
+        None => trade,
     }
 }
 
 pub(super) fn section_name(section: &str) -> &str {
-    match section {
-        "PV: Basic customer information" => "Customer wishes",
-        "PV: Building and scaffolding" => "Building & scaffolding",
-        "HP: Basic planning information" => "Hot water",
-        "HP: Indoor technical feasibility" => "Indoor unit & access",
-        "HP: Outdoor technical feasibility" => "Outdoor unit",
-        "PV system" => "Solar",
-        "Heat pump" => "Heat pump",
-        _ => Trade::section(section).map_or(section, |(_, name)| name),
+    match Trade::section(section) {
+        Some((Trade::Solar, "Basic customer information")) => "Customer wishes",
+        Some((Trade::Solar, "Building and scaffolding")) => "Building & scaffolding",
+        Some((Trade::HeatPump, "Basic planning information")) => "Hot water",
+        Some((Trade::HeatPump, "Indoor technical feasibility")) => "Indoor unit & access",
+        Some((Trade::HeatPump, "Outdoor technical feasibility")) => "Outdoor unit",
+        Some((trade, "")) => trade.label(),
+        Some((_, name)) => name,
+        None => section,
     }
 }
 
 pub(super) fn trade_icon(trade: &str) -> Div {
     let mark = div().flex().items_center().justify_center().size(px(20.));
-    match trade {
-        "PV" => mark.child(Trade::Solar.mark("solar", 19., INK)),
-        "Heat pump" => mark.child(Trade::HeatPump.mark("heat-pump", 19., INK)),
-        _ => mark.child(icon(
+    match Trade::from_heading(trade) {
+        Some(Trade::Solar) => mark.child(Trade::Solar.mark("solar", 19., INK)),
+        Some(Trade::HeatPump) => mark.child(Trade::HeatPump.mark("heat-pump", 19., INK)),
+        None => mark.child(icon(
             include_bytes!("../assets/icons/clipboard-list.svg"),
             18.,
             INK,
@@ -216,15 +222,24 @@ impl Landing {
     pub(super) fn checklist_page(&mut self, page: Page, win: &mut Window, cx: &mut Context<Self>) {
         self.checklist_state.review = None;
         self.checklist_state.page = page;
+        self.checklist_state.help_for = None;
         self.checklist_state.target = None;
-        self.pane_scroll[Pane::Checklist as usize].set_offset(Default::default());
-        win.focus(&self.root_focus, cx);
+        self.nav.scroll[Pane::Checklist as usize] = gpui::ScrollHandle::new();
+        win.focus(&self.focus.root, cx);
         win.dismiss_virtual_keyboard();
         self.set_pane(Pane::Checklist, cx);
     }
 
     pub(super) fn show_sections(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         self.checklist_page(Page::Index, win, cx);
+    }
+
+    pub(super) fn show_departure(&mut self, win: &mut Window, cx: &mut Context<Self>) {
+        self.checklist_page(
+            Page::Departure(crate::departure::Departure::new(&self.visit.items)),
+            win,
+            cx,
+        );
     }
 
     pub(super) fn show_open_fields(&mut self, win: &mut Window, cx: &mut Context<Self>) {
@@ -241,70 +256,75 @@ impl Landing {
     }
 
     fn reveal_field(&mut self, index: usize, win: &mut Window, cx: &mut Context<Self>) {
-        let anchor = ScrollAnchor::for_handle(self.pane_scroll[Pane::Checklist as usize].clone());
+        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Checklist as usize].clone());
         self.checklist_state.target = Some((index, anchor.clone()));
         crate::find::scroll_to_anchor(anchor, win);
         cx.notify();
     }
 
     fn gallery_link(&self, width: f32, cx: &mut Context<Self>) -> Div {
-        let name = format!("{} photos", self.visit.photos.len());
-        div().flex().flex_1().min_w_0().child(
-            button("checklist-gallery", name.clone())
-                .gap_2()
+        let total = self.visit.photos.len();
+        let name = if total == 1 {
+            "1 photo".to_owned()
+        } else {
+            format!("{total} photos")
+        };
+        let limit = if width >= 390. {
+            3
+        } else if width >= 338. {
+            2
+        } else {
+            1
+        };
+        div()
+            .flex()
+            .flex_1()
+            .min_w_0()
+            .items_center()
+            .children(self.visit.gallery_order.iter().take(limit).map(|&index| {
+                let photo = &self.visit.photos[index];
+                let key = photo.key.clone();
+                button(
+                    ("open-preview", index),
+                    photo.with_check_label(format!("Open {}", self.visit.photo_label(&photo.file))),
+                )
+                .w(px(44.))
+                .flex_shrink_0()
+                .justify_center()
                 .rounded_md()
                 .hover(|s| s.bg(rgb(TINT)))
                 .child(
                     div()
-                        .flex()
-                        .children(
-                            self.visit
-                                .photos
-                                .iter()
-                                .take(if width < 360. { 2 } else { 3 })
-                                .map(|photo| {
-                                    img(photo.image.clone())
-                                        .size(px(34.))
-                                        .aspect_square()
-                                        .rounded_md()
-                                        .object_fit(ObjectFit::Cover)
-                                }),
+                        .relative()
+                        .size(px(38.))
+                        .overflow_hidden()
+                        .rounded_md()
+                        .child(
+                            img(photo.image.clone())
+                                .size(px(38.))
+                                .aspect_square()
+                                .rounded_md()
+                                .object_fit(ObjectFit::Cover),
                         )
-                        .gap(px(2.)),
+                        .children(photo.photo_badge(true)),
                 )
-                .child(text_style::action(name, INK))
-                .on_click(cx.listener(|this, _, win, cx| this.open_gallery(win, cx))),
-        )
+                .on_click(cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx)))
+            }))
+            .child(
+                button("checklist-gallery", name.clone())
+                    .rounded_md()
+                    .px_1()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(label(name, 14., INK).font_weight(FontWeight::MEDIUM))
+                    .on_click(cx.listener(|this, _, win, cx| this.open_gallery(win, cx))),
+            )
     }
 
     fn index_bar(&self, split: bool, width: f32, cx: &mut Context<Self>) -> Div {
-        let open = self
-            .visit
-            .items
-            .iter()
-            .filter(|i| is_open(i.status))
-            .count();
         page_bar()
             .pl_4()
-            .when(self.wide, |s| s.child(page_title("Checklist")))
-            .when(!self.wide, |s| s.child(self.gallery_link(width, cx)))
-            .when(open > 0, |s| {
-                s.child(
-                    button("open-items", format!("Review {open} open items"))
-                        .gap_1()
-                        .px_1()
-                        .rounded_md()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(text_style::action(format!("{open} open"), LINK))
-                        .child(icon(
-                            include_bytes!("../assets/icons/chevron-right.svg"),
-                            16.,
-                            LINK,
-                        ))
-                        .on_click(cx.listener(|this, _, win, cx| this.show_open_fields(win, cx))),
-                )
-            })
-            .when(open == 0, |s| s.child(text_style::body("Complete", DONE)))
+            .when(self.nav.wide, |s| s.child(page_title("Checklist")))
+            .when(!self.nav.wide, |s| s.child(self.gallery_link(width, cx)))
             .when(!split, |s| s.child(self.find_button(cx)))
     }
 
@@ -341,7 +361,7 @@ impl Landing {
             .when(!split, |s| {
                 s.child(
                     back_button("Back to checklist sections")
-                        .on_click(cx.listener(|this, _, win, cx| this.show_sections(win, cx))),
+                        .on_click(cx.listener(|this, _, win, cx| this.go_back(win, cx))),
                 )
             })
             .when(split, |s| s.pl_4());
@@ -430,12 +450,34 @@ impl Landing {
     }
 
     pub(super) fn section_index(&self, phone: bool, cx: &mut Context<Self>) -> Div {
-        let mut list = div().flex().flex_col().children(self.priority_link(cx));
-        if phone
-            && (self.visit.items.iter().any(crate::departure::outstanding)
-                || self.has_site_checks())
-        {
-            list = list.child(self.departure_link(cx));
+        let mut list = div().flex().flex_col();
+        if self.first_capture() && crate::media::SUPPORTED {
+            list = list.child(self.capture_intro(cx));
+        } else {
+            list = list.children(self.analysis_banner(false));
+            // In the desktop split the active departure pane already shows decisions.
+            let in_departure = !phone
+                && matches!(self.checklist_state.page, Page::Departure(_))
+                && self.checklist_state.review.is_none();
+            if !in_departure {
+                list = list.children(self.priority_link(cx));
+            }
+            if self.has_results() && !in_departure {
+                list = list.child(self.departure_link(cx));
+            }
+        }
+        if self.has_results() {
+            let open = self
+                .visit
+                .items
+                .iter()
+                .filter(|i| crate::departure::outstanding(i))
+                .count();
+            list = list.child(
+                label(format!("Full checklist · {open} open in total"), 13., MUTED)
+                    .pt_2()
+                    .pb_1(),
+            );
         }
         let all = sections(&self.visit.items);
         for group in all.chunk_by(|a, b| a.trade() == b.trade()) {
@@ -494,7 +536,10 @@ impl Landing {
         let review = section
             .range()
             .find(|&i| self.visit.items[i].status == Status::NeedsHuman);
-        let jump = conflict.or(review).or_else(|| section.next_open(None));
+        let jump = conflict
+            .or(review)
+            .or_else(|| section.next_open(None))
+            .filter(|_| self.has_results());
         let closed = Closed::for_items(section.items);
         let open = section.open();
         let mixed = conflict.is_some() && open > 1;

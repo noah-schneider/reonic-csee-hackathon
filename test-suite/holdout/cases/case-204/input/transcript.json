@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Rosenheim",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 0.1,
+      "text": "Is it all right to record the decisions while we're walking round?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 5.1,
+      "text": "Sure. We're asking for both the solar electric system with storage and the heat pump. Same site but we've got separate forms."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 15.9,
+      "text": "Let's go through those now so I can keep them straight."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 23.7,
+      "text": "For the PV battery, write Module 2 under reduced network fees. Hard wired relay contact from its control box."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 49.8,
+      "text": "And the heat pump?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 52.0,
+      "text": "That one gets Module 1 and EEBUS. My brother wrote them the wrong way round in my diary so I'm glad you asked."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 62.4,
+      "text": "Which electricity meter is at this address?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 68.8,
+      "text": "There's just this one. Our current electricity meter number is 1LOG58402761 according to the account page."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 122.6,
+      "text": "I'll get a photo of the display before we go. The rails are a bit high."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 131.2,
+      "text": "There's a low stool by the wash basin. We get a lot of dust off that brickwork."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 141.0,
+      "text": "Have you already got a quotation from another solar firm?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 146.1,
+      "text": "No, yours will be the first. I'd rather have one team do the lot."
+    }
+  ]
+}

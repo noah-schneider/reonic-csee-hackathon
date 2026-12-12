@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Buxtehude",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 2.1,
+      "text": "How far does the plot run on this side?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.9,
+      "text": "To the hedge. The clothes line's on our side. I want panels with a battery on our half and a heat pump for the house."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 21.6,
+      "text": "Can I take a wide picture of this side now?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 26.6,
+      "text": "Yes, get the roof and the lawn in together if you can. The conservatory would go where the washing is."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 88.5,
+      "text": "What about the neighbours, do you share the wall?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 96.0,
+      "text": "Yes, it's a semi-detached house, we're the right half. Everything on our side goes on one network application."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 104.1,
+      "text": "What did the adviser say about the new heating controls when you saw her?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 112.1,
+      "text": "We agreed on Module 1 for the reduction, with a relay contact for the box. That's the selection to send with our registration."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 153.6,
+      "text": "And the scaffold, could we stand it on your lawn?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 158.6,
+      "text": "My partner needs to agree first. Please leave the permission undecided until Sunday."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 166.0,
+      "text": "When can we get access to the loft?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 171.7,
+      "text": "I work from home Wednesdays. Ring twice, I don't always hear it upstairs."
+    }
+  ]
+}

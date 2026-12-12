@@ -11,7 +11,7 @@ import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.exceptions.types.BadRequestException;
 import de.pitpath.sitevisit.observability.PipelineTracer;
 import de.pitpath.sitevisit.pipeline.PipelineModels.*;
-import de.pitpath.sitevisit.pipeline.PipelineOrchestrator;
+import de.pitpath.sitevisit.pipeline.PipelineExecution;
 import de.pitpath.sitevisit.pipeline.VisitEvidence;
 import de.pitpath.sitevisit.requests.EvalRequest;
 import de.pitpath.sitevisit.services.VisitInputFolder;
@@ -50,7 +50,7 @@ public class EvalScoringService {
     private final ChecklistEngine engine;
     private final VisitInputFolder inputFolders;
     private final ImageThumbnailService images;
-    private final PipelineOrchestrator pipeline;
+    private final PipelineExecution pipeline;
     private final PipelineTracer tracer;
     private final SemanticGrader grader;
 
@@ -128,8 +128,8 @@ public class EvalScoringService {
             recordScores(traceId, result);
             return result;
         } catch (IOException | RuntimeException e) {
-            if (e instanceof PipelineOrchestrator.ExecutionFailed failure) traceId = failure.traceId();
-            String reason = e instanceof PipelineOrchestrator.ExecutionFailed ? e.getMessage()
+            if (e instanceof PipelineExecution.ExecutionFailed failure) traceId = failure.traceId();
+            String reason = e instanceof PipelineExecution.ExecutionFailed ? e.getMessage()
                     : "Evaluation failed (" + e.getClass().getSimpleName() + ").";
             Map<String, Double> failedScores = new LinkedHashMap<>();
             METRICS.forEach(metric -> failedScores.put(metric, 0.0));

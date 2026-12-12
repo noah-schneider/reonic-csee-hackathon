@@ -10,6 +10,7 @@ gpui_platform = { version = "0.3.0", default-features = false, features = ["wayl
 jiff = { version = "0.2", default-features = false, features = ["std"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+regex = "1"
 unicode-segmentation = "1"
 web-time = "1"
 
@@ -19,6 +20,7 @@ wasm-bindgen-futures = "=0.4.79"
 js-sys = "0.3"
 
 [target.'cfg(not(target_family = "wasm"))'.dependencies]
+async-channel = "2.5"
 futures-channel = "0.3"
 ureq = "3.5"
 

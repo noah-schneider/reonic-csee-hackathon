@@ -1,0 +1,88 @@
+{
+  "id": "case-207",
+  "category": "holdout",
+  "language": "de",
+  "trades": "h",
+  "registration": "single",
+  "visit_date": "2026-04-06",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "2b0ef577-7e97-4563-b8be-2189e36221ac"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "7443579d-68df-4ac1-8c02-c115758950b0"
+      },
+      {
+        "item_id": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+        "title": "Apply for a meter?",
+        "group": "gap",
+        "field": "apply_meter",
+        "trade": "h",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "409f7ad8-414c-4014-9461-a28450eae8d7",
+        "title": "Wall penetration, inside",
+        "group": "view",
+        "field": "wall_in_ph",
+        "trade": "h",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+        "title": "Is there a solar thermal system?",
+        "group": "control",
+        "field": "solarthermal",
+        "trade": "h",
+        "status": "filled",
+        "value": "7c454444-86a4-4995-8aac-2abdaa94133a"
+      },
+      {
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "group": "consistent",
+        "field": "meter_no",
+        "trade": "h",
+        "status": "filled",
+        "value": "1EBZ68415927"
+      },
+      {
+        "item_id": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "attachment",
+        "field": "m180",
+        "trade": "h",
+        "status": "filled",
+        "value": {
+          "c2cc9f8f-e808-45d9-aae5-762d7e284408": [
+            "IMG_4192.jpg"
+          ]
+        }
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

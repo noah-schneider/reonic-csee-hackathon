@@ -35,6 +35,7 @@ public class DeterministicVerifier {
         Map<String, FilledItem> items = new LinkedHashMap<>();
         List<ChecklistFlag> flags = new ArrayList<>(orEmpty(proposed.flags()));
         Map<String, FilledItem> proposedItems = proposed.items() == null ? Map.of() : proposed.items();
+        context.checkCurrent();
         Map<String, FilledItem> visual = synthesizer.reviewPhotos(proposed, context, photos, trace);
         if (!visual.isEmpty()) audit.notes.add("Reviewed " + visual.size() + " fields against the visit photos.");
         var index = engine.indexById(context.checklist());
@@ -58,6 +59,7 @@ public class DeterministicVerifier {
             FilledItem verified = candidate == null ? null : normalize(item, candidate, context, filenames, audit);
             List<String> errors = errors(context, id, verified);
             if (!errors.isEmpty() && properties.enableAutoRepair()) {
+                context.checkCurrent();
                 try {
                     FilledItem repaired = synthesizer.repairItem(item, verified, errors, context, trace);
                     if (repaired != null) {
@@ -84,6 +86,7 @@ public class DeterministicVerifier {
         remaining.keySet().removeAll(visual.keySet());
         var originals = originalAnswers(draft, proposedItems, remaining, context, filenames, index);
         FilledChecklist candidate = new FilledChecklist(Map.copyOf(remaining), List.copyOf(flags));
+        context.checkCurrent();
         var review = synthesizer.review(candidate, originals, context, trace);
         if (review.isPresent()) {
             var decisions = review.get();
@@ -97,13 +100,21 @@ public class DeterministicVerifier {
                     audit.notes.add(id + ": Dismissed proposed disagreement. " + answer.note());
                 }
                 var accepted = decisions.supportedOptions().get(id);
+                var original = draft.items().get(id);
+                if (answer.status() == FillStatus.NEEDS_HUMAN && original != null
+                        && original.status() == FillStatus.NEEDS_HUMAN && Objects.equals(original.value(), answer.value())
+                        && decisions.absentEvidence().contains(id) && !decisions.supportedItems().contains(id)
+                        && (accepted == null || accepted.isEmpty())) {
+                    audit.notes.add(id + ": Context only. No answer or specific ambiguity to review.");
+                    return new FilledItem(null, FillStatus.MISSING, null, answer.evidence(), "No answer documented.");
+                }
                 if (accepted != null && answer.value() instanceof Collection<?> proposedChoices) {
                     var kept = proposedChoices.stream().filter(accepted::contains).toList();
                     if (kept.size() == proposedChoices.size() && (!disputed || confirmed)) return answer;
                     audit.downgraded++;
                     audit.notes.add(id + ": Retained " + kept.size() + " of " + proposedChoices.size()
                             + " options. Disagreement confirmed: " + confirmed + ".");
-                    String note = confirmed ? "The sources disagree. Only supported choices are shown."
+                    String note = confirmed ? answer.note()
                             : "Check the remaining choices against the original sources.";
                     return new FilledItem(kept.isEmpty() ? null : kept,
                             confirmed ? FillStatus.CONFLICT : FillStatus.NEEDS_HUMAN, null, answer.evidence(), note);
@@ -178,9 +189,9 @@ public class DeterministicVerifier {
             if (prior.status() != FillStatus.FILLED || prior.evidence().isEmpty()
                     || prior.evidence().stream().anyMatch(context::superseded)
                     || (disputed.value() == null && prior.evidence().stream().noneMatch(e -> "transcript".equals(e.type())))
-                    || !errors(context, id, prior).isEmpty()
-                    || checkSource(item, prior, context, validation).status() != FillStatus.FILLED) return;
-            alternatives.put(id, prior);
+                    || !errors(context, id, prior).isEmpty()) return;
+            var checked = checkSource(item, prior, context, validation);
+            if (checked.status() == FillStatus.FILLED) alternatives.put(id, checked);
         });
         return Map.copyOf(alternatives);
     }
@@ -201,6 +212,14 @@ public class DeterministicVerifier {
         if (!claimsValue(answer)) return answer;
         if (orEmpty(answer.evidence()).isEmpty()) {
             return reject(item.id(), answer, "No verifiable source for this answer.", audit);
+        }
+        if (RoofPitch.matches(item)) {
+            var checked = RoofPitch.review(answer, citation -> !context.superseded(citation));
+            if (checked.value() == null) {
+                audit.downgraded++;
+                audit.notes.add(item.id() + ": Withheld an unsupported roof pitch.");
+            }
+            return checked;
         }
         if ("Freetext".equals(item.type()) && CabinetIdentifier.isCabinetField(item.title())
                 && !CabinetIdentifier.supported(answer, context.imageResult().observations())) {
@@ -347,18 +366,21 @@ public class DeterministicVerifier {
         if (readings.stream().anyMatch(match -> !sameValue(photoValue, readingValue(field, match.reading())))
                 && !citedPhotos.contains(chosen.file())) return fill;
 
+        Set<Evidence> fieldClaims = new HashSet<>();
         for (TextClaim claim : orEmpty(context.textResult().claims())) {
             if (claim.supersededByLaterStatement() || claim.undecided() || claim.usesAmbiguousTerm()
                     || !sameField(field, normalizeLabel(claim.topic()))) continue;
             if (claim.quote() == null) continue;
             Evidence citation = verifyQuote(new Evidence("transcript", claim.file(), claim.segment(), claim.quote()), context);
-            if (citation != null && !evidence.contains(citation)) evidence.add(citation);
+            if (citation == null || context.superseded(citation)) continue;
+            fieldClaims.add(citation);
+            if (!evidence.contains(citation)) evidence.add(citation);
         }
         boolean conflict = evidence.stream()
                 .filter(citation -> "transcript".equals(citation.type())
                         && (citation.segment() != null || citation.file() != null))
                 .filter(citation -> !context.superseded(citation))
-                .anyMatch(citation -> contradicts(field, fill.value(), photoValue, citation.quote()));
+                .anyMatch(citation -> contradicts(field, fill.value(), photoValue, citation.quote(), fieldClaims.contains(citation)));
         if (!conflict) return fill;
         Evidence photoCitation = Evidence.photo(chosen.file());
         if (!evidence.contains(photoCitation)) evidence.add(0, photoCitation);
@@ -371,27 +393,26 @@ public class DeterministicVerifier {
 
     private static String readingValue(String field, OcrReading reading) {
         String raw = reading.value().strip();
-        if (!"meter number".equals(field)) return raw;
+        if (!MeterIdentifier.isField(field)) return raw;
         String id = NUMBER_LABEL.matcher(raw).replaceFirst("");
         return IDENTIFIER.matcher(id.replaceAll("[\\h-]", "")).matches() ? id : raw;
     }
 
-    private static boolean contradicts(String field, Object spoken, String photo, String quote) {
+    private static boolean contradicts(String field, Object spoken, String photo, String quote, boolean fieldClaim) {
         if (sameValue(photo, quote) || verbatim(quote, photo) != null) return false;
-        if ("meter number".equals(field) && spoken instanceof String id && sameValue(photo, id)
+        if (MeterIdentifier.isField(field) && spoken instanceof String id && sameValue(photo, id)
                 && verbatim(quote, id) != null) return false;
         if (spoken instanceof String value && !sameValue(value, photo) && !value.isBlank()
                 && verbatim(quote, value) != null) return true;
-        if (!field.equals("meter number") || !photo.matches("(?i)[a-z0-9 -]*[0-9][a-z0-9 -]*")) return false;
-        String subject = normalizeLabel(quote);
-        if (!subject.contains("meter") && !subject.contains("zähler")) return false;
+        if (!MeterIdentifier.isField(field) || !photo.matches("(?i)[a-z0-9 -]*[0-9][a-z0-9 -]*")) return false;
+        // A short answer may inherit the subject from its question. Still require one verbatim ID.
+        if (!fieldClaim && !MeterIdentifier.isField(quote)) return false;
         List<String> identifiers = IDENTIFIER.matcher(quote).results().map(MatchResult::group).distinct().toList();
         return identifiers.size() == 1 && !sameValue(identifiers.getFirst(), photo);
     }
 
     private static boolean sameField(String a, String b) {
-        return !a.isEmpty() && (a.equals(b) || (a.equals("meter number") && Set.of("meter serial", "meter serial number",
-                "meter id", "electricity meter number", "zahlernummer", "zählernummer", "zähler nummer").contains(b)));
+        return !a.isEmpty() && (a.equals(b) || (MeterIdentifier.isField(a) && MeterIdentifier.isField(b)));
     }
 
     private static String normalizeLabel(String value) {

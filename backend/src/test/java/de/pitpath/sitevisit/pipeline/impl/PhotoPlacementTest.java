@@ -274,6 +274,13 @@ class PhotoPlacementTest {
         assertThat(missing.status()).isEqualTo(FillStatus.MISSING);
         assertThat(missing.value()).isNull();
         assertThat(missing.evidence()).containsExactly(Evidence.photo("hallway.jpg"));
+        var pending = Map.of(field.id(), new FilledItem(null, FillStatus.NEEDS_HUMAN, null,
+                List.of(Evidence.photo("hallway.jpg")), "Possibly in the hallway"));
+        for (String decision : List.of(context, context.replace("[1]", "[]"))) {
+            var absent = placement.apply(json.readTree(decision), pending).get(field.id());
+            assertThat(absent.status()).isEqualTo(FillStatus.MISSING);
+            assertThat(absent.value()).isNull();
+        }
 
         var both = context.replaceFirst("\\[\\]", "[0]");
         var complete = placement.apply(json.readTree(both), draft).get(field.id());
@@ -321,9 +328,75 @@ class PhotoPlacementTest {
                 "meter", List.of(), "Display", List.of(), List.of(), List.of(), false, .99, stats);
         var placement = new PhotoPlacement(List.of(field), List.of(view("first", true, true, "1.8.0"), similar));
         var answer = placement.apply(json.readTree("""
-                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0,1]}
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0,1],
+                 "clear_glare":[0,1],"clear_exposure":[0,1],"clear_obstruction":[0,1]}
                 """), Map.of()).get(field.id());
         assertThat((List<?>) answer.value()).hasSize(3);
+    }
+
+    @Test
+    void quality01RequiresPositiveEvidenceAndMoreThanOneUsefulPerspective() throws Exception {
+        var checks = matching("Photo quality check");
+        var one = new PhotoPlacement(checks, List.of(view("one.jpg", true, null, "")));
+        var result = json.readTree("""
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0],
+                 "clear_glare":[0],"clear_exposure":[0],"clear_obstruction":[]}
+                """);
+        for (var field : checks) {
+            var answer = one.apply(result, Map.of()).get(field.id());
+            assertThat(answer.status()).isEqualTo(FillStatus.NEEDS_HUMAN);
+            assertThat(answer.value()).isEqualTo(List.of(field.safeParts().get(0).id(), field.safeParts().get(1).id()));
+            assertThat(answer.evidence()).containsExactly(Evidence.photo("one.jpg"));
+        }
+        var absent = json.readTree("""
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[]}
+                """);
+        assertThat(one.apply(absent, Map.of()).get(checks.getFirst().id()).value()).isEqualTo(List.of());
+    }
+
+    @Test
+    void clearMeterDescriptionDoesNotContradictTheObstructionCheck() throws Exception {
+        var clear = new PhotoObservation("clear", "a", true, true, false, null,
+                List.of("The upper breaker row is cropped; no breaker rating is legible. "
+                        + "The meter number and LCD are unobstructed."),
+                "meter", List.of(), "Meter", List.of(), List.of(), List.of(), false, .99, null);
+        var blocked = new PhotoObservation("blocked", "b", true, true, false, null,
+                List.of("The meter number is partially obstructed."),
+                "meter", List.of(), "Meter", List.of(), List.of(), List.of(), false, .99, null);
+        var placement = new PhotoPlacement(matching("Photo quality check"), List.of(clear, blocked));
+        var checks = placement.checks(json.readTree("""
+                {"glare":[],"exposure":[],"obstruction":[],"blur":[],"clear_obstruction":[0,1]}
+                """));
+        assertThat(checks.get("clear").confirmed()).containsExactly("obstruction");
+        assertThat(checks.get("blocked").confirmed()).isEmpty();
+    }
+
+    @Test
+    void quality01RejectsContradictionsAndUnrelatedOrIdenticalViews() throws Exception {
+        var field = matching("Photo quality check").getFirst();
+        var first = view("one.jpg", true, true, "");
+        var result = json.readTree("""
+                {"placements":[],"glare":[1],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0,1],
+                 "clear_glare":[0,1],"clear_exposure":[0,1],"clear_obstruction":[0]}
+                """);
+        var conflict = new PhotoPlacement(List.of(field), List.of(first, view("copy.jpg", true, true, "")));
+        assertThat(conflict.checks(result).get("one.jpg").issues()).isEmpty();
+        assertThat(conflict.checks(result).get("copy.jpg").issues()).containsExactly("glare");
+        assertThat(conflict.checks(result).get("copy.jpg").confirmed()).containsExactly("exposure");
+        assertThat(conflict.apply(result, Map.of()).get(field.id()).value()).isEqualTo(List.of(field.safeParts().get(1).id()));
+        var clear = json.readTree("""
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0,1],
+                 "clear_glare":[0,1],"clear_exposure":[0,1],"clear_obstruction":[0,1]}
+                """);
+        for (String subject : List.of("roof", "meter", "duplicate")) {
+            var other = new PhotoObservation("two.jpg", "duplicate".equals(subject) ? "a" : "b",
+                    true, true, false, null, List.of(), "roof".equals(subject) ? "roof" : "meter",
+                    List.of(), "Site", List.of(), List.of(), List.of(), false, .99, null);
+            var pair = new PhotoPlacement(List.of(field), List.of(first, other));
+            var answer = pair.apply(clear, Map.of()).get(field.id());
+            assertThat((List<?>) answer.value()).hasSize("meter".equals(subject) ? 4 : 3);
+            assertThat(answer.status()).isEqualTo("meter".equals(subject) ? FillStatus.FILLED : FillStatus.NEEDS_HUMAN);
+        }
     }
 
     @Test
@@ -350,6 +423,41 @@ class PhotoPlacementTest {
                 ONE_VIEW.replace("[]", "[0]"), "{\"placements\":[]}")) {
             assertThatThrownBy(() -> placement.apply(json.readTree(invalid), Map.of())).isInstanceOf(IllegalStateException.class);
         }
+    }
+
+    @Test
+    void project16KeepsPhotoCluesSeparateFromAnswersAndFiltersUnsafeGuesses() throws Exception {
+        var garage = new PhotoObservation("garage.png", "g", true, null, false, null, List.of(),
+                "roof", List.of(), "Garage", List.of("Parallel raised seams"), List.of(), List.of(), false, .91, null);
+        var placement = new PhotoPlacement(List.of(), List.of(garage, view("blur.jpg", true, null, ""),
+                view("unusable.jpg", false, null, "")));
+        var result = json.readTree("""
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[1],"angle_views":[],
+                 "project_hints":[
+                   {"photo":0,"kind":"COVERING","value":"Sheet metal","clue":"Parallel raised seams across the roof."},
+                   {"photo":0,"kind":"BUILDING","value":"Garage","clue":"A wide sectional door fills the front."},
+                   {"photo":0,"kind":"ROOF_SHAPE","value":"Flat roof","clue":"A single continuous roof plane."},
+                   {"photo":0,"kind":"OBSTACLE","value":"Vent","clue":"Pipe projecting through the surface."},
+                   {"photo":0,"kind":"OBSTACLE","value":"Tree","clue":"Branches over the roof."},
+                   {"photo":0,"kind":"ROOF_SHAPE","value":"2°","clue":"Perspective"},
+                   {"photo":0,"kind":"ROOF_SHAPE","value":"Low roof","clue":"Slope is 2 percent or 2 degrees."},
+                   {"photo":0,"kind":"UNKNOWN","value":"House","clue":"Wall"},
+                   {"photo":0,"kind":"COVERING","value":"Tile","clue":""},
+                   {"photo":1,"kind":"COVERING","value":"Shingles","clue":"Overlapping tabs."},
+                   {"photo":2,"kind":"COVERING","value":"Tiles","clue":"Orange ridges."},
+                   {"photo":3,"kind":"COVERING","value":"Tiles","clue":"Orange ridges."},
+                   {"photo":"0","kind":"COVERING","value":"Tiles","clue":"Orange ridges."}
+                 ]}
+                """);
+        var checks = placement.checks(result);
+        assertThat(checks).containsOnlyKeys("garage.png", "blur.jpg", "unusable.jpg");
+        assertThat(checks.get("garage.png").hints()).extracting(ProjectHint::kind)
+                .containsExactlyInAnyOrder(ProjectFeature.COVERING, ProjectFeature.BUILDING, ProjectFeature.ROOF_SHAPE);
+        assertThat(checks.get("blur.jpg").issues()).containsExactly("blur");
+        assertThat(checks.get("blur.jpg").hints()).isEmpty();
+        assertThat(checks.get("unusable.jpg").hints()).isEmpty();
+        assertThat(placement.apply(result, Map.of())).isEmpty();
+        assertThat(json.readValue("{\"issues\":[],\"confirmed\":[]}", SeriesCheck.class).hints()).isEmpty();
     }
 
     private List<ChecklistItem> matching(String title) {

@@ -2,7 +2,7 @@
 //! transport differs. Neither build has access to the pipeline's credentials.
 use crate::{
     schedule::Appointment,
-    visit::{AnswerControl, Checklist, Item, Photo, Transcript, Visit, VisitChoice, scope_name},
+    visit::{AnswerControl, Checklist, Item, Photo, Transcript, Visit, VisitChoice},
 };
 use gpui::Image;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
@@ -12,71 +12,60 @@ use std::{collections::BTreeMap, sync::Arc};
 type Result<T> = std::result::Result<T, String>;
 const DEFAULT_URL: &str = "http://127.0.0.1:8080/api/v1";
 
-pub(crate) fn endpoint(path: &str) -> String {
+pub(crate) fn base_url() -> String {
     let base = option_env!("VISIT_API_URL").unwrap_or(DEFAULT_URL);
     #[cfg(not(target_family = "wasm"))]
     let base = std::env::var("VISIT_API_URL").unwrap_or_else(|_| base.to_owned());
-    format!("{}/visits{path}", base.trim_end_matches('/'))
+    base.trim_end_matches('/').to_owned()
+}
+
+// The web bridge reads ?day from the current URL. Apple builds can pin that
+// same isolated schedule without changing the API base used for individual visits.
+pub(super) const PRACTICE_DAY: &str = match option_env!("REONIC_PRACTICE_DAY") {
+    Some(day) => day,
+    None => "",
+};
+
+fn visit_path(path: &str, day: &str) -> String {
+    if path.is_empty() && !day.is_empty() {
+        format!("/visits/days/{day}")
+    } else {
+        format!("/visits{path}")
+    }
+}
+
+fn endpoint(path: &str) -> String {
+    format!("{}{}", base_url(), visit_path(path, PRACTICE_DAY))
+}
+
+#[cfg(target_family = "wasm")]
+pub fn requested_visit() -> String {
+    use wasm_bindgen::prelude::*;
+    #[wasm_bindgen(module = "/web/api.js")]
+    extern "C" {
+        #[wasm_bindgen(js_name = requestedVisit)]
+        fn linked() -> String;
+    }
+    linked()
 }
 
 #[cfg(not(target_family = "wasm"))]
-pub(crate) async fn request(
-    method: &'static str,
-    path: &str,
-    mime: &str,
-    body: Vec<u8>,
-) -> Result<Vec<u8>> {
-    use std::{sync::LazyLock, time::Duration};
-    static CLIENT: LazyLock<ureq::Agent> = LazyLock::new(|| {
-        ureq::Agent::config_builder()
-            .timeout_global(Some(Duration::from_secs(45)))
-            .max_redirects(0)
-            .http_status_as_error(false)
-            .build()
-            .into()
-    });
-    let url = endpoint(path);
-    let mime = mime.to_owned();
-    let (tx, rx) = futures_channel::oneshot::channel();
-    std::thread::spawn(move || {
-        let response = match method {
-            "GET" => CLIENT.get(&url).call(),
-            "DELETE" => CLIENT.delete(&url).call(),
-            "PATCH" => CLIENT
-                .patch(&url)
-                .header("Content-Type", &mime)
-                .send(&body[..]),
-            "POST" => CLIENT
-                .post(&url)
-                .header("Content-Type", &mime)
-                .send(&body[..]),
-            "PUT" => CLIENT
-                .put(&url)
-                .header("Content-Type", &mime)
-                .send(&body[..]),
-            _ => unreachable!(),
-        }
-        .map_err(|e| e.to_string())
-        .and_then(|mut response| {
-            let status = response.status();
-            let bytes = response
-                .body_mut()
-                .with_config()
-                .limit(50 * 1024 * 1024)
-                .read_to_vec()
-                .map_err(|e| e.to_string())?;
-            if !status.is_success() {
-                let detail = serde_json::from_slice::<Value>(&bytes)
-                    .ok()
-                    .and_then(|v| v["detail"].as_str().map(str::to_owned));
-                return Err(detail.unwrap_or_else(|| format!("Visit API returned HTTP {status}")));
-            }
-            Ok(bytes)
-        });
-        let _ = tx.send(response);
-    });
-    rx.await.map_err(|_| "Request interrupted")?
+pub fn requested_visit() -> String {
+    String::new()
 }
+
+pub fn voice_url() -> String {
+    format!("{}/talk", base_url().replacen("http", "ws", 1))
+}
+
+pub async fn voice_count(id: &str) -> Result<usize> {
+    json("GET", &format!("/{id}/voice-count"), None).await
+}
+
+#[cfg(not(target_family = "wasm"))]
+mod native;
+#[cfg(not(target_family = "wasm"))]
+pub(crate) use native::request;
 
 #[cfg(target_family = "wasm")]
 pub(crate) async fn request(
@@ -124,12 +113,16 @@ struct Details {
     start: Option<String>,
     end: Option<String>,
     speakers: Option<BTreeMap<String, String>>,
+    #[serde(rename = "siteAddress")]
+    site_address: Option<crate::address::Address>,
 }
 
 #[derive(Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct Summary {
     id: String,
+    #[serde(default, skip_serializing)]
+    attendance: crate::attendance::Attendance,
     #[serde(skip_serializing)]
     updated_at: Option<String>,
     title: String,
@@ -151,7 +144,9 @@ impl Summary {
                 .clone()
                 .filter(|s| !s.trim().is_empty())
                 .unwrap_or_else(|| self.title.clone()),
-            scope: scope_name(details.and_then(|d| d.scope.as_deref()).unwrap_or_default()),
+            scope: crate::Scope::from_code(
+                details.and_then(|d| d.scope.as_deref()).unwrap_or_default(),
+            ),
             date: self
                 .visit_date
                 .as_ref()
@@ -159,6 +154,9 @@ impl Summary {
                 .map(|d| d.strftime("%-d %b %Y").to_string())
                 .unwrap_or_else(|| "Unscheduled".into()),
             appointment: Appointment {
+                date: self.visit_date.clone(),
+                attendance: self.attendance,
+                site_address: details.and_then(|d| d.site_address.clone()),
                 start: details.and_then(|d| d.start.clone()).unwrap_or_default(),
                 end: details.and_then(|d| d.end.clone()).unwrap_or_default(),
                 address: self.address.clone().unwrap_or_default(),
@@ -180,21 +178,29 @@ pub(super) struct Source {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub(super) struct PhotoInfo {
-    id: String,
+    #[serde(flatten)]
+    annotations: crate::marks::Annotations,
+    #[serde(default)]
+    sha256: Option<String>,
+    pub(super) id: String,
     filename: String,
     content_type: String,
     observation: Option<crate::visit::Observation>,
     quality: Option<crate::visit::Quality>,
     #[serde(default)]
     quality_accepted_at: Option<String>,
+    series_check: Option<crate::visit::SeriesCheck>,
+    source_filename: Option<String>,
 }
 impl PhotoInfo {
     fn image(&self, bytes: Vec<u8>) -> Arc<Image> {
         crate::floor_plan::image(&self.content_type, bytes)
     }
 
-    fn photo(self, image: Arc<Image>) -> Photo {
+    pub(super) fn photo(self, image: Arc<Image>) -> Photo {
         Photo {
+            annotations: self.annotations,
+            sha256: self.sha256,
             key: self.filename.clone(),
             file: self.filename.clone(),
             slot: None,
@@ -206,6 +212,8 @@ impl PhotoInfo {
             id: self.id,
             accepted: self.quality_accepted_at.is_some(),
             quality: self.quality,
+            series_check: self.series_check,
+            source_filename: self.source_filename,
             observation: self.observation,
             image,
         }
@@ -228,6 +236,8 @@ pub struct Run {
     pub id: String,
     pub status: String,
     pub progress_percent: u8,
+    #[serde(default)]
+    pub completed_at: Option<String>,
 }
 
 impl Run {
@@ -288,8 +298,13 @@ pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<
     }
     // Floor plans are optional. A server without them still opens the visit.
     let floor_plans = crate::floor_plan::load(id, &mut images).await;
+    let completed = runs.iter().find(|r| r.status == "COMPLETED");
     let mut visit = Visit {
         floor_plans,
+        analysis_id: completed.map(|r| r.id.clone()),
+        analysed_at: completed
+            .and_then(|r| r.completed_at.as_deref())
+            .map(crate::visit::operator_date),
         id: choice.id,
         homeowner: choice.client,
         date: choice.date,
@@ -306,11 +321,27 @@ pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<
 
 pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
     let a = &new.appointment;
-    let summary:Summary=json("POST","",Some(json!({
-        "title":new.client,"customerName":new.client,"visitDate":new.date,"address":a.address,
-        "details":{"scope":new.scope,"start":(!a.start.is_empty()).then_some(&a.start),"end":(!a.end.is_empty()).then_some(&a.end)}
-    }))).await?;
+    let body = json!({
+        "title": new.client,
+        "customerName": new.client,
+        "visitDate": new.date,
+        "address": a.address,
+        "details": {
+            "scope": new.scope.code(),
+            "siteAddress": a.site_address,
+            "start": (!a.start.is_empty()).then_some(&a.start),
+            "end": (!a.end.is_empty()).then_some(&a.end)
+        }
+    });
+    let summary: Summary = json("POST", "", Some(body)).await?;
     Ok(summary.id)
+}
+
+pub async fn finish_visit(id: &str) -> Result<VisitChoice> {
+    use crate::attendance::Attendance;
+    let body = json!({"previous": Attendance::Planned, "attendance": Attendance::Attended});
+    let summary: Summary = json("PUT", &format!("/{id}/attendance"), Some(body)).await?;
+    Ok(summary.choice())
 }
 
 pub async fn schedule(id: &str, appointment: Appointment) -> Result<VisitChoice> {
@@ -319,6 +350,8 @@ pub async fn schedule(id: &str, appointment: Appointment) -> Result<VisitChoice>
     let details = current.details.get_or_insert_default();
     details.start = (!appointment.start.is_empty()).then_some(appointment.start);
     details.end = (!appointment.end.is_empty()).then_some(appointment.end);
+    details.site_address = appointment.site_address;
+    current.visit_date = appointment.date;
     current.address = Some(appointment.address);
     let updated: Summary = json("PUT", &path, Some(json!(current))).await?;
     Ok(updated.choice())
@@ -342,17 +375,36 @@ pub fn answer(item: &Item, input: &str) -> Result<Option<Value>> {
             return Err("Unknown checklist choice".into());
         }
         AnswerControl::Photos => return Err("Specify a photo slot".into()),
+        AnswerControl::Text { .. } if item.degree_suffix(input)? => {
+            json!(format!("{}°", input.trim()))
+        }
         _ => json!(input),
     };
     if value.as_array().is_some_and(Vec::is_empty) {
         return Ok(Some(json!({"status":"missing","value":null})));
     }
-    Ok(Some(json!({"value":value,"status":"filled"})))
+    let mut payload = json!({"value":value,"status":"filled"});
+    if let Some(photo) = item.reminder.as_ref().and_then(|r| r.photo.as_ref()) {
+        payload["evidence"] = json!([{"type":"photo","file":photo}]);
+    }
+    Ok(Some(payload))
 }
 
 /// Keep sibling slots intact. A partially documented roof or heating system
 /// stays in the work list until its other required view has been supplied.
 pub fn photo_answer(item: &Item, change: Option<(&str, &str)>) -> Value {
+    revised_photos(item, change, None)
+}
+
+pub(super) fn unlink_photo(item: &Item, field: &str, file: &str) -> Value {
+    revised_photos(item, None, Some((field, file)))
+}
+
+fn revised_photos(
+    item: &Item,
+    change: Option<(&str, &str)>,
+    unlink: Option<(&str, &str)>,
+) -> Value {
     let mut values = BTreeMap::new();
     let mut evidence = std::collections::BTreeSet::new();
     let mut missing = false;
@@ -362,7 +414,11 @@ pub fn photo_answer(item: &Item, change: Option<(&str, &str)>) -> Value {
         {
             vec![file.to_owned()]
         } else {
-            item.slot_files(slot).to_vec()
+            item.slot_files(slot)
+                .iter()
+                .filter(|file| unlink != Some((slot.id.as_str(), file.as_str())))
+                .cloned()
+                .collect()
         };
         missing |= slot.required && files.is_empty();
         if !files.is_empty() {
@@ -370,11 +426,27 @@ pub fn photo_answer(item: &Item, change: Option<(&str, &str)>) -> Value {
             values.insert(slot.id.clone(), files);
         }
     }
+    if values.is_empty() && unlink.is_some() {
+        return json!({"status":"missing","value":null,"evidence":[]});
+    }
     let evidence: Vec<_> = evidence
         .into_iter()
         .map(|file| json!({"type":"photo","file":file}))
         .collect();
     json!({"status":if missing{"needs_human"}else{"filled"},"value":values,"evidence":evidence})
+}
+
+pub async fn remind(
+    id: &str,
+    field: &str,
+    reminder: Option<crate::visit::Reminder>,
+) -> Result<Checklist> {
+    json(
+        if reminder.is_none() { "DELETE" } else { "PUT" },
+        &format!("/{id}/items/{field}/reminder"),
+        reminder.map(|r| json!(r)),
+    )
+    .await
 }
 
 pub async fn save(id: &str, field: &str, value: Option<Value>) -> Result<Checklist> {
@@ -397,13 +469,68 @@ pub async fn accept_photo(id: &str, photo: &str, accepted: bool) -> Result<()> {
     Ok(())
 }
 
-pub async fn upload(id: &str, name: &str, bytes: Vec<u8>) -> Result<Photo> {
+pub async fn save_marks(
+    id: &str,
+    photo: &str,
+    version: u64,
+    marks: &[crate::marks::Mark],
+) -> Result<crate::marks::Annotations> {
+    let saved: PhotoInfo = json(
+        "PUT",
+        &format!("/{id}/photos/{photo}/marks"),
+        Some(json!({"expectedVersion":version,"marks":marks})),
+    )
+    .await?;
+    if saved.id != photo {
+        return Err("Photo changed. Refresh the visit.".into());
+    }
+    Ok(saved.annotations)
+}
+
+pub(super) async fn photo_usage(id: &str, photo: &str) -> Result<crate::photo_removal::Usage> {
+    json("GET", &format!("/{id}/photos/{photo}/usage"), None).await
+}
+
+pub(super) async fn remove_photo(
+    id: &str,
+    photo: &str,
+    version: &str,
+    target: Option<&str>,
+) -> Result<Checklist> {
+    let extra = target
+        .map(|p| format!("&replacementId={p}"))
+        .unwrap_or_default();
+    json(
+        "DELETE",
+        &format!("/{id}/photos/{photo}?version={version}{extra}"),
+        None,
+    )
+    .await
+}
+
+pub async fn recheck(id: &str, photo: &str) -> Result<crate::visit::Quality> {
+    let checked: PhotoInfo = json("POST", &format!("/{id}/photos/{photo}/quality"), None).await?;
+    if checked.id != photo {
+        return Err("Photo changed. Refresh the visit.".into());
+    }
+    checked
+        .quality
+        .ok_or_else(|| "Photo saved. Check failed.".into())
+}
+
+pub async fn upload(id: &str, name: &str, label: &str, bytes: Vec<u8>) -> Result<Photo> {
+    let source = label.trim();
+    let include_name = !source.is_empty()
+        && !source.starts_with('.')
+        && source.len() <= 240
+        && !source.contains(['\\', '/'])
+        && !source.chars().any(char::is_control);
     let response = multipart(
         &format!("/{id}/photos?updateChecklist=true"),
         name,
         "image/jpeg",
         &bytes,
-        None,
+        include_name.then_some(("sourceFilename", source)),
     )
     .await?;
     let info: PhotoInfo = serde_json::from_slice(&response).map_err(|e| e.to_string())?;
@@ -423,7 +550,7 @@ pub(crate) async fn multipart(
     name: &str,
     mime: &str,
     bytes: &[u8],
-    transcript: Option<&str>,
+    text_part: Option<(&str, &str)>,
 ) -> Result<Vec<u8>> {
     if bytes.is_empty() {
         return Err("The file is empty.".into());
@@ -438,8 +565,8 @@ pub(crate) async fn multipart(
     )
     .into_bytes();
     body.extend_from_slice(bytes);
-    if let Some(text) = transcript {
-        body.extend_from_slice(format!("\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"transcript\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n{text}").as_bytes());
+    if let Some((field, text)) = text_part {
+        body.extend_from_slice(format!("\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"{field}\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n{text}").as_bytes());
     }
     body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
     request(
@@ -518,7 +645,10 @@ pub async fn upload_source(id: &str, upload: &Upload) -> Result<Source> {
         &upload.name,
         mime,
         &upload.bytes,
-        upload.transcript.as_deref(),
+        upload
+            .transcript
+            .as_deref()
+            .map(|text| ("transcript", text)),
     )
     .await?;
     serde_json::from_slice(&bytes).map_err(|e| e.to_string())
@@ -528,6 +658,16 @@ pub async fn upload_source(id: &str, upload: &Upload) -> Result<Source> {
 mod tests {
     use super::*;
     use crate::visit::{Evidence, Status};
+
+    #[test]
+    fn only_list_and_create_use_the_day_collection() {
+        assert_eq!(visit_path("", ""), "/visits");
+        assert_eq!(visit_path("", "day-id"), "/visits/days/day-id");
+        assert_eq!(
+            visit_path("/id/checklist", "day-id"),
+            "/visits/id/checklist"
+        );
+    }
 
     #[test]
     fn multi_slot_answers_keep_both_views_and_mark_incomplete_work() {
@@ -545,6 +685,18 @@ mod tests {
         assert_eq!(complete["value"][&first.id][0], "roof.jpg");
         assert_eq!(complete["value"][&second.id][0], "eaves.jpg");
         assert_eq!(complete["evidence"].as_array().unwrap().len(), 2);
+        let empty = unlink_photo(&item, &first.id, "roof.jpg");
+        assert_eq!(empty["status"], "missing");
+        assert!(empty["value"].is_null());
+        item.photos.push((
+            second.title.clone(),
+            vec!["eaves.jpg".into(), "roof.jpg".into()],
+        ));
+        let rest = unlink_photo(&item, &first.id, "roof.jpg");
+        assert_eq!(rest["status"], "needs_human");
+        assert_eq!(rest["value"][&second.id], json!(["eaves.jpg", "roof.jpg"]));
+        assert!(rest["value"].get(&first.id).is_none());
+        assert_eq!(rest["evidence"].as_array().unwrap().len(), 2);
     }
 
     #[test]

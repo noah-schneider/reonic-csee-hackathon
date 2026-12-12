@@ -1,0 +1,97 @@
+{
+  "id": "case-203",
+  "category": "holdout",
+  "language": "de",
+  "trades": "h",
+  "registration": "single",
+  "visit_date": "2026-02-16",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "9e12a18f-4a87-439c-832d-68523f0de05f"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "73415cdb-b550-4a6c-b08d-eb00c9551c05"
+      },
+      {
+        "item_id": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+        "title": "Is there a solar thermal system?",
+        "group": "gap",
+        "field": "solarthermal",
+        "trade": "h",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+        "title": "Wall penetration, outside",
+        "group": "view",
+        "field": "wall_out_ph",
+        "trade": "h",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "group": "control",
+        "field": "distance",
+        "trade": "h",
+        "status": "filled",
+        "value": "47566c1b-17c6-4817-9bdc-70113588cc01"
+      },
+      {
+        "item_id": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+        "title": "Apply for a meter?",
+        "group": "pending",
+        "field": "apply_meter",
+        "trade": "h",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "group": "dispute",
+        "field": "meter_no",
+        "trade": "h",
+        "status": "conflict",
+        "value": "1EMH70351842"
+      },
+      {
+        "item_id": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "attachment",
+        "field": "m180",
+        "trade": "h",
+        "status": "filled",
+        "value": {
+          "c2cc9f8f-e808-45d9-aae5-762d7e284408": [
+            "WhatsApp_Image_2026-02-16_at_15.09.59.jpg"
+          ]
+        }
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

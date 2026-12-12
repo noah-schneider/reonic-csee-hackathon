@@ -2,9 +2,13 @@ package de.pitpath.sitevisit.pipeline.impl;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import de.pitpath.sitevisit.ai.*;
+import de.pitpath.sitevisit.ai.AiResponseCache;
+import de.pitpath.sitevisit.ai.IndexSelection;
+import de.pitpath.sitevisit.ai.JsonSchemaBuilder;
+import de.pitpath.sitevisit.ai.OpenAiClient;
 import de.pitpath.sitevisit.checklist.ChecklistEngine;
 import de.pitpath.sitevisit.checklist.ChecklistModels.Evidence;
+import de.pitpath.sitevisit.checklist.Trade;
 import de.pitpath.sitevisit.config.OpenAiProperties;
 import de.pitpath.sitevisit.observability.TraceContext;
 import de.pitpath.sitevisit.pipeline.PipelineModels.SynthesisContext;
@@ -41,7 +45,7 @@ class DecisionRouting {
     private final ObjectMapper mapper;
     private final ChecklistEngine engine;
 
-    Map<String, List<VisitEvidence.Claim>> route(SynthesisContext context, Set<ProjectScope.Trade> excluded,
+    Map<String, List<VisitEvidence.Claim>> route(SynthesisContext context, Set<Trade> excluded,
                                                  TraceContext trace) {
         var candidates = context.evidence().claims().stream()
                 .filter(c -> c.certainty() != VisitEvidence.Certainty.OBSERVED
@@ -52,7 +56,7 @@ class DecisionRouting {
         List<Field> fields = new ArrayList<>();
         List<String> dedicated = new ArrayList<>();
         for (var entry : engine.indexAllItems(context.checklist())) {
-            var trade = ProjectScope.Trade.of(context.checklist().blocks().get(entry.blockIndex()));
+            var trade = Trade.of(context.checklist().blocks().get(entry.blockIndex()));
             if (trade != null && excluded.contains(trade)) continue;
             var item = entry.item();
             if ("Freetext".equals(item.type()) && !context.lockedOverrides().containsKey(item.id())) {

@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Ravensburg",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.0,
+      "text": "Sie wollten mir noch die Deckung zeigen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 4.4,
+      "text": "Ja, wir planen eine Photovoltaikanlage für die Südseite. Dazu möchte ich ein Angebot, nichts für die Heizung."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 15.0,
+      "text": "Ist das der Ziegel, den der Dachdecker letzte Woche herausgenommen hat?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 20.9,
+      "text": "Genau, der kommt direkt von der Südseite, wo die Module hin sollen. Halte ich ihn so richtig?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 56.4,
+      "text": "Ein Stück nach links, danke. Ich hab jetzt ein scharfes Bild vom ganzen Ziegel."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 62.3,
+      "text": "Das ist ein Biberschwanz. Wir haben auch ein paar davon auf Reserve."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 69.5,
+      "text": "Brauchen wir für die Arbeiten eine Abstimmung mit dem Denkmalschutz?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 76.5,
+      "text": "Nein, das Haus ist nicht denkmalgeschützt. Unser Nachbar mit dem Fachwerk ist es."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 130.3,
+      "text": "Ist schon geklärt, ob die Monteure hier ein Gerüst stellen dürfen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 137.1,
+      "text": "Das lassen wir offen, wir stimmen am Samstag in der Eigentümerrunde darüber ab."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 145.0,
+      "text": "Darf ich das Angebot auch an die Hausverwaltung schicken?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 149.2,
+      "text": "Bitte erst an mich. Ich leite es dann weiter."
+    }
+  ]
+}

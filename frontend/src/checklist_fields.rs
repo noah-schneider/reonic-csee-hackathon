@@ -2,10 +2,13 @@
 use gpui::{Context, Div, FontWeight, Role, Stateful, Toggled, div, prelude::*, px, rgb};
 
 use crate::checklist::{answer, source_count};
-use crate::visit::{AnswerControl, Item, Status};
-use crate::{BLUE, INK, LINE, Landing, MUTED, TINT, WHITE, button, icon, text_style};
+use crate::visit::{AnswerControl, Evidence, Item, Status};
+use crate::{BLUE, INK, LINE, Landing, MUTED, TINT, WHITE, button, icon, label, text_style};
 
 pub(super) fn detail_title(item: &Item) -> &str {
+    if let Some(title) = item.capture_title {
+        return title;
+    }
     match item.title.as_str() {
         "Desired system size in kWp" => "System size",
         "Does the customer want smart energy management?" => "Smart energy",
@@ -81,7 +84,65 @@ fn option_label(title: &str, value: &str) -> String {
     }
 }
 
+#[derive(Debug, PartialEq)]
+enum Destination {
+    Photo(String),
+    Conversation(usize),
+    Document,
+    History,
+    Sources,
+}
+
+impl Destination {
+    fn for_item(item: &Item) -> Self {
+        if item.entered_at.is_some() {
+            return Self::History;
+        }
+        if source_count(item) == 1 {
+            if let Some(file) = crate::checklist::photo_sources(item).first() {
+                return Self::Photo((*file).to_owned());
+            }
+            if let Some(Evidence::Transcript { segment, .. }) = item
+                .evidence
+                .iter()
+                .find(|e| matches!(e, Evidence::Transcript { .. }))
+            {
+                return segment.map_or(Self::Document, Self::Conversation);
+            }
+        }
+        Self::Sources
+    }
+    fn label(&self) -> &'static str {
+        match self {
+            Self::Photo(_) => "Open photo",
+            Self::Conversation(_) => "Open transcript",
+            Self::Document => "View quote",
+            Self::History => "Answer history",
+            Self::Sources => "View sources",
+        }
+    }
+}
+
 impl Landing {
+    fn inspect_source(
+        &mut self,
+        index: usize,
+        title: String,
+        event: &gpui::ClickEvent,
+        win: &mut gpui::Window,
+        cx: &mut Context<Self>,
+    ) {
+        match Destination::for_item(&self.visit.items[index]) {
+            Destination::Photo(file) if self.visit.photos.iter().any(|p| p.key == file) => {
+                self.open_photo_file(&file, win, cx)
+            }
+            Destination::Conversation(n) if n < self.visit.segments.len() => {
+                self.show_segment(n, win, cx)
+            }
+            _ => self.open_source(index, title, event, win, cx),
+        }
+    }
+
     pub(super) fn typed_checklist_row(
         &self,
         index: usize,
@@ -128,6 +189,7 @@ impl Landing {
                             s.child(self.source_link(index, cx))
                         }),
                 )
+                .children(self.field_help(item, false, cx))
                 .child(self.choice_controls(index, item, options, cx));
         }
         // Notes are one tappable answer. Keep the text full width and the
@@ -158,10 +220,9 @@ impl Landing {
                 )
                 .child(div().w_full().child(self.linked_text(
                     ("note-text", index),
-                    answer(item),
+                    &answer(item),
                     text_style::BODY,
                     INK,
-                    Some(index),
                     cx,
                 )))
                 .on_click(cx.listener(move |this, ev, win, cx| {
@@ -172,12 +233,13 @@ impl Landing {
 
     pub(super) fn source_link(&self, index: usize, cx: &mut Context<Self>) -> Stateful<Div> {
         let title = detail_title(&self.visit.items[index]).to_owned();
-        button("answer-sources", format!("Sources for {title}"))
+        let action = Destination::for_item(&self.visit.items[index]).label();
+        button("answer-sources", format!("{action} for {title}"))
             .rounded_md()
             .hover(|s| s.bg(rgb(TINT)))
-            .child(text_style::action("View evidence", text_style::LINK))
+            .child(label(action, 14., 0x2350c8))
             .on_click(cx.listener(move |this, event, win, cx| {
-                this.open_source(index, title.clone(), event, win, cx)
+                this.inspect_source(index, title.clone(), event, win, cx)
             }))
     }
 
@@ -189,6 +251,10 @@ impl Landing {
         cx: &mut Context<Self>,
     ) -> Div {
         let mut row = div().flex().flex_col().gap_2();
+        let needs_view = item
+            .slots
+            .iter()
+            .any(|slot| slot.required && item.slot_files(slot).is_empty());
         let mut complete = true;
         for (n, slot) in item.slots.iter().enumerate() {
             let files = item.slot_files(slot);
@@ -217,16 +283,17 @@ impl Landing {
             if show_label {
                 let name = if show_sources {
                     let name = slot.title.clone();
-                    button("photo-evidence", format!("Evidence for {name}"))
+                    let action = Destination::for_item(item).label();
+                    button("photo-evidence", format!("{action} for {name}"))
                         .flex_col()
                         .items_start()
                         .justify_center()
                         .rounded_md()
                         .hover(|s| s.bg(rgb(TINT)))
                         .child(heading)
-                        .child(text_style::meta_in("View evidence", text_style::LINK))
+                        .child(label(action, 13., 0x2350c8).line_height(px(19.)))
                         .on_click(cx.listener(move |this, ev, win, cx| {
-                            this.open_source(index, name.clone(), ev, win, cx)
+                            this.inspect_source(index, name.clone(), ev, win, cx)
                         }))
                         .into_any_element()
                 } else {
@@ -238,6 +305,99 @@ impl Landing {
             }
             if files.is_empty() {
                 field = field.child(self.photo_target(index, slot, false, cx));
+            } else if review && item.retake_needed() && single {
+                // Both the reason for retaking and the action belong to the
+                // task. Leave the right pane free for a full-size inspection.
+                field = field
+                    .child(
+                        self.photo_action(index, slot, "Retake photo", cx)
+                            .w_full()
+                            .min_h(px(48.))
+                            .gap_2()
+                            .rounded_md()
+                            .justify_center()
+                            .bg(rgb(INK))
+                            .child(icon(
+                                include_bytes!("../assets/icons/camera.svg"),
+                                18.,
+                                WHITE,
+                            ))
+                            .child(
+                                label("Retake photo", 15., WHITE).font_weight(FontWeight::SEMIBOLD),
+                            ),
+                    )
+                    .child(
+                        label(
+                            "Choose a new photo for this field. The originals stay in the visit.",
+                            13.,
+                            MUTED,
+                        )
+                        .line_height(px(19.)),
+                    );
+                for (i, key) in files.iter().enumerate() {
+                    let Some(photo) = self.visit.photos.iter().find(|p| &p.key == key) else {
+                        field = field.child(self.linked_text(
+                            ("missing-retake", i),
+                            key,
+                            14.,
+                            MUTED,
+                            cx,
+                        ));
+                        continue;
+                    };
+                    let selected = self.nav.wide
+                        && self
+                            .visit
+                            .photos
+                            .get(self.gallery.selected)
+                            .is_some_and(|p| &p.key == key);
+                    let name = self.visit.photo_label(&photo.file);
+                    let key = key.clone();
+                    field =
+                        field.child(
+                            button(
+                                ("inspect-retake", i),
+                                photo.with_check_label(format!("Open {name}")),
+                            )
+                            .w_full()
+                            .py_1()
+                            .px_1()
+                            .gap_3()
+                            .rounded_md()
+                            .when(selected, |s| s.bg(rgb(TINT)))
+                            .hover(|s| s.bg(rgb(TINT)))
+                            .child(
+                                gpui::img(photo.image.clone())
+                                    .size(px(56.))
+                                    .flex_shrink_0()
+                                    .rounded_md()
+                                    .object_fit(gpui::ObjectFit::Cover),
+                            )
+                            .child(
+                                div()
+                                    .flex()
+                                    .flex_1()
+                                    .min_w_0()
+                                    .flex_col()
+                                    .gap_1()
+                                    .child(label(name, 14., INK).truncate())
+                                    .when_some(photo.check_label(), |s, issue| {
+                                        s.child(
+                                            label(issue, 13., crate::review::CONFLICT)
+                                                .line_height(px(18.)),
+                                        )
+                                    }),
+                            )
+                            .child(icon(
+                                include_bytes!("../assets/icons/chevron-right.svg"),
+                                16.,
+                                MUTED,
+                            ))
+                            .on_click(cx.listener(
+                                move |this, _, win, cx| this.open_photo_file(&key, win, cx),
+                            )),
+                        );
+                }
             } else {
                 // Several shots of one view: lead with the clearest, keep the rest a tap away.
                 let slot_key = format!("{}/{}", item.id, slot.id);
@@ -258,14 +418,18 @@ impl Landing {
                         self.photo_answer_button(
                             &slot.title,
                             file,
-                            if review { 116. } else { 60. },
+                            if review && files.len() == 1 {
+                                104.
+                            } else {
+                                60.
+                            },
                             cx,
                         )
                     }))
                     .when(hidden > 0, |s| {
                         s.child(self.more_photos_toggle(slot_key, hidden, open, cx))
                     })
-                    .when(review && files.len() == 1, |s| {
+                    .when(review && !needs_view, |s| {
                         s.justify_between()
                             .child(self.photo_target(index, slot, true, cx))
                     });
@@ -273,7 +437,8 @@ impl Landing {
             }
             row = row.child(field);
         }
-        if review && complete && !item.photos.is_empty() && self.can_save() {
+        if review && complete && !item.photos.is_empty() && self.can_save() && !item.retake_needed()
+        {
             row = row.child(
                 button("confirm-photos", "Confirm assigned photos")
                     .w_full()
@@ -288,8 +453,21 @@ impl Landing {
         }
         if let Some(date) = &item.entered_at {
             let field = item.id.clone();
-            let action = if item.capture_slot.is_some() {
-                "Unlink photo"
+            let current = item
+                .capture_slot
+                .as_ref()
+                .and_then(|_| item.slots.first())
+                .and_then(|slot| {
+                    let key = item.slot_files(slot).first()?;
+                    Some((slot.id.clone(), slot.title.clone(), key.clone()))
+                });
+            let status = if item.photos.is_empty() {
+                "Unlinked"
+            } else {
+                "Linked"
+            };
+            let action = if current.is_some() {
+                "Manage photo"
             } else {
                 "Restore visit photos"
             };
@@ -298,13 +476,25 @@ impl Landing {
                     .flex()
                     .items_center()
                     .gap_2()
-                    .child(text_style::meta(format!("Linked · {date}")).flex_1())
+                    .child(
+                        label(format!("{status} · {date}"), 13., MUTED)
+                            .flex_1()
+                            .min_w_0(),
+                    )
                     .when(self.can_save(), |s| {
                         s.child(
-                            button("restore-photos", action)
-                                .child(text_style::action(action, text_style::LINK))
-                                .on_click(cx.listener(move |this, _, _, cx| {
-                                    this.save_text_answer(&field, "", cx)
+                            button("manage-photos", action)
+                                .child(label(action, 14., 0x2350c8))
+                                .on_click(cx.listener(move |this, event, win, cx| {
+                                    if let Some((id, title, key)) = &current {
+                                        this.open_source(index, title.clone(), event, win, cx);
+                                        if let Some(popup) = &mut this.nav.source {
+                                            popup.slot = Some(id.clone());
+                                            popup.selected_photo = Some(key.clone());
+                                        }
+                                    } else {
+                                        this.save_answer(field.clone(), None, cx)
+                                    }
                                 })),
                         )
                     }),
@@ -437,7 +627,7 @@ impl Landing {
                                             r.choose(item, &option);
                                             cx.notify();
                                         } else if opens_source {
-                                            if this.source_popup.is_none() {
+                                            if this.nav.source.is_none() {
                                                 this.open_source(
                                                     index,
                                                     item.title.clone(),
@@ -456,5 +646,35 @@ impl Landing {
                             })
                     }),
             )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn destinations_12_are_specific_and_never_implicitly_restore_a_value() {
+        let mut v = crate::visit::Visit::load(0);
+        let mut item = v.items.remove(0);
+        item.photos.clear();
+        item.evidence = vec![Evidence::Photo {
+            file: "roof.jpg".into(),
+        }];
+        assert_eq!(
+            Destination::for_item(&item),
+            Destination::Photo("roof.jpg".into())
+        );
+        item.evidence.push(Evidence::Transcript {
+            file: None,
+            segment: Some(2),
+            quote: "Max".into(),
+        });
+        assert_eq!(Destination::for_item(&item), Destination::Sources);
+        item.evidence.remove(0);
+        assert_eq!(Destination::for_item(&item), Destination::Conversation(2));
+        item.entered_at = Some("Today".into());
+        let before = item.values.clone();
+        assert_eq!(Destination::for_item(&item), Destination::History);
+        assert_eq!(item.values, before);
     }
 }

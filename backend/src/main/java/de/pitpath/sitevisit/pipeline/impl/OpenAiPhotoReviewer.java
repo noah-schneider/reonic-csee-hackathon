@@ -72,9 +72,24 @@ class OpenAiPhotoReviewer {
             - Assess photo quality once over all site photos, independently of missing subjects. Return affected
               photo indices for glare hiding detail, bad exposure, physical obstruction (finger or blocking
               object) and motion blur. Ignore harmless reflections, ordinary shadows and small print outside
-              the main subject. Assess the intended subject of each shot, not adjacent objects. For angle_views
+              the main subject. Independently include each photo index in clear_glare, clear_exposure or
+              clear_obstruction ONLY when you directly confirm the corresponding criterion as clear: no
+              distracting reflection, suitable lighting, or unobstructed subject. If uncertain, omit it from
+              BOTH the clear and defect lists. Never infer a pass from absence of a defect. Assess the
+              intended subject of each shot, not adjacent objects. For angle_views
               return distinct useful views of the same important subject (overview and close-up count), or []
               when unsupported or a critical subject has only failed attempts. Do not count unrelated views.
+            - In project_hints suggest only clearly visible features relevant to this installation. Return []
+            if none. For each distinct feature choose the single best matching zero-based photo index.
+            BUILDING = structure in focus (e.g. garage). Do not infer the registered property type.
+            ROOF_SHAPE = visible roof form. Never estimate an angle, slope, area or dimension from perspective.
+            COVERING = likely roof material even if the checklist only has Other. Parallel raised seams may
+            suggest sheet metal. They cannot establish its precise material, fixing method or suitability.
+            OBSTACLE = specific visible obstruction at the site, e.g. a vent in the proposed roof area.
+            Ignore adjacent buildings and hidden construction. Give a short noun phrase in value (max 60
+            characters) and a concrete visual clue in clue (max 160 characters), both in English. Do not
+            include advice, measurements or confidence claims. The installer will check each suggestion.
+            At most one hint per kind per photo. These suggestions never decide an answer or a photo slot.
             """;
     private static final Map<String, Object> INDICES = JsonSchemaBuilder.array(JsonSchemaBuilder.integer());
     private static final Map<String, Object> SCHEMA = JsonSchemaBuilder.obj()
@@ -83,7 +98,14 @@ class OpenAiPhotoReviewer {
                     .prop("primary", INDICES).prop("documented", INDICES)
                     .prop("review", INDICES).prop("supporting", INDICES).build()))
             .prop("glare", INDICES).prop("exposure", INDICES).prop("obstruction", INDICES)
-            .prop("blur", INDICES).prop("angle_views", INDICES).build();
+            .prop("clear_glare", INDICES).prop("clear_exposure", INDICES).prop("clear_obstruction", INDICES)
+            .prop("blur", INDICES).prop("angle_views", INDICES)
+            .prop("project_hints", JsonSchemaBuilder.array(JsonSchemaBuilder.obj()
+                    .prop("photo", JsonSchemaBuilder.integer())
+                    .prop("kind", JsonSchemaBuilder.strEnum(Arrays.stream(ProjectFeature.values())
+                            .map(Enum::name).toArray(String[]::new)))
+                    .prop("value", JsonSchemaBuilder.str()).prop("clue", JsonSchemaBuilder.str()).build()))
+            .build();
 
     private final OpenAiClient client;
     private final OpenAiProperties properties;
@@ -94,7 +116,7 @@ class OpenAiPhotoReviewer {
 
     Map<String, FilledItem> review(FilledChecklist proposed, SynthesisContext context,
                                    List<PhotoInput> inputs, TraceContext trace) {
-        if (inputs.isEmpty() || proposed.items() == null) return Map.of();
+        if (proposed.items() == null) return Map.of();
         Set<String> hidden = engine.hiddenItemIds(context.checklist(), proposed);
         var fields = engine.indexAllItems(context.checklist()).stream().map(IndexedItem::item)
                 .filter(item -> !hidden.contains(item.id()) && !context.lockedOverrides().containsKey(item.id()))
@@ -107,7 +129,7 @@ class OpenAiPhotoReviewer {
         inputs.forEach(file -> files.put(file.filename(), file));
         List<PhotoObservation> photos = context.imageResult().observations().stream()
                 .filter(p -> files.containsKey(p.filename()) && !p.distractor() && p.duplicateOf() == null).toList();
-        if (photos.isEmpty()) return Map.of();
+        if (photos.isEmpty()) return unverifiedQuality(fields, photos);
         try {
             var placement = new PhotoPlacement(fields, photos);
             List<ImagePayload> previews = new ArrayList<>();
@@ -121,13 +143,29 @@ class OpenAiPhotoReviewer {
                     context.transcript(), context.extraDocuments()));
             var result = client.visionJson(properties.visionModel(), INSTRUCTIONS, prompt, previews, "high",
                     "photo_placement", SCHEMA, properties.visionEffort(), trace, "stage5-photo-review",
-                    cache.computeKey("photo-review-v4", properties.visionModel(), INSTRUCTIONS, prompt));
-            return placement.apply(result, proposed.items());
+                    cache.computeKey("photo-review-v6", properties.visionModel(), INSTRUCTIONS, prompt));
+            var answers = placement.apply(result, proposed.items());
+            context.audit().recordSeries(placement.checks(result));
+            return answers;
         } catch (JsonProcessingException | RuntimeException e) {
             // No partial result on an invalid index or transport failure. Keep the ordinary evidence review.
             log.warn("Falling back to individual photo observations ({})", e.getClass().getSimpleName());
-            return Map.of();
+            return unverifiedQuality(fields, photos);
         }
+    }
+
+    // A block writer's guess must never become a tick if the visual pass was unavailable.
+    private Map<String, FilledItem> unverifiedQuality(List<ChecklistItem> fields, List<PhotoObservation> photos) {
+        var result = new LinkedHashMap<String, FilledItem>();
+        for (var item : fields) {
+            if (PhotoPlacement.isQualityCheck(item)) {
+                result.put(item.id(), new FilledItem(null,
+                        photos.isEmpty() ? FillStatus.MISSING : FillStatus.NEEDS_HUMAN, null,
+                        photos.stream().map(p -> Evidence.photo(p.filename())).toList(),
+                        photos.isEmpty() ? null : "Review the photos. The series check was unavailable."));
+            }
+        }
+        return result;
     }
 
     private record Request(List<PhotoPlacement.Slot> slots, List<PhotoPlacement.View> photos,

@@ -1,0 +1,84 @@
+{
+  "id": "case-223",
+  "category": "holdout",
+  "language": "en",
+  "trades": "p",
+  "registration": "single",
+  "visit_date": "2026-10-13",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "38985898-169d-44b2-8b58-20e571e8765e"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "a2bdbdd8-31aa-43d3-9d95-1c9412c535f2"
+      },
+      {
+        "item_id": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+        "title": "Is the building listed (heritage protection)?",
+        "group": "gap",
+        "field": "listed",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "c53e0089-f574-4d16-87e6-12e4046ac946",
+        "title": "Photo or file of the power of attorney",
+        "group": "view",
+        "field": "poa",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+        "title": "Does the customer want smart energy management?",
+        "group": "control",
+        "field": "ems",
+        "trade": "p",
+        "status": "filled",
+        "value": "5658cef7-0066-4811-9465-6be36adc046a"
+      },
+      {
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "group": "pending",
+        "field": "cab_replace",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "0c08e347-ba0f-481b-875a-622e45450818",
+        "title": "Existing PV system (incl. balcony solar)",
+        "group": "consistent",
+        "field": "existing_pv",
+        "trade": "p",
+        "status": "filled",
+        "value": "3ce3e0ff-d955-4e79-ab40-d9734e8a7678"
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

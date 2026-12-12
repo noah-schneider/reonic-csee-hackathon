@@ -1,0 +1,1 @@
+Hi Jo, here are the final reduced network fee and control box selections. Our PV battery registration is Module 1 with a relay contact. Our heat pump has its own registration, Module 2 with digital EEBUS. Please submit those separately. Thanks, Kim

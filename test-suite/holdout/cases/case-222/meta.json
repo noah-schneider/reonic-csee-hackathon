@@ -1,0 +1,102 @@
+{
+  "id": "case-222",
+  "category": "holdout",
+  "language": "en",
+  "trades": "ph",
+  "registration": "split",
+  "visit_date": "2026-10-05",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "38985898-169d-44b2-8b58-20e571e8765e"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97"
+      },
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "2b0ef577-7e97-4563-b8be-2189e36221ac"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "73415cdb-b550-4a6c-b08d-eb00c9551c05"
+      },
+      {
+        "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+        "title": "Competing offer received?",
+        "group": "gap",
+        "field": "competitor",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+        "title": "Heat pump location outdoors",
+        "group": "view",
+        "field": "outdoor_ph",
+        "trade": "h",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+        "title": "Is there a solar thermal system?",
+        "group": "control",
+        "field": "solarthermal",
+        "trade": "h",
+        "status": "filled",
+        "value": "7c454444-86a4-4995-8aac-2abdaa94133a"
+      },
+      {
+        "item_id": "c72e7218-9c14-4299-84a9-f85a80aee8dc",
+        "title": "Meter change needed?",
+        "group": "pending",
+        "field": "meter_change",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "group": "retake",
+        "field": "nameplate_ph",
+        "trade": "h",
+        "status": "needs_human",
+        "value": {}
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

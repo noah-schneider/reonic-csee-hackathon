@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Wetzlar",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.5,
+      "text": "Can I put my bag by the bench?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 8.3,
+      "text": "Course. We're doing panels, battery and a heat pump when the tenants move out. We need prices for all of that."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 17.8,
+      "text": "Is the heating for just the one family?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 24.1,
+      "text": "It's a two-flat house. We use one common electricity meter here. Number 1ESY11965804, that's what I noted down."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 91.9,
+      "text": "The spare space on the left, is that where the old one was?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 99.0,
+      "text": "Oh, wait. Cross that number out. It's the meter we handed back when they did the swap on Thursday. I haven't copied the new number yet."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 111.8,
+      "text": "I'll photograph the one in service then. Shall we finish the registrations now?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 118.1,
+      "text": "Only for the heat pump. Apply Module 2 for the reduced grid fee and use digital EEBUS to the box on that one."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 159.6,
+      "text": "Does that include the solar storage as well?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 164.5,
+      "text": "No. We haven't picked the module or the control connection for the battery yet. Leave both open until the installer calls."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 175.3,
+      "text": "I'll ask them to ring on Friday."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 179.0,
+      "text": "After two if they can, please. It's bin day so don't leave the van out front."
+    }
+  ]
+}

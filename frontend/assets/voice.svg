@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 320 320">
+ <defs>
+  <radialGradient id="glass" cx=".34" cy=".29" r=".72">
+   <stop stop-color="#bffbff"/><stop offset=".31" stop-color="#68d9ff"/><stop offset=".68" stop-color="#3297ff"/><stop offset=".91" stop-color="#1950ec"/><stop offset="1" stop-color="#4443c9"/>
+  </radialGradient>
+  <linearGradient id="edge" x1=".2" y1="0" x2=".8" y2="1">
+   <stop stop-color="#c5fbff"/><stop offset=".52" stop-color="#61d6ff"/><stop offset=".8" stop-color="#608fff"/><stop offset="1" stop-color="#3562ff"/>
+  </linearGradient>
+  <radialGradient id="bounce" cx=".5" cy="1" r=".56"><stop stop-color="#5ceaef"/><stop offset=".5" stop-color="#427dff" stop-opacity=".28"/><stop offset="1" stop-color="#667aff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sheen" x2=".3" y2="1"><stop stop-color="#dcffff" stop-opacity=".9"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <linearGradient id="shade" x2=".05" y2="1"><stop stop-color="#091f86" stop-opacity=".56"/><stop offset="1" stop-color="#1234b8" stop-opacity="0"/></linearGradient>
+ </defs>
+ <path id="body" d="M37 180C39 106 86 79 152 77C238 75 277 105 283 177C289 250 251 280 178 284C96 289 33 267 37 180Z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+ <path d="M38 182C41 126 86 87 152 86C237 83 279 119 283 177C289 250 251 280 178 284C96 289 33 267 38 182Z" fill="url(#bounce)"/>
+ <path d="M41 145Q167 140 278 125L282 181Q224 147 42 195Z" fill="url(#shade)"/>
+ <path d="M55 158Q35 207 64 236Q46 194 71 158Z" fill="url(#sheen)"/>
+ <path d="M89 255Q133 292 215 266Q135 282 89 255" fill="#83dfff" opacity=".8"/>
+ <path d="M271 172Q296 249 214 270Q277 243 271 172" fill="#b5acff" opacity=".64"/>
+</svg>

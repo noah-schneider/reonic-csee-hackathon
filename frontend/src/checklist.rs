@@ -8,24 +8,66 @@ use gpui::{
 use crate::checklist_navigation::{Page, sections};
 use crate::field_input::{FieldInput, Submit};
 use crate::visit::{Evidence, Item, Status};
-use crate::{INK, LINE, Landing, MUTED, TINT, WHITE, icon, text_style};
+use crate::{INK, LINE, Landing, MUTED, TINT, WHITE, icon, label, text_style};
 
 const NEUTRAL: u32 = 0xf4f4f5;
 const CHECK_TEXT: u32 = 0x7a5a0a;
 const PLACEHOLDER: &str = "Type the answer";
 
+// A short recovery window after completing an outstanding field.
+pub(super) struct Completed {
+    pub field: String,
+    pub reminder: bool,
+    pub previous_reminder: Option<crate::visit::Reminder>,
+    pub previous: Option<serde_json::Value>,
+    pub _expiry: gpui::Task<()>,
+}
+
 #[derive(Default)]
 pub struct ChecklistState {
+    pub(super) help_for: Option<(String, bool)>,
+    pub(super) inputs: std::collections::HashMap<String, Entity<FieldInput>>,
+    pub(super) completed: Option<Completed>,
     pub(super) page: Page,
     pub(super) review: Option<crate::review::Review>,
     pub(super) index_scroll: gpui::ScrollHandle,
     pub(super) target: Option<(usize, gpui::ScrollAnchor)>,
-    editing: Option<usize>,
+    pub(super) editing: Option<usize>,
+    visible_height: gpui::Pixels,
     /// Only completed categories need an explicit expansion choice.
     expanded_trades: std::collections::HashSet<String>,
 }
 
+/// A position contains no answers, user input, focus or delayed actions.
+#[derive(Clone)]
+pub(super) struct Position {
+    pub page: Page,
+    pub review: Option<crate::review::Review>,
+    index_scroll: gpui::ScrollHandle,
+    pub target: Option<(usize, gpui::ScrollAnchor)>,
+    expanded_trades: std::collections::HashSet<String>,
+}
+
 impl ChecklistState {
+    pub(super) fn position(&self) -> Position {
+        Position {
+            page: self.page.clone(),
+            review: self.review.clone(),
+            index_scroll: self.index_scroll.clone(),
+            target: self.target.clone(),
+            expanded_trades: self.expanded_trades.clone(),
+        }
+    }
+
+    pub(super) fn restore_position(&mut self, pos: Position) {
+        self.page = pos.page;
+        self.review = pos.review;
+        self.target = pos.target;
+        self.index_scroll = pos.index_scroll;
+        self.expanded_trades = pos.expanded_trades;
+        self.editing = None;
+    }
+
     /// Keep a section or open-items snapshot anchored to field IDs as conditions change.
     pub(super) fn reconcile(&mut self, before: &[Item], after: &[Item]) {
         self.forget_reopened_trades(after);
@@ -93,6 +135,9 @@ fn plural(count: usize, one: &str, many: &str) -> String {
 /// The answer as an installer would say it.
 pub(crate) fn answer(item: &Item) -> String {
     if !item.values.is_empty() {
+        if item.values.len() == 1 && item.degree_suffix(&item.values[0]) == Ok(true) {
+            return format!("{} · Unit missing", item.values[0]);
+        }
         return item.values.join(" · ");
     }
     if let [(_, files)] = item.photos.as_slice() {
@@ -133,30 +178,34 @@ impl Landing {
     /// Reposition once on focus/keyboard changes, never on every keystroke or scroll.
     pub(super) fn reveal_editor(&mut self, win: &mut gpui::Window, cx: &mut Context<Self>) {
         use gpui::Focusable;
-        let editing = if win.insets().ime.bottom > win.insets().safe_area.bottom
-            && self.pane == crate::Pane::Checklist
-            && self.source_popup.is_none()
-            && self.find.is_none()
+        let height = win.viewport_size().height - crate::keyboard_inset(win);
+        let editing = if self.nav.pane == crate::Pane::Checklist
+            && self.nav.source.is_none()
+            && self.nav.find.is_none()
             && !self.checklist_state.is_index()
         {
             self.visit.items.iter().position(|item| {
                 is_open(item.status)
                     && self
-                        .field_inputs
+                        .checklist_state
+                        .inputs
                         .get(&item.id)
                         .is_some_and(|input| input.focus_handle(cx).is_focused(win))
             })
         } else {
             None
         };
-        if editing != self.checklist_state.editing {
+        if editing != self.checklist_state.editing
+            || (editing.is_some() && self.checklist_state.visible_height != height)
+        {
+            self.checklist_state.visible_height = height;
             self.checklist_state.editing = editing;
             if let Some(index) = editing {
                 if let Some(review) = &self.checklist_state.review {
                     review.reveal_answer(win);
                     return;
                 }
-                let scroll = self.pane_scroll[crate::Pane::Checklist as usize].clone();
+                let scroll = self.nav.scroll[crate::Pane::Checklist as usize].clone();
                 let anchor = gpui::ScrollAnchor::for_handle(scroll);
                 self.checklist_state.target = Some((index, anchor.clone()));
                 crate::find::scroll_to_anchor(anchor, win);
@@ -170,11 +219,13 @@ impl Landing {
             let Some(rows) = item.text_rows() else {
                 continue;
             };
-            if self.field_inputs.contains_key(&item.id) {
+            if self.checklist_state.inputs.contains_key(&item.id) {
                 continue;
             }
             let value = item.values.first().cloned().unwrap_or_default();
-            let placeholder = if item.title == "Meter cabinet number" {
+            let placeholder = if item.is_pitch() {
+                "Angle in degrees (°)"
+            } else if item.title == "Meter cabinet number" {
                 "Enter cabinet number"
             } else {
                 PLACEHOLDER
@@ -185,32 +236,35 @@ impl Landing {
             cx.observe(&input, |_, _, cx| cx.notify()).detach();
             let field = item.id.clone();
             cx.subscribe_in(&input, window, move |this, _, Submit(value), win, cx| {
-                if !value.is_empty() && this.can_save() {
-                    this.save_entry(&field, value, cx);
+                if this.save_entry(&field, value.trim(), cx) {
                     win.dismiss_virtual_keyboard();
                 }
             })
             .detach();
-            self.field_inputs.insert(item.id.clone(), input);
+            self.checklist_state.inputs.insert(item.id.clone(), input);
         }
     }
 
-    fn save_entry(&mut self, field: &str, value: &str, cx: &mut Context<Self>) {
+    fn save_entry(&mut self, field: &str, value: &str, cx: &mut Context<Self>) -> bool {
         let Some(item) = self.visit.items.iter().find(|item| item.id == field) else {
-            return;
+            return false;
         };
         if !self.can_save() || value.is_empty() {
-            return;
+            return false;
         }
-        let unchanged = item.values.first().map_or("", String::as_str) == value;
+        let Ok(suffix) = item.degree_suffix(value) else {
+            return false;
+        };
+        let unchanged = !suffix && item.values.first().map_or("", String::as_str) == value;
         if !unchanged || is_open(item.status) {
             self.save_text_answer(field, value, cx);
         }
-        if let Some(popup) = &mut self.source_popup {
+        if let Some(popup) = &mut self.nav.source {
             popup.editing = false;
         }
 
         cx.notify();
+        true
     }
 
     fn target(&self, index: usize) -> Option<gpui::ScrollAnchor> {
@@ -295,7 +349,13 @@ impl Landing {
         replace: bool,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
-        let action = if replace { "Change photo" } else { "Add photo" };
+        let action = if replace {
+            "Change photo"
+        } else if self.visit.items[index].capture_title.is_some() {
+            "Add detail photo"
+        } else {
+            "Add photo"
+        };
         self.photo_action(index, slot, action, cx)
             .justify_center()
             .gap_2()
@@ -319,7 +379,10 @@ impl Landing {
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
         let id = slot.id.clone();
-        let name = slot.title.clone();
+        let name = self.visit.items[index]
+            .capture_title
+            .unwrap_or(&slot.title)
+            .to_owned();
         let enabled = (crate::media::SUPPORTED || !self.visit.photos.is_empty())
             && self.media.mode == "idle"
             && self.can_save();
@@ -333,7 +396,7 @@ impl Landing {
         .when(enabled, |s| {
             s.on_click(cx.listener(move |this, event, win, cx| {
                 this.open_source(index, name.clone(), event, win, cx);
-                if let Some(popup) = &mut this.source_popup {
+                if let Some(popup) = &mut this.nav.source {
                     popup.slot = Some(id.clone());
                 }
             }))
@@ -349,25 +412,33 @@ impl Landing {
         }
         let title = crate::checklist_fields::detail_title(item).to_owned();
         let mut row = div().id(("checklist-row", index)).flex().flex_col().gap_1();
-        row = row.child(text_style::body(title, INK).font_weight(FontWeight::MEDIUM));
-        row.when_some(self.field_inputs.get(&item.id).cloned(), |s, input| {
-            s.child(self.entry(&item.id, input, cx))
-        })
+        row = row.child(
+            label(title, 16., INK)
+                .font_weight(FontWeight::MEDIUM)
+                .line_height(px(22.)),
+        );
+        row.children(self.field_help(item, false, cx)).when_some(
+            self.checklist_state.inputs.get(&item.id).cloned(),
+            |s, input| s.child(self.entry(item, input, cx)),
+        )
     }
 
     /// The text field with its save button.
     pub(super) fn entry(
         &self,
-        field: &str,
+        item: &Item,
         input: Entity<FieldInput>,
         cx: &mut Context<Self>,
     ) -> Div {
-        let disabled = input.read(cx).text().trim().is_empty() || !self.can_save();
-        let review = self.checklist_state.review.is_some() && self.source_popup.is_none();
-        let multiline = input.read(cx).multiline() || review;
-        let field = field.to_owned();
+        let value = input.read(cx).text().trim();
+        let suffix = item.degree_suffix(value);
+        let disabled = value.is_empty() || suffix.is_err() || !self.can_save();
+        let review = self.checklist_state.review.is_some() && self.nav.source.is_none();
+        let multiline = input.read(cx).multiline();
+        let review = review && multiline;
+        let field = item.id.clone();
         let read = input.clone();
-        div()
+        let row = div()
             .mt_1()
             .flex()
             .when(multiline, |s| s.flex_col().items_end())
@@ -380,6 +451,7 @@ impl Landing {
                     .min_w_0()
                     .child(input),
             )
+            .when(suffix == Ok(true), |s| s.child(label("°", 19., INK)))
             .child(
                 crate::button("save-entry", if review { "Save answer" } else { "Save" })
                     .when(review, |s| s.w_full().justify_center())
@@ -396,33 +468,42 @@ impl Landing {
                     .when(!disabled, |s| {
                         s.on_click(cx.listener(move |this, _, win, cx| {
                             let value = read.read(cx).text().trim().to_owned();
-                            this.save_entry(&field, &value, cx);
-                            win.dismiss_virtual_keyboard();
+                            if this.save_entry(&field, &value, cx) {
+                                win.dismiss_virtual_keyboard();
+                            }
                         }))
                     }),
-            )
+            );
+        if let Err(message) = suffix {
+            div()
+                .flex()
+                .flex_col()
+                .gap_1()
+                .child(row)
+                .child(label(message, 14., 0x9b2518).line_height(px(19.)))
+        } else {
+            row
+        }
     }
 
     pub(crate) fn sources(&self, index: usize, item: &Item, cx: &mut Context<Self>) -> Div {
-        let note = item
-            .note
-            .clone()
-            .filter(|_| {
-                item.status == Status::Filled
-                    && item.capture_slot.is_none()
-                    && item.entered_at.is_none()
-            })
-            .map(|note| {
-                div().pb_2().child(self.linked_text(
-                    ("source-note", index),
-                    note,
-                    text_style::BODY,
-                    MUTED,
-                    Some(index),
-                    cx,
-                ))
-            });
-        let files = photo_sources(item);
+        let compact = self.nav.source.is_none()
+            && self
+                .checklist_state
+                .review
+                .as_ref()
+                .is_some_and(|r| r.index == index && !r.expanded);
+        let mut files = photo_sources(item);
+        let extra = files.len().saturating_sub(1)
+            + item
+                .evidence
+                .iter()
+                .filter(|e| matches!(e, Evidence::Transcript { .. }))
+                .count()
+                .saturating_sub(1);
+        if compact {
+            files.truncate(1);
+        }
         let photos = files.chunks(3).map(|row| {
             div()
                 .flex()
@@ -436,11 +517,17 @@ impl Landing {
                         .enumerate()
                         .find(|(_, photo)| photo.key == file)
                     else {
-                        return text_style::meta(file.to_owned()).into_any_element();
+                        return self
+                            .linked_text(("missing-photo", index), file, 14., MUTED, cx)
+                            .into_any_element();
                     };
                     let key = photo.key.clone();
                     // The gallery already displays the full photo next to the decision.
-                    if self.wide && files.len() == 1 && self.source_popup.is_none() {
+                    if self.nav.wide
+                        && files.len() == 1
+                        && self.nav.source.is_none()
+                        && self.gallery.selected == position
+                    {
                         return crate::button(
                             "inspect-evidence",
                             format!("Enlarge {}", photo.file),
@@ -460,24 +547,32 @@ impl Landing {
                         }))
                         .into_any_element();
                     }
-                    let selected = self.wide && position == self.photo;
+                    let selected = self.nav.wide && position == self.gallery.selected;
                     crate::button(
                         SharedString::from(format!("evidence-{index}-{key}")),
                         format!("Open photo {}", photo.file),
                     )
                     .flex_1()
                     .min_w_0()
-                    .h(px(if self.wide { 96. } else { 132. }))
+                    .h(px(if self.nav.wide {
+                        96.
+                    } else if compact {
+                        112.
+                    } else {
+                        132.
+                    }))
                     .rounded_lg()
                     .bg(rgb(NEUTRAL))
                     .when(selected, |s| s.border_color(rgb(crate::BLUE)))
                     .hover(|s| s.opacity(0.9))
+                    .relative()
                     .child(
                         img(photo.image.clone())
                             .size_full()
                             .rounded_md()
                             .object_fit(ObjectFit::Cover),
                     )
+                    .children(photo.photo_badge(false))
                     .on_click(
                         cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx)),
                     )
@@ -499,15 +594,37 @@ impl Landing {
             else {
                 let name = file
                     .as_deref()
-                    .and_then(|path| path.rsplit('/').next())
-                    .unwrap_or("Document");
-                return Some(
-                    div()
+                    .map(|s| s.strip_prefix("extra/").unwrap_or(s))
+                    .unwrap_or("Transcript");
+                let target = file
+                    .as_deref()
+                    .map(|path| self.visit.file_reference(path))
+                    .unwrap_or(Err("Passage unavailable in this visit"));
+                return Some(match target {
+                    Ok(target) => crate::button(("document-quote", i), format!("Open {name}"))
+                        .w_full()
+                        .flex_col()
+                        .items_start()
+                        .gap_1()
                         .py_2()
-                        .child(text_style::meta(name.to_owned()))
+                        .rounded_md()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(
+                            label(format!("{name} ›"), 14., 0x2350c8)
+                                .max_w_full()
+                                .truncate(),
+                        )
+                        .child(passage)
+                        .on_click(cx.listener(move |this, _, win, cx| {
+                            this.open_reference(&target, win, cx)
+                        }))
+                        .into_any_element(),
+                    Err(reason) => div()
+                        .py_2()
+                        .child(label(format!("{name} · {reason}"), 14., CHECK_TEXT))
                         .child(passage)
                         .into_any_element(),
-                );
+                });
             };
             let time = crate::timecode(said.time_seconds as u32);
             Some(
@@ -554,25 +671,67 @@ impl Landing {
             .flex()
             .flex_col()
             .when_some(item.entered_at.clone(), |s, date| {
-                let entry = if crate::customer_reported::checked(item) {
+                let quote = item
+                    .note
+                    .as_deref()
+                    .filter(|n| n.starts_with("Voice answer · "))
+                    .and_then(|n| n.split_once('\n'))
+                    .map(|(_, q)| q.to_owned());
+                let source = if quote.is_some() {
+                    "Voice answer"
+                } else if crate::customer_reported::checked(item) {
                     "Checked on site"
                 } else {
                     "Operator entry"
                 };
-                s.child(text_style::meta(format!("{entry} · {date}"))).when(
-                    source_count(item) > 1,
-                    |s| {
+                s.child(text_style::meta(format!("{source} · {date}")))
+                    .when_some(quote, |s, q| s.child(text_style::body(q, INK).pt_1()))
+                    .when(source_count(item) > 1, |s| {
                         s.child(
                             text_style::meta("Original visit evidence")
                                 .pt_3()
                                 .font_weight(FontWeight::SEMIBOLD),
                         )
-                    },
-                )
+                    })
             })
-            .children(note)
+            .when(
+                item.status == Status::Filled
+                    && item.capture_slot.is_none()
+                    && item.entered_at.is_none(),
+                |s| {
+                    s.when_some(item.note.clone(), |s, note| {
+                        s.child(
+                            self.linked_text("filled-note", &note, 13., MUTED, cx)
+                                .line_height(px(19.))
+                                .pb_2(),
+                        )
+                    })
+                },
+            )
             .children(photos)
-            .children(quotes)
+            .children(quotes.take(if compact { 1 } else { usize::MAX }))
+            .when(
+                extra > 0 && self.nav.source.is_none() && self.checklist_state.review.is_some(),
+                |s| {
+                    let title = if compact {
+                        format!("More evidence ({extra})")
+                    } else {
+                        "Less evidence".into()
+                    };
+                    s.child(
+                        crate::button("more-evidence", title.clone())
+                            .aria_expanded(!compact)
+                            .self_start()
+                            .child(label(title, 14., 0x2350c8))
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                if let Some(review) = &mut this.checklist_state.review {
+                                    review.expanded = !review.expanded;
+                                }
+                                cx.notify();
+                            })),
+                    )
+                },
+            )
             .when(item.status == Status::Filled && item.uncited(), |s| {
                 s.child(text_style::meta_in(
                     "No source cited. Confirm this answer on site.",

@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Paderborn",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 2.3,
+      "text": "Ich bin gerade von der Straße gekommen und habe die Front mit dem Dach aufgenommen. Die roten Klinker mit der weißen Tür sind richtig?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 12.6,
+      "text": "Ja, das ist genau unser Haus. Für die neue Photovoltaik mit Akku soll es jetzt um die Rückseite gehen. Heizung bleibt außen vor."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 25.1,
+      "text": "Haben Sie hier schon eine Photovoltaikanlage, vielleicht auch eine kleine am Balkon?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 32.9,
+      "text": "Nein, wir haben überhaupt keine Strommodule, auch nicht vorne auf dem Dach. In diesem Haus gab es noch nie Solarstrom."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 96.4,
+      "text": "Für die Rückseite, wann soll der Einbau sein?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 101.6,
+      "text": "So bald wie möglich. Ich nehme auch einen Termin, wenn kurzfristig jemand absagt."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 107.7,
+      "text": "Wie ist denn das Gespräch zum reduzierten Netzentgelt ausgegangen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 115.1,
+      "text": "Für den Akku nehmen wir Modul 2. Und die Steuerbox wird mit Relaiskontakt angeschlossen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 191.5,
+      "text": "Haben Sie sich schon für oder gegen einen Zählerwechsel entschieden?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 198.2,
+      "text": "Noch offen. Wir möchten erst eine schriftliche Empfehlung."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 204.4,
+      "text": "In Ordnung, dann gehe ich ums Haus."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 210.7,
+      "text": "Hinten links ist ein Brett locker, passen Sie auf."
+    }
+  ]
+}

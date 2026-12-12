@@ -6,21 +6,33 @@ import de.pitpath.sitevisit.ai.OpenAiClient;
 import de.pitpath.sitevisit.checklist.ChecklistEngine;
 import de.pitpath.sitevisit.checklist.ChecklistModels.Checklist;
 import de.pitpath.sitevisit.checklist.ChecklistModels.FilledItem;
+import de.pitpath.sitevisit.checklist.Trade;
 import de.pitpath.sitevisit.config.OpenAiProperties;
 import de.pitpath.sitevisit.config.PipelineProperties;
 import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.observability.PipelineTracer;
 import de.pitpath.sitevisit.observability.TraceContext;
-import de.pitpath.sitevisit.pipeline.PipelineModels.*;
+import de.pitpath.sitevisit.pipeline.PipelineModels.BlockScopeDecision;
+import de.pitpath.sitevisit.pipeline.PipelineModels.ImageAnalysisResult;
+import de.pitpath.sitevisit.pipeline.PipelineModels.SynthesisContext;
+import de.pitpath.sitevisit.pipeline.PipelineModels.TextExtractionResult;
+import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
+import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptSegment;
+import de.pitpath.sitevisit.pipeline.PipelineModels.VisitProgress;
 import de.pitpath.sitevisit.pipeline.VisitEvidence;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static de.pitpath.sitevisit.pipeline.impl.ProjectScope.Trade.*;
+import static de.pitpath.sitevisit.checklist.Trade.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 class ProjectScopeTest {
@@ -38,19 +50,13 @@ class ProjectScopeTest {
 
     @Test
     void identifiesRegistrationTradesEvenWhenBothBlocksHaveTheSameHeading() {
-        assertThat(template.blocks()).extracting(ProjectScope.Trade::of).containsExactly(PV, HEAT_PUMP, PV, HEAT_PUMP);
+        assertThat(template.blocks()).extracting(Trade::of).containsExactly(PV, HEAT_PUMP, PV, HEAT_PUMP);
     }
 
     @Test
     void skipsOnlyTheInactivePlanningAndRegistrationBlocksAndNeverCreatesSignatures() {
-        var properties = mock(PipelineProperties.class);
-        when(properties.maxSynthesisConcurrency()).thenReturn(2);
-        var synthesizer = new OpenAiChecklistSynthesizer(client, mock(OpenAiProperties.class), properties,
-                mock(AiResponseCache.class), mock(OpenAiEvidenceReviewer.class), mock(OpenAiPhotoReviewer.class),
-                new OpenAiConflictReviewer(client, mock(OpenAiProperties.class), mock(AiResponseCache.class),
-                        json, new ChecklistEngine()), new OpenAiClaimReconciler(client, mock(OpenAiProperties.class),
-                        mock(AiResponseCache.class), json), scope, new DecisionRouting(client, mock(OpenAiProperties.class),
-                        mock(AiResponseCache.class), json, new ChecklistEngine()), json, mock(PipelineTracer.class));
+        var synthesizer = synthesizer(new DecisionRouting(client, mock(OpenAiProperties.class),
+                mock(AiResponseCache.class), json, new ChecklistEngine()), false);
         when(client.chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any()))
                 .thenReturn(json.createObjectNode());
         var result = synthesizer.synthesize(visit(new BlockScopeDecision("PV", "out_of_scope", "Existing system"),
@@ -60,7 +66,7 @@ class ProjectScopeTest {
         for (var block : template.blocks()) {
             for (var segment : block.segments()) {
                 for (var item : segment.items()) {
-                    if (ProjectScope.Trade.of(block) == PV && item.isFillable()) {
+                    if (Trade.of(block) == PV && item.isFillable()) {
                         var answer = result.items().get(item.id());
                         assertThat(answer.status()).isEqualTo(FillStatus.NOT_APPLICABLE);
                         assertThat(answer.value()).isNull();
@@ -75,15 +81,63 @@ class ProjectScopeTest {
         }
     }
 
+    @Test
+    void correctionDuringRoutingSkipsAllBlockCalls() {
+        var progress = mock(VisitProgress.class);
+        var routing = mock(DecisionRouting.class);
+        when(routing.route(any(), any(), any())).thenAnswer(call -> {
+            doThrow(new CancellationException()).when(progress).checkCurrent();
+            return Map.of();
+        });
+        var writer = synthesizer(routing, true);
+        assertThatThrownBy(() -> writer.synthesize(liveVisit(progress))).isInstanceOf(CancellationException.class);
+        verifyNoInteractions(client);
+    }
+
+    @Test
+    void newEvidenceInterruptsInFlightBlocksAndSkipsPendingOnes() {
+        var progress = mock(VisitProgress.class);
+        var started = new CountDownLatch(2);
+        var interrupted = new CountDownLatch(2);
+        var replaced = new AtomicBoolean();
+        doAnswer(call -> {
+            if (replaced.get()) throw new CancellationException();
+            return null;
+        }).when(progress).checkCurrent();
+        when(client.chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any())).thenAnswer(call -> {
+            started.countDown();
+            if (!started.await(5, TimeUnit.SECONDS)) throw new AssertionError("Missing second writer");
+            replaced.set(true);
+            try {
+                Thread.sleep(10000);
+                throw new AssertionError("Writer was not interrupted");
+            } catch (InterruptedException stopped) {
+                interrupted.countDown();
+                throw new IllegalStateException(stopped);
+            }
+        });
+        var writer = synthesizer(mock(DecisionRouting.class), true);
+        assertThatThrownBy(() -> writer.synthesize(liveVisit(progress))).isInstanceOf(CancellationException.class);
+        assertThat(interrupted.getCount()).isZero();
+        verify(client, times(2)).chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any());
+    }
+
+    private SynthesisContext liveVisit(VisitProgress progress) {
+        var v = visit();
+        return new SynthesisContext(template, v.imageResult(), v.textResult(), v.transcript(), List.of(),
+                Map.of(), Map.of(), List.of(), true, TraceContext.noop(), progress);
+    }
+
     private OpenAiChecklistSynthesizer synthesizer(DecisionRouting routing, boolean repair) {
         var properties = mock(PipelineProperties.class);
         when(properties.maxSynthesisConcurrency()).thenReturn(2);
         when(properties.enableAutoRepair()).thenReturn(repair);
-        return new OpenAiChecklistSynthesizer(client, mock(OpenAiProperties.class), properties,
-                mock(AiResponseCache.class), mock(OpenAiEvidenceReviewer.class), mock(OpenAiPhotoReviewer.class),
-                new OpenAiConflictReviewer(client, mock(OpenAiProperties.class), mock(AiResponseCache.class),
-                        json, new ChecklistEngine()), mock(OpenAiClaimReconciler.class), scope, routing, json,
-                mock(PipelineTracer.class));
+        var model = mock(OpenAiProperties.class);
+        var cache = mock(AiResponseCache.class);
+        var writer = new OpenAiBlockWriter(client, model, properties, cache, json);
+        return new OpenAiChecklistSynthesizer(writer, properties, mock(OpenAiEvidenceReviewer.class),
+                mock(OpenAiPhotoReviewer.class), new OpenAiConflictReviewer(client, model, cache, json, new ChecklistEngine()),
+                new OpenAiClaimReconciler(client, model, cache, json), scope, routing, mock(PipelineTracer.class));
     }
 
     @Test
@@ -117,6 +171,40 @@ class ProjectScopeTest {
                 .allSatisfy(item -> assertThat(item.value()).isNull());
         verify(client, times(2)).chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any());
         assertThat(visit.audit().notes(Map.of())).contains("arrival: Routed claim 0 not cited.");
+    }
+
+    @Test
+    void skipsLockedBlocksAndLimitsInstructionsAndIdsToUnansweredFields() throws Exception {
+        template = json.readValue("""
+                {"blocks":[{"name":"Venue","segments":[{"items":[
+                    {"id":"arrival","type":"Freetext","title":"Arrival instructions"},
+                    {"id":"manual","type":"Image","title":"Photo"}]}]},
+                    {"name":"Materials","segments":[{"items":[
+                    {"id":"approved","type":"Radio","title":"Approved"}]}]}]}
+                """, Checklist.class);
+        var v = visit();
+        var locked = new FilledItem(null, FillStatus.NOT_APPLICABLE, null, List.of(), null);
+        var ctx = new SynthesisContext(template, v.imageResult(), v.textResult(), v.transcript(), List.of(),
+                Map.of("manual", locked, "approved", locked), Map.of(), List.of(), false, TraceContext.noop(), null);
+        when(client.chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any())).thenAnswer(call -> {
+            String rules = call.getArgument(1);
+            String prompt = call.getArgument(2);
+            assertThat(rules).contains(PlanningEvidence.RULES, "freetext_value")
+                    .doesNotContain("image_slots", "radio_value", "checkbox_values");
+            assertThat(prompt).contains("item_id=arrival").doesNotContain("item_id=manual", "item_id=approved");
+            Map<String, Object> schema = call.getArgument(4);
+            var answer = json.valueToTree(schema).at("/properties/items/items");
+            assertThat(answer.at("/properties/item_id/enum")).isEqualTo(json.valueToTree(List.of("arrival")));
+            assertThat(answer.get("required")).isEqualTo(json.valueToTree(List.of(
+                    "item_id", "status", "freetext_value", "confidence", "evidence", "note")));
+            return json.readTree("""
+                    {"items":[{"item_id":"arrival","status":"missing"}]}
+                    """);
+        });
+        var result = synthesizer(mock(DecisionRouting.class), true).synthesize(ctx);
+        assertThat(result.items()).containsOnlyKeys("arrival");
+        verify(client).chatJson(any(), any(), any(), eq("block_synthesis_0"), any(), any(), any(), any(), any());
+        verifyNoMoreInteractions(client);
     }
 
     @Test

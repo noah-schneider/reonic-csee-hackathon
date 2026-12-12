@@ -549,7 +549,7 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     self.message = @"";
     if ([action isEqual:@"load"]) {
         self.visit = visit;
-        [NSUserDefaults.standardUserDefaults setObject:visit forKey:@"reonic-current-visit"];
+        [NSUserDefaults.standardUserDefaults setObject:visit forKey:@"reonic-current-visit" REONIC_VISIT_SUFFIX];
         [self reload];
         return;
     }
@@ -583,11 +583,20 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
         self.recordingPhoto = item;
         [self record];
     }
+    NSTimeInterval start = 0;
+    if ([action isEqual:@"play-at"]) {
+        NSRange slash = [item rangeOfString:@"/"];
+        if (slash.location == NSNotFound || slash.location == 0) return;
+        start = [[item substringToIndex:slash.location] doubleValue];
+        item = [item substringFromIndex:slash.location + 1];
+        action = @"play";
+    }
     if ([action isEqual:@"play"] && [[self.clips valueForKey:@"id"] containsObject:item]) {
         self.player =
             [[AVAudioPlayer alloc] initWithContentsOfURL:[self.folder URLByAppendingPathComponent:item]
                                                    error:NULL];
         self.player.delegate = self;
+        if (start > 0 && start < self.player.duration) self.player.currentTime = start;
         if ([self.player play]) {
             self.playing = item;
             self.mode = @"playing";
@@ -603,6 +612,35 @@ static VisitMedia *shared(void) {
         media = [VisitMedia new];
     return media;
 }
+
+bool reonic_share_draft(const unsigned char *bytes, size_t length, double x, double y) {
+    NSString *text = [[NSString alloc] initWithBytes:bytes length:length encoding:NSUTF8StringEncoding];
+    if (!text.length)
+        return false;
+#if TARGET_OS_IOS
+    UIViewController *presenter = [shared() presenter];
+    if (!presenter.view.window || [presenter isKindOfClass:UIActivityViewController.class])
+        return false;
+    UIActivityViewController *sheet =
+        [[UIActivityViewController alloc] initWithActivityItems:@[ text ] applicationActivities:nil];
+    // On iPad the popover needs an anchor in the presenting view.
+    sheet.popoverPresentationController.sourceView = presenter.view;
+    sheet.popoverPresentationController.sourceRect = CGRectMake(x, y, 1, 1);
+    [presenter presentViewController:sheet animated:YES completion:nil];
+#else
+    NSView *view = NSApp.keyWindow.contentView;
+    if (!view)
+        return false;
+    NSRect anchor = NSMakeRect(x, view.isFlipped ? y : NSHeight(view.bounds) - y, 1, 1);
+    // Let GPUI finish handling the click before AppKit starts tracking the picker.
+    dispatch_async(dispatch_get_main_queue(), ^{
+        NSSharingServicePicker *picker = [[NSSharingServicePicker alloc] initWithItems:@[ text ]];
+        [picker showRelativeToRect:anchor ofView:view preferredEdge:NSRectEdgeMinY];
+    });
+#endif
+    return true;
+}
+
 void reonic_media_action(const char *action, const char *visit, const char *item) {
     [shared() perform:@(action) visit:@(visit) item:@(item)];
 }
@@ -624,5 +662,5 @@ void reonic_media_free(char *value) { free(value); }
 
 char *reonic_preferred_visit(void) {
     return strdup(
-        ([NSUserDefaults.standardUserDefaults stringForKey:@"reonic-current-visit"] ?: @"").UTF8String);
+        ([NSUserDefaults.standardUserDefaults stringForKey:@"reonic-current-visit" REONIC_VISIT_SUFFIX] ?: @"").UTF8String);
 }

@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Gotha",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 0.2,
+      "text": "Sie hatten nach einer Wärmepumpe für das Hinterhaus gefragt?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.2,
+      "text": "Ja, genau. Ein reines Heizungsangebot bitte. Am Dach machen wir nichts."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 13.7,
+      "text": "Ist das Bad hier im Hinterhaus?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 17.7,
+      "text": "Ja. Das Warmwasser macht der elektrische Durchlauferhitzer hier an der Wand. Der hat 24 Kilowatt."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 86.8,
+      "text": "Dann darf ich den mal aufnehmen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 90.4,
+      "text": "Gerne. Das ist der einzige Warmwasserbereiter hier."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 94.0,
+      "text": "Vorher hatten Sie den Standort draußen beim Fahrradständer genannt. Bleibt es dabei?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 102.3,
+      "text": "Ja. Von der Stellfläche sind es genau zwölf Meter bis zum nächsten Nachbargebäude. Hier, ich hab die Skizze dabei."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 162.0,
+      "text": "Zum Netzanschluss fehlen mir noch Modul und Steuerung."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 167.1,
+      "text": "Mit den ermäßigten Netzentgelten warten wir. Weder das Modul noch die Verbindung zur Steuerbox sind entschieden."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 174.0,
+      "text": "Wollen wir uns dazu noch einmal zusammensetzen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 177.4,
+      "text": "Ja, am besten mit dem Elektriker. Dienstags hat der Zeit."
+    }
+  ]
+}

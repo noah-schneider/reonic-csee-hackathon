@@ -1,55 +1,55 @@
 {
-  "$comment": "Our progress, 0..1 confidence that it works. Red < 0.4 <= amber < 0.75 <= green. items are keyed by checklist item id of datasets/checklist/checklist.example.en.json; label is for humans only. Shown in visualizer/. See AGENTS.md.",
+  "$comment": "Base results from 55 generated visits (backend/eval/reports/refactor-evaluation.md). The separate 24-visit holdout and 16 matched photo replacements are described in test-suite/holdout/README.md. Replacements reuse the same households. Confidence estimates reflect observed failures and uncertainty on real input. Red < 0.4 ≤ amber < 0.75 ≤ green. Items use checklist IDs from datasets/checklist/checklist.example.en.json.",
   "areas": [
     {
       "name": "Fill choice fields (Radio, Checkbox)",
       "confidence": 0.71,
-      "note": "Matched 662/705 nonempty choices by value. On the 20 revisited cases matches rose from 272 to 284 of 294. On the other 35 they fell from 381 to 378 of 411. Whole-visit photo quality fell to 37/55."
+      "note": "Matched 657/705 nonempty choices. Shared fee and control decisions recovered ten PV answers to reach 34/36, with 43/43 heat-pump copies still correct. Visit 17 remains unresolved. On 24 new visits, all 24 shared choices and 12 distinct selections matched. Two single-trade choices were deferred. Water equipment fell from 8/8 to 5/8 when labels were removed and framing changed."
     },
     {
       "name": "Fill free text",
-      "confidence": 0.71,
-      "note": "Matched 317/361 free-text answers, up from 283. On the 35 outside development, 202/234 matched. 382 of 433 routed statements had matching citations. General notes still lose details."
+      "confidence": 0.69,
+      "note": "Matched 326/361 free-text answers. Indoor equipment notes missed 11 of 28 applicable checks. Two free-text gains involved unchanged answers with different grades. On the new visits 9/12 meter fields matched, falling to 8/12 with less prominent serials. The latter four misses all had the correct serial in OCR."
     },
     {
       "name": "Sort photos into image slots",
-      "confidence": 0.69,
-      "note": "Matched 296/331 photo placements with 20 extras. 274/292 confirmed placements matched. One distractor reached review and none were confirmed. Matched 47/47 declared OCR strings and 48/48 meter identifiers."
+      "confidence": 0.66,
+      "note": "Matched 296/331 placements with 20 extras. Of 292 confirmed placements, 274 matched. Photo quality matched on 37/55 visits before the explicit positive confirmation change. Per-file comparisons now publish separately from reusable observations. Image-field matches fell to 225/278 when four retake requests were classified as missing. On new visits, 25/25 absent views stayed missing and 3/3 expected retakes were requested. Exact positive attachment checks matched 11/13."
     },
     {
       "name": "Evidence for every answer",
       "confidence": 0.74,
-      "note": "All 1,340 valued answers cited evidence. Resolved 1,811 quotes and 1,548 photo citations. All 21 conflict flags had both sources. A citation alone does not establish support."
+      "note": "All 1,328 valued answers cited evidence. Verified 2,158 quotes and 1,812 photo citations. All 23 conflict flags cited both sides. A valid citation alone cannot establish that the answer is correct."
     },
     {
       "name": "Flag gaps (missing photos and information)",
-      "confidence": 0.55,
-      "note": "Scope matched on 55/55 visits. 411/506 missing fields stayed missing, 52 went to review and 43 were filled. The blind reader found insufficient evidence on 9 of those 43."
+      "confidence": 0.63,
+      "note": "On the original 55 visits, 434/506 missing fields stayed missing and review matched on 29/40 fields. On the holdout, 50/51 missing fields stayed missing, up from 43. One was filled, none went to review. Expected manual reviews matched 21/23."
     },
     {
       "name": "Flag conflicts (photo vs. conversation)",
-      "confidence": 0.61,
-      "note": "Found 14/16 reference disputes with 10 supported resolutions and 7 extra flags. Both misses used a corrected meter number. Found all 9 reference disputes the blind reader judged active. Only 3 reference disputes fell outside the 20 development visits."
+      "confidence": 0.55,
+      "note": "On 55 visits, 13/16 disputes were detected with 10 supported resolutions and 10 extra flags. New visits resolved 10/11 disputes. On the 16 matched visits, device resolutions fell from 9/10 to 8/10 with less explicit images and non-disputed device matches fell from 8/10 to 5/10."
     },
     {
       "name": "Flag overlooked risks (meter cabinet, asbestos)",
-      "confidence": 0.47,
-      "note": "Covered 63/94 reference warnings, including 22/35 high-priority risks, and 62/68 keyword groups. Only 104/593 output warnings earned distinct reference credit."
+      "confidence": 0.45,
+      "note": "The grader credited 64/94 reference warnings, including 22/35 high-priority warnings. It credited 109/771 predictions as relevant. Coverage fell by five despite fewer warnings."
     },
     {
       "name": "User can correct a field or add a photo",
       "confidence": 0.5,
-      "note": "API tests cover upload checks, PDFs, transcript append, photo notes and spoken photo references through synthesis. Two photos added during a run superseded it, with one replacement, four unique photo reads and a preserved operator edit. All five saved visits showed separate customer questions and potential site checks. Tests reject installer checks and answered questions in WhatsApp drafts. Speech and model stages use test doubles."
+      "note": "API tests cover three uploads with an isolated failed quality check, same-visit retry on the stored original, PDFs, transcript append, photo notes and spoken photo references through synthesis. Two photos added during a run superseded it, with one replacement, four unique photo reads and a preserved operator edit. All five saved visits showed separate customer questions and potential site checks. Tests reject installer checks and answered questions in WhatsApp drafts. German and English fixtures distinguish an unsigned authorization, a signed copy and unclear status without sending visit notes to the message writer. With test doubles, text extraction completed during a paused photo read and synthesis waited for both. The native worker pool read all five local visits. A live spoken answer, correction and undo persisted the expected values on an isolated visit. Integration tests cover multi-field undo with a later teammate edit. In one paired live replay, a correction during routing cut the wait for the next run from 30.8 s to 2.1 s and avoided two obsolete draft calls. Both runs cited the correction and deferred the overlapping 10 kWp options. After merging main, \"Use anyway\" and the Retake/Possible levels sit on main's per-photo warnings; unit tests cover them, the UI was not rerun."
     },
     {
       "name": "Own generated test cases",
       "confidence": 0.88,
-      "note": "Validated 55 regular visits. A separate reader checked 193 selected fields in the final output. On 16 additional single-question visits using existing photos, the selected version passed all 8 pairs before the final structural fixes. Golden holdout untouched."
+      "note": "The 55-visit benchmark includes 20 development visits and 35 comparison visits. The golden set remains separate. A separate frozen set of 24 new synthetic visits used 193 targets. A second check swapped the device photos in 16 of those visits, keeping all labels frozen. Neither is unseen now."
     },
     {
       "name": "End-to-end demo",
       "confidence": 0.68,
-      "note": "With nine photos already uploaded, submitting the case 02 transcript in the app automatically completed 26/26 required tasks from cache. Uncached uploads saved but could not be analyzed on the cache-only API. Docker scored and validated 55/55 visits. Matched 333/394 key checks and 1,224/1,364 applicable answers. Of 140 mismatches, 76 were filled, 34 needed review, 11 flagged a conflict and 19 were missing. On integrate/features (all five feature branches merged), a fresh-database run covered the visit overview, floor plans, offers, the WhatsApp survey from draft to answers received, and the handover link and PDF. The checklist was seeded from expected.json because the pipeline had no cache entry for this version."
+      "note": "Docker completed and verified 55/55 visits. Matched 336/394 key checks and 1,224/1,364 applicable answers. Of 140 mismatches, 68 were filled, 35 needed review, 13 flagged a conflict and 24 were missing. The on-device capture workflow was not rerun. Both builds completed all 24 new visits. Fixed scores were 181/193 overall, but only 13/20 on the device questions with harder photos. The 16 replacement runs reuse the same visits. Before main was merged into integrate/features, a fresh-database run with all five feature branches covered the visit overview, floor plans, offers, the WhatsApp survey from draft to answers received, and the handover link and PDF. The checklist was seeded from expected.json because the pipeline had no cache entry for this version. That run was not repeated after the merge; unit, API and migration tests pass."
     },
     {
       "name": "Planner handover and paperwork",
@@ -60,8 +60,8 @@
   "items": {
     "6c27d96c-a094-4a04-a792-66b929c22029": {
       "label": "PV: Basic customer information › Desired system size in kWp",
-      "confidence": 0.85,
-      "note": "Matched 39/40 applicable checks across 55 visits."
+      "confidence": 0.75,
+      "note": "Matched 38/40 applicable checks. Visit 10 now needs review. One other value differed. Only 1/3 new target sizes matched. Two definite selections went to review."
     },
     "b5e75f13-f2fc-4213-8877-e749616d3f8e": {
       "label": "PV: Basic customer information › Does the customer want smart energy management?",
@@ -71,82 +71,82 @@
     "9e6950c6-70b7-4121-acb7-f4a348826585": {
       "label": "PV: Basic customer information › When should the project be carried out?",
       "confidence": 0.83,
-      "note": "Matched 38/40 applicable checks across 55 visits. Previous full run matched 39/40."
+      "note": "Matched 40/40 applicable checks. Both previously deferred dates matched on visits 18 and 27."
     },
     "b9ff8b42-c19f-4c29-977e-0a5eaaf41984": {
       "label": "PV: Basic customer information › Competing offer received?",
-      "confidence": 0.85,
-      "note": "Matched 31/31 applicable checks across 55 visits."
+      "confidence": 0.82,
+      "note": "Matched 30/31 applicable checks. Visit 06 left the answer missing."
     },
     "3a610b58-00e9-4a9f-8250-dfde30075803": {
       "label": "PV: Basic customer information › Other customer wishes",
-      "confidence": 0.82,
-      "note": "Matched 34/39 applicable checks across 55 visits. Where the reference was missing, 1 filled."
+      "confidence": 0.78,
+      "note": "Matched 34/39 applicable checks. Two checks recovered and two regressed. Visit 23 received a different grade for the same answer. One extra answer remained."
     },
     "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
       "label": "PV: Building and scaffolding › Is the building listed (heritage protection)?",
-      "confidence": 0.85,
-      "note": "Matched 35/36 applicable checks across 55 visits."
+      "confidence": 0.82,
+      "note": "Matched 34/36 applicable checks. Visits 11 and 44 requested review."
     },
     "f2e029d6-2700-460b-b79b-1c1789c52e39": {
       "label": "PV: Building and scaffolding › Ownership",
-      "confidence": 0.85,
-      "note": "Matched 39/40 applicable checks across 55 visits."
+      "confidence": 0.79,
+      "note": "Matched 37/40 applicable checks. Two needed review, including a new deferral on visit 10. One filled answer differed."
     },
     "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
       "label": "PV: Building and scaffolding › Can scaffolding be put up?",
-      "confidence": 0.8,
-      "note": "Matched 31/32 applicable answers. On the 20 revisited cases, explicit access decisions recovered from 2/14 to 13/14. Permission alone cannot establish technical feasibility."
+      "confidence": 0.74,
+      "note": "Matched 30/32 applicable checks. Two disputes were left unresolved. Five additional fields went to review. Voice tests save an explicit scaffolding decision and reject an access route alone."
     },
     "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
       "label": "PV: Building and scaffolding › Scaffolding area",
-      "confidence": 0.51,
-      "note": "Matched 19/22 applicable checks across 55 visits. Where the reference was missing, 5 filled, 9 sent to review."
+      "confidence": 0.55,
+      "note": "Matched 19/22 applicable checks. Three photo sets differed. Five extra fields were filled and three more needed review."
     },
     "c492d8da-7a50-4054-b0ee-6a3420847abf": {
       "label": "PV: Building and scaffolding › More information about the building",
       "confidence": 0.34,
-      "note": "Matched 14/17 applicable checks across 55 visits. Where the reference was missing, 23 filled."
+      "note": "Matched 15/17 applicable checks. Two filled notes differed. There were 21 extra answers and two additional requests for review. A voice integration test saved and undid a quoted roof access route together with a separate scaffolding answer. 16 adds an optional obstacle clue for human review, tested with a stub only."
     },
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "label": "PV: Roof planning › Photos of the roof surfaces",
       "confidence": 0.68,
-      "note": "Matched 28/40 applicable checks across 55 visits. Previous full run matched 26/40. Three of the other 35 visits lost credit, including an extra roof marked for review."
+      "note": "Matched 28/40 applicable checks. Six filled photo sets differed and six went to review. Visit 48 asked for confirmation of an extra roof face. 16 adds an optional roof shape clue for human review, tested with a stub only."
     },
     "faf31360-166e-49e0-b2e1-0448c2138fc5": {
       "label": "PV: Roof planning › Roof pitch",
       "confidence": 0.85,
-      "note": "Matched 32/32 applicable checks across 55 visits. Where the reference was missing, 1 filled."
+      "note": "13 preserves all 32 filled reference values on replay. Tests withhold photo-only angles, mismatched units and unrelated temperatures. No new live run."
     },
     "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
       "label": "PV: Roof planning › Tile type",
-      "confidence": 0.7,
-      "note": "Matched 29/33 applicable checks across 55 visits. Where the reference was missing, 2 filled, 5 sent to review."
+      "confidence": 0.68,
+      "note": "Matched 29/33 applicable checks. Two conflicts and two review requests differed. Five additional fields went to review and one was filled. 16 adds an optional covering clue for human review, tested with a stub only."
     },
     "8386b490-4831-4fd2-b8b1-2b2029872d15": {
       "label": "PV: Roof planning › Photo of a roof tile",
-      "confidence": 0.68,
-      "note": "Matched 26/28 applicable checks across 55 visits. Where the reference was missing, 7 sent to review."
+      "confidence": 0.56,
+      "note": "Matched 25/28 applicable checks. Visit 34 needed a retake but the field was marked missing. The checklist still warned about the house roof. Twelve extra review requests cleared."
     },
     "9b1143a1-f60c-4c6a-8344-c20a9f6817ee": {
       "label": "PV: Meter cabinet › Photos of the meter cabinet",
-      "confidence": 0.77,
-      "note": "Matched 28/30 applicable checks across 55 visits. Where the reference was missing, 1 filled, 4 sent to review."
+      "confidence": 0.76,
+      "note": "Matched 28/30 applicable checks. Two photo sets differed. One extra field was filled. Five extra review requests cleared."
     },
     "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
       "label": "PV: Meter cabinet › Meter cabinet replacement",
-      "confidence": 0.68,
-      "note": "Matched 20/25 applicable checks across 55 visits. Where the reference was missing, 3 sent to review."
+      "confidence": 0.58,
+      "note": "Matched 20/25 applicable checks. Visit 18 recovered. Four checks needed review and one flagged a conflict. Extra reviews fell from thirteen to five."
     },
     "adf45a2f-3f33-4c4f-a737-c1ea25e40034": {
       "label": "PV: Meter cabinet › Meter cabinet number",
-      "confidence": 0.62,
-      "note": "Matched 2/2 applicable checks across 55 visits."
+      "confidence": 0.56,
+      "note": "Matched 2/2 applicable checks. Both applicable examples matched. One additional field went to review. A meter serial cannot identify the enclosure."
     },
     "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a": {
       "label": "HP: Basic planning information › How is hot water supplied?",
-      "confidence": 0.85,
-      "note": "Matched 30/31 applicable checks across 55 visits. Previous full run matched 29/31."
+      "confidence": 0.67,
+      "note": "Matched 29/31 applicable checks. The dispute on visit 05 recovered. Visit 46 identified the tank but missed a second heater. One other filled set differed. Matched 8/8 labelled devices but 5/8 on the same visits with less explicit images. Two subtypes were withheld and one second device was missed."
     },
     "1de0a7b5-efbc-484b-8b99-b7894753754a": {
       "label": "HP: Basic planning information › Is there a solar thermal system?",
@@ -156,57 +156,57 @@
     "4a8e978c-35ba-49ef-b311-dc0b423a03d7": {
       "label": "HP: Basic planning information › Photos of the solar thermal system",
       "confidence": 0.76,
-      "note": "Matched 4/4 applicable checks across 55 visits. Previous full run matched 3/4."
+      "note": "Matched 4/4 applicable checks. Only four examples tested the outside view."
     },
     "aeea755f-d220-41f8-9175-f22d35fbc349": {
       "label": "HP: Basic planning information › More information about the hot water",
-      "confidence": 0.57,
-      "note": "Matched 16/21 applicable checks across 55 visits. Where the reference was missing, 4 filled, 2 sent to review."
+      "confidence": 0.55,
+      "note": "Matched 19/21 applicable checks. Three checks recovered. Nine extra notes and one additional review request need source checks."
     },
     "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0": {
       "label": "HP: Indoor technical feasibility › Photos of the current heating system",
       "confidence": 0.78,
-      "note": "Matched 22/27 applicable checks across 55 visits."
+      "note": "Matched 22/27 applicable checks. Four filled sets and one reviewed set differed. Visit 35 attached the expected view but marked the field filled when review was expected."
     },
     "4de79312-09c1-4786-af04-56ff91d32a12": {
       "label": "HP: Indoor technical feasibility › What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
-      "confidence": 0.85,
-      "note": "Matched 23/24 applicable checks across 55 visits."
+      "confidence": 0.73,
+      "note": "Matched 20/24 applicable checks. Visit 05 recovered. Visits 08 and 28 regressed. Three fields needed review and one flagged a conflict."
     },
     "7715652d-e2de-475b-9653-781ce74620f3": {
       "label": "HP: Indoor technical feasibility › Location of the new heat pump's indoor unit",
-      "confidence": 0.82,
-      "note": "Matched 20/22 applicable checks across 55 visits. Where the reference was missing, 1 filled."
+      "confidence": 0.79,
+      "note": "Matched 20/22 applicable checks. One field was missing and one filled answer differed. One extra answer remained."
     },
     "409f7ad8-414c-4014-9461-a28450eae8d7": {
       "label": "HP: Indoor technical feasibility › Wall penetration, inside",
-      "confidence": 0.36,
-      "note": "Matched 4/5 applicable checks across 55 visits. Where the reference was missing, 5 sent to review."
+      "confidence": 0.27,
+      "note": "Matched 3/5 applicable checks. Two views were missing, including a retake on visit 39. Seven extra reviews cleared."
     },
     "f2efc498-c270-4a19-8943-9f390c5c98c6": {
       "label": "HP: Indoor technical feasibility › Anything else noticeable",
       "confidence": 0.38,
-      "note": "Matched 14/28 applicable checks across 55 visits. Where the reference was missing, 3 filled. On the 35 outside development, 3 improved and 5 regressed."
+      "note": "Matched 17/28 applicable checks. Eleven notes differed and three extra notes appeared. Visit 28 received a different grade for the same answer."
     },
     "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9": {
       "label": "HP: Outdoor technical feasibility › Heat pump location outdoors",
       "confidence": 0.83,
-      "note": "Matched 25/28 applicable checks across 55 visits. Where the reference was missing, 1 sent to review."
+      "note": "Matched 25/28 applicable checks. Three photo sets differed. The extra review request cleared."
     },
     "5dd345d5-89fc-4db5-a60c-31599a7fdf5c": {
       "label": "HP: Outdoor technical feasibility › Wall penetration, outside",
-      "confidence": 0.26,
-      "note": "Matched 5/13 applicable checks across 55 visits. Where the reference was missing, 5 sent to review."
+      "confidence": 0.2,
+      "note": "Matched 4/13 applicable checks. Nine views stayed missing, including a retake on visit 39. Eight extra reviews cleared."
     },
     "a2aa5384-bca5-49f5-8528-3055955fa440": {
       "label": "HP: Outdoor technical feasibility › How far is the heat pump's location from neighbouring buildings?",
-      "confidence": 0.85,
-      "note": "Matched 29/30 applicable checks across 55 visits."
+      "confidence": 0.8,
+      "note": "Matched 29/30 applicable checks. Visit 09 requested review and missed the expected disagreement about the distance to neighbouring buildings."
     },
     "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0": {
       "label": "HP: Outdoor technical feasibility › More information about the outdoor area",
-      "confidence": 0.78,
-      "note": "Matched 25/29 applicable checks across 55 visits. Where the reference was missing, 2 filled."
+      "confidence": 0.76,
+      "note": "Matched 27/29 applicable checks. One filled answer and one dispute differed. Two extra notes appeared. The grade on visit 49 changed without a change in the answer."
     },
     "04111cdb-40ae-4417-a193-33ded8e28e7d": {
       "label": "PV system › Customer's date of birth",
@@ -215,78 +215,78 @@
     },
     "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
       "label": "PV system › Option for reduced grid fees (§ 14a EnWG)",
-      "confidence": 0.85,
-      "note": "Matched 17/18 applicable checks across 55 visits."
+      "confidence": 0.73,
+      "note": "Matched 17/18 applicable checks. Five PV decisions recovered when project scope was explicit. Visit 17 still deferred the fee selection. In 18 new PV checks, 16 matched. One pending choice was excluded and one agreed choice was deferred."
     },
     "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
       "label": "PV system › Connection to the control box",
-      "confidence": 0.85,
-      "note": "Matched 17/18 applicable checks across 55 visits."
+      "confidence": 0.73,
+      "note": "Matched 17/18 applicable checks. Five PV decisions recovered when project scope was explicit. Visit 17 still deferred the connection type. In 18 new PV checks, 16 matched. One pending connection was excluded and one agreed connection was deferred."
     },
     "0c08e347-ba0f-481b-875a-622e45450818": {
       "label": "PV system › Existing PV system (incl. balcony solar)",
-      "confidence": 0.85,
-      "note": "Matched 40/40 applicable checks across 55 visits. Previous full run matched 39/40."
+      "confidence": 0.82,
+      "note": "Matched 39/40 applicable checks. Visit 26 deferred the answer."
     },
     "f730f804-c238-4e42-aa2e-a58745297225": {
       "label": "PV system › Details of the existing system (kWp, inverter type, year installed)",
-      "confidence": 0.55,
-      "note": "Matched 4/6 applicable checks across 55 visits. Previous full run matched 2/6."
+      "confidence": 0.5,
+      "note": "Matched 4/6 applicable checks. One field stayed missing and one flagged a conflict. The previously misclassified inapplicable field recovered."
     },
     "02312763-1094-45f4-89a8-7df62a843f2e": {
       "label": "PV system › Meter number",
-      "confidence": 0.85,
-      "note": "Matched 31/33 applicable checks across 55 visits. Where the reference was missing, 1 sent to review. Exact serials and matching conflict statuses are scored separately."
+      "confidence": 0.68,
+      "note": "Matched 31/33 applicable checks. Visit 29 recovered the disputed meter number. Visit 25 withheld a provisional number and visit 37 treated a withdrawn claim as historical. Two additional fields went to review. PV meter fields matched 4/6 with each photo set. An old identifier and a wrongly excluded form caused misses on the replacement views."
     },
     "28e68255-1c6f-4cec-93a1-f13444060f26": {
       "label": "PV system › Meter location",
-      "confidence": 0.85,
-      "note": "Matched 36/40 applicable checks across 55 visits."
+      "confidence": 0.81,
+      "note": "Matched 37/40 applicable checks. Two conflicts and one filled location differed. Visit 20 newly flagged a dispute."
     },
     "4e92c68d-178d-421d-bfe0-e730784e6feb": {
       "label": "PV system › If meters are merged: both meter numbers",
-      "confidence": 0.31,
-      "note": "Matched 1/2 applicable checks across 55 visits."
+      "confidence": 0.39,
+      "note": "Matched 2/2 applicable checks. Visit 40 recovered. Only two cases had applicable reference answers."
     },
     "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
       "label": "PV system › Property type",
-      "confidence": 0.83,
-      "note": "Matched 38/40 applicable checks across 55 visits. Previous full run matched 40/40."
+      "confidence": 0.74,
+      "note": "Matched 38/40 applicable checks. Visits 32 and 40 left property type missing. Visit 40 previously matched. Both new original checks matched. The one repeated field was incorrectly excluded on the replacement view. 16 adds an optional building clue for human review, tested with a stub only."
     },
     "bbb6898c-dffd-44d9-8e06-a42e5643d9de": {
       "label": "PV system › Meters need merging?",
-      "confidence": 0.85,
-      "note": "Matched 39/39 applicable checks across 55 visits. Previous full run matched 33/39."
+      "confidence": 0.79,
+      "note": "Matched 39/39 applicable checks. The previously deferred decision on visit 07 recovered. The only new check was filled despite no explicit merger decision."
     },
     "c72e7218-9c14-4299-84a9-f85a80aee8dc": {
       "label": "PV system › Meter change needed?",
-      "confidence": 0.77,
-      "note": "Matched 25/26 applicable checks across 55 visits. Where the reference was missing, 5 sent to review."
+      "confidence": 0.68,
+      "note": "Matched 25/26 applicable checks. One expected decision was missing. Three additional fields went to review, down from eleven. One extra answer cleared."
     },
     "2541a74d-d6fb-4c29-b866-1a159bdac688": {
       "label": "PV system › Photo of meter 1.8.0 (readable meter number and reading)",
-      "confidence": 0.71,
-      "note": "Matched 25/31 applicable checks across 55 visits. Where the reference was missing, 3 sent to review."
+      "confidence": 0.68,
+      "note": "Matched 25/31 applicable checks. Three needed review and three were missing. No extra review requests remained. Matched 7/8 new checks. A replacement photo coincided with one incorrect registration exclusion."
     },
     "05b94107-b12a-45c5-9682-a538d7f8a6e4": {
       "label": "PV system › Photo of meter 2.8.0 (readable meter number and reading)",
-      "confidence": 0.02,
-      "note": "Matched all 3 applicable checks. On 33 inapplicable cases, 27 stayed missing and 6 went to review. One missing case also went to review. No extra register photo was attached."
+      "confidence": 0.01,
+      "note": "Matched 2/3 applicable checks. Visit 32 was marked missing despite needing review. On 33 other visits the field was missing instead of inapplicable. No extra register photo was attached."
     },
     "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287": {
       "label": "PV system › Photo of the service connection box",
-      "confidence": 0.19,
-      "note": "Matched 1/4 applicable checks across 55 visits."
+      "confidence": 0.15,
+      "note": "Matched 1/4 applicable checks. Three applicable views went to review. Four extra review requests cleared."
     },
     "c53e0089-f574-4d16-87e6-12e4046ac946": {
       "label": "PV system › Photo or file of the power of attorney",
       "confidence": 0.44,
-      "note": "Matched 1/1 applicable checks across 55 visits."
+      "note": "Matched 1/1 applicable checks. Only one applicable document was tested."
     },
     "148134d0-069e-402e-8098-3799af32c279": {
       "label": "PV system › Photo quality check",
       "confidence": 0.63,
-      "note": "Matched 26/40 applicable checks across 55 visits. Previous full run matched 28/40. Exposure and obstructed views still cause disagreements."
+      "note": "Of 55 visits, 40 had an applicable PV photo-quality check and 26 matched. Eight option checks passed incorrectly and eight were withheld. Tests cover explicit per-photo confirmation, conflicting checks and independent angles. A meter described as unobstructed now retains its explicit clearance. A partially obstructed meter still blocks it. No new live benchmark yet."
     },
     "6e3005da-1499-4a57-91de-79d6f15719b5": {
       "label": "Heat pump › Customer's date of birth",
@@ -296,42 +296,42 @@
     "493519fa-c6eb-463f-bc3b-1585317f8716": {
       "label": "Heat pump › Option for reduced grid fees (§ 14a EnWG)",
       "confidence": 0.85,
-      "note": "Matched 21/21 applicable checks across 55 visits."
+      "note": "Matched 21/21 applicable checks across 55 visits. All 18 new heat-pump checks matched."
     },
     "562091a5-de37-4c4a-93a9-500f85b53a52": {
       "label": "Heat pump › Connection to the control box",
       "confidence": 0.85,
-      "note": "Matched 22/22 applicable checks across 55 visits."
+      "note": "Matched 22/22 applicable checks across 55 visits. All 18 new heat-pump checks matched."
     },
     "8d990f28-3dc4-43fc-9476-e34b06c5bb4f": {
       "label": "Heat pump › Meter number",
-      "confidence": 0.85,
-      "note": "Matched 19/20 applicable checks across 55 visits. Exact serials and matching conflict statuses are scored separately."
+      "confidence": 0.72,
+      "note": "Matched 19/20 applicable checks. Visit 29 recovered the disputed identifier. Visit 37 treated an explicitly withdrawn number as historical. Heat-pump meter fields matched 5/6 on original and 4/6 on replacement photos. Correct readings were withheld after disputes were dismissed."
     },
     "56a5c6e3-8b48-4181-9015-1ba7b54b6282": {
       "label": "Heat pump › Meter location",
       "confidence": 0.85,
-      "note": "Matched 28/30 applicable checks across 55 visits. Previous full run matched 27/30."
+      "note": "Matched 29/30 applicable checks. One field flagged a conflict. Visit 55 recovered."
     },
     "3f99f655-a4fe-4fc8-87d0-411c9d5083c7": {
       "label": "Heat pump › Apply for a meter?",
       "confidence": 0.83,
-      "note": "Matched 27/28 applicable checks across 55 visits. Previous full run matched 28/28. The retry recovered the field but left a decision open when PV and heat-pump registration differed."
+      "note": "Matched 28/28 applicable checks. Visit 17 recovered."
     },
     "8725cdfd-dd2a-4a6f-8de6-a927291132ab": {
       "label": "Heat pump › Photo of meter 1.8.0 (readable meter number and reading)",
-      "confidence": 0.8,
-      "note": "Matched 17/19 applicable checks across 55 visits. Where the reference was missing, 1 sent to review."
+      "confidence": 0.77,
+      "note": "Matched 17/19 applicable checks. Two fields were missing. The extra review request cleared. Matched 6/7 new checks. One clear meter upload was sent to review."
     },
     "ddae4772-80e2-452f-b0a7-d32d8fc084e9": {
       "label": "Heat pump › Photo or file of the power of attorney",
-      "confidence": 0.44,
-      "note": "Matched 1/1 applicable checks across 55 visits."
+      "confidence": 0.38,
+      "note": "Matched 1/1 applicable checks. Only one applicable document was tested. The extra review request cleared."
     },
     "025b3032-678d-4113-828c-ac733e37f1cf": {
       "label": "Heat pump › Photo quality check",
       "confidence": 0.65,
-      "note": "Matched 21/31 applicable checks across 55 visits. Previous full run matched 23/31. Exposure and obstructed views still cause disagreements."
+      "note": "Matched 21/31 applicable checks. Five option checks passed incorrectly and six were withheld. Five of the withheld checks concerned obstruction. The shared photo review now distinguishes unobstructed from partially obstructed in a regression test. Unconfirmed criteria stay open and operator corrections survive reruns. No new live benchmark yet."
     }
   }
 }

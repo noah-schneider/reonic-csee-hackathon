@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Mainz",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 2.3,
+      "text": "Ich war eben draußen an der gelben Wand am Müllplatz. Darf ich das Bild von der Hausseite für die Planung behalten?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 12.8,
+      "text": "Klar. Es geht uns um die Wärmepumpe und um PV mit Batteriespeicher. Den Durchbruch haben wir noch nirgendwo angezeichnet."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 23.2,
+      "text": "Ist der schmale Weg mit dem Gartenschlauch bei der Montage frei?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 30.9,
+      "text": "Den Schlauch räume ich weg. Können wir die Leitungen auch durch die Waschküche führen?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 85.0,
+      "text": "Das bespreche ich noch mit dem Kollegen. Haben Sie für Solar schon ein anderes Angebot eingeholt?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 92.7,
+      "text": "Ja. Seit gestern liegt uns ein schriftliches PV-Angebot von einem anderen Betrieb vor."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 98.7,
+      "text": "Sie wollten mir die Auswahl fürs reduzierte Netzentgelt heute sagen."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 106.5,
+      "text": "Für die Wärmepumpe steht Modul 1 fest. Ihre Steuerbox bekommt den Relaiskontakt."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 155.9,
+      "text": "Und für den Batteriespeicher bei der PV?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 159.6,
+      "text": "Die Auswahl aus dem Telefonat war ausschließlich für die Wärmepumpe. Modul und Anschluss der PV-Steuerbox sind beide noch nicht entschieden."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 169.5,
+      "text": "Alles klar, dann warte ich da mit der Anmeldung."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 174.1,
+      "text": "Danke. Und bitte sagen Sie mir vorher Bescheid, falls Sie noch mal in den Keller müssen."
+    }
+  ]
+}

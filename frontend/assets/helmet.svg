@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 320 320">
+ <defs>
+  <radialGradient id="shell" cx=".34" cy=".19" r=".81"><stop stop-color="#fffba9"/><stop offset=".38" stop-color="#ffdc53"/><stop offset=".8" stop-color="#ffae14"/><stop offset="1" stop-color="#ee7907"/></radialGradient>
+  <linearGradient id="brim" x1="0" y1=".1" x2="1" y2=".6"><stop stop-color="#ffb01c"/><stop offset=".24" stop-color="#ffea6e"/><stop offset=".59" stop-color="#ffc227"/><stop offset=".9" stop-color="#ff9a06"/><stop offset="1" stop-color="#fb7a09"/></linearGradient>
+  <linearGradient id="ridge" x1="0" x2="1" y2=".14"><stop stop-color="#fff9a6"/><stop offset=".41" stop-color="#ffd432"/><stop offset=".83" stop-color="#ffbb08"/><stop offset="1" stop-color="#ec7d00"/></linearGradient>
+  <linearGradient id="lit" x1=".2" y1="0" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ </defs>
+ <g transform="rotate(-4 160 146)">
+  <path d="M37 144Q31 137 41 125C50 58 99 30 157 30C232 28 271 71 277 122Q288 131 281 144Z" fill="url(#shell)"/>
+  <path d="M76 111Q83 48 135 36Q95 53 89 111Z" fill="url(#ridge)" opacity=".74"/>
+  <path d="M212 41Q251 61 255 110H243Q239 68 212 41" fill="url(#ridge)"/>
+  <path d="M126 104Q126 58 136 33C138 26 160 25 182 29Q194 30 198 47L201 101Z" fill="url(#ridge)"/>
+  <path d="M132 100Q131 51 142 35Q164 30 182 34Q155 34 148 41Q139 49 136 99" fill="url(#lit)"/>
+  <path d="M55 96Q64 53 123 38Q78 59 55 96" fill="url(#lit)" opacity=".85"/>
+  <rect x="36" y="108" width="40" height="28" rx="7" fill="url(#ridge)"/>
+  <rect x="246" y="108" width="35" height="28" rx="7" fill="url(#ridge)"/>
+  <path d="M33 123Q146 108 258 115Q289 116 296 134C301 148 244 148 215 148L55 148Q12 148 21 132Z" fill="#bd5c0c"/>
+  <path d="M27 124Q119 104 266 115Q290 118 296 130Q302 138 280 139C194 138 99 147 30 141Q8 138 27 124Z" fill="url(#brim)"/>
+  <path d="M29 127Q113 105 258 117Q111 111 29 127" fill="#fff9b0"/>
+  <path d="M127 65H140Q143 78 157 81H145Q131 80 127 65M148 65H160Q162 75 178 81H168Q152 81 148 65M127 101H140Q143 88 157 85H145Q131 86 127 101M148 101H160Q162 91 178 85H168Q152 85 148 101" fill="#302834" transform="translate(22 11) scale(.9)"/>
+ </g>
+</svg>

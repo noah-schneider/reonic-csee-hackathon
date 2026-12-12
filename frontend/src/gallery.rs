@@ -1,5 +1,21 @@
 use super::*;
 
+#[derive(Default)]
+pub(super) struct GalleryState {
+    pub selected: usize,
+    pub origin: Pane,
+    pub reference: Option<String>,
+    pub editor: Option<crate::marks::Editor>,
+    pub comparison: Option<crate::compare::Pair>,
+    pub enlarged: Option<Viewer>,
+    pub notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
+    pub checks_open: bool,
+    pub note_anchor: Option<gpui::ScrollAnchor>,
+    pub scroll: ScrollHandle,
+    pub strip: ScrollHandle,
+}
+
+#[derive(Clone)]
 pub(super) struct Viewer {
     zoom: usize,
     scroll: ScrollHandle,
@@ -22,8 +38,8 @@ impl Viewer {
 impl Landing {
     pub(super) fn open_gallery(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         // The triggering field leaves the focus tree on narrow screens.
-        win.focus(&self.photo_focus, cx);
-        if !self.wide {
+        win.focus(&self.focus.photo, cx);
+        if !self.nav.wide {
             self.set_pane(Pane::Photos, cx);
         }
     }
@@ -44,7 +60,7 @@ impl Landing {
         cx: &mut Context<Self>,
     ) -> Option<Stateful<Div>> {
         let photo = self.visit.photos.iter().find(|p| p.key == key)?;
-        let selected = self.wide && self.visit.photos[self.photo].key == key;
+        let selected = self.nav.wide && self.visit.photos[self.gallery.selected].key == key;
         let key = photo.key.clone();
         Some(
             button(
@@ -55,6 +71,7 @@ impl Landing {
             .rounded_lg()
             .when(selected, |s| s.border_color(rgb(BLUE)))
             .when(!selected, |s| s.hover(|s| s.opacity(0.85)))
+            .relative()
             .child(
                 img(photo.image.clone())
                     .size(px(size))
@@ -62,27 +79,42 @@ impl Landing {
                     .rounded_md()
                     .object_fit(ObjectFit::Cover),
             )
+            .children(photo.photo_badge(size < 66.))
             .on_click(cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx))),
         )
     }
 
     pub(super) fn select_photo(&mut self, index: usize, cx: &mut Context<Self>) {
-        self.photo = index;
-        self.photo_checks_open = false;
-        self.gallery_scroll.set_offset(Default::default());
-        self.pane_scroll[Pane::Photos as usize].set_offset(Default::default());
-        if let Some(viewer) = &mut self.enlarged {
+        self.gallery.selected = index;
+        self.gallery.checks_open = false;
+        self.gallery.scroll.set_offset(Default::default());
+        self.nav.scroll[Pane::Photos as usize].set_offset(Default::default());
+        if let Some(viewer) = &mut self.gallery.enlarged {
             viewer.zoom = 1;
             viewer.scroll.set_offset(Default::default());
         }
-        self.strip_scroll.scroll_to_item(index);
+        self.gallery
+            .strip
+            .scroll_to_item(self.visit.gallery_position(index));
         cx.notify();
     }
 
+    /// Repeated shots leave the strip behind "+N similar" unless they are the better shot.
+    pub(super) fn in_strip(&self, index: usize) -> bool {
+        self.photo_review.show_similar
+            || index == self.gallery.selected
+            || !self.visit.similar(index)
+    }
+
     pub(super) fn adjacent_photo(&self, step: isize) -> Option<usize> {
-        self.photo
-            .checked_add_signed(step)
-            .filter(|&i| i < self.visit.photos.len())
+        let mut position = self.visit.gallery_position(self.gallery.selected);
+        loop {
+            position = position.checked_add_signed(step.signum())?;
+            let index = *self.visit.gallery_order.get(position)?;
+            if self.in_strip(index) {
+                return Some(index);
+            }
+        }
     }
 
     fn step_photo(&mut self, step: isize, cx: &mut Context<Self>) {
@@ -101,7 +133,7 @@ impl Landing {
         div()
             .id("photo-strip")
             .key_context("PhotoGallery")
-            .track_focus(&self.photo_focus)
+            .track_focus(&self.focus.photo)
             .role(Role::Group)
             .aria_label("Site photos. Use left and right arrow keys to browse.")
             .flex()
@@ -116,7 +148,7 @@ impl Landing {
                     cx.stop_propagation();
                 }
             })
-            .track_scroll(&self.strip_scroll)
+            .track_scroll(&self.gallery.strip)
             .focus_visible(|s| s.bg(rgb(TINT)))
             .on_action(cx.listener(move |this, _: &PreviousPhoto, _, cx| {
                 this.step_photo(-1, cx);
@@ -132,31 +164,22 @@ impl Landing {
             }))
             .children(
                 self.visit
-                    .photos
+                    .gallery_order
                     .iter()
                     .enumerate()
-                    .filter(|(index, _)| {
-                        self.photo_review.show_similar
-                            || *index == self.photo
-                            || !self.visit.similar(*index)
-                    })
-                    .map(|(index, item)| {
-                        let check = self.visit.photo_check(index);
+                    .filter(|&(_, &index)| self.in_strip(index))
+                    .map(|(position, &index)| {
+                        let item = &self.visit.photos[index];
                         div()
                             .id(("thumb", index))
-                            .relative()
                             .role(Role::Button)
-                            .aria_label(format!(
-                                "Photo {} of {}. {}{}",
-                                index + 1,
+                            .aria_label(item.with_check_label(format!(
+                                "Photo {} of {}. {}",
+                                position + 1,
                                 self.visit.photos.len(),
-                                item.slot.as_ref().unwrap_or(&item.file),
-                                check
-                                    .as_ref()
-                                    .map(|c| format!(". {}", c.level.label()))
-                                    .unwrap_or_default()
-                            ))
-                            .aria_selected(selected && index == self.photo)
+                                item.slot.as_ref().unwrap_or(&item.file)
+                            )))
+                            .aria_selected(selected && index == self.gallery.selected)
                             .size(px(if compact { 68. } else { 72. }))
                             .flex_shrink_0()
                             .flex()
@@ -164,11 +187,12 @@ impl Landing {
                             .justify_center()
                             .rounded_lg()
                             .border_2()
-                            .border_color(if selected && index == self.photo {
+                            .border_color(if selected && index == self.gallery.selected {
                                 rgb(BLUE).into()
                             } else {
                                 gpui::transparent_black()
                             })
+                            .relative()
                             .cursor_pointer()
                             .hover(|s| s.bg(rgb(TINT)))
                             .child(
@@ -178,11 +202,9 @@ impl Landing {
                                     .rounded_md()
                                     .object_fit(ObjectFit::Cover),
                             )
-                            .when_some(check, |s, check| {
-                                s.child(crate::photo_checks::badge(check.level, 14.))
-                            })
+                            .children(item.photo_badge(false))
                             .on_click(cx.listener(move |this, _, window, cx| {
-                                window.focus(&this.photo_focus, cx);
+                                window.focus(&this.focus.photo, cx);
                                 this.select_photo(index, cx);
                                 if !selected {
                                     this.set_pane(Pane::Photos, cx);
@@ -245,7 +267,7 @@ impl Landing {
         window: &Window,
         cx: &mut Context<Self>,
     ) -> Div {
-        let Some(photo) = self.visit.photos.get(self.photo) else {
+        let Some(photo) = self.visit.photos.get(self.gallery.selected) else {
             return div()
                 .w_full()
                 .h(px(height))
@@ -260,8 +282,8 @@ impl Landing {
             .review
             .as_ref()
             .filter(|_| {
-                self.pane == Pane::Checklist
-                    || (self.pane == Pane::Photos && self.photo_origin == Pane::Checklist)
+                self.nav.pane == Pane::Checklist
+                    || (self.nav.pane == Pane::Photos && self.gallery.origin == Pane::Checklist)
             })
             .map(|r| &self.visit.items[r.index])
             .filter(|item| crate::checklist::photo_sources(item).contains(&photo.key.as_str()));
@@ -270,16 +292,9 @@ impl Landing {
             |item| format!("Evidence · {}", crate::checklist_fields::detail_title(item)),
         );
         let inset = if compact { 16. } else { 20. };
-        let main_image = img(photo.image.clone())
-            .w(px(width))
-            .h(px(height))
-            .aspect_ratio(width / height)
-            .object_fit(ObjectFit::Contain)
-            .relative()
-            .left(self.swipe.offset(Surface::Photo, window, cx).x)
-            .id("visit-photo")
-            .role(Role::Image)
-            .aria_label(photo.caption.clone());
+        let main_image = photo
+            .marked_image(width, height, "visit-photo")
+            .left(self.nav.swipe.offset(Surface::Photo, window, cx).x);
         let page_control = |next: bool| {
             let (id, name, arrow, step) = if next {
                 (
@@ -321,15 +336,15 @@ impl Landing {
                     .items_center()
                     .justify_between()
                     .gap_2()
-                    .when(self.wide, |s| s.pl(px(inset)))
-                    .when(!self.wide, |s| {
+                    .when(self.nav.wide, |s| s.pl(px(inset)))
+                    .when(!self.nav.wide, |s| {
                         s.pl_1().child(
                             back_button("Return from photos")
                                 .on_click(cx.listener(|this, _, win, cx| this.go_back(win, cx))),
                         )
                     })
                     .pr_1()
-                    .min_h(px(if self.wide { 56. } else { 52. }))
+                    .min_h(px(if self.nav.wide { 56. } else { 52. }))
                     .child(
                         heading("gallery-title", "Site photos", 2, crate::text_style::TITLE)
                             .flex_1()
@@ -340,11 +355,15 @@ impl Landing {
                             .flex()
                             .items_center()
                             .child(page_control(false))
-                            .child(crate::text_style::meta(format!(
-                                "{} / {}",
-                                self.photo + 1,
-                                self.visit.photos.len()
-                            )))
+                            .child(label(
+                                format!(
+                                    "{} / {}",
+                                    self.visit.gallery_position(self.gallery.selected) + 1,
+                                    self.visit.photos.len()
+                                ),
+                                13.,
+                                MUTED,
+                            ))
                             .child(page_control(true)),
                     ),
             )
@@ -421,7 +440,7 @@ impl Landing {
 
     pub(super) fn enlarge_photo(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         let focus = cx.focus_handle().tab_stop(true);
-        self.enlarged = Some(Viewer {
+        self.gallery.enlarged = Some(Viewer {
             zoom: 1,
             scroll: ScrollHandle::new(),
             trigger: win.focused(cx),
@@ -432,8 +451,8 @@ impl Landing {
     }
 
     pub(super) fn close_viewer(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        if let Some(viewer) = self.enlarged.take() {
-            win.focus(viewer.trigger.as_ref().unwrap_or(&self.root_focus), cx);
+        if let Some(viewer) = self.gallery.enlarged.take() {
+            win.focus(viewer.trigger.as_ref().unwrap_or(&self.focus.root), cx);
             cx.notify();
         }
     }
@@ -449,8 +468,8 @@ impl Landing {
         let width = size.width - safe.left - safe.right;
         let height = size.height - safe.top - safe.bottom - px(56.);
         let zoom = viewer.zoom as f32;
-        let offset = self.swipe.offset(Surface::Viewer, win, cx);
-        let photo = &self.visit.photos[self.photo];
+        let offset = self.nav.swipe.offset(Surface::Viewer, win, cx);
+        let photo = &self.visit.photos[self.gallery.selected];
         let tool = |id, name: &'static str| {
             button(id, name)
                 .min_w(px(44.))
@@ -486,7 +505,7 @@ impl Landing {
         div()
             .id("photo-viewer")
             .on_back_gesture(cx.listener(Self::edge_back))
-            .track_focus(&self.modal_focus)
+            .track_focus(&self.focus.modal)
             .role(Role::Dialog)
             .aria_label(format!("Photo viewer, {}", photo.file))
             .absolute()
@@ -516,7 +535,11 @@ impl Landing {
                             .items_center()
                             .child(arrow(false))
                             .child(label(
-                                format!("{} / {}", self.photo + 1, self.visit.photos.len()),
+                                format!(
+                                    "{} / {}",
+                                    self.visit.gallery_position(self.gallery.selected) + 1,
+                                    self.visit.photos.len()
+                                ),
                                 14.,
                                 WHITE,
                             ))
@@ -535,7 +558,7 @@ impl Landing {
                             .bg(rgb(0x52525b))
                             .child(label(format!("{}×", viewer.zoom), 15., WHITE))
                             .on_click(cx.listener(|this, _, _, cx| {
-                                if let Some(viewer) = &mut this.enlarged {
+                                if let Some(viewer) = &mut this.gallery.enlarged {
                                     viewer.set_zoom(
                                         if viewer.zoom == 4 { 1 } else { viewer.zoom * 2 },
                                         None,
@@ -567,7 +590,7 @@ impl Landing {
                     .track_scroll(&viewer.scroll)
                     .on_click(cx.listener(|this, ev: &gpui::ClickEvent, _, cx| {
                         if ev.click_count() == 2
-                            && let Some(viewer) = &mut this.enlarged
+                            && let Some(viewer) = &mut this.gallery.enlarged
                         {
                             let next = if viewer.zoom == 1 { 2 } else { 1 };
                             viewer.set_zoom(next, Some(ev.position()));
@@ -575,17 +598,14 @@ impl Landing {
                         }
                     }))
                     .child(
-                        img(photo.image.clone())
-                            .relative()
+                        photo
+                            .marked_image(
+                                f32::from(width) * zoom,
+                                f32::from(height) * zoom,
+                                "zoom-image",
+                            )
                             .left(offset.x)
-                            .top(offset.y)
-                            .w(width * zoom)
-                            .h(height * zoom)
-                            .aspect_ratio(f32::from(width) / f32::from(height))
-                            .object_fit(ObjectFit::Contain)
-                            .id("zoom-image")
-                            .role(Role::Image)
-                            .aria_label(photo.caption.clone()),
+                            .top(offset.y),
                     ),
             )
     }
@@ -596,8 +616,9 @@ impl Landing {
             .flex_col()
             .p_4()
             .gap_1()
-            .children(self.visit.photos.iter().enumerate().map(|(index, photo)| {
-                let active = index == self.photo;
+            .children(self.visit.gallery_order.iter().map(|&index| {
+                let photo = &self.visit.photos[index];
+                let active = index == self.gallery.selected;
                 div()
                     .id(("photo-file", index))
                     .role(Role::Button)
@@ -626,24 +647,19 @@ impl Landing {
                                     .rounded_md()
                                     .object_fit(ObjectFit::Cover),
                             )
-                            .when_some(self.visit.photo_check(index), |s, check| {
-                                s.child(
-                                    crate::photo_checks::badge(check.level, 12.)
-                                        .top(px(-3.))
-                                        .right(px(-3.)),
-                                )
-                            }),
+                            .children(photo.photo_badge(true)),
                     )
                     .child(
                         div()
                             .flex()
                             .flex_col()
                             .min_w_0()
-                            .child(crate::text_style::body(
-                                self.visit.photo_subject(photo),
-                                INK,
-                            ))
-                            .child(crate::text_style::meta(self.visit.photo_label(&photo.file))),
+                            .child(label(self.visit.photo_subject(photo), 14., INK))
+                            .child(label(
+                                photo.with_check_label(self.visit.photo_label(&photo.file)),
+                                12.,
+                                MUTED,
+                            )),
                     )
                     .on_click(cx.listener(move |this, _, _, cx| this.select_photo(index, cx)))
             }))

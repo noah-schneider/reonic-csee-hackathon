@@ -131,11 +131,8 @@ pub async fn close(visit: &str, chat: &str) -> Result<ChatView> {
 
 /// The demo phone page lives next to the API, outside `/api/v1`.
 pub fn demo_url(path: &str) -> String {
-    let visits = api::endpoint("");
-    let root = visits
-        .trim_end_matches("/visits")
-        .trim_end_matches("/v1")
-        .trim_end_matches("/api");
+    let base = api::base_url();
+    let root = base.trim_end_matches("/v1").trim_end_matches("/api");
     format!("{root}{path}")
 }
 
@@ -352,7 +349,7 @@ impl Landing {
         } else {
             actions = actions.child(ghost("new-survey", "Ask something else").on_click(
                 cx.listener(|this, _, _, cx| {
-                    this.follow_up.composing = true;
+                    this.follow_up.choosing = true;
                     this.follow_up.scroll.set_offset(Default::default());
                     cx.notify();
                 }),

@@ -17,6 +17,36 @@ class WhatsAppQuestionsTest {
     private final WhatsAppQuestions service = new WhatsAppQuestions(new ChecklistEngine());
 
     @Test
+    void chooseAuthorizationIntentBeforeDraftingAndKeepSiteChecksPrivate() throws Exception {
+        Checklist template = new ObjectMapper().readValue("""
+                {"blocks":[{"name":"PV","segments":[{"name":"Grid","items":[
+                  {"id":"poa","type":"Image","title":"Photo or file of the power of attorney"},
+                  {"id":"cabinet","type":"Image","title":"Photos of the meter cabinet"}
+                ]}]}]}
+                """, Checklist.class);
+        var empty = new FilledChecklist(Map.of(), List.of());
+        var options = service.available(template, empty, List.of("Eine Vollmacht habe ich noch nicht unterschrieben."));
+        assertThatThrownBy(() -> options.select(List.of(), false)).isInstanceOf(BadRequestException.class);
+        assertThatThrownBy(() -> options.select(List.of("cabinet"), false)).isInstanceOf(ConflictException.class);
+        var selected = options.select(List.of("poa"), false);
+        assertThat(WhatsAppQuestions.compose("Lea", "de", selected))
+                .contains("Dürfen wir Ihnen die Vollmacht zur Unterschrift zusenden?")
+                .doesNotContain("Kopie", "cabinet", "nicht unterschrieben");
+        assertThat(selected.getFirst().text(false)).contains("send you").doesNotContain("signed");
+        assertThat(service.available(template, empty).questions().getFirst().text(true))
+                .startsWith("Haben Sie").doesNotContain("Kopie");
+        assertThat(service.available(template, empty, List.of("Die Vollmacht ist schon unterschrieben."))
+                .questions().getFirst().text(true)).contains("Kopie");
+        assertThat(service.available(template, empty, List.of("Have you already signed the power of attorney?"))
+                .questions().getFirst().text(false)).startsWith("Have you");
+        var note = new ChecklistFlag("medium", "Obtain the signed power of attorney, the customer said it was not yet signed.");
+        var unsigned = new FilledChecklist(Map.of(), List.of(note));
+        assertThat(service.available(template, unsigned).questions().getFirst().text(false)).contains("send you");
+        assertThat(service.available(template, unsigned, List.of("I already signed the power of attorney."))
+                .questions().getFirst().text(false)).startsWith("Have you");
+    }
+
+    @Test
     void onlyOpenVisibleSiteWorkCanPromptForAvailability() throws Exception {
         Checklist template = new ObjectMapper().readValue("""
                 {"blocks":[{"name":"PV","segments":[{"name":"Building","items":[

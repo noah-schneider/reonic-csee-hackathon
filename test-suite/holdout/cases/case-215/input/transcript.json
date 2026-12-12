@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Moers",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 2.2,
+      "text": "Ich habe zwei Zettel zu Ihrer Anmeldung mitgebracht. Ist der Auftrag immer noch Photovoltaik mit Speicher plus Wärmepumpe?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 10.1,
+      "text": "Ja. Aber wir haben die Bedingungen für die beiden getrennt vereinbart."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 16.8,
+      "text": "Wie soll ich das bei den Netzentgelten vermerken?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 21.4,
+      "text": "Der Stromspeicher beim Solarstrom bekommt Modul 1, und die Verbindung zur Steuerbox da läuft digital per EEBUS."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 51.5,
+      "text": "Und die Wärmepumpe?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 53.9,
+      "text": "Modul 2 mit Relaiskontakt zur Steuerbox. Bitte nicht vertauschen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 58.2,
+      "text": "Prima. Fürs Warmwasser nutzen Sie keinen Speicher, sagten Sie am Telefon?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 63.4,
+      "text": "Stimmt, ich denke, das geht gleich aus der Therme."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 88.2,
+      "text": "Ich mache kurz ein Bild hier in der Nische. Was hängt an diesen beiden Rohren?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 97.8,
+      "text": "Ach, ich muss mich korrigieren. Wir haben ja doch den 150-Liter-Trinkwasserspeicher hier, der versorgt Bad und Küche. Das mit der Therme allein war in der alten Wohnung."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 110.0,
+      "text": "Soll ich fürs Dach ein Gerüst auf der Einfahrt vorsehen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 117.8,
+      "text": "Auf keinen Fall. Ich erlaube kein Gerüst auf dem Grundstück. Das müssen wir anders lösen."
+    }
+  ]
+}

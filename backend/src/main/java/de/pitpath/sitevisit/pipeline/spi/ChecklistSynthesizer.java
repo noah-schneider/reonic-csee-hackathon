@@ -35,7 +35,13 @@ public interface ChecklistSynthesizer {
 
     /** A reviewer may retain existing answers and flags, never introduce new content. */
     record EvidenceReview(Set<String> supportedItems, Set<Integer> retainedFlags, Set<String> confirmedConflicts,
-                          Map<String, Set<String>> supportedOptions, Set<String> supportedOriginals) {
+                          Map<String, Set<String>> supportedOptions, Set<String> supportedOriginals,
+                          Set<String> absentEvidence) {
+        public EvidenceReview(Set<String> supportedItems, Set<Integer> retainedFlags, Set<String> confirmedConflicts,
+                              Map<String, Set<String>> supportedOptions, Set<String> supportedOriginals) {
+            this(supportedItems, retainedFlags, confirmedConflicts, supportedOptions, supportedOriginals, Set.of());
+        }
+
         public EvidenceReview(Set<String> supportedItems, Set<Integer> retainedFlags, Set<String> confirmedConflicts) {
             this(supportedItems, retainedFlags, confirmedConflicts, Map.of(), Set.of());
         }

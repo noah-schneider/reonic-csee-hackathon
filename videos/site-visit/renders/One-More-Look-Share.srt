@@ -1,0 +1,367 @@
+1
+00:00:00,080 --> 00:00:01,490
+[Birdsong]
+
+2
+00:00:01,525 --> 00:00:03,280
+[Camera shutter clicks]
+
+3
+00:00:05,040 --> 00:00:06,385
+[Footsteps on gravel]
+
+4
+00:00:06,526 --> 00:00:09,374
+It's 10:30 in Unna, Germany.
+
+5
+00:00:09,374 --> 00:00:13,555
+You're meeting Markus Brandt to talk
+about solar panels and a heat pump.
+
+6
+00:00:13,555 --> 00:00:17,315
+Halfway up the driveway, he mentions
+he's getting an electric car.
+
+7
+00:00:17,315 --> 00:00:19,832
+Where does that go on a solar checklist?
+
+8
+00:00:20,886 --> 00:00:23,416
+On your iPhone, pick his appointment.
+
+9
+00:00:23,416 --> 00:00:26,450
+Every photo you take now
+goes with this visit.
+
+10
+00:00:27,676 --> 00:00:30,846
+With his permission, tap Record Audio.
+
+11
+00:00:30,846 --> 00:00:33,598
+Now you can give Markus
+your full attention.
+
+12
+00:00:34,646 --> 00:00:37,316
+[Markus] The electric car's coming
+in spring,
+
+13
+00:00:37,316 --> 00:00:41,092
+so I want an 11 kW wallbox for it.
+
+14
+00:00:42,046 --> 00:00:43,846
+You take 11 photos,
+
+15
+00:00:43,846 --> 00:00:46,046
+from the roof to the meter cabinet,
+
+16
+00:00:46,046 --> 00:00:49,146
+right down to the little nameplate
+on the boiler.
+
+17
+00:00:49,146 --> 00:00:51,316
+So how does the checklist fill in?
+
+18
+00:00:51,316 --> 00:00:53,356
+The copilot starts with those photos,
+
+19
+00:00:53,356 --> 00:00:56,496
+a timed transcript,
+and a blank checklist.
+
+20
+00:00:56,496 --> 00:00:59,366
+It groups these two views
+of the same cabinet,
+
+21
+00:01:00,276 --> 00:01:04,176
+then it zooms in on the boiler's label
+to read the small print.
+
+22
+00:01:04,176 --> 00:01:06,906
+It matches what Markus said
+to the right question,
+
+23
+00:01:06,906 --> 00:01:10,925
+and checks that every quote and photo
+it cites actually exists.
+
+24
+00:01:12,311 --> 00:01:15,281
+That leaves just two required tasks open.
+
+25
+00:01:15,281 --> 00:01:16,611
+Before you move on,
+
+26
+00:01:16,611 --> 00:01:18,961
+let's check one of those answers
+together.
+
+27
+00:01:18,961 --> 00:01:21,301
+How big a system does Markus want?
+
+28
+00:01:21,301 --> 00:01:23,821
+Tap his answer under Customer Wishes,
+
+29
+00:01:23,821 --> 00:01:26,035
+and there are his exact words.
+
+30
+00:01:26,556 --> 00:01:31,405
+[Markus] Yeah, we're looking for
+10 to 15 kWp, somewhere in there.
+
+31
+00:01:31,405 --> 00:01:32,982
+Is that how you say it? [chuckles]
+
+32
+00:01:33,036 --> 00:01:35,506
+Two photos and the installer's assessment
+
+33
+00:01:35,506 --> 00:01:38,336
+back up the decision to keep the cabinet.
+
+34
+00:01:38,336 --> 00:01:41,166
+The cabinet number? That's still missing.
+
+35
+00:01:41,166 --> 00:01:42,736
+Five things are open.
+
+36
+00:01:42,736 --> 00:01:46,426
+One's a photo of the wall,
+taken from inside.
+
+37
+00:01:46,426 --> 00:01:48,166
+This one's from outside.
+
+38
+00:01:48,456 --> 00:01:50,760
+So you go in, and take the shot.
+
+39
+00:01:50,815 --> 00:01:52,012
+[Shutter clicks]
+
+40
+00:01:52,156 --> 00:01:53,621
+Four left.
+
+41
+00:01:54,182 --> 00:01:58,246
+At the kitchen table, you open
+the same visit on your tablet
+
+42
+00:01:58,246 --> 00:02:00,866
+and look through the photos with Markus.
+
+43
+00:02:00,866 --> 00:02:03,376
+Here's the roof he wants to use
+for solar.
+
+44
+00:02:03,376 --> 00:02:04,976
+Here's the other side.
+
+45
+00:02:04,976 --> 00:02:07,964
+And you can even see
+how the tiles fit together.
+
+46
+00:02:08,716 --> 00:02:12,046
+For the heat pump,
+check how the hot water's stored.
+
+47
+00:02:12,046 --> 00:02:14,830
+There's the tank,
+right beside the boiler.
+
+48
+00:02:15,966 --> 00:02:17,926
+And remember that electric car?
+
+49
+00:02:17,926 --> 00:02:20,686
+In Assistant, tap the time
+next to his request,
+
+50
+00:02:20,686 --> 00:02:23,321
+and you're right back
+in the conversation.
+
+51
+00:02:24,146 --> 00:02:26,496
+Or just search for wallbox.
+
+52
+00:02:26,496 --> 00:02:29,248
+Two minutes and ten seconds in,
+there it is.
+
+53
+00:02:31,106 --> 00:02:34,497
+And back at the office,
+a planner opens another visit.
+
+54
+00:02:38,346 --> 00:02:41,140
+Under Grid Registration,
+there's a conflict.
+
+55
+00:02:42,106 --> 00:02:44,446
+Listen to what the homeowner told us.
+
+56
+00:02:45,026 --> 00:02:47,773
+[Piotr] No, we have never had PV,
+
+57
+00:02:47,773 --> 00:02:49,552
+nothing that makes electricity.
+
+58
+00:02:49,606 --> 00:02:51,416
+He's right about the roof.
+
+59
+00:02:51,416 --> 00:02:53,146
+Those panels heat water.
+
+60
+00:02:53,146 --> 00:02:54,954
+But look at the railing.
+
+61
+00:02:56,256 --> 00:02:59,202
+If we zoom in, see those two solar panels?
+
+62
+00:02:59,786 --> 00:03:03,163
+Balcony solar counts,
+so the answer's yes.
+
+63
+00:03:03,856 --> 00:03:06,306
+That leaves 11 items open.
+
+64
+00:03:06,306 --> 00:03:10,006
+We still need the system's output
+and the year it went in.
+
+65
+00:03:11,116 --> 00:03:13,796
+And that correction stays with the visit.
+
+66
+00:03:13,796 --> 00:03:17,842
+Even if you run the analysis again,
+it keeps the planner's answer.
+
+67
+00:03:18,586 --> 00:03:20,496
+How do you test this?
+
+68
+00:03:20,496 --> 00:03:22,066
+We wrote the answers first,
+
+69
+00:03:22,066 --> 00:03:24,535
+then generated 55 visits.
+
+70
+00:03:26,466 --> 00:03:27,987
+Every value had a source.
+
+71
+00:03:28,126 --> 00:03:31,346
+And yet, that number belongs
+to the meter.
+
+72
+00:03:31,346 --> 00:03:33,535
+An early build put it on the cabinet, too.
+
+73
+00:03:33,696 --> 00:03:35,836
+Same visit, later build.
+
+74
+00:03:35,836 --> 00:03:37,816
+The number stays with the meter.
+
+75
+00:03:37,816 --> 00:03:40,116
+The cabinet field stays blank.
+
+76
+00:03:40,116 --> 00:03:42,376
+We tightened photo matching, too.
+
+77
+00:03:42,376 --> 00:03:44,076
+On the same 10 visits,
+
+78
+00:03:44,076 --> 00:03:47,239
+extra placements fell from six to one.
+
+79
+00:03:50,706 --> 00:03:52,526
+Plenty of space for scaffolding?
+
+80
+00:03:52,526 --> 00:03:53,656
+Look again.
+
+81
+00:03:53,656 --> 00:03:55,879
+That's why you make the final call.
+
+82
+00:03:56,595 --> 00:03:57,394
+[Shutter clicks]
+
+83
+00:03:57,396 --> 00:03:59,499
+A detail caught on site.
+
+84
+00:03:59,856 --> 00:04:01,699
+A second trip saved.
+
+85
+00:04:02,416 --> 00:04:05,000
+Reonic Site Visit Copilot.

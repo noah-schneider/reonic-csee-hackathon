@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Saarbrücken",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.0,
+      "text": "Is this garage still going to be used as a studio after the building work?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.2,
+      "text": "It is. It goes with the house. We need solar panels with battery storage on top and a heat pump downstairs for everything."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 19.7,
+      "text": "Let me get this wall over the sink. Is the unit up there part of your current hot water system?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 30.3,
+      "text": "That's ours, yes, all plumbed in. The tap runs hot now."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 62.0,
+      "text": "Is there any hot water storage, even a small tank in this studio?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 68.8,
+      "text": "No tank, no cylinder, anywhere here. There's certainly no storage water heater above this sink."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 75.1,
+      "text": "Right. The heritage office, do we need their consent?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 81.0,
+      "text": "The property isn't listed. I got the records last month."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 126.4,
+      "text": "Let's sort out the two registration forms. Has the supplier confirmed the discount option?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 135.7,
+      "text": "Module 1 and relay contact for the battery on the PV form only. On the heat pump form the fee option and the control box connection have both been deferred."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 149.0,
+      "text": "When are they coming back to you about that?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 154.4,
+      "text": "Thursday, they said. Could you remind me if I haven't rung you by then?"
+    }
+  ]
+}

@@ -267,6 +267,15 @@ class OpenAiConflictReviewerTest {
         assertThat(answer.value()).isEqualTo(List.of("metal", "wood"));
         assertThat(answer.evidence()).contains(source, Evidence.photo("counter.jpg"),
                 Evidence.transcript(1, transcript.segments().get(1).text()));
+
+        respond("""
+                {"conflicts":[{"field":0,"effect":"DIRECT","statement":1,"photos":[0],"options":[],
+                  "reason":"The front section contradicts the description."}]}
+                """);
+        var unresolved = reviewer.reconcile(proposal, ctx, trace).items().get("materials");
+        assertThat(unresolved.status()).isEqualTo(FillStatus.CONFLICT);
+        assertThat(unresolved.value()).isEqualTo(List.of("wood"));
+        assertThat(unresolved.evidence()).contains(source);
     }
 
     @Test

@@ -12,7 +12,7 @@ use crate::{BLUE, INK, LINE, Landing, MUTED, Pane, TINT, WHITE, icon, label, med
 
 const WARN_TEXT: u32 = 0x7a5a0a;
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub struct AssistantState {
     /// Full transcript instead of the summary.
     transcript: bool,
@@ -24,7 +24,7 @@ pub struct AssistantState {
     return_to: Option<(Pane, Point<Pixels>)>,
     /// Selected recording id; defaults to the newest.
     clip: Option<String>,
-    watching: bool,
+    pub(super) watching: bool,
 }
 
 impl AssistantState {
@@ -74,24 +74,24 @@ impl Landing {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let from = self.pane as usize;
+        let from = self.nav.pane as usize;
         let state = &mut self.assistant_state;
-        if !state.transcript || self.pane != Pane::Audio {
-            state.return_to = Some((self.pane, self.pane_scroll[from].offset()));
+        if !state.transcript || self.nav.pane != Pane::Audio {
+            state.return_to = Some((self.nav.pane, self.nav.scroll[from].offset()));
         }
         state.transcript = true;
         state.notes = false;
         state.segment = Some(segment);
-        let anchor = ScrollAnchor::for_handle(self.pane_scroll[Pane::Audio as usize].clone());
+        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Audio as usize].clone());
         state.anchor = Some(anchor.clone());
-        window.focus(&self.root_focus, cx);
+        window.focus(&self.focus.root, cx);
         self.set_pane(Pane::Audio, cx);
         crate::find::scroll_to_anchor(anchor, window);
     }
 
     /// Return to the field or summary that opened a transcript or voice note.
     pub(super) fn leave_transcript(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         let state = &mut self.assistant_state;
         state.transcript = false;
         state.notes = false;
@@ -99,11 +99,11 @@ impl Landing {
         state.anchor = None;
         match state.return_to.take() {
             Some((pane, offset)) => {
-                self.pane_scroll[pane as usize].set_offset(offset);
+                self.nav.scroll[pane as usize].set_offset(offset);
                 self.set_pane(pane, cx);
             }
             None => {
-                self.pane_scroll[Pane::Audio as usize].set_offset(Default::default());
+                self.nav.scroll[Pane::Audio as usize].set_offset(Default::default());
                 cx.notify();
             }
         }
@@ -139,6 +139,45 @@ impl Landing {
         .detach();
     }
 
+    pub(super) fn go_to_recording(
+        &mut self,
+        id: &str,
+        seconds: u32,
+        win: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if !self
+            .media
+            .clips
+            .iter()
+            .any(|clip| clip.id == id && seconds < clip.duration)
+        {
+            return;
+        }
+        let state = &mut self.assistant_state;
+        if !state.notes || self.nav.pane != Pane::Audio {
+            state.return_to = Some((
+                self.nav.pane,
+                self.nav.scroll[self.nav.pane as usize].offset(),
+            ));
+        }
+        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Audio as usize].clone());
+        state.anchor = Some(anchor.clone());
+        state.clip = Some(id.to_owned());
+        state.notes = true;
+        state.transcript = false;
+        state.segment = None;
+        win.focus(&self.focus.root, cx);
+        self.set_pane(Pane::Audio, cx);
+        crate::find::scroll_to_anchor(anchor, win);
+        if self.media.mode == "playing" {
+            self.media_action("stop", "", cx);
+        }
+        if self.media.mode == "idle" {
+            self.media_action("play-at", &format!("{seconds}/{id}"), cx);
+        }
+    }
+
     fn play_clip(&mut self, id: &str, cx: &mut Context<Self>) {
         let playing = self.media.playing == id;
         if self.media.mode == "playing" {
@@ -160,7 +199,7 @@ impl Landing {
             };
             bar.child(
                 crate::back_button(format!("Back to {from}"))
-                    .on_click(cx.listener(|this, _, win, cx| this.leave_transcript(win, cx))),
+                    .on_click(cx.listener(|this, _, win, cx| this.go_back(win, cx))),
             )
             .child(crate::page_title(if state.notes {
                 "Voice notes"
@@ -168,7 +207,9 @@ impl Landing {
                 "Transcript"
             }))
         } else {
-            bar.pl_4().child(crate::page_title("Meeting summary"))
+            bar.pl_4()
+                .child(crate::page_title("Conversation"))
+                .child(self.talk_button(cx))
         };
         bar.child(self.find_button(cx))
     }
@@ -230,8 +271,8 @@ impl Landing {
                                 MUTED,
                             ))
                             .on_click(cx.listener(move |this, _, win, cx| {
-                                win.focus(&this.root_focus, cx);
-                                let scroll = &this.pane_scroll[Pane::Audio as usize];
+                                win.focus(&this.focus.root, cx);
+                                let scroll = &this.nav.scroll[Pane::Audio as usize];
                                 let state = &mut this.assistant_state;
                                 state.return_to = Some((Pane::Audio, scroll.offset()));
                                 state.segment = None;
@@ -304,10 +345,20 @@ impl Landing {
             .on_click(cx.listener(move |this, _, window, cx| this.show_segment(seg, window, cx)))
         };
 
-        let mut body = div().flex().flex_col().child(self.assistant_links(cx));
+        let mut body = div()
+            .flex()
+            .flex_col()
+            .children(self.analysis_banner(false))
+            .child(self.assistant_links(cx));
         if discussed.is_empty() && unresolved.is_empty() {
             body = body.child(label(
-                "Nothing from the conversation is recorded in the checklist yet.",
+                if segments > 0 {
+                    "Open the transcript to read the conversation. No checklist answers are linked yet."
+                } else if self.analysing() {
+                    "The transcript will appear here when it is ready."
+                } else {
+                    "Record the conversation or import a transcript to review it here."
+                },
                 14.,
                 MUTED,
             ));
@@ -396,7 +447,10 @@ impl Landing {
                             }),
                     )
                     .when_some(item.note.clone(), |s, note| {
-                        s.child(label(note, 14., MUTED).line_height(px(20.)))
+                        s.child(
+                            self.linked_text(("summary-note", ix), &note, 14., MUTED, cx)
+                                .line_height(px(20.)),
+                        )
                     })
                     .when_some(seg, |s, seg| s.child(passage_link(ix, seg, cx)))
                     .child(
@@ -516,6 +570,7 @@ impl Landing {
                 let can_retry = media::TRANSCRIBES && matches!(clip.transcription.as_str(), "denied" | "failed" | "none" | "unavailable");
                 div()
                     .id(("recording", index))
+                    .when(chosen, |s| s.anchor_scroll(self.assistant_state.anchor.clone()))
                     .flex()
                     .flex_col()
                     .gap_2()
@@ -588,8 +643,14 @@ impl Landing {
                     .when(chosen && !added && self.can_save() && media.mode=="idle",|s|s.child(
                         action(("share-clip",index),"Upload recording to visit").self_start().rounded_md().px_2().hover(|s|s.bg(rgb(TINT)))
                             .child(label("Add to visit",15.,0x2350c8)).on_click(cx.listener(move|this,_,_,cx|this.media_action("share-recording",&upload_id,cx)))))
-                    .children(clip.lines.iter().map(|line| {
-                        div()
+                    .children(clip.lines.iter().enumerate().map(|(n,line)| {
+                        let time = line.seconds;
+                        let key = clip.id.clone();
+                        action(("recording-line",n),format!("Play from {}",timecode(time)))
+                            .w_full().rounded_md().hover(|s|s.bg(rgb(TINT)))
+                            .when(idle, |s|s.on_click(cx.listener(move|this,_,win,cx|{
+                                this.go_to_recording(&key,time,win,cx)
+                            })))
                             .flex()
                             .gap_2()
                             .child(label(timecode(line.seconds), 13., BLUE).font_weight(FontWeight::MEDIUM).flex_shrink_0())

@@ -12,4 +12,12 @@ COPY datasets/checklist/checklist.example.en.json /datasets/checklist/
 COPY datasets/terminology/terminology.*.json /datasets/terminology/
 USER api
 EXPOSE 8080
+# Coolify keeps the previous API running during a rolling update. Its Caddy
+# route can see both containers before Spring accepts connections on the new
+# one. Check readiness and retry failed dials against the healthy instance.
+LABEL caddy_0.handle_path.0_reverse_proxy.health_uri="/actuator/health" \
+      caddy_0.handle_path.0_reverse_proxy.health_interval="3s" \
+      caddy_0.handle_path.0_reverse_proxy.health_timeout="2s" \
+      caddy_0.handle_path.0_reverse_proxy.fail_duration="3s" \
+      caddy_0.handle_path.0_reverse_proxy.lb_try_duration="5s"
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]

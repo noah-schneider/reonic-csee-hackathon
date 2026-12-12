@@ -23,6 +23,7 @@ import {
 } from '@/lib/checklist'
 import { cn } from '@/lib/utils'
 import exampleChecklist from '../../datasets/checklist/checklist.example.en.json'
+import { Evaluation } from './Evaluation'
 import progressJson from '../../progress.json'
 
 type Loaded = { name: string; data: unknown }
@@ -193,6 +194,15 @@ export default function App() {
         )}
       </dl>
 
+      {isExample && <Evaluation progress={progress} onField={id => {
+        setFilter('all')
+        requestAnimationFrame(() => {
+          const field = document.getElementById('field-' + id)
+          field?.focus({ preventScroll: true })
+          field?.scrollIntoView({ block: 'center' })
+        })
+      }} />}
+
       <IssueList title="Template issues" issues={templateIssues} />
       <IssueList title="Filled checklist issues" issues={fillIssues} />
       <IssueList title="progress.json issues" issues={progressIssues} />
@@ -211,10 +221,10 @@ export default function App() {
       {isExample && progress.areas.length > 0 && (
         <Section title="Progress areas">
           {progress.areas.map((a) => (
-            <li key={a.name} className="flex gap-2">
+            <li key={a.name} className="grid grid-cols-[3rem_1fr] items-start gap-x-2 gap-y-1 border-b py-2 sm:grid-cols-[3rem_14rem_1fr]">
               <Chip value={a.confidence} />
-              <span>{a.name}</span>
-              {a.note && <span className="text-muted-foreground">— {a.note}</span>}
+              <span className="font-medium">{a.name}</span>
+              {a.note && <span className="col-start-2 text-muted-foreground sm:col-start-3">{a.note}</span>}
             </li>
           ))}
         </Section>
@@ -351,7 +361,7 @@ function ItemRow({ item: it, fill, progress, hidden, cond }: { item: ChecklistIt
   const req = 'required' in it && it.required ? <span className="text-red-700 dark:text-red-400" title="required">*</span> : null
 
   return (
-    <li className={cn('grid grid-cols-[2.75rem_5.5rem_1fr_auto] gap-x-3 py-1.5', hidden && 'opacity-50')}>
+    <li id={'field-' + it.id} tabIndex={-1} className={cn('grid focus:bg-blue-50 focus:outline-2 focus:outline-[#1C71EF] dark:focus:bg-blue-950 grid-cols-[2.75rem_5.5rem_1fr_auto] gap-x-3 py-1.5', hidden && 'opacity-50')}>
       <span>{progress && fillable && <Chip value={p?.confidence} />}</span>
       <span className="font-mono text-xs leading-5 text-muted-foreground">{it.type}</span>
       <div className="min-w-0 space-y-0.5">

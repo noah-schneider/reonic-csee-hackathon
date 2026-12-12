@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Viersen",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.8,
+      "text": "You've still got time for a look in the back garden?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 9.9,
+      "text": "Yes, but could we get the paperwork out of the way first? It's for rooftop PV with a battery and replacing our boiler with a heat pump."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 24.4,
+      "text": "One application covering both installations?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 30.3,
+      "text": "Right. I initially said Module 1 for the grid fee and relay wiring. Can you change that please?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 102.6,
+      "text": "What are we going with instead?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 106.9,
+      "text": "Module 2 and the digital EEBUS connection for the whole application. I've just had the confirmation."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 116.8,
+      "text": "I'll note the change. Is that the electricity meter behind the wood panel?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 122.4,
+      "text": "That's it. One for the house. I always snag my sleeve opening it, mind the top hinge."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 182.5,
+      "text": "I've got the close-up. Was there a meter number on the old sale contract?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 188.9,
+      "text": "1DZG37094186, but that contract only lists the dismantled device. They changed it before we took possession."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 196.4,
+      "text": "And your solar array, do you have one already?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 201.1,
+      "text": "None at all, even the balcony is bare. We want to install as much PV capacity as the roof can take."
+    }
+  ]
+}

@@ -38,3 +38,24 @@ test('conditions hide items and hidden items count as unfilled', () => {
   assert.deepEqual(tasksOf(dep, fill.items[dep.id]).map((t) => t.done), [true])
   assert.deepEqual(tasksOf(dep, { status: 'not_applicable' }).map((t) => t.done), [true])
 })
+
+test('pilot stays separate from verified coverage and links only known fields', () => {
+  const { baseline, pilot } = read('../evaluation.json')
+  const ids = read('../../../test-suite/manifest.json').cases.map((c: { id: string }) => c.id)
+  assert.equal(baseline.scored, ids.length)
+  assert.equal(baseline.total, ids.length)
+  assert.equal(pilot.visits.length, 8)
+  const progress = read('../../../progress.json')
+  const traces = new Set<string>()
+  const cases = new Set<string>()
+  for (const visit of pilot.visits) {
+    assert.ok(ids.includes(visit.id))
+    assert.equal(visit.scores, 15)
+    assert.match(visit.trace, /^[a-f0-9]{32}$/)
+    traces.add(visit.trace)
+    cases.add(visit.id)
+    for (const key of [...visit.filled, ...visit.disputes, visit.sample].filter(Boolean)) assert.ok(progress.items[key])
+  }
+  assert.equal(traces.size, pilot.visits.length)
+  assert.equal(cases.size, pilot.visits.length)
+})

@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Stade",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.0,
+      "text": "Ihre Mail betraf das Dach und die Gasheizung, richtig?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.3,
+      "text": "Ja. Wir möchten Angebote für eine PV-Anlage mit Akku und eine Wärmepumpe, am liebsten mit nur einem Baustellentermin."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 15.5,
+      "text": "Würden Sie fürs Energiemanagement die intelligente Steuerung dazunehmen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 21.5,
+      "text": "Ja unbedingt, damit wir den Strom selber nutzen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 70.3,
+      "text": "Im Gäste-WC mache ich mal ein Bild unter dem Becken. Ist das Gerät mit den beiden Schläuchen noch angeschlossen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 79.3,
+      "text": "Ja, da drunter ist alles in Betrieb. Ich musste nur mal die Dichtung wechseln."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 85.1,
+      "text": "Haben Sie hier irgendwo einen elektrischen Durchlauferhitzer?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 90.7,
+      "text": "Einen Durchlauferhitzer haben wir im ganzen Haus nicht, auch im Gäste-WC nicht. Unter dem Becken sitzt nur die Absperrung."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 158.1,
+      "text": "Ich nehme das Bild mit ins Büro. Haben Sie noch die Entscheidung zu den reduzierten Netzentgelten?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 166.7,
+      "text": "Die kommt gleich per Mail von meiner Frau. Sie hat gestern mit dem Netzbetreiber gesprochen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 173.8,
+      "text": "Gut, dann schauen wir noch nach der Dachrinne."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 177.5,
+      "text": "Gern. An der Seite liegt noch das Fallrohr vom alten Schuppen."
+    }
+  ]
+}

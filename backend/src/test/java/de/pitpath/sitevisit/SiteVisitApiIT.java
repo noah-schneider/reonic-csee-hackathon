@@ -145,6 +145,12 @@ class SiteVisitApiIT {
         JsonNode listed = body(mvc.perform(get(path + "/photos")).andExpect(status().isOk()).andReturn());
         assertThat(listed.get(0).path("observation").path("summary").asText()).isEqualTo("Visit photo");
         String initialAnalyzedAt = listed.get(0).path("analyzedAt").asText();
+        assertThat(listed.get(0).path("seriesCheck").path("issues").get(0).asText()).isEqualTo("glare");
+        String photoCheck = "148134d0-069e-402e-8098-3799af32c279";
+        String exposure = "35835be6-be60-4433-9ec5-3ddcecf98151";
+        mvc.perform(patch(path + "/items/" + photoCheck).contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsBytes(Map.of("value", List.of(exposure), "status", "filled"))))
+                .andExpect(status().isOk());
 
         mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", "new.png", "image/png", image)))
                 .andExpect(status().isCreated());
@@ -153,6 +159,9 @@ class SiteVisitApiIT {
         String latest;
         try {
             assertThat(stages.newPhotoStarted.await(5, TimeUnit.SECONDS)).isTrue();
+            // The text read can finish before the paused photo. Publication still needs both.
+            assertThat(stages.textWhilePaused.await(2, TimeUnit.SECONDS)).isTrue();
+            assertThat(stages.synthesized.get()).isEqualTo(1);
             mvc.perform(post(path + "/runs").contentType(MediaType.APPLICATION_JSON).content("{}"))
                     .andExpect(status().isConflict()).andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
             for (String name : List.of("roof.png", "wall.png")) {
@@ -167,7 +176,8 @@ class SiteVisitApiIT {
                     {"value":"Semi-detached house","status":"filled","note":"Confirmed on site"}
                     """)).andExpect(status().isOk())
                     .andExpect(jsonPath("$.lockedOverrides['" + PROPERTY + "'].locked").value(true))
-                    .andExpect(jsonPath("$.completion.filledItems").value(1));
+                    .andExpect(jsonPath("$.lockedOverrides['" + photoCheck + "'].locked").value(true))
+                    .andExpect(jsonPath("$.completion.filledItems").value(2));
         } finally {
             stages.resume.countDown();
         }
@@ -179,6 +189,9 @@ class SiteVisitApiIT {
                 .andExpect(jsonPath("$[0].analyzedAt").value(initialAnalyzedAt))
                 .andExpect(jsonPath("$[1].observation.filename").value("new.png"))
                 .andExpect(jsonPath("$[3].observation.filename").value("wall.png"));
+        mvc.perform(get(path + "/checklist/export")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items['" + photoCheck + "'].value[0]").value(exposure));
+        mvc.perform(delete(path + "/items/" + photoCheck)).andExpect(status().isOk());
         assertThat(stages.analyzed.get()).isEqualTo(4);
         assertThat(stages.synthesized.get()).isEqualTo(2);
         assertThat(stages.transcriptions.get()).isEqualTo(1);
@@ -201,6 +214,74 @@ class SiteVisitApiIT {
         try (var files = java.nio.file.Files.walk(storageDir)) {
             assertThat(files.filter(java.nio.file.Files::isRegularFile).toList()).isEmpty();
         }
+    }
+
+    @Test
+    void attendance17IsExplicitReversibleAndDoesNotDeleteAnything() throws Exception {
+        var original = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Attendance 17","visitDate":"2021-01-03","notes":"Keep me"}
+                """)).andExpect(status().isCreated()).andExpect(jsonPath("$.attendance").value("PLANNED")).andReturn());
+        String path = API + "/visits/" + original.path("id").asText();
+        String previous = "PLANNED";
+        for (String next : List.of("ATTENDED", "MISSED", "CANCELLED", "PLANNED")) {
+            for (int i = 0; i < 2; i++) {
+                mvc.perform(put(path + "/attendance").contentType(MediaType.APPLICATION_JSON)
+                                .content(json.writeValueAsString(Map.of("previous", previous, "attendance", next))))
+                        .andExpect(status().isOk()).andExpect(jsonPath("$.attendance").value(next))
+                        .andExpect(jsonPath("$.notes").value("Keep me"));
+            }
+            previous = next;
+        }
+        mvc.perform(put(path + "/attendance").contentType(MediaType.APPLICATION_JSON).content("""
+                {"previous":"ATTENDED","attendance":"CANCELLED"}
+                """)).andExpect(status().isConflict());
+        mvc.perform(get(path)).andExpect(jsonPath("$.attendance").value("PLANNED"));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void address04RoundTripsComponentsAndLetsOlderClientsChangeLocation() throws Exception {
+        var created = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Address 04","visitDate":"2027-01-03","details":{"scope":"pv",
+                 "siteAddress":{"street":" Am Park ","number":"12 b","postcode":"01067","city":"Dresden","country":"DE"}}}
+                """)).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.address").value("Am Park 12 b, 01067 Dresden, DE")).andReturn());
+        String path = API + "/visits/" + created.path("id").asText();
+        mvc.perform(get(path)).andExpect(jsonPath("$.details.siteAddress.postcode").value("01067"))
+                .andExpect(jsonPath("$.details.siteAddress.number").value("12 b"));
+        mvc.perform(put(path).contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Address 04","address":"Am Park 12 b, 01067 Dresden, DE","details":{"scope":"pv","start":"09:00"}}
+                """)).andExpect(status().isOk()).andExpect(jsonPath("$.details.siteAddress.city").value("Dresden"));
+        mvc.perform(put(path).contentType(MediaType.APPLICATION_JSON).content("""
+                {"title":"Address 04","address":"Example Street 5"}
+                """)).andExpect(status().isOk()).andExpect(jsonPath("$.address").value("Example Street 5"))
+                .andExpect(jsonPath("$.details.siteAddress").doesNotExist())
+                .andExpect(jsonPath("$.details.start").value("09:00"));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void remindersStayOpenWithoutLockingAndClearWithTheAnswer() throws Exception {
+        var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"title\":\"Follow-up visit\"}")).andExpect(status().isCreated()).andReturn());
+        String path = API + "/visits/" + visit.path("id").asText();
+        String field = path + "/items/" + PROPERTY;
+        String note = field + "/reminder";
+        var before = body(mvc.perform(get(path + "/checklist/export")).andReturn());
+        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"ASK_CUSTOMER\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.lockedOverrides").isEmpty());
+        mvc.perform(get(path + "/checklist"))
+                .andExpect(jsonPath("$.fieldReminders['" + PROPERTY + "'].reason").value("ASK_CUSTOMER"));
+        assertThat(body(mvc.perform(get(path + "/checklist/export")).andReturn())).isEqualTo(before);
+        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"reason\":\"CHECK_PHOTO\",\"photo\":\"outside.jpg\"}")).andExpect(status().isBadRequest());
+        mvc.perform(delete(note)).andExpect(status().isOk()).andExpect(jsonPath("$.fieldReminders").isEmpty());
+        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"NO_ACCESS\"}"))
+                .andExpect(status().isOk());
+        mvc.perform(patch(field).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"status\":\"filled\",\"value\":\"Single-family house\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.fieldReminders").isEmpty());
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
     }
 
     @Test
@@ -363,6 +444,374 @@ class SiteVisitApiIT {
         mvc.perform(delete(path)).andExpect(status().isNoContent());
     }
 
+    @Test
+    void pitch13LegacyReviewRemainsOpenAfterAnEditAndRestore(
+            @Autowired de.pitpath.sitevisit.repositories.VisitRepository visits) throws Exception {
+        String path = newPhotoVisit();
+        String id = "faf31360-166e-49e0-b2e1-0448c2138fc5";
+        var visit = visits.require(java.util.UUID.fromString(path.substring(path.lastIndexOf('/') + 1)));
+        var legacy = new FilledItem("2", FillStatus.FILLED, .9, List.of(), null);
+        visit.setFilledChecklistJson(json.writeValueAsString(new FilledChecklist(Map.of(id, legacy), List.of())));
+        visits.saveAndFlush(visit);
+        String field = path + "/items/" + id;
+        String answer = "$.items['" + id + "']";
+        mvc.perform(get(path + "/checklist")).andExpect(status().isOk())
+                .andExpect(jsonPath(answer + ".status").value("needs_human"))
+                .andExpect(jsonPath(answer + ".value").doesNotExist());
+        mvc.perform(patch(field).contentType(MediaType.APPLICATION_JSON).content("""
+                {"status":"filled","value":"2,5°"}
+                """)).andExpect(status().isOk());
+        mvc.perform(get(path + "/checklist")).andExpect(jsonPath(answer + ".value").value("2,5°"))
+                .andExpect(jsonPath("$.lockedOverrides['" + id + "'].original.status").value("needs_human"));
+        mvc.perform(delete(field)).andExpect(status().isOk());
+        mvc.perform(get(path + "/checklist")).andExpect(jsonPath(answer + ".status").value("needs_human"))
+                .andExpect(jsonPath("$.lockedOverrides").isEmpty());
+        // The historical result itself is untouched.
+        mvc.perform(get(path + "/checklist/export")).andExpect(jsonPath(answer + ".value").value("2"));
+    }
+
+    @Test
+    void project16DetailsStaySeparateFromLockedAnswersSurviveRerunsAndTransferWithAnIdenticalPhoto(
+            @Autowired de.pitpath.sitevisit.repositories.VisitPhotoRepository photos) throws Exception {
+        String path = newPhotoVisit();
+        String id = attachPhoto(path, "garage.png", "Garage.png", image());
+        String route = path + "/photos/" + id;
+        String field = "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b";
+        mvc.perform(patch(path + "/items/" + field).contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"status":"filled","value":"Other"}
+                        """)).andExpect(status().isOk());
+        var input = photos.findById(java.util.UUID.fromString(id)).orElseThrow();
+        var hints = new SeriesCheck(List.of(), List.of(), List.of(
+                new ProjectHint(ProjectFeature.COVERING, "Sheet metal", "Parallel raised seams"),
+                new ProjectHint(ProjectFeature.BUILDING, "Garage", "Wide sectional door"),
+                new ProjectHint(ProjectFeature.ROOF_SHAPE, "Single plane", "One continuous surface"),
+                new ProjectHint(ProjectFeature.OBSTACLE, "Vent", "Pipe on the roof")));
+        input.setSeriesCheckJson(json.writeValueAsString(hints));
+        photos.saveAndFlush(input);
+        var before = body(mvc.perform(get(path + "/checklist")).andExpect(status().isOk()).andReturn());
+        var shown = before.path("photoDetails");
+        assertThat(shown.size()).isEqualTo(4);
+        assertThat(shown.get(0).path("itemId").asText()).isEqualTo(field);
+        assertThat(shown.get(1).path("itemId").asText()).isEqualTo(PROPERTY);
+        assertThat(shown.get(2).path("itemId").asText()).isEqualTo("1aa2942f-cf3c-4dbc-bd41-354d75390a11");
+        assertThat(shown.get(3).path("itemId").asText()).isEqualTo("c492d8da-7a50-4054-b0ee-6a3420847abf");
+        String proposal = shown.get(0).path("version").asText();
+        String confirm = json.writeValueAsString(Map.of("expectedVersion", proposal, "action", "CONFIRM"));
+        String detail = "/details/COVERING";
+        mvc.perform(put(newPhotoVisit() + "/photos/" + id + detail).contentType(MediaType.APPLICATION_JSON)
+                .content(confirm)).andExpect(status().isNotFound());
+        mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(Map.of("expectedVersion", proposal, "action", "CONFIRM", "value", "  "))))
+                .andExpect(status().isBadRequest());
+        var confirmed = body(mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON)
+                .content(confirm)).andExpect(status().isOk()).andExpect(jsonPath("$.photoDetails[0].state")
+                .value("CONFIRMED")).andReturn());
+        var version = confirmed.path("photoDetails").get(0).path("version").asText();
+        String edited = json.writeValueAsString(Map.of("expectedVersion", version, "action", "CONFIRM",
+                "value", "Standing seam zinc"));
+        mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON).content(edited)).andExpect(status().isOk());
+        mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON).content(edited)).andExpect(status().isOk());
+        mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON).content(confirm)).andExpect(status().isConflict());
+        mvc.perform(put(route + "/details/BUILDING").contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(Map.of("expectedVersion", shown.get(1).path("version").asText(),
+                        "action", "DISMISS")))).andExpect(status().isOk());
+        // Publishing a new series replaces model outputs only.
+        input = photos.findById(java.util.UUID.fromString(id)).orElseThrow();
+        input.setSeriesCheckJson(null);
+        photos.saveAndFlush(input);
+        var after = body(mvc.perform(get(path + "/checklist")).andExpect(status().isOk()).andReturn());
+        assertThat(after.path("items")).isEqualTo(before.path("items"));
+        assertThat(after.path("lockedOverrides")).isEqualTo(before.path("lockedOverrides"));
+        assertThat(after.path("photoDetails").size()).isEqualTo(2);
+        assertThat(after.path("photoDetails").get(0).path("value").asText()).isEqualTo("Standing seam zinc");
+        assertThat(after.path("photoDetails").get(1).path("state").asText()).isEqualTo("DISMISSED");
+        String other = attachPhoto(path, "other.png", "Other.png", java.util.Arrays.copyOf(image(), image().length + 1));
+        String copy = attachPhoto(path, "copy.png", "Copy.png", image());
+        var preview = usage(route);
+        assertThat(preview.path("references").toString()).contains("Standing seam zinc").doesNotContain("Garage");
+        assertThat(preview.path("identicalOnly").asBoolean()).isTrue();
+        String token = preview.path("version").asText();
+        mvc.perform(delete(route).param("version", token).param("replacementId", other)).andExpect(status().isConflict());
+        mvc.perform(delete(route).param("version", token).param("replacementId", copy))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.photoDetails[0].photoId").value(copy))
+                .andExpect(jsonPath("$.photoDetails[0].value").value("Standing seam zinc"));
+    }
+
+    @Test
+    void project16ConflictingDecisionsBlockReplacementBeforeAnyLinksMove(
+            @Autowired de.pitpath.sitevisit.repositories.VisitPhotoRepository photos) throws Exception {
+        String path = newPhotoVisit();
+        String a = attachPhoto(path, "A.png", "First.png", image());
+        String b = attachPhoto(path, "B.png", "Second.png", image());
+        for (String id : List.of(a, b)) {
+            var photo = photos.findById(java.util.UUID.fromString(id)).orElseThrow();
+            photo.setSeriesCheckJson(json.writeValueAsString(new SeriesCheck(List.of(), List.of(),
+                    List.of(new ProjectHint(ProjectFeature.COVERING, "Metal", "Seams")))));
+            photos.saveAndFlush(photo);
+            var view = body(mvc.perform(get(path + "/checklist")).andReturn());
+            var detail = view.path("photoDetails").get(id.equals(a) ? 0 : 1);
+            String change = json.writeValueAsString(Map.of("expectedVersion", detail.path("version").asText(),
+                    "action", "CONFIRM", "value", id.equals(a) ? "Zinc" : "Steel"));
+            mvc.perform(put(path + "/photos/" + id + "/details/COVERING").contentType(MediaType.APPLICATION_JSON)
+                    .content(change)).andExpect(status().isOk());
+        }
+        String route = path + "/photos/" + b;
+        var before = usage(route);
+        mvc.perform(delete(route).param("version", before.path("version").asText()).param("replacementId", a))
+                .andExpect(status().isConflict());
+        assertThat(usage(route)).isEqualTo(before);
+        mvc.perform(get(path + "/checklist")).andExpect(jsonPath("$.photos.length()").value(2))
+                .andExpect(jsonPath("$.photoDetails[0].value").value("Zinc"))
+                .andExpect(jsonPath("$.photoDetails[1].value").value("Steel"));
+    }
+
+    @Test
+    void photoMarks05AreScopedEditableVersionedAndDoNotTouchTheOriginal() throws Exception {
+        String path = newPhotoVisit();
+        byte[] bytes = image();
+        var saved = body(mvc.perform(multipart(path + "/photos").file(
+                new MockMultipartFile("file", "meter.png", "image/png", bytes)))
+                .andExpect(status().isCreated()).andReturn());
+        String photo = "/photos/" + saved.path("id").asText();
+        String route = path + photo + "/marks";
+        String initial = """
+                {"expectedVersion":0,"marks":[{"x":0.2,"y":0.35,"width":0.42,"height":0.4,"comment":"Meter"}]}
+                """;
+        for (String invalid : List.of(initial.replace("0.42", "0.91"), initial.replace("Meter", "  "),
+                initial.replace("0.35", "-0.1"), initial.replace("0.4,", "0,"), initial.replace("0.42", "null"))) {
+            mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content(invalid))
+                    .andExpect(status().isBadRequest());
+        }
+        mvc.perform(put(newPhotoVisit() + photo + "/marks").contentType(MediaType.APPLICATION_JSON).content(initial))
+                .andExpect(status().isNotFound());
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content(initial))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(1))
+                    .andExpect(jsonPath("$.marks[0].x").value(0.2));
+        }
+        String edit = initial.replace("Meter", "Meter display").replace("0.42", "0.31");
+        mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content(edit)).andExpect(status().isConflict());
+        mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content(edit.replace("Version\":0","Version\":1")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(2));
+        mvc.perform(get(path + "/checklist")).andExpect(jsonPath("$.photos[0].marks[0].comment").value("Meter display"))
+                .andExpect(jsonPath("$.photos[0].marks[0].width").value(0.31));
+        mvc.perform(put(route).contentType(MediaType.APPLICATION_JSON).content("{\"expectedVersion\":2,\"marks\":[]}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(3));
+        mvc.perform(get(path + "/photos")).andExpect(jsonPath("$[0].marks").isEmpty())
+                .andExpect(jsonPath("$[0].sha256").value(saved.path("sha256").asText()));
+        mvc.perform(get(path + photo + "/content")).andExpect(content().bytes(bytes));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void sourceFilename06aIsALabelAndCannotReplaceThePhotoKeyOrCrossVisits() throws Exception {
+        for (String name : List.of("device-first.jpg", "device-second.jpg")) {
+            String visit = newPhotoVisit();
+            mvc.perform(multipart(visit + "/photos").file(new MockMultipartFile("file", name, "image/png", image()))
+                    .param("sourceFilename", "../out.jpg")).andExpect(status().isBadRequest());
+            mvc.perform(multipart(visit + "/photos").file(new MockMultipartFile("file", name, "image/png", image()))
+                    .param("sourceFilename", "IMG_5430.jpg")).andExpect(status().isCreated());
+            mvc.perform(get(visit + "/photos")).andExpect(status().isOk())
+                    .andExpect(jsonPath("$[0].filename").value(name))
+                    .andExpect(jsonPath("$[0].sourceFilename").value("IMG_5430.jpg"));
+            mvc.perform(delete(visit)).andExpect(status().isNoContent());
+        }
+    }
+
+    @Test
+    void uploadChecks08RemainIndependentAndRetryUsesTheOriginalInTheSameVisit() throws Exception {
+        String path = newPhotoVisit();
+        for (String file : List.of("a.png", "b-retry-once.png", "c.png")) {
+            mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", file, "image/png", image())))
+                    .andExpect(status().isCreated());
+        }
+        var batch = body(mvc.perform(get(path + "/photos")).andExpect(status().isOk()).andReturn());
+        assertThat(batch.size()).isEqualTo(3);
+        assertThat(batch.get(0).path("quality").isObject()).isTrue();
+        assertThat(batch.get(1).hasNonNull("quality")).isFalse();
+        assertThat(batch.get(2).path("quality").path("exactDuplicate").asBoolean()).isTrue();
+        String retry = "/photos/" + batch.get(1).path("id").asText() + "/quality";
+        mvc.perform(post(newPhotoVisit() + retry)).andExpect(status().isNotFound());
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(post(path + retry)).andExpect(status().isOk())
+                    .andExpect(jsonPath("$.quality.likelyDuplicateOf").value("a.png"))
+                    .andExpect(jsonPath("$.sha256").value(batch.get(1).path("sha256").asText()));
+        }
+        var saved = body(mvc.perform(get(path + "/photos")).andReturn());
+        assertThat(saved.size()).isEqualTo(3);
+        assertThat(saved.get(0)).isEqualTo(batch.get(0));
+        assertThat(saved.get(1).path("quality").isObject()).isTrue();
+        assertThat(saved.get(2)).isEqualTo(batch.get(2));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void lasso05PreservesSlantedPointsAlongsideExistingRectanglesAcrossEditsAndReplacement() throws Exception {
+        String path = newPhotoVisit();
+        var id = attachPhoto(path, "roof.png", "Garage.png", image());
+        String route = path + "/photos/" + id;
+        String link = route + "/marks";
+        String points = """
+                [{"x":0.1,"y":0.2},{"x":0.5,"y":0.1},{"x":0.9,"y":0.4},{"x":0.3,"y":0.6}]
+                """.strip();
+        String mixed = """
+                {"expectedVersion":0,"marks":[
+                 {"x":0.25,"y":0.4,"width":0.1,"height":0.2,"comment":"Hinge"},
+                 {"x":0.1,"y":0.1,"width":0.8,"height":0.5,"comment":"Standing seams","points":%s}]}
+                """;
+        for (String invalid : List.of("[]", "[null,null,null]",
+                "[{\"x\":0.1,\"y\":0.1},{\"x\":0.9,\"y\":0.6}]",
+                "[{\"x\":0.1,\"y\":0.1},{\"x\":0.5,\"y\":0.35},{\"x\":0.9,\"y\":0.6}]",
+                points.replace("0.9", "1.1"), points.replace("0.3", "-0.2"),
+                points.replace("0.9", "0.8"), points.replace("0.5", "null"),
+                "[" + "{\"x\":0.1,\"y\":0.1},".repeat(256) + points.substring(1))) {
+            mvc.perform(put(link).contentType(MediaType.APPLICATION_JSON).content(mixed.formatted(invalid)))
+                    .andExpect(status().isBadRequest());
+        }
+        String payload = mixed.formatted(points);
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(put(link).contentType(MediaType.APPLICATION_JSON).content(payload))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(1))
+                    .andExpect(jsonPath("$.marks[0].points").doesNotExist())
+                    .andExpect(jsonPath("$.marks[1].points.length()").value(4));
+        }
+        String revised = payload.replace("0.3,", "0.32,").replace("Standing seams", "Roof edge");
+        mvc.perform(put(link).contentType(MediaType.APPLICATION_JSON).content(revised)).andExpect(status().isConflict());
+        mvc.perform(put(link).contentType(MediaType.APPLICATION_JSON).content(revised.replace("Version\":0", "Version\":1")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(2));
+        String copy = attachPhoto(path, "other.png", "Copy.png", image());
+        mvc.perform(delete(route).param("version", usage(route).path("version").asText()).param("replacementId", copy))
+                .andExpect(status().isOk());
+        var saved = body(mvc.perform(get(path + "/checklist")).andExpect(status().isOk()).andReturn());
+        assertThat(saved.path("photos").get(0).path("marks")).isEqualTo(json.readTree(revised).path("marks"));
+        mvc.perform(get(path + "/photos/" + copy + "/content")).andExpect(content().bytes(image()));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    private String attachPhoto(String path, String key, String label, byte[] bytes) throws Exception {
+        var saved = body(mvc.perform(multipart(path + "/photos").file(
+                new MockMultipartFile("file", key, "image/png", bytes)).param("sourceFilename", label))
+                .andExpect(status().isCreated()).andReturn());
+        return saved.path("id").asText();
+    }
+
+    private JsonNode usage(String photo) throws Exception {
+        return body(mvc.perform(get(photo + "/usage")).andExpect(status().isOk()).andReturn());
+    }
+
+    @Test
+    void deletion14RequiresFreshPreviewAndNeverResurrectsAnOfflineCopy() throws Exception {
+        String path = newPhotoVisit();
+        var key = attachPhoto(path, "old.png", "IMG_42.png", image());
+        String route = path + "/photos/" + key;
+        var preview = usage(route);
+        assertThat(preview.path("references")).isEmpty();
+        mvc.perform(get(newPhotoVisit() + "/photos/" + key + "/usage")).andExpect(status().isNotFound());
+        String other = attachPhoto(path, "new.png", "IMG_43.png", image());
+        mvc.perform(delete(route).param("version", preview.path("version").asText()))
+                .andExpect(status().isConflict());
+        mvc.perform(get(route + "/content")).andExpect(status().isOk()).andExpect(content().bytes(image()));
+        mvc.perform(delete(route).param("version", usage(route).path("version").asText()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.photos.length()").value(1))
+                .andExpect(jsonPath("$.retiredPhotoLinks['old.png']").value(""))
+                .andExpect(jsonPath("$.photos[0].quality.likelyDuplicateOf").doesNotExist());
+        mvc.perform(get(route + "/content")).andExpect(status().isNotFound());
+        mvc.perform(get(path + "/photos/" + other + "/content")).andExpect(content().bytes(image()));
+        mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", "old.png", "image/png", image())))
+                .andExpect(status().isConflict());
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void replacing14TransfersLinksAndMarksTogetherAndRejectsUnsafeTargets() throws Exception {
+        String path = newPhotoVisit();
+        String other = newPhotoVisit();
+        byte[] bytes = image();
+        String a = attachPhoto(path, "A.png", "First.png", bytes);
+        String b = attachPhoto(path, "B.png", "Second view.png", bytes);
+        String c = attachPhoto(path, "C.png", "Third.png", java.util.Arrays.copyOf(bytes, bytes.length + 1));
+        String d = attachPhoto(other, "D.png", "First.png", bytes);
+        String route = path + "/photos/" + b;
+        String field = "2541a74d-d6fb-4c29-b866-1a159bdac688";
+        String slot = "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f";
+        mvc.perform(patch(path + "/items/" + field).contentType(MediaType.APPLICATION_JSON).content("""
+                {"value":{"%s":["A.png","B.png"]},"status":"filled",
+                 "evidence":[{"type":"photo","file":"B.png"},{"type":"photo","file":"A.png"}]}
+                """.formatted(slot))).andExpect(status().isOk());
+        mvc.perform(put(path + "/items/" + PROPERTY + "/reminder").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"reason\":\"CHECK_PHOTO\",\"photo\":\"B.png\"}")).andExpect(status().isOk());
+        mvc.perform(put(route + "/marks").contentType(MediaType.APPLICATION_JSON).content("""
+                {"expectedVersion":0,"marks":[{"x":0.1,"y":0.2,"width":0.3,"height":0.4,"comment":"Meter"}]}
+                """)).andExpect(status().isOk());
+        String before = usage(route).path("version").asText();
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "note.txt",
+                "text/plain", "See Second view.png".getBytes())).param("photoId", b)).andExpect(status().isCreated());
+        var preview = usage(route);
+        assertThat(preview.path("references").toString()).contains("Answer", "Photo note", "Mark 1", "Reminder");
+        assertThat(preview.path("identicalOnly").asBoolean()).isTrue();
+        String version = preview.path("version").asText();
+        mvc.perform(delete(route).param("version", before).param("replacementId", a)).andExpect(status().isConflict());
+        mvc.perform(delete(route).param("version", version)).andExpect(status().isConflict());
+        mvc.perform(delete(route).param("version", version).param("replacementId", d)).andExpect(status().isNotFound());
+        mvc.perform(delete(route).param("version", version).param("replacementId", c)).andExpect(status().isConflict());
+        assertThat(usage(route)).isEqualTo(preview);
+        mvc.perform(get(path + "/sources")).andExpect(jsonPath("$[0].photoFilename").value("B.png"));
+        var result = body(mvc.perform(delete(route).param("version", version).param("replacementId", a))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.photos.length()").value(2))
+                .andExpect(jsonPath("$.photos[0].marks[0].comment").value("Meter"))
+                .andExpect(jsonPath("$.photos[0].marksVersion").value(1)).andReturn());
+        assertThat(result.path("items").path(field).path("value").path(slot).toString()).isEqualTo("[\"A.png\"]");
+        assertThat(result.path("items").path(field).path("evidence").size()).isEqualTo(1);
+        assertThat(result.path("items").path(field).path("evidence").get(0).path("file").asText()).isEqualTo("A.png");
+        assertThat(result.path("retiredPhotoLinks").path("Second view.png").asText()).isEqualTo("A.png");
+        assertThat(result.path("fieldReminders").path(PROPERTY).path("photo").asText()).isEqualTo("A.png");
+        mvc.perform(get(path + "/sources")).andExpect(jsonPath("$[0].photoFilename").value("A.png"))
+                .andExpect(jsonPath("$[0].text").value("See Second view.png"));
+        assertThat(usage(path + "/photos/" + a).path("references").size()).isGreaterThanOrEqualTo(4);
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+        mvc.perform(delete(other)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void deletion14ProtectsHumanFilenamesAndFollowsFurtherReplacementsWithoutRewritingNotes() throws Exception {
+        String path = newPhotoVisit();
+        String a = attachPhoto(path, "A.png", "IMG_1.png", image());
+        String b = attachPhoto(path, "B.png", "IMG_2.png", image());
+        String c = attachPhoto(path, "C.png", "IMG_3.png", image());
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "details.txt",
+                "text/plain", "IMG_1.png shows the meter.".getBytes()))).andExpect(status().isCreated());
+        for (String[] pair : List.of(new String[]{a, b}, new String[]{b, c})) {
+            String route = path + "/photos/" + pair[0];
+            var preview = usage(route);
+            assertThat(preview.path("references").toString()).contains("details.txt");
+            mvc.perform(delete(route).param("version", preview.path("version").asText()).param("replacementId", pair[1]))
+                    .andExpect(status().isOk());
+        }
+        var links = body(mvc.perform(get(path + "/checklist")).andReturn()).path("retiredPhotoLinks");
+        for (String name : List.of("IMG_1.png", "A.png", "B.png")) {
+            assertThat(links.path(name).asText()).isEqualTo("C.png");
+        }
+        mvc.perform(get(path + "/sources")).andExpect(jsonPath("$[0].text").value("IMG_1.png shows the meter."));
+        mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", "other.png", "image/png", image()))
+                .param("sourceFilename", "img_1.png")).andExpect(status().isConflict());
+        String e = attachPhoto(path, "E.png", "IMG_3.png", image());
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "unclear.txt",
+                "text/plain", "IMG_3.png".getBytes()))).andExpect(status().isCreated());
+        String route = path + "/photos/" + e;
+        var ambiguous = usage(route);
+        assertThat(ambiguous.path("blocked").asText()).contains("more than one photo");
+        mvc.perform(delete(route).param("version", ambiguous.path("version").asText()).param("replacementId", c))
+                .andExpect(status().isConflict());
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    private String newPhotoVisit() throws Exception {
+        var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"title\":\"Photo inspection\"}")).andExpect(status().isCreated()).andReturn());
+        return API + "/visits/" + visit.path("id").asText();
+    }
+
     private String queue(String visitPath, boolean incremental) throws Exception {
         JsonNode queued = body(mvc.perform(post(visitPath + "/runs").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"incremental\":" + incremental + "}"))
@@ -398,6 +847,7 @@ class SiteVisitApiIT {
         final AtomicInteger synthesized = new AtomicInteger();
         final AtomicInteger transcriptions = new AtomicInteger();
         final CountDownLatch newPhotoStarted = new CountDownLatch(1);
+        final CountDownLatch textWhilePaused = new CountDownLatch(1);
         final CountDownLatch resume = new CountDownLatch(1);
         volatile boolean pauseNewPhoto;
     }
@@ -408,6 +858,17 @@ class SiteVisitApiIT {
         @Bean
         StageStubs stageStubs() {
             return new StageStubs();
+        }
+
+        @Bean
+        @Primary
+        PhotoPreProcessor fixturePreprocessor(de.pitpath.sitevisit.pipeline.impl.DefaultPhotoPreProcessor delegate) {
+            var attempts = new AtomicInteger();
+            return inputs -> {
+                if (inputs.size() == 1 && inputs.getFirst().filename().equals("b-retry-once.png")
+                        && attempts.getAndIncrement() == 0) throw new IllegalStateException("Transient check failure");
+                return delegate.preProcess(inputs);
+            };
         }
 
         @Bean
@@ -430,11 +891,13 @@ class SiteVisitApiIT {
         }
 
         @Bean
-        TextClaimExtractor fixtureText() {
+        TextClaimExtractor fixtureText(StageStubs stages) {
             TextClaimExtractor stub = mock(TextClaimExtractor.class);
             when(stub.strategyName()).thenReturn("fixture");
-            when(stub.extract(any(), any(), anyList(), any())).thenReturn(
-                    new TextExtractionResult(List.of(), Map.of(), List.of(), List.of(), Map.of()));
+            when(stub.extract(any(), any(), anyList(), any())).thenAnswer(call -> {
+                if (stages.pauseNewPhoto) stages.textWhilePaused.countDown();
+                return new TextExtractionResult(List.of(), Map.of(), List.of(), List.of(), Map.of());
+            });
             return stub;
         }
 
@@ -445,6 +908,7 @@ class SiteVisitApiIT {
             when(stub.synthesize(any())).thenAnswer(invocation -> {
                 stages.synthesized.incrementAndGet();
                 SynthesisContext context = invocation.getArgument(0);
+                context.audit().recordSeries(Map.of("cabinet.png", new SeriesCheck(List.of("glare"), List.of("exposure"))));
                 assertThat(context.extraDocuments()).extracting(ExtraDocument::filename)
                         .containsExactly("extra/email.txt", "extra/memo.wav");
                 assertThat(context.extraDocuments()).extracting(ExtraDocument::text)

@@ -1,0 +1,102 @@
+{
+  "id": "case-220",
+  "category": "holdout",
+  "language": "de",
+  "trades": "ph",
+  "registration": "shared",
+  "visit_date": "2026-09-08",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "303e6ca1-269a-4c8b-a0d2-3cf55b167453"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "a2bdbdd8-31aa-43d3-9d95-1c9412c535f2"
+      },
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "2b0ef577-7e97-4563-b8be-2189e36221ac"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "73415cdb-b550-4a6c-b08d-eb00c9551c05"
+      },
+      {
+        "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+        "title": "Competing offer received?",
+        "group": "gap",
+        "field": "competitor",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287",
+        "title": "Photo of the service connection box",
+        "group": "view",
+        "field": "hak_ph",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "b5e75f13-f2fc-4213-8877-e749616d3f8e",
+        "title": "Does the customer want smart energy management?",
+        "group": "control",
+        "field": "ems",
+        "trade": "p",
+        "status": "filled",
+        "value": "9cb92d4d-9520-42c8-a490-c83eb4d04a2b"
+      },
+      {
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "retake",
+        "field": "m180",
+        "trade": "p",
+        "status": "needs_human",
+        "value": {}
+      },
+      {
+        "item_id": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "retake",
+        "field": "m180",
+        "trade": "h",
+        "status": "needs_human",
+        "value": {}
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

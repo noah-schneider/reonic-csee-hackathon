@@ -10,6 +10,17 @@ public final class SynthesisAudit {
     private final Map<String, String> premises = new LinkedHashMap<>();
     private final Set<String> findings = new LinkedHashSet<>();
 
+    private Map<String, PipelineModels.SeriesCheck> seriesChecks = Map.of();
+
+    public void recordSeries(Map<String, PipelineModels.SeriesCheck> checks) {
+        seriesChecks = Map.copyOf(checks);
+    }
+
+    PipelineModels.ImageAnalysisResult reviewed(PipelineModels.ImageAnalysisResult images) {
+        return seriesChecks.isEmpty() ? images
+                : new PipelineModels.ImageAnalysisResult(images.observations(), images.strategyMetadata(), seriesChecks);
+    }
+
     public void routed(Map<String, List<VisitEvidence.Claim>> decisions) {
         routes.clear();
         decisions.forEach((id, claims) -> routes.put(id, List.copyOf(claims)));

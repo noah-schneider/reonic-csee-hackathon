@@ -208,7 +208,7 @@ impl Landing {
         self.handover.scroll.set_offset(Default::default());
         self.handover.confirm = None;
         self.handover.copied = None;
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         self.load_handover("GET", "", cx);
     }
 
@@ -254,7 +254,7 @@ impl Landing {
     pub(super) fn leave_handover(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         self.handover.open = false;
         self.handover.confirm = None;
-        win.focus(&self.root_focus, cx);
+        win.focus(&self.focus.root, cx);
         self.set_pane(Pane::Visit, cx);
     }
 

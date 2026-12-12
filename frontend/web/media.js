@@ -1,3 +1,5 @@
+import {visitKey} from './api.js';
+
 // Keep a local original before submitting a new recording to the visit.
 let visit, dbPromise, recorder, player;
 let started = 0;
@@ -81,17 +83,21 @@ function pickPhotos(field) {
   input.accept = 'image/*';
   input.oncancel = () => idle();
   input.onchange = async () => {
-    let failed = false;
+    const failed = [];
+    state.mode = 'loading';
+    let index = 0;
     for (const file of input.files) {
+      state.message = 'Preparing ' + (++index) + '/' + input.files.length + ' · ' + file.name;
       try {
         await importPhoto(file, field);
       } catch {
-        failed = true;
+        failed.push(file.name);
       }
     }
     try {
       await reload();
-      idle(failed ? 'Some photos could not be added.' : '');
+      const extra = failed.length > 1 ? ' + ' + (failed.length - 1) + ' more' : '';
+      idle(failed.length ? 'Could not open ' + failed[0] + extra + '. Choose another image.' : '');
     } catch {
       idle('Unable to read the saved photos.');
     }
@@ -124,16 +130,13 @@ function pickFloorPlan() {
 function pickDocument() {
   const input = document.createElement('input');
   input.type = 'file';
-  input.accept = 'image/*,.txt,.md,.pdf,.json,.srt,.vtt,.wav,.mp3,.m4a,.mp4,.ogg,.webm,.flac,.aac';
+  input.accept = '.txt,.md,.pdf,.json,.srt,.vtt,.wav,.mp3,.m4a,.mp4,.ogg,.webm,.flac,.aac';
   input.oncancel = () => idle();
   input.onchange = () => {
     const file = input.files[0];
     if (!file) return idle();
     state.mode = 'saving';
-    if (file.type.startsWith('image/')) {
-      importPhoto(file, '').then(reload).then(() => idle()).catch(() => idle('Unable to read this photo.'));
-      return;
-    }
+    if (file.type.startsWith('image/')) return idle('Use Add photos to attach images.');
     attach(file, file.name).catch(() => idle('Unable to read this file.'));
   };
   state.mode = 'picking';
@@ -144,7 +147,15 @@ function attachRecording(clip) {
   const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
   return attach(clip.original, clip.id + '.' + ext, clip.photo);
 }
-async function record(photo) {
+let recordingExplained;
+async function record(photo, cachedOnly) {
+  if (recordingExplained !== cachedOnly) {
+    const analysis = cachedOnly
+      ? 'Automatic transcription is unavailable in this workspace.'
+      : 'The visit analysis will use the recording to update the transcript and checklist.';
+    if (!window.confirm('Start recording with everyone’s permission? A copy stays in this browser. Stopping uploads it to this visit. ' + analysis)) return;
+    recordingExplained = cachedOnly;
+  }
   state.mode = 'requesting';
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder !== 'function') {
     idle('Microphone recording requires a supported browser and a secure connection.');
@@ -189,10 +200,12 @@ function stopPlayer() {
   }
   idle();
 }
-async function play(id) {
+async function play(id, seconds = 0) {
   state.mode = 'loading';
   const clip = await request('readonly', store => store.get(id));
   if (clip?.visit !== visit || clip.kind !== 'audio') throw new Error('Recording unavailable.');
+  if (!Number.isInteger(seconds) || seconds < 0 || (seconds && seconds >= clip.duration))
+    throw new Error('Time outside this recording.');
   player = new Audio(URL.createObjectURL(clip.original));
   player.onended = stopPlayer;
   player.onerror = () => {
@@ -200,6 +213,7 @@ async function play(id) {
     idle('Unable to play this recording.');
   };
   try {
+    if (seconds) player.currentTime = seconds;
     await player.play();
     state.mode = 'playing';
     state.playing = id;
@@ -210,7 +224,7 @@ async function play(id) {
 }
 export function preferredVisit() {
   try {
-    return localStorage.getItem('reonic-current-visit') || '';
+    return localStorage.getItem(visitKey('reonic-current-visit')) || '';
   } catch {
     return '';
   }
@@ -234,7 +248,7 @@ export function mediaAction(action, target, item) {
       state.photos = [];
       state.clips = [];
       try {
-        localStorage.setItem('reonic-current-visit', target);
+        localStorage.setItem(visitKey('reonic-current-visit'), target);
       } catch {
       }
       await reload();
@@ -255,8 +269,13 @@ export function mediaAction(action, target, item) {
       if (clip?.visit !== visit || clip.kind !== 'audio') throw new Error('Recording unavailable.');
       await attachRecording(clip);
     }
-    if (action === 'record') await record(item);
+    if (action === 'record' || action === 'record-offline') await record(item, action === 'record-offline');
     if (action === 'play') await play(item);
+    if (action === 'play-at') {
+      const split = item.indexOf('/');
+      if (split <= 0) throw new Error('Missing recording time.');
+      await play(item.slice(split + 1), Number(item.slice(0, split)));
+    }
   }
   run().catch(
       error => idle(

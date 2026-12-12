@@ -17,7 +17,7 @@ services:
       CONTENT_STORAGE_MODE: local
       CONTENT_LOCAL_DIR: /storage
       APP_DATASETS_DIR: /datasets
-      APP_CORS_ALLOWED_ORIGINS: "${OPERATOR_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000}"
+      APP_CORS_ALLOWED_ORIGINS: "${OPERATOR_ORIGINS:-http://localhost:8000,http://127.0.0.1:8000},https://appassets.androidplatform.net"
     volumes:
       - ../datasets/checklist:/datasets/checklist:ro
       - ../datasets/terminology:/datasets/terminology:ro

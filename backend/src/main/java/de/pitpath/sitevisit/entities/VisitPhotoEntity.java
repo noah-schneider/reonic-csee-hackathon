@@ -23,6 +23,9 @@ public class VisitPhotoEntity extends BaseEntity {
     @Column(name = "filename", nullable = false)
     private String filename;
 
+    @Column(name = "source_filename", length = 240)
+    private String sourceFilename;
+
     @Column(name = "content_type", nullable = false, length = 128)
     private String contentType;
 
@@ -44,8 +47,17 @@ public class VisitPhotoEntity extends BaseEntity {
     @Column(name = "height")
     private Integer height;
 
+    @Column(name = "marks_json", columnDefinition = "TEXT")
+    private String marksJson;
+
+    @Column(name = "marks_version", nullable = false)
+    private long marksVersion;
+
     @Column(name = "quality_json", columnDefinition = "TEXT")
     private String qualityJson;
+
+    @Column(name = "series_check_json", columnDefinition = "TEXT")
+    private String seriesCheckJson;
 
     @Column(name = "observation_json", columnDefinition = "TEXT")
     private String observationJson;

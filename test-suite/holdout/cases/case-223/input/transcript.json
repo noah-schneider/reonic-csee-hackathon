@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Bonn",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 2.2,
+      "text": "What's the reason for the second roof survey?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.3,
+      "text": "I want another PV array on the main house and battery storage. No changes to our heating or hot water."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 17.5,
+      "text": "Any existing solar electric installation here?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 20.4,
+      "text": "Nothing on this house. No PV at all, as far as I know."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 67.4,
+      "text": "I've just taken a picture from the landing. The panels above the garage, whose are those?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 74.7,
+      "text": "Oh yes, of course. I take that back. We do have PV on our own garage, it feeds the meter here. I was only thinking of the house roof."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 86.8,
+      "text": "Does the quote need to include a smart energy manager?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 91.8,
+      "text": "Yes, I definitely want smart energy management included this time."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 131.4,
+      "text": "And the paperwork for the battery?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 135.3,
+      "text": "Send it in with the first fee option, Module 1. The agreed interface to the control box is digital EEBUS."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 144.5,
+      "text": "Are we replacing the meter cabinet as part of this?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 151.6,
+      "text": "Please leave the cabinet decision open. We need someone to come and check it first."
+    }
+  ]
+}

@@ -101,10 +101,37 @@ public final class PipelineModels {
             Consumer<PipelineStageEvent> progressListener
     ) {}
 
+    public enum ProjectFeature { BUILDING, ROOF_SHAPE, COVERING, OBSTACLE }
+
+    /** Supplemental observations from one photograph. Never an automatic checklist answer. */
+    public record ProjectHint(ProjectFeature kind, String value, String clue) {}
+
+    /** Per-photo findings from comparison of the full series. An unlisted criterion is unknown. */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record SeriesCheck(List<String> issues, List<String> confirmed,
+                              @JsonInclude(JsonInclude.Include.NON_EMPTY) List<ProjectHint> hints) {
+        public SeriesCheck(List<String> issues, List<String> confirmed) {
+            this(issues, confirmed, List.of());
+        }
+
+        public SeriesCheck {
+            hints = hints == null ? List.of() : List.copyOf(hints);
+        }
+    }
+
     public record ImageAnalysisResult(
             List<PhotoObservation> observations,
-            Map<String, String> strategyMetadata
-    ) {}
+            Map<String, String> strategyMetadata,
+            @JsonInclude(JsonInclude.Include.NON_EMPTY) Map<String, SeriesCheck> seriesChecks
+    ) {
+        public ImageAnalysisResult(List<PhotoObservation> observations, Map<String, String> strategyMetadata) {
+            this(observations, strategyMetadata, Map.of());
+        }
+
+        public ImageAnalysisResult {
+            seriesChecks = seriesChecks == null ? Map.of() : Map.copyOf(seriesChecks);
+        }
+    }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record TextClaim(
@@ -144,6 +171,11 @@ public final class PipelineModels {
         }
     }
 
+    /** Persisted visits can receive newer evidence while a model is drafting. */
+    public interface VisitProgress extends Consumer<PipelineStageEvent> {
+        void checkCurrent();
+    }
+
     public record SynthesisContext(
             Checklist checklist,
             ImageAnalysisResult imageResult,
@@ -171,6 +203,10 @@ public final class PipelineModels {
         public SynthesisContext withEvidence(VisitEvidence facts) {
             return new SynthesisContext(checklist, imageResult, textResult, transcript, extraDocuments, lockedOverrides,
                     previousItems, sourcePhotos, incremental, traceContext, progressListener, facts, audit);
+        }
+
+        public void checkCurrent() {
+            if (progressListener instanceof VisitProgress live) live.checkCurrent();
         }
 
         public boolean superseded(Evidence citation) {

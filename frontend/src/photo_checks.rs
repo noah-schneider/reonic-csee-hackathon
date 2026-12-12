@@ -1,16 +1,15 @@
-//! Calm photo checks: a red "Retake needed" only when a photo cannot do its job,
-//! an amber "Possible issue" otherwise, and "Use anyway" to keep it.
+//! Calm photo checks on top of `photo_quality`: a red "Retake needed" only when a
+//! photo cannot do its job, an amber "Possible issue" otherwise, "Use anyway" to keep
+//! it, the best shot of a slot first and repeats behind "N more photos".
 use std::collections::HashSet;
 
-use gpui::{Context, Div, FontWeight, Stateful, div, prelude::*, px, rgb};
+use gpui::{Context, Div, Stateful, div, prelude::*, px, rgb};
 
-use crate::visit::{Photo, Visit};
-use crate::{Landing, WHITE, button, icon, text_style};
+use crate::visit::Visit;
+use crate::{Landing, button, icon, text_style};
 
 pub(crate) const RETAKE_TEXT: u32 = 0xa81d12;
-pub(crate) const RETAKE_MARK: u32 = 0xc22417;
-pub(crate) const POSSIBLE_TEXT: u32 = 0x7a5a0a;
-pub(crate) const POSSIBLE_MARK: u32 = 0xd9a21b;
+pub(crate) const RETAKE_BG: u32 = 0xfde8e6;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug, PartialOrd, Ord)]
 pub(crate) enum Level {
@@ -27,204 +26,44 @@ impl Level {
             Self::Possible => "Possible issue",
         }
     }
-
-    fn colors(self) -> (u32, u32) {
-        match self {
-            Self::Retake => (RETAKE_TEXT, RETAKE_MARK),
-            Self::Possible => (POSSIBLE_TEXT, POSSIBLE_MARK),
-        }
-    }
 }
 
+/// One photo's check for lists such as "Before leaving": the level and the advice of
+/// its first warning. The warnings themselves come from `photo_quality`.
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct PhotoCheck {
     pub level: Level,
-    /// The defect, e.g. "Glare hides the meter reading."
-    pub problem: String,
-    /// What to do, e.g. "Retake at an angle without flash."
+    /// "Too dark · Retake in better light."
     pub advice: &'static str,
 }
 
 impl PhotoCheck {
+    /// The defect alone, e.g. "Too dark".
+    pub(crate) fn problem(&self) -> &'static str {
+        self.advice
+            .split_once(" · ")
+            .map_or(self.advice, |(problem, _)| problem)
+    }
+
+    /// The defect and what to do, read as one sentence.
     pub(crate) fn sentence(&self) -> String {
-        format!("{} {}", self.problem, self.advice)
-    }
-}
-
-#[derive(Clone, Copy, PartialEq, Debug)]
-enum Defect {
-    Closed,
-    Covered,
-    Glare,
-    Blur,
-    Dark,
-    Bright,
-    Other,
-}
-
-fn mentions(defects: &[String], words: &[&str]) -> bool {
-    defects.iter().any(|d| {
-        let d = d.to_lowercase();
-        // "no glare" or "without blur" is a pass, not a defect.
-        let negated = ["no ", "without ", "not "]
-            .iter()
-            .any(|n| words.iter().any(|w| d.contains(&format!("{n}{w}"))));
-        !negated && words.iter().any(|w| d.contains(w))
-    })
-}
-
-/// What the photo is for, in the words of the retake advice.
-fn target(subject: &str) -> &'static str {
-    let subject = subject.to_lowercase();
-    if subject.contains("meter") && !subject.contains("cabinet") {
-        "the meter reading"
-    } else if subject.contains("nameplate") {
-        "the nameplate"
-    } else if subject.contains("cabinet") {
-        "the cabinet"
-    } else {
-        "the detail"
-    }
-}
-
-impl Photo {
-    fn defect_list(&self) -> Vec<String> {
-        self.observation
-            .as_ref()
-            .and_then(|o| o.quality_defects.clone())
-            .unwrap_or_default()
-            .into_iter()
-            .filter(|d| {
-                let d = d.trim().to_lowercase();
-                !d.is_empty() && d != "none" && !d.starts_with("no ")
-            })
-            .collect()
-    }
-
-    /// The check as the pipeline found it, before the operator's "Use anyway".
-    pub(crate) fn raw_check(&self, subject: &str) -> Option<PhotoCheck> {
-        let observation = self.observation.as_ref();
-        let stats = observation
-            .and_then(|o| o.pixel_stats.as_ref())
-            .or(self.quality.as_ref());
-        let defects = self.defect_list();
-        let distractor = observation.is_some_and(|o| o.distractor);
-        let unusable = observation.is_some_and(|o| o.usable == Some(false)) && !distractor;
-        let unreadable =
-            observation.is_some_and(|o| o.usable_for_reading == Some(false)) && !defects.is_empty();
-        let dark = stats.is_some_and(|s| s.likely_dark);
-        let blurry = stats.is_some_and(|s| s.likely_blurry);
-        let level = if unusable || unreadable {
-            Level::Retake
-        } else if dark || blurry || !defects.is_empty() {
-            Level::Possible
-        } else {
-            return None;
-        };
-        let defect = if mentions(&defects, &["closed", "door shut", "cover on"]) {
-            Defect::Closed
-        } else if mentions(
-            &defects,
-            &["finger", "hand", "obstruct", "block", "covered"],
-        ) {
-            Defect::Covered
-        } else if mentions(&defects, &["glare", "reflection", "flash"]) {
-            Defect::Glare
-        } else if blurry || mentions(&defects, &["blur", "focus", "motion", "shake"]) {
-            Defect::Blur
-        } else if dark || mentions(&defects, &["dark", "underexpos", "low light", "shadow"]) {
-            Defect::Dark
-        } else if mentions(&defects, &["overexpos", "bright", "washed"]) {
-            Defect::Bright
-        } else {
-            Defect::Other
-        };
-        let target = target(subject);
-        let retake = level == Level::Retake;
-        let (problem, advice) = match (defect, retake) {
-            (Defect::Closed, _) => ("The cabinet is closed.".to_owned(), "Open it and retake."),
-            (Defect::Covered, true) => (
-                format!("A finger covers {target}."),
-                "Retake with the lens clear.",
-            ),
-            (Defect::Covered, false) => (
-                "Something covers part of the photo.".to_owned(),
-                "Retake if it hides what you need.",
-            ),
-            (Defect::Glare, true) => (
-                format!("Glare hides {target}."),
-                "Retake at an angle without flash.",
-            ),
-            (Defect::Glare, false) => (
-                "Some glare.".to_owned(),
-                "Retake at an angle if it is hard to read.",
-            ),
-            (Defect::Blur, true) => (
-                format!("Too blurred to read {target}."),
-                "Hold still and tap to focus.",
-            ),
-            (Defect::Blur, false) => ("Slightly blurred.".to_owned(), "Retake if details matter."),
-            (Defect::Dark, true) => (
-                format!("Too dark to see {target}."),
-                "Turn on a light and retake.",
-            ),
-            (Defect::Dark, false) => (
-                "A bit dark.".to_owned(),
-                "Retake with more light if details matter.",
-            ),
-            (Defect::Bright, true) => (
-                format!("Too bright to see {target}."),
-                "Retake out of direct light.",
-            ),
-            (Defect::Bright, false) => (
-                "Quite bright.".to_owned(),
-                "Retake out of direct light if details matter.",
-            ),
-            (Defect::Other, true) => (
-                format!("Hard to see {target}."),
-                "Retake with a clear, close view.",
-            ),
-            (Defect::Other, false) => {
-                let mut first = defects.first().cloned().unwrap_or_default();
-                if let Some(c) = first.get(..1) {
-                    first = c.to_uppercase() + &first[1..];
-                }
-                if !first.ends_with('.') {
-                    first.push('.');
-                }
-                (first, "Check it shows what you need.")
-            }
-        };
-        Some(PhotoCheck {
-            level,
-            problem,
-            advice,
-        })
-    }
-
-    /// "Use anyway" silences the check for good.
-    pub(crate) fn check(&self, subject: &str) -> Option<PhotoCheck> {
-        self.raw_check(subject).filter(|_| !self.accepted)
-    }
-
-    /// Another visit photo this one repeats, if any.
-    pub(crate) fn repeats(&self) -> Option<&str> {
-        let stats = self
-            .observation
-            .as_ref()
-            .and_then(|o| o.pixel_stats.as_ref())
-            .or(self.quality.as_ref());
-        self.observation
-            .as_ref()
-            .and_then(|o| o.duplicate_of.as_deref())
-            .or_else(|| stats.and_then(|s| s.likely_duplicate_of.as_deref()))
+        match self.advice.split_once(" · ") {
+            Some((problem, advice)) => format!("{problem}. {advice}"),
+            None => self.advice.to_owned(),
+        }
     }
 }
 
 impl Visit {
     pub(crate) fn photo_check(&self, index: usize) -> Option<PhotoCheck> {
         let photo = self.photos.get(index)?;
-        photo.check(&self.photo_subject(photo))
+        let level = photo.level()?;
+        let meter = self.photo_subject(photo).to_lowercase().contains("meter")
+            || photo.caption.to_lowercase().contains("meter");
+        Some(PhotoCheck {
+            level,
+            advice: photo.first_advice(meter)?,
+        })
     }
 
     /// Repeats stay in the visit but leave the strip, unless they are the better shot.
@@ -232,7 +71,7 @@ impl Visit {
         let Some(photo) = self.photos.get(index) else {
             return false;
         };
-        let Some(other) = photo.repeats() else {
+        let Some(other) = photo.duplicate_of() else {
             return false;
         };
         let Some(original) = self
@@ -246,8 +85,12 @@ impl Visit {
         self.rank(index) >= self.rank(original)
     }
 
+    /// Quality only: being a repeat does not make a photo worse.
     fn rank(&self, index: usize) -> u8 {
-        match self.photo_check(index).map(|c| c.level) {
+        let Some(photo) = self.photos.get(index) else {
+            return 3;
+        };
+        match photo.quality_level() {
             None => 0,
             Some(Level::Possible) => 1,
             Some(Level::Retake) => 2,
@@ -268,10 +111,7 @@ impl Visit {
 
     pub(crate) fn retakes(&self) -> Vec<usize> {
         (0..self.photos.len())
-            .filter(|&i| {
-                self.photo_check(i)
-                    .is_some_and(|c| c.level == Level::Retake)
-            })
+            .filter(|&i| self.photos[i].level() == Some(Level::Retake))
             .collect()
     }
 }
@@ -299,39 +139,15 @@ pub(crate) struct PhotoReview {
     pub open_slots: HashSet<String>,
 }
 
-/// A small corner mark on a thumbnail. The photo view explains it.
-pub(crate) fn badge(level: Level, size: f32) -> Div {
-    let (_, mark) = level.colors();
-    div()
-        .absolute()
-        .top(px(3.))
-        .right(px(3.))
-        .size(px(size))
-        .rounded_full()
-        .border_2()
-        .border_color(rgb(WHITE))
-        .bg(rgb(mark))
-        .flex()
-        .items_center()
-        .justify_center()
-        .when(level == Level::Retake, |s| {
-            s.child(
-                div()
-                    .w(px(2.))
-                    .h(px(size * 0.36))
-                    .rounded_full()
-                    .bg(rgb(WHITE)),
-            )
-        })
-}
-
 impl Landing {
-    pub(crate) fn accept_photo(&mut self, index: usize, accepted: bool, cx: &mut Context<Self>) {
-        let Some(photo) = self.visit.photos.get_mut(index) else {
+    /// "Use anyway" keeps a photo despite its warnings; `false` shows them again.
+    pub(crate) fn accept_photo(&mut self, key: &str, accepted: bool, cx: &mut Context<Self>) {
+        let Some(photo) = self.visit.photos.iter_mut().find(|p| p.key == key) else {
             return;
         };
         photo.accepted = accepted;
         let (visit, id, key) = (self.visit.id.clone(), photo.id.clone(), photo.key.clone());
+        self.visit.refresh_gallery_order();
         cx.notify();
         if id.is_empty() {
             return;
@@ -343,87 +159,12 @@ impl Landing {
                     if let Some(photo) = this.visit.photos.iter_mut().find(|p| p.key == key) {
                         photo.accepted = !accepted;
                     }
+                    this.visit.refresh_gallery_order();
                     cx.notify();
                 });
             }
         })
         .detach();
-    }
-
-    /// One line under the photo: what is wrong and what to do, plus "Use anyway".
-    pub(crate) fn photo_check_line(&self, index: usize, cx: &mut Context<Self>) -> Option<Div> {
-        let photo = self.visit.photos.get(index)?;
-        let subject = self.visit.photo_subject(photo);
-        let enabled = self.can_save();
-        if photo.accepted {
-            photo.raw_check(&subject)?;
-            return Some(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap_2()
-                    .min_h(px(44.))
-                    .child(text_style::meta("Kept despite a photo check").flex_1())
-                    .when(enabled, |s| {
-                        s.child(
-                            button("undo-use-anyway", "Show the photo check again")
-                                .px_2()
-                                .rounded_md()
-                                .hover(|s| s.bg(rgb(crate::TINT)))
-                                .child(text_style::action("Show check", text_style::LINK))
-                                .on_click(cx.listener(move |this, _, _, cx| {
-                                    this.accept_photo(index, false, cx)
-                                })),
-                        )
-                    }),
-            );
-        }
-        let check = photo.check(&subject)?;
-        let (text, mark) = check.level.colors();
-        let retake = check.level == Level::Retake;
-        Some(
-            div()
-                .flex()
-                .items_start()
-                .gap_2()
-                .py_2()
-                .child(
-                    div()
-                        .mt(px(5.))
-                        .size(px(10.))
-                        .flex_shrink_0()
-                        .rounded_full()
-                        .bg(rgb(mark)),
-                )
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .flex()
-                        .flex_col()
-                        .child(
-                            text_style::meta_in(check.level.label(), text)
-                                .font_weight(FontWeight::SEMIBOLD),
-                        )
-                        .child(text_style::body(
-                            check.sentence(),
-                            if retake { crate::INK } else { crate::MUTED },
-                        )),
-                )
-                .when(enabled, |s| {
-                    s.child(
-                        button("use-anyway", "Use this photo anyway")
-                            .flex_shrink_0()
-                            .px_2()
-                            .rounded_md()
-                            .hover(|s| s.bg(rgb(crate::TINT)))
-                            .child(text_style::action("Use anyway", text_style::LINK))
-                            .on_click(cx.listener(move |this, _, _, cx| {
-                                this.accept_photo(index, true, cx)
-                            })),
-                    )
-                }),
-        )
     }
 
     /// Before leaving: each photo that cannot do its job, linking to it.
@@ -482,7 +223,7 @@ impl Landing {
                                     .rounded_md()
                                     .object_fit(gpui::ObjectFit::Cover),
                             )
-                            .child(badge(Level::Retake, 14.).top(px(-4.)).right(px(-4.))),
+                            .children(photo.photo_badge(true)),
                     )
                     .child(
                         div()
@@ -491,7 +232,7 @@ impl Landing {
                             .flex_1()
                             .min_w_0()
                             .child(text_style::body(subject, crate::INK))
-                            .child(text_style::meta(check.problem).truncate()),
+                            .child(text_style::meta(check.problem()).truncate()),
                     )
                     .child(icon(
                         include_bytes!("../assets/icons/chevron-right.svg"),
@@ -545,11 +286,10 @@ mod tests {
     use super::*;
     use crate::visit::{Observation, Quality};
 
-    fn photo(observation: Observation) -> Photo {
+    fn visit_with(observation: Observation) -> Visit {
         let mut visit = Visit::load(0);
-        let mut photo = visit.photos.remove(0);
-        photo.observation = Some(observation);
-        photo
+        visit.photos[0].observation = Some(observation);
+        visit
     }
 
     fn defects(list: &[&str]) -> Option<Vec<String>> {
@@ -558,63 +298,61 @@ mod tests {
 
     #[test]
     fn unreadable_meter_glare_needs_a_retake_with_one_clear_instruction() {
-        let p = photo(Observation {
+        let visit = visit_with(Observation {
             usable: Some(true),
             usable_for_reading: Some(false),
             quality_defects: defects(&["flash glare over the LCD"]),
             ..Default::default()
         });
-        let check = p.check("Photo of meter 1.8.0").unwrap();
+        let check = visit.photo_check(0).unwrap();
         assert_eq!(check.level, Level::Retake);
+        assert_eq!(check.problem(), "Glare");
         assert_eq!(
             check.sentence(),
-            "Glare hides the meter reading. Retake at an angle without flash."
+            "Glare. Turn off the flash and move slightly to one side."
         );
     }
 
     #[test]
-    fn closed_cabinet_is_a_retake_and_slight_issues_stay_hints() {
-        let closed = photo(Observation {
+    fn unusable_photos_are_retakes_and_slight_issues_stay_hints() {
+        let closed = visit_with(Observation {
             usable: Some(false),
             quality_defects: defects(&["closed meter cabinet door"]),
             ..Default::default()
         });
-        let check = closed.check("Meter cabinet").unwrap();
-        assert_eq!(
-            (check.level, check.problem.as_str()),
-            (Level::Retake, "The cabinet is closed.")
-        );
-        let glare = photo(Observation {
+        assert_eq!(closed.photo_check(0).unwrap().level, Level::Retake);
+        let glare = visit_with(Observation {
             usable: Some(true),
             quality_defects: defects(&["slight glare on the left"]),
             ..Default::default()
         });
-        assert_eq!(glare.check("Roof").unwrap().level, Level::Possible);
-        let mut blurred = photo(Observation::default());
-        blurred.quality = Some(Quality {
+        assert_eq!(glare.photo_check(0).unwrap().level, Level::Possible);
+        let mut blurred = visit_with(Observation::default());
+        blurred.photos[0].quality = Some(Quality {
             likely_blurry: true,
             ..Default::default()
         });
-        let check = blurred.check("Roof").unwrap();
+        let check = blurred.photo_check(0).unwrap();
         assert_eq!(check.level, Level::Possible);
-        assert!(check.problem.contains("blurred"));
+        assert!(check.problem().contains("blur"));
     }
 
     #[test]
     fn clean_photos_negations_and_distractors_raise_nothing() {
-        let clean = photo(Observation {
+        let clean = visit_with(Observation {
             usable: Some(true),
-            quality_defects: defects(&["none", "no glare"]),
+            quality_defects: defects(&["no glare"]),
             pixel_stats: Some(Quality::default()),
             ..Default::default()
         });
-        assert_eq!(clean.check("Roof"), None);
-        let pocket = photo(Observation {
+        assert_eq!(clean.photo_check(0), None);
+        let pocket = visit_with(Observation {
             usable: Some(false),
             distractor: true,
+            pixel_stats: Some(Quality::default()),
             ..Default::default()
         });
-        assert_eq!(pocket.check("Site photo"), None);
+        assert_eq!(pocket.photo_check(0), None);
     }
 
     #[test]
@@ -632,20 +370,28 @@ mod tests {
 
     #[test]
     fn use_anyway_silences_the_check_but_keeps_it_known() {
-        let mut p = photo(Observation {
+        let mut visit = visit_with(Observation {
             usable: Some(false),
             quality_defects: defects(&["finger covering the lens"]),
             ..Default::default()
         });
-        assert!(p.check("Nameplate").unwrap().problem.contains("finger"));
-        p.accepted = true;
-        assert_eq!(p.check("Nameplate"), None);
-        assert!(p.raw_check("Nameplate").is_some());
+        let photo = &mut visit.photos[0];
+        assert_eq!(photo.check_label(), Some("Blocked"));
+        assert_eq!(photo.level(), Some(Level::Retake));
+        photo.accepted = true;
+        assert_eq!(photo.check_label(), None);
+        assert!(photo.photo_badge(false).is_none());
+        assert_eq!(photo.level(), None);
+        assert_eq!(photo.found_level(), Some(Level::Retake));
+        assert_eq!(visit.photo_check(0), None);
     }
 
     #[test]
     fn repeats_hide_behind_the_better_shot_and_retakes_are_listed() {
         let mut visit = Visit::load(0);
+        for photo in &mut visit.photos {
+            photo.quality = Some(Quality::default());
+        }
         let original = visit.photos[0].key.clone();
         visit.photos[1].observation = Some(Observation {
             duplicate_of: Some(original.clone()),

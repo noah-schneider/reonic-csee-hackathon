@@ -186,25 +186,41 @@ fn stop_page_momentum(win: &Window, cx: &mut Context<Landing>) {
 
 impl Landing {
     pub(super) fn go_back(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        if self.enlarged.is_some() {
+        if crate::keyboard_inset(win) > win.insets().safe_area.bottom {
+            win.dismiss_virtual_keyboard();
+            win.focus(&self.focus.root, cx);
+            cx.notify();
+            return;
+        }
+        if self.gallery.editor.is_some() && self.connection.saving {
+            return;
+        }
+        if self.checklist_state.help_for.take().is_some() {
+            cx.notify();
+            return;
+        }
+        if self.previous_step(win, cx) {
+            return;
+        }
+        if self.gallery.enlarged.is_some() {
             self.close_viewer(win, cx);
-        } else if self.source_popup.is_some() {
+        } else if self.nav.source.is_some() {
             self.close_source(win, cx);
-        } else if self.switcher_open {
+        } else if self.schedule.open {
             self.close_calendar(win, cx);
-        } else if self.find.is_some() {
+        } else if self.nav.find.is_some() {
             self.stop_find(win, cx);
-        } else if self.pane == Pane::Photos {
-            win.focus(&self.root_focus, cx);
-            self.set_pane(self.photo_origin, cx);
+        } else if self.nav.pane == Pane::Photos {
+            win.focus(&self.focus.root, cx);
+            self.set_pane(self.gallery.origin, cx);
         } else {
             self.back_to_overview(win, cx);
         }
     }
 
     pub(super) fn has_detail(&self) -> bool {
-        self.find.is_some()
-            || match self.pane {
+        self.nav.find.is_some()
+            || match self.nav.pane {
                 Pane::Checklist => !self.checklist_state.is_index(),
                 Pane::Audio => self.assistant_state.in_detail(),
                 Pane::Photos => true,
@@ -220,25 +236,25 @@ impl Landing {
     ) {
         match event.phase {
             BackGesturePhase::Started | BackGesturePhase::Progressed => {
-                self.swipe.drag = None;
-                self.swipe.settling = None;
-                let target = if self.enlarged.is_some() {
+                self.nav.swipe.drag = None;
+                self.nav.swipe.settling = None;
+                let target = if self.gallery.enlarged.is_some() {
                     Surface::Viewer
-                } else if self.source_popup.is_some() || self.switcher_open {
+                } else if self.nav.source.is_some() || self.schedule.open {
                     Surface::Sheet
                 } else {
                     Surface::Work
                 };
-                self.swipe.native_back = Some((target, event.progress));
+                self.nav.swipe.native_back = Some((target, event.progress));
             }
             BackGesturePhase::Cancelled | BackGesturePhase::Committed => {
-                let Some((target, progress)) = self.swipe.native_back.take() else {
+                let Some((target, progress)) = self.nav.swipe.native_back.take() else {
                     return;
                 };
                 if event.phase == BackGesturePhase::Committed {
                     self.go_back(win, cx);
                 } else {
-                    self.swipe.settling =
+                    self.nav.swipe.settling =
                         Some((target, back_offset(target, progress), Instant::now()));
                 }
             }
@@ -258,19 +274,21 @@ impl Landing {
         };
         let horizontal = delta.x.abs() > delta.y.abs();
         if event.touch_phase == TouchPhase::Started {
-            self.swipe.drag = None;
+            self.nav.swipe.drag = None;
             let vertical_scroll = matches!(surface, Surface::Work | Surface::Photo)
                 && !horizontal
                 && delta.y != px(0.);
             let editing = surface == Surface::Work
                 && self
-                    .field_inputs
+                    .checklist_state
+                    .inputs
                     .values()
                     .any(|input| input.focus_handle(cx).is_focused(win));
             if vertical_scroll || editing || event.modifiers != gpui::Modifiers::default() {
                 return;
             }
         } else if self
+            .nav
             .swipe
             .drag
             .as_ref()
@@ -282,7 +300,7 @@ impl Landing {
         let width = f32::from(win.viewport_size().width);
         let edge = event.position.x <= win.insets().safe_area.left + px(24.)
             && (surface == Surface::Viewer || self.has_detail());
-        let releasing = self.swipe.drag.as_ref().is_some_and(|drag| {
+        let releasing = self.nav.swipe.drag.as_ref().is_some_and(|drag| {
             drag.surface == surface
                 && (drag.x.abs() > drag.y.abs()
                     || matches!(surface, Surface::Viewer | Surface::Sheet))
@@ -293,7 +311,7 @@ impl Landing {
         {
             stop_page_momentum(win, cx);
         }
-        let action = self.swipe.update(surface, event, edge, width);
+        let action = self.nav.swipe.update(surface, event, edge, width);
         if horizontal || matches!(surface, Surface::Viewer | Surface::Sheet) {
             cx.stop_propagation();
         }
@@ -316,13 +334,13 @@ impl Landing {
                 (Surface::Sheet, _) => false,
             };
             if moved {
-                self.swipe.settling = Some((
+                self.nav.swipe.settling = Some((
                     surface,
                     point(px(42. * step as f32), px(0.)),
                     Instant::now(),
                 ));
             } else if action == Move::Back {
-                self.swipe.settling = None;
+                self.nav.swipe.settling = None;
             }
         }
         cx.notify();
@@ -330,8 +348,8 @@ impl Landing {
 
     fn page_by(&mut self, step: isize, win: &mut Window, cx: &mut Context<Self>) -> bool {
         if self.has_detail() {
-            if self.pane == Pane::Checklist
-                && self.find.is_none()
+            if self.nav.pane == Pane::Checklist
+                && self.nav.find.is_none()
                 && self.checklist_state.review.is_none()
                 && let Page::Section(current) = self.checklist_state.page
             {
@@ -352,8 +370,8 @@ impl Landing {
             }
             return false;
         }
-        if let Some(pane) = self.pane.neighbor(step) {
-            win.focus(&self.root_focus, cx);
+        if let Some(pane) = self.nav.pane.neighbor(step) {
+            win.focus(&self.focus.root, cx);
             self.set_pane(pane, cx);
             return true;
         }

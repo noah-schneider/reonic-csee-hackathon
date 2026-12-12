@@ -1,0 +1,66 @@
+{
+  "id": "case-219",
+  "category": "holdout",
+  "language": "en",
+  "trades": "p",
+  "registration": "pending",
+  "visit_date": "2026-08-27",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration_pending",
+        "field": "p14a",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration_pending",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+        "title": "Is the building listed (heritage protection)?",
+        "group": "gap",
+        "field": "listed",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "view",
+        "field": "m180",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "6c27d96c-a094-4a04-a792-66b929c22029",
+        "title": "Desired system size in kWp",
+        "group": "control",
+        "field": "size",
+        "trade": "p",
+        "status": "filled",
+        "value": "868861be-1ddf-42f9-94f6-cdf56288e0ba"
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

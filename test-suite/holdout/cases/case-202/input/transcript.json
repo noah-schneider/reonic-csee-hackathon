@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Düren",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 0.8,
+      "text": "Worum geht es Ihnen bei der Garage?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 6.7,
+      "text": "Das Dach soll Strom liefern. Die Photovoltaik mit dem großen Akku bitte durchrechnen. Die Ölheizung bleibt."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 16.3,
+      "text": "Wie viel Leistung hätten Sie gern?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 21.1,
+      "text": "Acht Kilowatt Peak, wenn die Fläche reicht."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 70.3,
+      "text": "Der Zähler hier am Treppenabgang ist für das ganze Grundstück?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 77.6,
+      "text": "Genau, nur der eine. Ich hab die aktuelle Zählernummer vom Netzbetreiber nachher im Büro. Ich schicke sie noch."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 87.6,
+      "text": "Dann fotografiere ich schon mal die Anzeige. Haben Sie wegen der Netzentgeltreduzierung für den Speicher eine Rückmeldung?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 97.5,
+      "text": "Ja, wir nehmen Modul zwei. Die Abrechnung ist so für uns besser."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 164.9,
+      "text": "Und die Anbindung an die Steuerbox?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 167.7,
+      "text": "Digital, über EEBUS. Keine Relais, das hatten wir Montag schon geklärt."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 174.3,
+      "text": "Soll ich den Zählerschranktausch gleich eintragen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 177.8,
+      "text": "Das entscheiden wir erst beim nächsten Termin mit der Elektrofirma. Da ist noch nichts beschlossen."
+    }
+  ]
+}

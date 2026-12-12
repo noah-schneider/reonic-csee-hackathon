@@ -6,20 +6,22 @@ use gpui::{
 use crate::checklist::{answer, source_count};
 use crate::visit::Status;
 use crate::{
-    BLUE, INK, LINE, Landing, MUTED, Pane, Surface, TINT, WHITE, button, customer_reported,
+    BLUE, INK, LINE, Landing, MUTED, Pane, Surface, TINT, WHITE, button, customer_reported, label,
     text_style,
 };
 
+#[derive(Clone)]
 pub(super) struct SourcePopup {
-    index: usize,
+    pub(super) index: usize,
     pub(super) editing: bool,
-    selected_photo: Option<usize>,
+    pub(super) selected_photo: Option<String>,
+    pub(super) removal: Option<crate::photo_removal::Review>,
     pub(super) slot: Option<String>,
     title: String,
     position: Point<Pixels>,
     trigger: Option<FocusHandle>,
     close_focus: FocusHandle,
-    scroll: gpui::ScrollHandle,
+    pub(super) scroll: gpui::ScrollHandle,
 }
 
 impl Landing {
@@ -63,10 +65,9 @@ impl Landing {
                         .font_weight(FontWeight::MEDIUM)
                         .child(self.linked_text(
                             ("detail-text", index),
-                            value,
+                            &value,
                             text_style::BODY,
                             text_style::LINK,
-                            Some(index),
                             cx,
                         )),
                 )
@@ -101,10 +102,12 @@ impl Landing {
         cx: &mut Context<Self>,
     ) {
         let close_focus = cx.focus_handle().tab_stop(true);
-        self.source_popup = Some(SourcePopup {
+        self.checklist_state.help_for = None;
+        self.nav.source = Some(SourcePopup {
             index,
             editing: false,
             selected_photo: None,
+            removal: None,
             slot: None,
             title,
             position,
@@ -117,11 +120,9 @@ impl Landing {
     }
 
     pub(super) fn close_source(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if let Some(popup) = self.source_popup.take() {
-            if popup.editing {
-                self.field_inputs.remove(&self.visit.items[popup.index].id);
-            }
-            window.focus(popup.trigger.as_ref().unwrap_or(&self.root_focus), cx);
+        if let Some(popup) = self.nav.source.take() {
+            self.checklist_state.help_for = None;
+            window.focus(popup.trigger.as_ref().unwrap_or(&self.focus.root), cx);
             cx.notify();
         }
     }
@@ -132,9 +133,37 @@ impl Landing {
         let Some(field) = popup.slot.clone() else {
             return div();
         };
-        if let Some(ix) = popup.selected_photo {
+        if let Some(ix) = popup
+            .selected_photo
+            .as_deref()
+            .and_then(|k| self.visit.photos.iter().position(|p| p.key == k))
+        {
             let photo = &self.visit.photos[ix];
+            if let Some(review) = &popup.removal {
+                return self.removal_panel(photo, review, cx);
+            }
+            let item = &self.visit.items[index];
+            let linked = item
+                .slots
+                .iter()
+                .any(|slot| slot.id == field && item.slot_files(slot).contains(&photo.key));
+            let manage = self.manage_photo(photo, index, &field, linked, cx);
             let key = photo.key.clone();
+            let evidence = field.starts_with("evidence:");
+            let reuse = if evidence || linked {
+                None
+            } else {
+                self.visit.assigned_elsewhere(photo, &field)
+            };
+            let confirm = if linked {
+                "Keep photo"
+            } else if reuse.is_some() {
+                "Shows both views"
+            } else if evidence {
+                "Link to number"
+            } else {
+                "Use photo"
+            };
             return div()
                 .flex()
                 .flex_col()
@@ -146,7 +175,11 @@ impl Landing {
                         .object_fit(ObjectFit::Contain)
                         .rounded_lg(),
                 )
-                .child(text_style::meta(self.visit.photo_label(&photo.file)))
+                .child(label(self.visit.photo_label(&photo.file), 13., MUTED).min_w_0().truncate())
+                .children(self.photo_check(photo, cx))
+                .when_some(reuse, |s, slot| s.child(label(
+                    format!("Already used for “{slot}”. Only use it again if both views are clearly visible."),
+                    14., 0x85420a).line_height(px(20.)).p_2().rounded_md().bg(rgb(0xfff3e5))))
                 .child(
                     div()
                         .flex()
@@ -156,26 +189,37 @@ impl Landing {
                             button("choose-again", "Choose another photo")
                                 .child(text_style::action("Choose another", text_style::LINK))
                                 .on_click(cx.listener(|this, _, _, cx| {
-                                    if let Some(popup) = &mut this.source_popup {
+                                    if let Some(popup) = &mut this.nav.source {
                                         popup.selected_photo = None;
                                     }
                                     cx.notify();
                                 })),
                         )
                         .child(
-                            button("use-photo", "Use photo")
+                            button("use-photo", confirm)
                                 .rounded_full()
                                 .px_4()
                                 .bg(rgb(INK))
-                                .child(text_style::action("Use photo", WHITE))
+                                .child(
+                                    label(confirm, 14., WHITE).font_weight(FontWeight::MEDIUM),
+                                )
                                 .on_click(cx.listener(move |this, _, win, cx| {
                                     this.close_source(win, cx);
+                                    if linked { return; }
+                                    if let Some(id) = field.strip_prefix("evidence:") {
+                                    this.remind(id.to_owned(), Some(crate::visit::Reminder { reason: "CHECK_PHOTO".into(), photo: Some(key.clone()) }), cx);
+                                    this.select_photo(ix, cx);
+                                } else {
                                     this.save_photo(index, Some((&field, &key)), cx);
+                                }
                                 })),
                         ),
-                );
+                ).child(manage);
         }
-        let add = if cfg!(target_os = "ios") {
+        let item = &self.visit.items[index];
+        let add = if item.capture_title.is_some() {
+            "Add detail photo"
+        } else if cfg!(target_os = "ios") {
             "Camera or photo library"
         } else {
             "Add from device"
@@ -184,6 +228,22 @@ impl Landing {
             .flex()
             .flex_col()
             .gap_3()
+            .when(item.capture_title.is_some(), |s| {
+                let key = crate::checklist::photo_sources(item).first().copied();
+                s.when_some(
+                    key.and_then(|k| self.photo_answer_button("Roof overview", k, 80., cx)),
+                    |s, thumb| {
+                        s.child(
+                            div().flex().gap_3().items_center().child(thumb).child(
+                                label("Show the seam up close.", 14., MUTED)
+                                    .line_height(px(19.))
+                                    .flex_1()
+                                    .min_w_0(),
+                            ),
+                        )
+                    },
+                )
+            })
             .when(crate::media::SUPPORTED, |s| {
                 s.child(
                     button("capture-photo", add)
@@ -203,19 +263,24 @@ impl Landing {
                         })),
                 )
             })
+            .when(
+                crate::departure::outstanding(item) && self.can_save(),
+                |s| s.child(self.reminder_actions(item, cx)),
+            )
             .when(!self.visit.photos.is_empty(), |s| {
                 s.child(text_style::section("From this visit").pt_2())
             })
-            .children(self.visit.photos.chunks(3).enumerate().map(|(row, group)| {
+            .children(self.visit.gallery_order.chunks(3).map(|group| {
                 div()
                     .flex()
                     .gap_2()
-                    .children(group.iter().enumerate().map(|(col, photo)| {
-                        let ix = row * 3 + col;
+                    .children(group.iter().map(|&ix| {
+                        let photo = &self.visit.photos[ix];
                         div()
                             .id(("pick-site-photo", ix))
                             .role(Role::Button)
-                            .aria_label(format!("Preview {}", photo.file))
+                            .aria_label(photo.with_check_label(format!("Preview {}", photo.file)))
+                            .relative()
                             .focusable()
                             .tab_stop(true)
                             .cursor_pointer()
@@ -235,9 +300,12 @@ impl Landing {
                                     .rounded_md()
                                     .object_fit(ObjectFit::Cover),
                             )
+                            .children(photo.photo_badge(false))
                             .on_click(cx.listener(move |this, _, win, cx| {
-                                if let Some(popup) = &mut this.source_popup {
-                                    popup.selected_photo = Some(ix);
+                                if let Some(popup) = &mut this.nav.source {
+                                    popup.selected_photo =
+                                        this.visit.photos.get(ix).map(|p| p.key.clone());
+                                    popup.scroll.set_offset(Default::default());
                                     win.focus(&popup.close_focus, cx);
                                 }
                                 cx.notify();
@@ -258,20 +326,19 @@ impl Landing {
         let insets = window.insets();
         let safe = insets.safe_area;
         let width = viewport.width - safe.left - safe.right;
-        let keyboard = if insets.ime.bottom > safe.bottom {
-            insets.ime.bottom
-        } else {
-            px(0.)
-        };
-        let available: f32 = (viewport.height - safe.top - safe.bottom.max(keyboard)).into();
+        let keyboard = (crate::keyboard_inset(window) - safe.bottom).max(px(0.));
+        let available: f32 = (viewport.height - safe.top - safe.bottom - keyboard).into();
         let sheet = width < px(600.) || keyboard > px(0.);
 
         let value = answer(item);
         let has_source = source_count(item) > 0;
-        let editable =
-            self.pane == Pane::Checklist && item.status == Status::Filled && self.can_save();
+        let editable = popup.slot.is_none()
+            && self.nav.pane == Pane::Checklist
+            && item.status == Status::Filled
+            && self.can_save();
         let choices = item.choices().filter(|_| {
-            self.pane == Pane::Checklist
+            popup.slot.is_none()
+                && self.nav.pane == Pane::Checklist
                 && self.can_save()
                 && (item.status == Status::Filled || item.entered_at.is_some())
         });
@@ -288,36 +355,39 @@ impl Landing {
                 s.children(self.reported_notice(popup.index, cx))
             })
             .when(
-                choices.is_none()
+                !picking
+                    && choices.is_none()
                     && !value.is_empty()
                     && !popup.editing
                     && item.status == Status::Filled,
                 |s| {
                     s.child(div().pb_2().child(self.linked_text(
                         "popup-value",
-                        value,
+                        &value,
                         text_style::SECTION,
                         INK,
-                        Some(popup.index),
                         cx,
                     )))
                 },
             )
+            .when(!picking && !popup.editing, |s| {
+                s.children(self.field_help(item, true, cx))
+            })
             .when_some(choices, |s, options| {
                 s.child(self.choice_controls(popup.index, item, options, cx).mb_2())
             })
             .when(editable && item.text_rows().is_some(), |s| {
-                let Some(input) = self.field_inputs.get(&item.id).cloned() else {
+                let Some(input) = self.checklist_state.inputs.get(&item.id).cloned() else {
                     return s;
                 };
                 if popup.editing {
-                    s.child(self.entry(&item.id, input, cx).pb_3())
+                    s.child(self.entry(item, input, cx).pb_3())
                 } else {
                     s.child(
                         button("edit-answer", "Edit answer")
                             .child(text_style::action("Edit answer", BLUE))
                             .on_click(cx.listener(move |this, _, win, cx| {
-                                if let Some(popup) = &mut this.source_popup {
+                                if let Some(popup) = &mut this.nav.source {
                                     popup.editing = true;
                                     win.focus(&input.focus_handle(cx), cx);
                                     win.request_virtual_keyboard();
@@ -332,14 +402,11 @@ impl Landing {
                 !picking && item.status != Status::Filled && self.checklist_state.review.is_none(),
                 |s| {
                     s.when_some(item.note.clone(), |s, note| {
-                        s.child(div().pb_2().child(self.linked_text(
-                            "popup-note",
-                            note,
-                            text_style::BODY,
-                            MUTED,
-                            Some(popup.index),
-                            cx,
-                        )))
+                        s.child(
+                            self.linked_text("answer-note", &note, 14., MUTED, cx)
+                                .line_height(px(20.))
+                                .pb_2(),
+                        )
                     })
                 },
             )
@@ -350,34 +417,79 @@ impl Landing {
                 !picking && !has_source && crate::checklist::is_open(item.status),
                 |s| s.child(text_style::body("No source cited.", MUTED)),
             );
+        let content = content.when(!picking && item.checked() && item.was_conflict(), |s| {
+            s.children(
+                self.visit
+                    .notes
+                    .iter()
+                    .filter(|n| {
+                        n.level.eq_ignore_ascii_case("high")
+                            && self.visit.flag_targets(&n.text).contains(&popup.index)
+                    })
+                    .enumerate()
+                    .map(|(i, n)| {
+                        self.linked_text(("answer-risk", i), &n.text, 14., INK, cx)
+                            .line_height(px(20.))
+                            .py_2()
+                    }),
+            )
+        });
         let content = content.when(
             !picking
                 && item.entered_at.is_some()
                 && item.capture_slot.is_none()
                 && !popup.editing
-                && self.pane == Pane::Checklist
+                && matches!(self.nav.pane, Pane::Checklist | Pane::Visit)
                 && self.can_save(),
             |s| {
                 let field = item.id.clone();
-                let restore = if customer_reported::checked(item) {
-                    "Undo check"
-                } else {
-                    "Restore visit answer"
+                let previous = item.recorded_values().join(" · ");
+                let (detail, action) = match item.initial_status() {
+                    // "Mark as checked" kept the customer's value. Undo brings the pill back.
+                    _ if customer_reported::checked(item) => {
+                        (customer_reported::LABEL.to_owned(), "Undo check")
+                    }
+                    Status::Missing | Status::NotApplicable => {
+                        ("No previous answer".to_owned(), "Remove my answer")
+                    }
+                    Status::Conflict => (
+                        "The original sources disagree".to_owned(),
+                        "Reopen conflict",
+                    ),
+                    Status::NeedsHuman => (
+                        "The original answer needs review".to_owned(),
+                        "Reopen review",
+                    ),
+                    Status::Filled if previous.is_empty() => {
+                        ("No options selected".into(), "Restore original selection")
+                    }
+                    Status::Filled => (previous, "Restore original answer"),
                 };
                 s.child(
-                    button("restore-answer", restore)
-                        .self_start()
-                        .px_2()
-                        .child(text_style::action(restore, BLUE))
-                        .on_click(cx.listener(move |this, _, win, cx| {
-                            this.close_source(win, cx);
-                            this.save_text_answer(&field, "", cx);
-                        })),
+                    div()
+                        .flex()
+                        .flex_col()
+                        .items_start()
+                        .pt_3()
+                        .border_t_1()
+                        .border_color(rgb(LINE))
+                        .child(label("Before your edit", 13., MUTED))
+                        .child(label(detail, 15., INK).line_height(px(21.)).pt_1())
+                        .child(
+                            button("restore-answer", action)
+                                .rounded_md()
+                                .hover(|s| s.bg(rgb(TINT)))
+                                .child(label(action, 14., 0x2350c8))
+                                .on_click(cx.listener(move |this, _, win, cx| {
+                                    this.close_source(win, cx);
+                                    this.save_text_answer(&field, "", cx);
+                                })),
+                        ),
                 )
             },
         );
         let draggable = sheet && !popup.editing;
-        let offset = self.swipe.offset(Surface::Sheet, window, cx);
+        let offset = self.nav.swipe.offset(Surface::Sheet, window, cx);
         let panel = div()
             .id("source-dialog")
             .when(draggable, |s| {
@@ -398,12 +510,14 @@ impl Landing {
                 s.on_back_gesture(cx.listener(Self::edge_back))
             })
             .role(Role::Dialog)
-            .aria_label(if picking {
+            .aria_label(if popup.removal.is_some() {
+                "Review photo links".to_owned()
+            } else if picking {
                 format!("Add photo for {}", popup.title)
             } else {
                 format!("Sources for {}", popup.title)
             })
-            .track_focus(&self.modal_focus)
+            .track_focus(&self.focus.modal)
             .occlude()
             .flex()
             .flex_col()
@@ -437,10 +551,20 @@ impl Landing {
                             .pt_2()
                             .flex_shrink_0()
                             .child(
-                                text_style::title(popup.title.clone())
-                                    .flex_1()
-                                    .min_w_0()
-                                    .py_2(),
+                                label(
+                                    if popup.removal.is_some() {
+                                        "Delete from visit?".to_owned()
+                                    } else {
+                                        popup.title.clone()
+                                    },
+                                    17.,
+                                    INK,
+                                )
+                                .font_weight(FontWeight::SEMIBOLD)
+                                .flex_1()
+                                .min_w_0()
+                                .py_2()
+                                .line_height(px(22.)),
                             )
                             .child(
                                 button("close-source", "Close source")

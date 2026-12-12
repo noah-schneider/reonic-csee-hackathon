@@ -1,0 +1,95 @@
+{
+  "id": "case-212",
+  "category": "holdout",
+  "language": "en",
+  "trades": "ph",
+  "registration": "limited",
+  "visit_date": "2026-06-03",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "38985898-169d-44b2-8b58-20e571e8765e"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97"
+      },
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration_pending",
+        "field": "p14a",
+        "trade": "h",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration_pending",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+        "title": "Competing offer received?",
+        "group": "gap",
+        "field": "competitor",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287",
+        "title": "Photo of the service connection box",
+        "group": "view",
+        "field": "hak_ph",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "e38f2040-5ad2-462f-8bc6-6a44b1dc9762",
+        "title": "Is the building listed (heritage protection)?",
+        "group": "control",
+        "field": "listed",
+        "trade": "p",
+        "status": "filled",
+        "value": "5f14b66f-ab89-4d37-acaa-bddc0666d4fd"
+      },
+      {
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "group": "dispute",
+        "field": "hotwater",
+        "trade": "h",
+        "status": "conflict",
+        "value": [
+          "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+        ]
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

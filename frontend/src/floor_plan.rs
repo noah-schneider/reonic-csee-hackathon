@@ -338,7 +338,7 @@ impl Landing {
 
     fn close_floor_plan(&mut self, win: &mut Window, cx: &mut Context<Self>) {
         if let Some(viewer) = self.floor_plan.viewer.take() {
-            win.focus(viewer.trigger.as_ref().unwrap_or(&self.root_focus), cx);
+            win.focus(viewer.trigger.as_ref().unwrap_or(&self.focus.root), cx);
             cx.notify();
         }
     }
@@ -592,7 +592,7 @@ impl Landing {
         Some(
             div()
                 .id("floor-plan-viewer")
-                .track_focus(&self.modal_focus)
+                .track_focus(&self.focus.modal)
                 .role(Role::Dialog)
                 .aria_label(format!("Floor plan, {}", plan.filename))
                 .absolute()

@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Bautzen",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 2.0,
+      "text": "Could you talk me through the job while I put these shoe covers on?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 10.3,
+      "text": "A solar array for the bungalow and a battery to run the lights in the evenings. No heating work."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 19.7,
+      "text": "Where do you keep the electricity meter?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 23.0,
+      "text": "Behind that grey door in the passage with all the wood. The caretaker took the only key home."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 88.7,
+      "text": "I'll record where the cupboard is from the outside. Can he come back?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 97.7,
+      "text": "Tomorrow morning, yes. He'll send the meter display then."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 102.8,
+      "text": "Have the network people settled the reduced charge and how the controller connects?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 110.7,
+      "text": "No, the choice of module is still up in the air. They're also waiting on the electrician before deciding the control box connection."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 156.1,
+      "text": "What size of solar installation are you thinking?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 162.6,
+      "text": "Six kilowatts peak. I've kept the old chimney on purpose so I know there isn't much room."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 170.0,
+      "text": "Do you want me to get in touch with the roofer?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 174.7,
+      "text": "That would be helpful. My handwriting on that note is terrible."
+    }
+  ]
+}

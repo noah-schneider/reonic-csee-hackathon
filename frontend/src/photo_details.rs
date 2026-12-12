@@ -1,10 +1,10 @@
 use crate::{
     INK, LINE, Landing, MUTED, Pane, TINT, WHITE, api, button, checklist, checklist_fields,
     field_input::FieldInput,
-    icon, text_style,
+    icon, label, text_style,
     visit::{AnswerControl, Evidence, Item, Photo, Status, Visit},
 };
-use gpui::{Context, Div, Focusable, ScrollAnchor, div, prelude::*, px, rgb};
+use gpui::{Context, Div, Focusable, FontWeight, ScrollAnchor, div, prelude::*, px, rgb};
 
 const LINK: u32 = 0x2350c8;
 const CAUTION: u32 = 0x855307;
@@ -15,18 +15,6 @@ impl Photo {
             .as_ref()
             .and_then(|o| o.hazards.as_deref())
             .unwrap_or_default()
-    }
-
-    fn defects(&self) -> &[String] {
-        self.observation
-            .as_ref()
-            .and_then(|o| o.quality_defects.as_deref())
-            .unwrap_or_default()
-    }
-
-    /// Upload feedback uses the same calm check as the gallery.
-    pub(super) fn quality_warning(&self) -> Option<crate::photo_checks::PhotoCheck> {
-        self.check("")
     }
 }
 
@@ -51,84 +39,26 @@ impl Visit {
 impl Landing {
     pub(super) fn photo_details(&self, photo: &Photo, cx: &mut Context<Self>) -> Div {
         let mut content = div().flex().flex_col().pb_4().pt_1();
-        let index = self.photo;
-        let open = self.photo_checks_open;
-        let findings = photo.defects().to_vec();
-        if let Some(line) = self.photo_check_line(index, cx) {
-            content = content.child(line);
-            if findings.len() > 1 {
-                content = content
-                    .child(
-                        button("photo-quality", "All photo findings")
-                            .aria_expanded(open)
-                            .self_start()
-                            .min_h(px(32.))
-                            .px_1()
-                            .gap_1()
-                            .rounded_md()
-                            .hover(|s| s.bg(rgb(TINT)))
-                            .child(text_style::meta(format!(
-                                "All findings ({})",
-                                findings.len()
-                            )))
-                            .child(icon(
-                                if open {
-                                    include_bytes!("../assets/icons/chevron-up.svg")
-                                } else {
-                                    include_bytes!("../assets/icons/chevron-down.svg")
-                                },
-                                13.,
-                                MUTED,
-                            ))
-                            .on_click(cx.listener(move |this, _, _, cx| {
-                                this.photo_checks_open = !open;
-                                cx.notify();
-                            })),
-                    )
-                    .when(open, |s| {
-                        s.children(
-                            findings
-                                .into_iter()
-                                .map(|d| text_style::meta(d).pl_1().pb_1()),
-                        )
-                    });
-            }
-        }
-        if let Some(other) = photo.repeats()
-            && let Some(position) = self
-                .visit
-                .photos
-                .iter()
-                .position(|p| p.key == other || p.file == other)
-        {
-            let name = self.visit.photo_label(&self.visit.photos[position].file);
-            content = content.child(
-                button("similar-photo", format!("Same view as {name}"))
-                    .self_start()
-                    .min_h(px(36.))
-                    .px_1()
-                    .rounded_md()
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(text_style::meta(format!("Same view as {name}")))
-                    .on_click(cx.listener(move |this, _, _, cx| this.select_photo(position, cx))),
-            );
-        }
+        content = content
+            .children(self.photo_check(photo, cx))
+            .child(self.photo_marks(photo, cx));
         let file = photo.file.clone();
         let id = photo.id.clone();
         let enabled = self.can_save() && self.media.mode == "idle";
-        let note = self.photo_notes.get(&photo.file);
+        let note = self.gallery.notes.get(&photo.file);
         if let Some(input) = note {
             let text = input.read(cx).text().trim().to_owned();
             let ready = enabled && !text.is_empty();
             content = content.child(
                 div()
                     .id("edit-note")
-                    .anchor_scroll(self.note_anchor.clone())
+                    .anchor_scroll(self.gallery.note_anchor.clone())
                     .flex()
                     .flex_col()
                     .gap_1()
                     .pt_1()
                     .child(input.clone())
+                    .children(self.mark_action(photo, enabled, cx))
                     .child(
                         div()
                             .flex()
@@ -142,9 +72,9 @@ impl Landing {
                                     .hover(|s| s.bg(rgb(TINT)))
                                     .child(text_style::action("Cancel", MUTED))
                                     .on_click(cx.listener(move |this, _, win, cx| {
-                                        this.photo_notes.remove(&file);
+                                        this.gallery.notes.remove(&file);
                                         win.dismiss_virtual_keyboard();
-                                        win.focus(&this.photo_focus, cx);
+                                        win.focus(&this.focus.photo, cx);
                                         cx.notify();
                                     })),
                             )
@@ -161,7 +91,7 @@ impl Landing {
                                         s.hover(|s| s.bg(rgb(0x36363d))).on_click(cx.listener(
                                             move |this, _, win, cx| {
                                                 win.dismiss_virtual_keyboard();
-                                                win.focus(&this.photo_focus, cx);
+                                                win.focus(&this.focus.photo, cx);
                                                 this.add_source(
                                                     api::Upload {
                                                         transcript: None,
@@ -210,25 +140,26 @@ impl Landing {
                                     });
                                     cx.observe(&input, |_, _, cx| cx.notify()).detach();
                                     win.focus(&input.focus_handle(cx), cx);
-                                    this.photo_notes.insert(file.clone(), input);
-                                    let handle = if this.wide {
-                                        &this.gallery_scroll
+                                    this.gallery.notes.insert(file.clone(), input);
+                                    let handle = if this.nav.wide {
+                                        &this.gallery.scroll
                                     } else {
-                                        &this.pane_scroll[Pane::Photos as usize]
+                                        &this.nav.scroll[Pane::Photos as usize]
                                     };
                                     let anchor = ScrollAnchor::for_handle(handle.clone());
-                                    this.note_anchor = Some(anchor.clone());
+                                    this.gallery.note_anchor = Some(anchor.clone());
                                     crate::find::scroll_to_anchor(anchor, win);
                                     cx.notify();
                                 })),
                         )
                     })
+                    .children(self.mark_action(photo, enabled, cx))
                     .when(self.connection.saving, |s| {
                         s.child(text_style::body("Saving…", MUTED))
                     }),
             );
         }
-        for (n, source) in self
+        for (i, source) in self
             .visit
             .documents
             .iter()
@@ -249,61 +180,25 @@ impl Landing {
                     }))
                     .child(
                         self.linked_text(
-                            ("photo-note-text", n),
+                            ("photo-note", i),
                             source
                                 .text
-                                .clone()
-                                .unwrap_or_else(|| self.recording_status().into()),
-                            text_style::BODY,
+                                .as_deref()
+                                .unwrap_or_else(|| self.recording_status()),
+                            15.,
                             INK,
-                            None,
                             cx,
-                        ),
+                        )
+                        .line_height(px(21.)),
                     ),
             );
         }
-        let related = self
-            .visit
-            .items
-            .iter()
-            .enumerate()
-            .filter(|(_, item)| self.visit.cited_by(photo, item))
-            .collect::<Vec<_>>();
-        let heading = |title| text_style::section(title).pt_3().pb_1();
-        if !related.is_empty() {
-            content = content.child(heading("Checklist answers"));
-        }
-        for (index, item) in related {
-            let title = checklist_fields::detail_title(item).to_owned();
-            let value = match item.status {
-                Status::Filled if !item.values.is_empty() => checklist::answer(item),
-                Status::Conflict => "Resolve conflict".into(),
-                _ => "Check on site".into(),
-            };
-            content = content.child(
-                button(("photo-answer", index), format!("{title}, {value}"))
-                    .w_full()
-                    .gap_2()
-                    .py_1()
-                    .rounded_md()
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(text_style::body(title, INK).flex_1().min_w_0())
-                    .child(
-                        text_style::body(value, LINK)
-                            .max_w(gpui::relative(0.52))
-                            .min_w_0()
-                            .text_align(gpui::TextAlign::Right),
-                    )
-                    .child(icon(
-                        include_bytes!("../assets/icons/chevron-right.svg"),
-                        14.,
-                        MUTED,
-                    ))
-                    .on_click(
-                        cx.listener(move |this, _, win, cx| this.go_to_field(index, win, cx)),
-                    ),
-            );
-        }
+        let heading = |title| {
+            label(title, 15., INK)
+                .font_weight(FontWeight::SEMIBOLD)
+                .pt_3()
+                .pb_1()
+        };
         let mut first = true;
         if let Some(readings) = photo
             .observation
@@ -345,13 +240,119 @@ impl Landing {
                 );
             }
         }
-        if !photo.hazards().is_empty() {
-            content = content.child(heading("Site risks")).children(
-                photo
-                    .hazards()
-                    .iter()
-                    .map(|text| text_style::body(text.clone(), CAUTION).py_1()),
+        // While resolving a field, keep the photo pane about this file. The
+        // task column gathers the context of *all* photos for that field.
+        if !(self.nav.wide
+            && self.nav.pane == Pane::Checklist
+            && self.checklist_state.review.is_some())
+        {
+            content = content.child(self.photo_context(&[photo], None, cx));
+        }
+        content
+    }
+
+    pub(super) fn review_photo_context(&self, index: usize, cx: &mut Context<Self>) -> Div {
+        let item = &self.visit.items[index];
+        let files = checklist::photo_sources(item);
+        let photos = self
+            .visit
+            .photos
+            .iter()
+            .filter(|photo| {
+                files.contains(&photo.key.as_str())
+                    || item
+                        .photos
+                        .iter()
+                        .any(|(_, names)| names.contains(&photo.key))
+            })
+            .collect::<Vec<_>>();
+        self.photo_context(&photos, Some(index), cx)
+    }
+
+    fn photo_context(
+        &self,
+        photos: &[&Photo],
+        field: Option<usize>,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let mut content = div().flex().flex_col();
+        if photos.is_empty() {
+            return content;
+        }
+        let related = self
+            .visit
+            .items
+            .iter()
+            .enumerate()
+            .filter(|(ix, item)| {
+                Some(*ix) != field
+                    && item.title != "Photo quality check"
+                    && photos.iter().any(|photo| self.visit.cited_by(photo, item))
+            })
+            .collect::<Vec<_>>();
+        let heading = |title| {
+            label(title, 15., INK)
+                .font_weight(FontWeight::SEMIBOLD)
+                .pt_3()
+                .pb_1()
+        };
+        if !related.is_empty() {
+            content = content.child(heading("Related fields"));
+        }
+        for (index, item) in related {
+            let title = checklist_fields::detail_title(item).to_owned();
+            let value = match item.status {
+                Status::Filled if !item.values.is_empty() => checklist::answer(item),
+                Status::Conflict => "Resolve conflict".into(),
+                _ => "Check on site".into(),
+            };
+            content = content.child(
+                button(("photo-answer", index), format!("{title}, {value}"))
+                    .w_full()
+                    .gap_2()
+                    .py_1()
+                    .rounded_md()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(
+                        label(title, 14., INK)
+                            .flex_1()
+                            .min_w_0()
+                            .line_height(px(19.)),
+                    )
+                    .child(
+                        label(value, 14., LINK)
+                            .max_w(gpui::relative(0.52))
+                            .min_w_0()
+                            .line_height(px(19.))
+                            .text_align(gpui::TextAlign::Right),
+                    )
+                    .child(icon(
+                        include_bytes!("../assets/icons/chevron-right.svg"),
+                        14.,
+                        MUTED,
+                    ))
+                    .on_click(
+                        cx.listener(move |this, _, win, cx| this.go_to_field(index, win, cx)),
+                    ),
             );
+        }
+        let mut hazards = Vec::new();
+        for photo in photos {
+            for text in photo.hazards() {
+                if !hazards.contains(&text) {
+                    hazards.push(text)
+                }
+            }
+        }
+        if !hazards.is_empty() {
+            content =
+                content
+                    .child(heading("Site risks"))
+                    .children(hazards.into_iter().enumerate().map(|(i, text)| {
+                        self.linked_text(("photo-hazard", i), text, 14., CAUTION, cx)
+                            .line_height(px(20.))
+                            .py_1()
+                    }));
         }
         content
     }
@@ -363,26 +364,23 @@ mod tests {
     use crate::visit::{Observation, Quality};
 
     #[test]
-    fn upload_checks_are_available_before_analysis() {
+    fn upload_checks_are_available_before_analysis_and_duplicates_stay_visible() {
         let mut visit = Visit::load(0);
         let photo = &mut visit.photos[0];
-        assert!(photo.quality_warning().is_none());
+        assert_eq!(photo.quality_warning(), None);
         photo.quality = Some(Quality {
             likely_blurry: true,
             ..Default::default()
         });
-        assert!(photo.quality_warning().unwrap().problem.contains("blurred"));
+        assert!(photo.quality_warning().unwrap().contains("blur"));
+        photo.quality.as_mut().unwrap().likely_dark = true;
+        assert!(photo.quality_warning().unwrap().contains("light"));
+        photo.quality.as_mut().unwrap().exact_duplicate = true;
         photo.observation = Some(Observation {
-            usable: Some(false),
-            pixel_stats: Some(Quality {
-                likely_dark: true,
-                ..Default::default()
-            }),
+            pixel_stats: Some(Quality::default()),
             ..Default::default()
         });
-        let check = photo.quality_warning().unwrap();
-        assert_eq!(check.level, crate::photo_checks::Level::Retake);
-        assert!(check.advice.contains("light"));
+        assert!(photo.quality_warning().unwrap().contains("Duplicate"));
     }
 
     #[test]

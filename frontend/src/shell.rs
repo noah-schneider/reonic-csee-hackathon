@@ -1,0 +1,533 @@
+//! Window layout and input routing. Keep focus handles alive across visit switches.
+use super::*;
+
+pub(super) struct Focus {
+    pub root: FocusHandle,
+    pub modal: FocusHandle,
+    pub agenda: FocusHandle,
+    pub photo: FocusHandle,
+}
+
+impl Focus {
+    pub(super) fn new(window: &mut Window, cx: &mut Context<Landing>) -> Self {
+        let root = cx.focus_handle();
+        window.focus(&root, cx);
+        Self {
+            root,
+            modal: cx.focus_handle(),
+            agenda: cx.focus_handle().tab_stop(true),
+            photo: cx.focus_handle().tab_stop(true),
+        }
+    }
+}
+
+#[derive(Default)]
+pub(super) struct Navigation {
+    pub pane: Pane,
+    pub swipe: gestures::Swipe,
+    pub wide: bool,
+    pub source: Option<source_popup::SourcePopup>,
+    pub find: Option<find::Find>,
+    pub scroll: [ScrollHandle; 4],
+}
+
+impl Landing {
+    fn move_focus(&self, forward: bool, window: &mut Window, cx: &mut Context<Self>) {
+        // GPUI's tab order wraps. Skip controls behind the dialog in either direction.
+        let mut first_outside = None;
+        loop {
+            if forward {
+                window.focus_next(cx);
+            } else {
+                window.focus_prev(cx);
+            }
+            if !(self.schedule.open
+                || self.nav.source.is_some()
+                || self.gallery.enlarged.is_some()
+                || self.gallery.comparison.is_some()
+                || self.gallery.editor.is_some())
+                || self.focus.modal.contains_focused(window, cx)
+            {
+                return;
+            }
+            let focused = window.focused(cx);
+            if focused.is_none() || focused == first_outside {
+                window.focus(&self.focus.modal, cx);
+                return;
+            }
+            if first_outside.is_none() {
+                first_outside = focused;
+            }
+        }
+    }
+}
+
+impl Render for Landing {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let safe = window.insets().safe_area;
+        let width: f32 = (window.viewport_size().width - safe.left - safe.right).into();
+        let height: f32 = (window.viewport_size().height - safe.top - safe.bottom).into();
+        if (self.talk.open && (!self.talk.compact || self.connection.loading || self.day.visible))
+            || (self.day.visible
+                && !self.connection.empty
+                && (!self.schedule.choices.is_empty()
+                    || !self.visit.id.is_empty()
+                    || (self.connection.reconnecting && self.day.cached())))
+        {
+            if !self.talk.open {
+                self.remember_step(false);
+            }
+            let content = if self.talk.open {
+                self.voice_view(width, height, cx)
+            } else {
+                self.day_view(width, cx)
+            };
+            let available = height - f32::from(keyboard_inset(window) - safe.bottom);
+            return div()
+                .id("daily-shell")
+                .size_full()
+                .relative()
+                .pt(safe.top)
+                .pb(keyboard_inset(window))
+                .pl(safe.left)
+                .pr(safe.right)
+                .font_family("Geist")
+                .bg(rgb(WHITE))
+                .track_focus(&self.focus.root)
+                .key_context("SiteVisits")
+                .on_action(cx.listener(|this, _: &Dismiss, win, cx| {
+                    if this.talk.open {
+                        this.stop_talk(cx);
+                    } else if this.schedule.open {
+                        this.go_back(win, cx);
+                    }
+                }))
+                .on_action(
+                    cx.listener(|this, _: &FocusNext, win, cx| this.move_focus(true, win, cx)),
+                )
+                .on_action(
+                    cx.listener(|this, _: &FocusPrevious, win, cx| this.move_focus(false, win, cx)),
+                )
+                .child(
+                    div()
+                        .id(if self.talk.open {
+                            "voice-page"
+                        } else {
+                            "day-page"
+                        })
+                        .size_full()
+                        .overflow_y_scroll()
+                        .child(div().w_full().flex().justify_center().child(content)),
+                )
+                .when(self.schedule.open, |s| {
+                    s.child(self.calendar_popover(width, available, safe.top, cx))
+                })
+                .into_any_element();
+        }
+        if self.connection.loading || self.connection.empty || self.visit.id.is_empty() {
+            let available = height - f32::from(keyboard_inset(window) - safe.bottom);
+            if self.connection.empty && !self.connection.loading && self.schedule.editor.is_none() {
+                self.appointment_form(true, window, cx);
+            }
+            if self.connection.empty && !self.connection.loading {
+                self.remember_step(false);
+            }
+            return div()
+                .id("first-visit-page")
+                .size_full()
+                .pt(safe.top)
+                .pb(keyboard_inset(window))
+                .pl(safe.left)
+                .pr(safe.right)
+                .font_family("Geist")
+                .bg(rgb(WHITE))
+                .track_focus(&self.focus.root)
+                .key_context("SiteVisits")
+                .on_action(cx.listener(|this, _: &Dismiss, win, cx| this.go_back(win, cx)))
+                .on_action(
+                    cx.listener(|this, _: &FocusNext, win, cx| this.move_focus(true, win, cx)),
+                )
+                .on_action(
+                    cx.listener(|this, _: &FocusPrevious, win, cx| this.move_focus(false, win, cx)),
+                )
+                .child(self.loading_screen(available, cx))
+                .when(self.schedule.open, |s| {
+                    s.child(self.calendar_popover(width, available, safe.top, cx))
+                })
+                .into_any_element();
+        }
+        let wide = width >= 900.;
+        self.nav.wide = wide;
+        let phone = width < 600.;
+        let rail = width >= 768. || (width >= 600. && height < 540.);
+        self.reveal_editor(window, cx);
+        let keyboard_open = keyboard_inset(window) > safe.bottom
+            || (phone && height < 580. && self.checklist_state.editing.is_some());
+        let content_width = width.clamp(1., if rail { 1496. } else { 768. });
+        let work_width = content_width - if rail { 90. } else { 0. };
+        let split = self.nav.pane == Pane::Checklist
+            && width >= 1200.
+            && self.media.mode != "loading"
+            && (self.has_results() || !self.checklist_state.is_index());
+        let directory_width = if split {
+            (work_width * 0.225).clamp(288., 320.)
+        } else {
+            0.
+        };
+        if split && self.checklist_state.is_index() && self.has_results() {
+            self.checklist_state.page =
+                checklist_navigation::Page::initial_detail(&self.visit.items);
+        }
+        self.remember_step(split);
+        let gallery_width = if wide {
+            let available = work_width - directory_width;
+            (available * if split { 0.54 } else { 0.58 }).min(available - 396.)
+        } else {
+            work_width
+        };
+        // Leave space wherever the floating toolbar would cover the work column.
+        let capture_visible = self.talk.open
+            || media::SUPPORTED
+                && (matches!(
+                    self.media.mode.as_str(),
+                    "recording" | "playing" | "requesting"
+                ) || (self.nav.find.is_none()
+                    && !self.follow_up.open
+                    && !(self.nav.pane == Pane::Checklist
+                        && (self.checklist_state.review.is_some()
+                            || (self.first_capture() && self.checklist_state.is_index())))));
+        let dock_space = if self.talk.open && keyboard_open {
+            keyboard_inset(window) - safe.bottom + px(60.)
+        } else if keyboard_open {
+            keyboard_inset(window) - safe.bottom
+                + if self.media.mode == "recording" {
+                    px(62.)
+                } else {
+                    px(0.)
+                }
+        } else if wide && capture_visible {
+            px(80.)
+        } else if !rail && capture_visible {
+            px(132.)
+        } else if !rail || capture_visible {
+            px(66.)
+        } else {
+            px(0.)
+        };
+        let gallery_height = if wide {
+            (height - 495.).clamp(gallery_width * 0.40, gallery_width * 0.81)
+        } else {
+            // Reserve the header, photo controls, two caption lines, filename and thumbnails.
+            (height - f32::from(dock_space) - 392.)
+                .min(width * 0.94)
+                .clamp(152., 600.)
+        };
+        let pane = self.nav.pane;
+        let toolbar = if let Some(find) = &self.nav.find {
+            Some(self.find_bar(find, cx))
+        } else {
+            match pane {
+                Pane::Checklist => Some(self.checklist_bar(split, width, cx)),
+                Pane::Audio => Some(self.assistant_bar(cx)),
+                Pane::Visit if self.follow_up.open => Some(self.follow_up_bar(cx)),
+                Pane::Visit if self.handover.open => Some(self.handover_bar(cx)),
+                Pane::Visit | Pane::Photos => None,
+            }
+        };
+        let page_offset = self.nav.swipe.offset(Surface::Work, window, cx);
+        let browsing = self.gallery.comparison.is_none()
+            && self.gallery.editor.is_none()
+            && self.gallery.enlarged.is_none()
+            && !self.schedule.open
+            && self.nav.source.is_none();
+        let body = div()
+            .id(("work-scroll", pane as usize))
+            .min_h_0()
+            .flex_1()
+            .overflow_y_scroll()
+            .restrict_scroll_to_axis()
+            .track_scroll(if let Some(find) = &self.nav.find {
+                &find.scroll
+            } else if pane == Pane::Visit && self.follow_up.open {
+                &self.follow_up.scroll
+            } else if pane == Pane::Visit && self.handover.open {
+                &self.handover.scroll
+            } else if pane == Pane::Checklist
+                && let Some(review) = &self.checklist_state.review
+            {
+                &review.scroll
+            } else if pane == Pane::Checklist && self.checklist_state.is_index() {
+                &self.checklist_state.index_scroll
+            } else {
+                &self.nav.scroll[pane as usize]
+            })
+            .child(if let Some(find) = &self.nav.find {
+                self.find_results(find, cx)
+            } else {
+                match pane {
+                    Pane::Visit if self.follow_up.open => self.follow_up_page(height, cx),
+                    Pane::Visit if self.handover.open => self.handover_page(cx),
+                    Pane::Visit => self.visit_overview(cx),
+                    Pane::Photos => div()
+                        .flex()
+                        .flex_col()
+                        .when(wide, |s| {
+                            s.child(
+                                back_button("Return from photos").on_click(
+                                    cx.listener(|this, _, win, cx| this.go_back(win, cx)),
+                                ),
+                            )
+                            .child(self.photo_index(cx))
+                        })
+                        .when(!wide, |s| {
+                            s.child(self.gallery(gallery_width, gallery_height, phone, window, cx))
+                        }),
+                    Pane::Audio => div().p_4().child(self.meeting_assistant(cx)),
+                    Pane::Checklist => div()
+                        .px(px(if phone { 16. } else { 24. }))
+                        .when(!self.checklist_state.is_index(), |s| s.pb_5())
+                        .child(self.render_checklist(phone, window, cx)),
+                }
+            })
+            // The six-second Undo action floats above the dock. Give the
+            // last field room to scroll clear of it without resizing the
+            // viewport and moving the tap target when the notice expires.
+            .when(
+                !keyboard_open
+                    && self.nav.find.is_none()
+                    && matches!(pane, Pane::Checklist | Pane::Visit),
+                |s| s.child(div().h(px(52.)).flex_shrink_0()),
+            )
+            .mb(dock_space);
+        div()
+            .id("site-visits")
+            .relative()
+            .pt(safe.top)
+            .pb(safe.bottom)
+            .pl(safe.left)
+            .pr(safe.right)
+            .track_focus(&self.focus.root)
+            .key_context("SiteVisits")
+            .on_action(cx.listener(|this, _: &FindInVisit, window, cx| {
+                if this.gallery.editor.is_none() {
+                    this.start_find(window, cx)
+                }
+            }))
+            .on_action(cx.listener(|this, _: &Dismiss, win, cx| this.go_back(win, cx)))
+            .when(browsing && self.has_detail() && !split, |s| {
+                s.on_back_gesture(cx.listener(Self::edge_back))
+            })
+            .on_action(
+                cx.listener(|this, _: &FocusNext, window, cx| this.move_focus(true, window, cx)),
+            )
+            .on_action(
+                cx.listener(|this, _: &FocusPrevious, window, cx| {
+                    this.move_focus(false, window, cx)
+                }),
+            )
+            .size_full()
+            .flex()
+            .flex_col()
+            .items_center()
+            .bg(rgb(WHITE))
+            .font_family("Geist")
+            .text_color(rgb(INK))
+            .child(self.header(phone, width, cx).flex_shrink_0())
+            .child(
+                div()
+                    .w_full()
+                    .min_h_0()
+                    .flex_1()
+                    .flex()
+                    .justify_center()
+                    .bg(rgb(PAPER))
+                    .child(
+                        div()
+                            .w(px(content_width))
+                            .size_full()
+                            .max_w(px(content_width))
+                            .flex()
+                            .min_h_0()
+                            .bg(rgb(WHITE))
+                            .when(width > content_width, |s| {
+                                s.border_x_1().border_color(rgb(LINE))
+                            })
+                            .when(rail, |s| s.child(self.navigation(true, cx)))
+                            .when(split, |s| {
+                                s.child(self.directory_panel(directory_width, cx))
+                            })
+                            .child(
+                                div()
+                                    .min_w_0()
+                                    .min_h_0()
+                                    .flex_1()
+                                    .flex()
+                                    .flex_col()
+                                    .overflow_hidden()
+                                    .when(
+                                        browsing
+                                            && !keyboard_open
+                                            && self.nav.find.is_none()
+                                            && pane != Pane::Photos,
+                                        |s| {
+                                            s.on_scroll(cx.listener(|this, event, win, cx| {
+                                                this.pan(Surface::Work, event, win, cx)
+                                            }))
+                                        },
+                                    )
+                                    .child(
+                                        div()
+                                            .relative()
+                                            .left(page_offset.x)
+                                            .flex_1()
+                                            .min_h_0()
+                                            .flex()
+                                            .flex_col()
+                                            .when_some(toolbar, |s, bar| {
+                                                s.child(
+                                                    bar.flex_shrink_0()
+                                                        .border_b_1()
+                                                        .border_color(rgb(LINE)),
+                                                )
+                                            })
+                                            .child(body),
+                                    )
+                                    .when(dock_space > px(0.) && !keyboard_open, |s| {
+                                        s.child(
+                                            div()
+                                                .absolute()
+                                                .bottom(dock_space)
+                                                .w_full()
+                                                .h(px(16.))
+                                                .bg(gpui::linear_gradient(
+                                                    180.,
+                                                    gpui::linear_color_stop(rgba(0xffffff00), 0.),
+                                                    gpui::linear_color_stop(rgb(WHITE), 1.),
+                                                )),
+                                        )
+                                    }),
+                            )
+                            .when(wide, |s| {
+                                s.child(
+                                    div()
+                                        .id("gallery-scroll")
+                                        .track_scroll(&self.gallery.scroll)
+                                        .border_l_1()
+                                        .border_color(rgb(LINE))
+                                        .overflow_y_scroll()
+                                        .restrict_scroll_to_axis()
+                                        .when(media::SUPPORTED, |s| s.mb(px(80.)))
+                                        .flex_shrink_0()
+                                        .child(self.gallery(
+                                            gallery_width,
+                                            gallery_height,
+                                            false,
+                                            window,
+                                            cx,
+                                        )),
+                                )
+                            }),
+                    ),
+            )
+            .when(
+                (!rail
+                    || capture_visible
+                    || self.failed()
+                    || self.connection.transfer.is_some()
+                    || self.checklist_state.completed.is_some())
+                    && (!keyboard_open || self.media.mode == "recording" || self.talk.open),
+                |s| {
+                    s.child(
+                        div()
+                            .absolute()
+                            .bottom(keyboard_inset(window) + px(if rail { 14. } else { 0. }))
+                            .left(safe.left)
+                            .w(px(width))
+                            .flex()
+                            .flex_col()
+                            .items_center()
+                            .gap_1()
+                            .when_some(
+                                self.checklist_state.completed.as_ref().filter(|_| {
+                                    self.can_save()
+                                        && self.media.message.is_empty()
+                                        && self.nav.find.is_none()
+                                        && matches!(self.nav.pane, Pane::Checklist | Pane::Visit)
+                                }),
+                                |s, saved| {
+                                    s.child(
+                                        self.saved_notice(saved, cx)
+                                            .max_w(px((width - 24.).min(360.))),
+                                    )
+                                },
+                            )
+                            .children(self.transfer_notice())
+                            .children(self.retry_notice(cx))
+                            .when(!self.media.message.is_empty(), |s| {
+                                s.child(
+                                    label(self.media.message.clone(), 13., INK)
+                                        .rounded_md()
+                                        .px_3()
+                                        .py_2()
+                                        .bg(rgb(WHITE))
+                                        .shadow_sm(),
+                                )
+                            })
+                            .when(capture_visible, |s| {
+                                s.child(
+                                    div()
+                                        .w(px(396f32.min(width - 16.)))
+                                        .rounded_full()
+                                        .border_1()
+                                        .border_color(rgb(0xd4d4d8))
+                                        .bg(rgb(WHITE))
+                                        .shadow_md()
+                                        .occlude()
+                                        .child(if self.talk.open {
+                                            self.call_bar(cx)
+                                        } else {
+                                            self.capture_bar(cx)
+                                        }),
+                                )
+                            })
+                            .when(!rail && !keyboard_open, |s| {
+                                s.child(
+                                    div()
+                                        .flex()
+                                        .justify_center()
+                                        .w_full()
+                                        .mt_1()
+                                        .bg(rgb(WHITE))
+                                        .border_t_1()
+                                        .border_color(rgb(LINE))
+                                        .occlude()
+                                        .child(self.navigation(false, cx).max_w(px(460.))),
+                                )
+                            }),
+                    )
+                },
+            )
+            .when(self.schedule.open, |s| {
+                let available = height - f32::from(keyboard_inset(window) - safe.bottom);
+                s.child(self.calendar_popover(width, available, safe.top, cx))
+            })
+            .when_some(self.gallery.comparison.as_ref(), |s, pair| {
+                s.child(self.comparison(pair, window, cx))
+            })
+            .when_some(
+                self.nav
+                    .source
+                    .as_ref()
+                    .filter(|_| self.gallery.comparison.is_none()),
+                |s, popup| s.child(self.source_panel(popup, window, cx)),
+            )
+            .when_some(self.gallery.enlarged.as_ref(), |s, viewer| {
+                s.child(self.viewer(viewer, window, cx))
+            })
+            .when_some(self.gallery.editor.as_ref(), |s, editor| {
+                s.child(self.mark_editor(editor, window, cx))
+            })
+            .children(self.floor_plan_viewer(window, cx))
+            .into_any_element()
+    }
+}

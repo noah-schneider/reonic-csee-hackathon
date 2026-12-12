@@ -421,7 +421,7 @@ impl Landing {
             return None;
         }
         // Tablet portrait gives the index the full column; elsewhere it is about 300–420 px.
-        let inline = !phone && !self.wide;
+        let inline = !phone && !self.nav.wide;
         let mut list = div().flex().flex_col();
         for (n, (index, offer)) in active.iter().enumerate() {
             list = list.child(self.offer_row(*index, offer, n > 0, inline, cx));

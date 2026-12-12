@@ -1,5 +1,6 @@
 use std::{collections::BTreeMap, sync::Arc};
 
+use crate::{Scope, Trade};
 use gpui::Image;
 use serde::Deserialize;
 
@@ -72,6 +73,10 @@ pub(super) struct Checklist {
     checklist: Template,
     #[serde(default, rename = "lockedOverrides")]
     locks: BTreeMap<String, Lock>,
+    #[serde(default, rename = "fieldReminders")]
+    reminders: BTreeMap<String, Reminder>,
+    #[serde(default, rename = "retiredPhotoLinks")]
+    pub retired_photo_links: BTreeMap<String, String>,
     #[serde(default, rename = "hiddenItemIds")]
     hidden: Vec<String>,
     #[serde(default)]
@@ -159,7 +164,17 @@ pub struct Observation {
     pub pixel_stats: Option<Quality>,
 }
 
+#[derive(Default, Deserialize)]
+#[serde(default)]
+pub struct SeriesCheck {
+    pub issues: Vec<String>,
+}
+
 pub struct Photo {
+    pub annotations: crate::marks::Annotations,
+    pub series_check: Option<SeriesCheck>,
+    pub source_filename: Option<String>,
+    pub sha256: Option<String>,
     pub id: String,
     /// The operator chose "Use anyway" for a photo with a quality warning.
     pub accepted: bool,
@@ -190,12 +205,14 @@ pub struct PhotoSlot {
 
 /// One checklist answer in template order with its choices and cited sources.
 pub struct Item {
+    pub reminder: Option<Reminder>,
     pub trade: String,
     pub control: AnswerControl,
     /// One task per required photo slot or checkbox, one per required text/radio field.
     pub required: usize,
     pub missing_required: usize,
     original_status: Status,
+    pub capture_title: Option<&'static str>,
     original_values: Vec<String>,
     /// A single, outstanding image slot that an operator can fill from the device.
     pub capture_slot: Option<String>,
@@ -215,7 +232,27 @@ pub struct Item {
     pub note: Option<String>,
 }
 
+#[derive(Clone, Debug, PartialEq, serde::Serialize, Deserialize)]
+pub struct Reminder {
+    pub reason: String,
+    pub photo: Option<String>,
+}
+
+impl Reminder {
+    pub fn label(&self) -> &'static str {
+        match self.reason.as_str() {
+            "NO_ACCESS" => "Still open · No access on site",
+            "ASK_CUSTOMER" => "Still open · Ask customer",
+            _ => "Still open · Check new photo",
+        }
+    }
+}
+
 impl Item {
+    pub fn initial_status(&self) -> Status {
+        self.original_status
+    }
+
     pub fn slot_files(&self, slot: &PhotoSlot) -> &[String] {
         self.photos
             .iter()
@@ -287,7 +324,7 @@ impl Item {
 }
 
 /// What a visit switcher shows before a visit is loaded.
-#[derive(PartialEq)]
+#[derive(Clone, PartialEq)]
 pub struct VisitChoice {
     pub appointment: crate::schedule::Appointment,
     pub updated_at: Option<String>,
@@ -295,18 +332,20 @@ pub struct VisitChoice {
     pub id: String,
     pub client: String,
     pub date: String,
-    pub scope: &'static str,
+    pub scope: Scope,
 }
 
 #[derive(Default)]
 pub struct Visit {
+    pub retired_photo_links: BTreeMap<String, String>,
     pub id: String,
     pub homeowner: String,
     pub date: String,
-    /// "Solar and heat pump", "Solar" or "Heat pump".
-    pub scope: &'static str,
+    pub scope: Scope,
     pub photos: Vec<Photo>,
     pub floor_plans: Vec<crate::floor_plan::FloorPlan>,
+    /// Visible positions map to stable indices in the original visit photo list.
+    pub gallery_order: Vec<usize>,
     pub cover: usize,
     /// The whole conversation; `Evidence::Transcript.segment` indexes into it.
     pub segments: Vec<Segment>,
@@ -316,17 +355,10 @@ pub struct Visit {
     /// Indices into the visible checklist and concise labels for the installer.
     pub site_checks: Vec<(usize, String)>,
     pub run: Option<crate::api::Run>,
+    pub analysis_id: Option<String>,
+    pub analysed_at: Option<String>,
     pub items: Vec<Item>,
     pub notes: Vec<Flag>,
-}
-
-pub(super) fn scope_name(scope: &str) -> &'static str {
-    match scope {
-        "pv" => "Solar",
-        "hp" => "Heat pump",
-        "both" => "Solar and heat pump",
-        _ => "Site visit",
-    }
 }
 
 pub(super) fn device_filename(file: &str) -> bool {
@@ -336,8 +368,27 @@ pub(super) fn device_filename(file: &str) -> bool {
 }
 
 impl Visit {
-    /// Put the evidence for the first conflict beside its question on arrival.
+    pub(super) fn refresh_gallery_order(&mut self) {
+        self.gallery_order = (0..self.photos.len()).collect();
+        // Keep capture order within each group, including after a retry clears a warning.
+        self.gallery_order
+            .sort_by_cached_key(|&i| self.photos[i].check_label().is_none());
+    }
+
+    pub(super) fn gallery_position(&self, photo: usize) -> usize {
+        self.gallery_order
+            .iter()
+            .position(|&i| i == photo)
+            .unwrap_or(photo)
+    }
+
+    /// Show the first warning on arrival, otherwise lead with evidence for a conflict.
     pub fn lead_photo(&self) -> usize {
+        if let Some(&first) = self.gallery_order.first()
+            && self.photos[first].check_label().is_some()
+        {
+            return first;
+        }
         self.items
             .iter()
             .filter(|item| item.status == Status::Conflict)
@@ -350,11 +401,19 @@ impl Visit {
     }
 
     pub fn photo_label(&self, file: &str) -> String {
+        if let Some(name) = self
+            .photos
+            .iter()
+            .find(|p| p.file == file)
+            .and_then(|p| p.source_filename.as_ref())
+        {
+            return name.clone();
+        }
         // Device captures use a timestamp and UUID as a storage key.
         if device_filename(file)
             && let Some(n) = self.photos.iter().position(|p| p.file == file)
         {
-            return format!("Photo {}", n + 1);
+            return format!("Photo {}", self.gallery_position(n) + 1);
         }
         file.to_owned()
     }
@@ -379,6 +438,7 @@ impl Visit {
     }
 
     pub(super) fn apply_checklist(&mut self, mut checklist: Checklist) {
+        self.retired_photo_links = checklist.retired_photo_links;
         self.cached_only = checklist.cached_only;
         self.questions = checklist.questions;
         let template = checklist.checklist;
@@ -395,12 +455,25 @@ impl Visit {
             }
             // Scope controls the blank workbook. Never hide an existing answer or conflict.
             item.status != Status::Missing
-                || !matches!(
-                    (self.scope, crate::Trade::section(&item.section)),
-                    ("Solar", Some((crate::Trade::HeatPump, _)))
-                        | ("Heat pump", Some((crate::Trade::Solar, _)))
-                )
+                || Trade::from_heading(&item.trade)
+                    .or_else(|| Trade::section(&item.section).map(|(trade, _)| trade))
+                    .is_none_or(|trade| self.scope.includes(trade))
         });
+        // A reminder does not lock or change an extracted answer. Keep it
+        // actionable if an analysis finishes before the installer returns.
+        for item in &mut self.items {
+            item.reminder = checklist.reminders.remove(&item.id);
+            if let Some(reminder) = &item.reminder {
+                if item.status != Status::Conflict {
+                    item.status = Status::NeedsHuman;
+                }
+                if let Some(file) = &reminder.photo {
+                    let source = Evidence::Photo { file: file.clone() };
+                    item.evidence.retain(|e| *e != source);
+                    item.evidence.insert(0, source);
+                }
+            }
+        }
         self.site_checks = checklist
             .site_checks
             .into_iter()
@@ -412,14 +485,9 @@ impl Visit {
             })
             .collect();
         self.notes = checklist.flags;
-        for item in &mut self.items {
-            item.evidence.retain(|source| match source {
-                Evidence::Transcript {
-                    segment: Some(i), ..
-                } => *i < self.segments.len(),
-                _ => true,
-            });
-        }
+        self.capture_titles();
+        self.refresh_gallery_order();
+        // Keep unresolved citations visible so the operator can tell what is missing.
         for photo in &mut self.photos {
             photo.slot = self
                 .items
@@ -431,7 +499,7 @@ impl Visit {
     }
 }
 
-fn operator_date(raw: &str) -> String {
+pub(super) fn operator_date(raw: &str) -> String {
     raw.parse::<jiff::Timestamp>()
         .map(|t| t.strftime("%-d %b %Y %H:%M UTC").to_string())
         .unwrap_or_else(|_| raw.into())
@@ -600,6 +668,8 @@ fn map_items(
                 trade: block.clone(),
                 required,
                 missing_required,
+                capture_title: None,
+                reminder: None,
                 original_status: if lock.is_some() {
                     original.map_or(Status::Missing, |a| a.status)
                 } else {
@@ -643,10 +713,26 @@ fn map_items(
                 section: section.name.clone(),
                 group: group.clone(),
                 title: field.title,
-                status: answer.status,
+                // Some analyses return "filled" with a partial slot map. Never
+                // mark a section complete while an applicable required task is open.
+                status: if answer.status == Status::Filled && missing_required > 0 {
+                    Status::NeedsHuman
+                } else {
+                    answer.status
+                },
                 values,
                 photos,
-                evidence: original.map_or(answer.evidence, |a| a.evidence.clone()),
+                evidence: {
+                    let mut sources = answer.evidence;
+                    if let Some(original) = original {
+                        for source in &original.evidence {
+                            if !sources.contains(source) {
+                                sources.push(source.clone());
+                            }
+                        }
+                    }
+                    sources
+                },
                 note: answer.note,
             });
         }
@@ -751,6 +837,10 @@ mod tests {
         };
         // Identical filenames from two sources must open the correct original.
         visit.photos.push(Photo {
+            annotations: Default::default(),
+            series_check: None,
+            source_filename: None,
+            sha256: None,
             id: Default::default(),
             accepted: false,
             quality: None,
@@ -990,10 +1080,26 @@ mod tests {
     fn second_visit_keeps_conflicts_and_uncited_answers() {
         let visit = Visit::load(1);
         let status = |s| visit.items.iter().filter(|item| item.status == s).count();
+        assert_eq!(status(Status::Conflict), 1);
         assert_eq!(
-            (status(Status::Conflict), status(Status::NeedsHuman)),
-            (1, 1)
+            visit
+                .items
+                .iter()
+                .filter(|i| i.original_status == Status::NeedsHuman)
+                .count(),
+            1
         );
+        // Case 08 flags the roof as filled with only the first required view.
+        // Keep its evidence while asking for the other view in the field.
+        let roof = visit
+            .items
+            .iter()
+            .find(|i| i.title == "Photos of the roof surfaces")
+            .unwrap();
+        assert_eq!(roof.original_status, Status::Filled);
+        assert_eq!((roof.required, roof.missing_required), (2, 1));
+        assert_eq!(roof.status, Status::NeedsHuman);
+        assert_eq!(status(Status::NeedsHuman), 2);
         let uncited = |item: &&Item| item.status == Status::Filled && item.uncited();
         assert_eq!(visit.items.iter().filter(uncited).count(), 2);
         assert_eq!(Visit::choices().len(), 2);

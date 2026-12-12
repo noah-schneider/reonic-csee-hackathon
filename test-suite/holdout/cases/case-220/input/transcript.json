@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Herne",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.4,
+      "text": "Sind wir mit dem Zählerraum zuerst dran?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.9,
+      "text": "Ja, für die neue Wärmepumpe und die PV-Anlage mit Batteriespeicher ist das hier der einzige Hausanschluss."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 15.0,
+      "text": "Ich kann am Display wegen des Lichts nichts lesen. Was haben Sie für ein Foto davon?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 21.7,
+      "text": "Nur das verwackelte mit dem Blitz von heute Morgen. Die Bezugsanzeige 1.8.0 war an, aber man kann auf dem Bild die Zahlen nicht erkennen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 91.5,
+      "text": "Dann brauche ich noch mal eins mit der Nummer und der Anzeige."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 97.4,
+      "text": "Das schicke ich, wenn ich wieder an den Schlüssel komme. Abends ist es da unten ganz dunkel."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 107.5,
+      "text": "Das gemeinsame Formular fürs Netz, haben Sie die Auswahl dabei?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 115.3,
+      "text": "Ja, die Ermäßigung nach Modul 2. Die Steuerbox wird per EEBUS digital verbunden. Das gilt fürs gesamte Vorhaben."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 179.7,
+      "text": "Würden Sie den Solarstrom über ein intelligentes Energiemanagement verteilen lassen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 186.8,
+      "text": "Nein, so ein Energiemanagement möchte ich nicht dazu."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 192.2,
+      "text": "Und das Gerüst an der Zufahrt?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 194.8,
+      "text": "Dürfen Sie aufstellen, die Nachbarn haben ihre eigene Einfahrt."
+    }
+  ]
+}
