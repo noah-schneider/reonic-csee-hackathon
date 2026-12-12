@@ -1,0 +1,364 @@
+{
+  "asOf": "2026-12-12",
+  "needsFinalCheck": true,
+  "note": "Checklist for paperwork only. Nothing is submitted. Rules as of 12 Dec 2026, compiled for the demo. Check every point against the linked sources before relying on it.",
+  "blocks": [
+    {
+      "id": "kfw458",
+      "title": "KfW 458 heating grant",
+      "summary": "The customer applies in “Meine KfW” after signing the supply contract and before work starts.",
+      "scopes": [
+        "hp",
+        "both"
+      ],
+      "sources": [
+        {
+          "label": "KfW 458 Heizungsförderung für Privatpersonen",
+          "url": "https://www.kfw.de/458"
+        },
+        {
+          "label": "Meine KfW",
+          "url": "https://meine.kfw.de"
+        }
+      ],
+      "groups": [
+        {
+          "title": "Checked during the visit",
+          "entries": [
+            {
+              "id": "kfw-owner",
+              "label": "Owner lives in the house (needed for income and speed bonus)",
+              "check": {
+                "items": [
+                  "f2e029d6-2700-460b-b79b-1c1789c52e39"
+                ],
+                "parts": [
+                  "bb8e651a-8ac4-492d-8c14-71aaee98c515"
+                ]
+              }
+            },
+            {
+              "id": "kfw-old-heating",
+              "label": "Old heating documented (photo and nameplate)",
+              "check": {
+                "photos": [
+                  "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "title": "Customer",
+          "entries": [
+            {
+              "id": "kfw-account",
+              "label": "Create a “Meine KfW” account",
+              "detail": "Before the application",
+              "customer": true,
+              "de": "Ein Konto bei „Meine KfW“ anlegen",
+              "phase": "before"
+            },
+            {
+              "id": "kfw-apply",
+              "label": "Apply for the grant in “Meine KfW”",
+              "detail": "After signing the supply contract, before work starts",
+              "customer": true,
+              "de": "Den Förderantrag in „Meine KfW“ stellen: nach der Vertragsunterschrift und vor Beginn der Arbeiten",
+              "phase": "before"
+            },
+            {
+              "id": "kfw-tax-id",
+              "label": "Tax ID (Steuer-ID)",
+              "detail": "Upload after completion",
+              "customer": true,
+              "de": "Steuer-Identifikationsnummer",
+              "phase": "after"
+            },
+            {
+              "id": "kfw-income",
+              "label": "Income tax assessments for the 2nd and 3rd year before the application",
+              "detail": "Only with income bonus. Upload after completion",
+              "customer": true,
+              "de": "Einkommensteuerbescheide des zweit- und drittletzten Jahres vor der Antragstellung (nur bei Einkommensbonus)",
+              "phase": "after"
+            },
+            {
+              "id": "kfw-land-register",
+              "label": "Land register extract (Grundbuchauszug)",
+              "detail": "Upload after completion",
+              "customer": true,
+              "de": "Grundbuchauszug",
+              "phase": "after"
+            },
+            {
+              "id": "kfw-registration",
+              "label": "Registration certificate (Meldebescheinigung)",
+              "detail": "Upload after completion",
+              "customer": true,
+              "de": "Meldebescheinigung",
+              "phase": "after"
+            }
+          ]
+        },
+        {
+          "title": "Installer",
+          "entries": [
+            {
+              "id": "kfw-bza",
+              "label": "BzA confirmation (Bestätigung zum Antrag) with 15-digit BzA-ID",
+              "detail": "Before the customer applies"
+            },
+            {
+              "id": "kfw-contract",
+              "label": "Supply contract with funding condition (aufschiebende oder auflösende Bedingung)",
+              "detail": "Signed before the application"
+            },
+            {
+              "id": "kfw-bnd",
+              "label": "BnD confirmation (Bestätigung nach Durchführung)",
+              "detail": "After completion"
+            },
+            {
+              "id": "kfw-invoices",
+              "label": "Invoices paid non-cash, in German, in EUR, with the house address",
+              "detail": "After completion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grid",
+      "title": "Grid operator registration",
+      "summary": "Prefilled from the checklist. Red fields are missing and must not be guessed.",
+      "scopes": [
+        "pv",
+        "hp",
+        "both"
+      ],
+      "sources": [
+        {
+          "label": "VDE FNN: VDE-AR-N 4100 low-voltage connection rules",
+          "url": "https://www.vde.com/de/fnn/themen/tar/tar-niederspannung/tar-niederspannung-vde-ar-n-4100"
+        },
+        {
+          "label": "Bundesnetzagentur: controllable devices (§ 14a EnWG)",
+          "url": "https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/start.html"
+        }
+      ],
+      "groups": [
+        {
+          "title": "Registration fields",
+          "entries": [
+            {
+              "id": "grid-name",
+              "label": "Customer name",
+              "field": {
+                "visit": "customerName"
+              }
+            },
+            {
+              "id": "grid-dob",
+              "label": "Date of birth",
+              "field": {
+                "items": [
+                  "04111cdb-40ae-4417-a193-33ded8e28e7d",
+                  "6e3005da-1499-4a57-91de-79d6f15719b5"
+                ]
+              },
+              "customer": true,
+              "de": "Ihr Geburtsdatum",
+              "phase": "now"
+            },
+            {
+              "id": "grid-address",
+              "label": "Installation address",
+              "field": {
+                "visit": "address"
+              }
+            },
+            {
+              "id": "grid-meter",
+              "label": "Meter number",
+              "field": {
+                "items": [
+                  "02312763-1094-45f4-89a8-7df62a843f2e",
+                  "8d990f28-3dc4-43fc-9476-e34b06c5bb4f"
+                ]
+              },
+              "customer": true,
+              "de": "Ihre Stromzählernummer",
+              "phase": "now"
+            },
+            {
+              "id": "grid-180",
+              "label": "Meter reading 1.8.0 (import)",
+              "field": {
+                "reading": [
+                  "2541a74d-d6fb-4c29-b866-1a159bdac688",
+                  "8725cdfd-dd2a-4a6f-8de6-a927291132ab"
+                ],
+                "match": "1\\.8\\.0|import|bezug|reading|zählerstand"
+              },
+              "customer": true,
+              "de": "Ein Foto des Stromzählers, auf dem Zählernummer und Zählerstand 1.8.0 lesbar sind",
+              "phase": "now"
+            },
+            {
+              "id": "grid-280",
+              "label": "Meter reading 2.8.0 (export)",
+              "scopes": [
+                "pv",
+                "both"
+              ],
+              "field": {
+                "reading": [
+                  "05b94107-b12a-45c5-9682-a538d7f8a6e4"
+                ],
+                "match": "2\\.8\\.0|export|einspeis"
+              },
+              "customer": true,
+              "de": "Ein Foto des Zählerstands 2.8.0",
+              "phase": "now"
+            },
+            {
+              "id": "grid-fuse",
+              "label": "Main fuse",
+              "field": {
+                "fuse": true
+              }
+            },
+            {
+              "id": "grid-pv",
+              "label": "Planned PV system",
+              "scopes": [
+                "pv",
+                "both"
+              ],
+              "field": {
+                "planned": "pv"
+              }
+            },
+            {
+              "id": "grid-hp",
+              "label": "Planned heat pump",
+              "scopes": [
+                "hp",
+                "both"
+              ],
+              "field": {
+                "planned": "hp"
+              }
+            },
+            {
+              "id": "grid-14a",
+              "label": "§ 14a EnWG module",
+              "field": {
+                "items": [
+                  "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+                  "493519fa-c6eb-463f-bc3b-1585317f8716"
+                ]
+              }
+            },
+            {
+              "id": "grid-poa",
+              "label": "Power of attorney",
+              "field": {
+                "photos": [
+                  "c53e0089-f574-4d16-87e6-12e4046ac946",
+                  "ddae4772-80e2-452f-b0a7-d32d8fc084e9"
+                ]
+              },
+              "customer": true,
+              "de": "Die unterschriebene Vollmacht für die Netzanmeldung",
+              "phase": "now"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mastr",
+      "title": "Marktstammdatenregister",
+      "summary": "PV only. Register the system and any battery within one month of commissioning.",
+      "scopes": [
+        "pv",
+        "both"
+      ],
+      "sources": [
+        {
+          "label": "Marktstammdatenregister",
+          "url": "https://www.marktstammdatenregister.de"
+        }
+      ],
+      "groups": [
+        {
+          "title": "Registration fields",
+          "entries": [
+            {
+              "id": "mastr-operator",
+              "label": "Operator",
+              "field": {
+                "visit": "customerName"
+              }
+            },
+            {
+              "id": "mastr-location",
+              "label": "Location of the system",
+              "field": {
+                "visit": "address"
+              }
+            },
+            {
+              "id": "mastr-meter",
+              "label": "Meter number",
+              "field": {
+                "items": [
+                  "02312763-1094-45f4-89a8-7df62a843f2e"
+                ]
+              },
+              "customer": true,
+              "de": "Ihre Stromzählernummer",
+              "phase": "now"
+            },
+            {
+              "id": "mastr-power",
+              "label": "PV power (kWp)",
+              "field": {
+                "planned": "pv"
+              }
+            },
+            {
+              "id": "mastr-inverter",
+              "label": "Inverter power",
+              "field": {
+                "planning": true
+              }
+            },
+            {
+              "id": "mastr-existing",
+              "label": "Existing PV or balcony system",
+              "field": {
+                "items": [
+                  "0c08e347-ba0f-481b-875a-622e45450818"
+                ],
+                "details": [
+                  "f730f804-c238-4e42-aa2e-a58745297225"
+                ]
+              }
+            },
+            {
+              "id": "mastr-commissioning",
+              "label": "Commissioning date",
+              "field": {
+                "planning": true
+              },
+              "detail": "Register within one month"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -31,6 +31,16 @@ For customer messages, select up to five IDs from `followUpQuestions` in the vis
 
 `followUpSiteChecks` lists open technical fields in checklist order for installer review. Their IDs are rejected in `itemIds`. When there are site checks, set `requestVisitTime` to `true` to ask about availability, alone or with up to four other questions. Only the scheduling question is added to the draft. No appointment is booked.
 
+## Planner handover
+
+`POST /visits/{id}/handover/share` creates a read-only link for the planner, or returns the active one. Add `rotate=true` to replace it. `DELETE` on the same path revokes it. `GET /visits/{id}/handover` returns the summary, the link if one exists and ready-made WhatsApp, email and customer document texts. Nothing is sent.
+
+Anyone with the link can open `GET /handover/{token}` (printable HTML) and `GET /handover/{token}.pdf` (A4, Geist embedded, `download=true` for an attachment) without logging in. Tokens are 256-bit random. Unknown links return 404, revoked links 410, and responses are never cached. Only the key photos of the summary are served, cropped to 3:2. Set `HANDOVER_PUBLIC_URL` when the API runs behind a proxy so links use the public host.
+
+Values only said in the conversation, with no photo evidence, are marked "reported by customer". Floor plan, offer interest and funding total appear once a bean implements the matching interface in `handover/HandoverSources`. The funding section shows the total only.
+
+The paperwork view (KfW 458, grid operator registration, Marktstammdatenregister) comes from `src/main/resources/handover/paperwork-rules.json`. It lists `asOf` and source URLs and needs a final check before anyone relies on it. Missing registration fields stay empty and are never guessed.
+
 Use `node scripts/ingest-visits.mjs --appointments-only` to fill missing addresses
 and time slots on previously imported visits. Supply case IDs after the flag
 to limit it to those visits. It checks the date, title and transcript before
