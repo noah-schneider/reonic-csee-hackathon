@@ -548,28 +548,13 @@ impl Landing {
                             .on_click(cx.listener(|this, _, _, cx| this.stop_talk(cx))),
                     ),
             )
-            .when(ready && !t.editing.is_empty(), |s| {
-                if self.connection.loading {
-                    let text = if self.connection.reconnecting {
-                        "Reconnecting to checklist…"
-                    } else {
-                        "Opening checklist…"
-                    };
-                    return s.child(label(text, 16., MUTED).py_3());
-                }
-                let id = t.editing.clone();
-                s.child(
-                    button("open-voice-checklist", "Open checklist")
-                        .rounded_lg()
-                        .px_4()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(
-                            label("Open checklist", 16., 0x2350c8).font_weight(FontWeight::MEDIUM),
-                        )
-                        .on_click(
-                            cx.listener(move |this, _, _, cx| this.open_talk_checklist(&id, cx)),
-                        ),
-                )
+            .when(ready && t.compact && self.connection.loading, |s| {
+                let text = if self.connection.reconnecting {
+                    "Reconnecting to checklist…"
+                } else {
+                    "Opening checklist…"
+                };
+                s.child(label(text, 16., MUTED).py_3())
             })
             .when_some(t.directions.clone(), |s, address| {
                 s.child(
