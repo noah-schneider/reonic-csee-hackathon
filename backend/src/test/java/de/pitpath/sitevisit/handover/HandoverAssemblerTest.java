@@ -41,6 +41,7 @@ class HandoverAssemblerTest {
     static final String CABINET_PHOTOS = "9b1143a1-f60c-4c6a-8344-c20a9f6817ee";
     static final String CABINET_PART = "fc1b7bf0-dd6a-4ac6-9c5e-d78966699ce5";
     static final String HEATING_NOTES = "f2efc498-c270-4a19-8943-9f390c5c98c6";
+    static final String PASSAGE = "4de79312-09c1-4786-af04-56ff91d32a12";
 
     static Checklist template() throws Exception {
         return MAPPER.readValue(Files.readString(Path.of("../datasets/checklist/checklist.example.en.json")), Checklist.class);
@@ -83,7 +84,8 @@ class HandoverAssemblerTest {
                                List<HandoverInput.Photo> photos) throws Exception {
         return new HandoverInput(UUID.randomUUID(), "PV - Müller", "Jürgen Müller", "Lindenstraße 4, 80331 München",
                 LocalDate.of(2026, 12, 11), details(scope), template(), new FilledChecklist(items, flags), photos,
-                transcript(), Map.of(), List.of(), null, List.of(), null, Instant.parse("2026-12-12T10:00:00Z"));
+                transcript(), Map.of(), List.of(), List.of(), List.of(), null, Set.of(), Set.of(),
+                Instant.parse("2026-12-12T10:00:00Z"));
     }
 
     static Map<String, FilledItem> baseItems() {
@@ -91,6 +93,7 @@ class HandoverAssemblerTest {
         items.put(PV_SIZE, said(PV_SIZE_7_10, 1));
         items.put(OWNERSHIP, said(OWNER_RESIDENT, 1));
         items.put(ROOF_PITCH, said("40 degrees", 5));
+        items.put(PASSAGE, said("80 cm through the side gate", 4));
         items.put(TILE, seen("1b6d6905-c58b-4505-88e7-330c4eeaa753", "roof.jpg"));
         items.put(METER_PV, seen("1EMH0012345678", "meter.jpg"));
         items.put(METER_PHOTO, seen(Map.of(METER_PHOTO_PART, List.of("meter.jpg")), "meter.jpg"));
@@ -141,7 +144,13 @@ class HandoverAssemblerTest {
     void marksValuesOnlySaidByTheCustomer() throws Exception {
         Handover h = pvHandover();
         assertThat(fact(h, "PV size wish").value()).isEqualTo("7-10 kWp");
-        assertThat(fact(h, "PV size wish").reportedByCustomer()).isTrue();
+        // A wish is the customer's to state, never a "reported by customer" check. Same for personal details.
+        assertThat(fact(h, "PV size wish").reportedByCustomer()).isFalse();
+        assertThat(fact(h, "PV size wish").origin()).isEqualTo(Origin.CONVERSATION);
+        assertThat(fact(h, "Ownership").reportedByCustomer()).isFalse();
+        // A measurable fact the customer only said is marked, like in the app.
+        assertThat(h.access()).filteredOn(f -> f.label().equals("Narrowest passage")).singleElement()
+                .satisfies(f -> assertThat(f.reportedByCustomer()).isTrue());
         // A photo beats the conversation.
         assertThat(fact(h, "Tile type").origin()).isEqualTo(Origin.PHOTO);
         assertThat(fact(h, "Tile type").value()).isEqualTo("Beaver tail");
@@ -193,7 +202,7 @@ class HandoverAssemblerTest {
     @Test
     void optionalSectionsStayEmptyWithoutProviders() throws Exception {
         Handover h = pvHandover();
-        assertThat(h.floorPlan()).isNull();
+        assertThat(h.floorPlans()).isEmpty();
         assertThat(h.offers()).isEmpty();
         assertThat(h.funding()).isNull();
         String html = HandoverHtmlTest.web(h);
@@ -218,9 +227,9 @@ class HandoverAssemblerTest {
         assertThat(reading.status()).isEqualTo(EntryStatus.CHECK);
         assertThat(reading.value()).isNull();
         assertThat(reading.detail()).contains("meter.jpg");
-        // The size wish is reported, not final.
+        // The size wish is not final, but it is a wish, not a customer-reported measurement.
         assertThat(entry(h, "grid-pv").status()).isEqualTo(EntryStatus.CHECK);
-        assertThat(entry(h, "grid-pv").reportedByCustomer()).isTrue();
+        assertThat(entry(h, "grid-pv").reportedByCustomer()).isFalse();
         // An open conflict is never shown as done.
         assertThat(entry(h, "mastr-existing").status()).isEqualTo(EntryStatus.CHECK);
     }
@@ -241,7 +250,7 @@ class HandoverAssemblerTest {
         HandoverInput in = input("pv", baseItems(), List.of(), photos(null));
         Handover said = assembler().assemble(new HandoverInput(in.visitId(), in.title(), in.customerName(), in.address(),
                 in.visitDate(), in.details(), in.checklist(), in.filled(), in.photos(), withFuse, Map.of(), List.of(),
-                null, List.of(), null, in.now()));
+                List.of(), List.of(), null, Set.of(), Set.of(), in.now()));
         PaperworkEntry fuse = entry(said, "grid-fuse");
         assertThat(fuse.value()).isEqualTo("50 A");
         assertThat(fuse.status()).isEqualTo(EntryStatus.CHECK);
@@ -258,7 +267,7 @@ class HandoverAssemblerTest {
         assertThat(entry(hp, "kfw-owner").status()).isEqualTo(EntryStatus.DONE);
         assertThat(entry(hp, "kfw-bza").status()).isEqualTo(EntryStatus.MISSING);
         assertThat(hp.paperwork().customerMessage()).contains("Meine KfW", "Grundbuchauszug", "Ihr Geburtsdatum")
-                .startsWith("Hallo Jürgen!");
+                .startsWith("Guten Tag, vielen Dank für den Termin.").doesNotContain("Jürgen");
 
         Handover both = assembler().assemble(input("both", baseItems(), List.of(), photos(null)));
         assertThat(both.paperwork().blocks()).extracting(PaperworkBlock::id).containsExactly("kfw458", "grid", "mastr");
@@ -304,5 +313,48 @@ class HandoverAssemblerTest {
         assertThat(texts.whatsappUrl()).startsWith("https://wa.me/?text=").doesNotContain(" ").doesNotContain("+");
         assertThat(texts.mailto()).startsWith("mailto:?subject=").contains("&body=").doesNotContain(" ");
         assertThat(texts.customerDocuments()).isEqualTo(h.paperwork().customerMessage());
+    }
+
+    @Test
+    void anOperatorCheckOrAStaffStatementClearsTheMarkerLikeInTheApp() throws Exception {
+        HandoverInput in = input("pv", baseItems(), List.of(), photos(null));
+        Handover checked = assembler().assemble(new HandoverInput(in.visitId(), in.title(), in.customerName(),
+                in.address(), in.visitDate(), in.details(), in.checklist(), in.filled(), in.photos(), in.transcript(),
+                Map.of(), List.of(), List.of(), List.of(), null, Set.of(PASSAGE), Set.of(), in.now()));
+        assertThat(checked.access()).filteredOn(f -> f.label().equals("Narrowest passage")).singleElement()
+                .satisfies(f -> assertThat(f.reportedByCustomer()).isFalse());
+
+        Map<String, FilledItem> items = baseItems();
+        items.put(PASSAGE, new FilledItem("80 cm", FillStatus.FILLED, 0.9,
+                List.of(Evidence.transcript(4, "80 cm"), Evidence.transcript(5, "about 80")), null));
+        Handover mixed = assembler().assemble(input("pv", items, List.of(), photos(null)));
+        assertThat(mixed.access()).filteredOn(f -> f.label().equals("Narrowest passage")).singleElement()
+                .satisfies(f -> assertThat(f.reportedByCustomer()).isFalse());
+    }
+
+    @Test
+    void onlyListedTechnicalFactsCanCarryTheMarker() throws Exception {
+        CustomerReported rules = CustomerReported.standard();
+        Map<String, String> titles = new HashMap<>();
+        for (IndexedItem i : ENGINE.indexById(template()).values()) titles.put(i.item().id(), i.item().title());
+        for (CustomerReported.TechnicalItem item : rules.rules().technicalItems()) {
+            assertThat(titles).containsKey(item.id());
+            assertThat(titles.get(item.id())).doesNotContain("wish").doesNotContain("want");
+        }
+        // Every fact of a fully said visit: only listed technical items are marked.
+        Map<String, FilledItem> items = new LinkedHashMap<>();
+        for (IndexedItem i : ENGINE.indexById(template()).values()) {
+            if (List.of("Freetext").contains(i.item().type())) items.put(i.item().id(), said("something", 4));
+        }
+        Handover h = assembler().assemble(input("both", items, List.of(), photos(null)));
+        List<Fact> all = new ArrayList<>(h.access());
+        h.facts().forEach(g -> all.addAll(g.facts()));
+        assertThat(all).isNotEmpty();
+        for (Fact f : all) {
+            assertThat(f.reportedByCustomer()).as(f.label()).isEqualTo(rules.technical(f.itemId(), titles.get(f.itemId())));
+        }
+        for (String wish : List.of("PV size wish", "Timing", "Other wishes", "Ownership", "Competing offer")) {
+            all.stream().filter(f -> f.label().equals(wish)).forEach(f -> assertThat(f.reportedByCustomer()).as(wish).isFalse());
+        }
     }
 }

@@ -1,8 +1,7 @@
 package de.pitpath.sitevisit.customerchat;
 
+import de.pitpath.sitevisit.services.CustomerGreeting;
 import java.util.List;
-import java.util.Locale;
-import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -17,7 +16,6 @@ public final class MessageComposer {
                     + "|empfehl|recommend|advice|ratschlag|sollten sie|you should|http|www\\.|@|checkliste?|checklist|needs_human"
                     + "|intern|notiz|\\bnote\\b|\\bstatus\\b|prompt|assistant:|system:",
             Pattern.CASE_INSENSITIVE);
-    private static final Set<String> TITLES = Set.of("familie", "family", "herr", "frau", "mr", "mrs", "ms", "dr", "dr.");
 
     /** Agent questions must be short, a question, and free of prices, advice, links and internal wording. */
     public static boolean safeQuestion(String text) {
@@ -26,16 +24,8 @@ public final class MessageComposer {
         return !t.isEmpty() && t.length() <= 300 && t.contains("?") && !t.contains("\n") && !FORBIDDEN.matcher(t).find();
     }
 
-    public static String greetingName(String customerName) {
-        if (customerName == null || customerName.isBlank()) return null;
-        String[] parts = customerName.strip().split("\\s+");
-        return TITLES.contains(parts[0].toLowerCase(Locale.ROOT)) ? customerName.strip() : parts[0];
-    }
-
     public static String first(String customerName, List<TopicState> topics, String fundingMode, boolean de) {
-        String name = greetingName(customerName);
-        StringBuilder out = new StringBuilder(de ? "Hallo" : "Hi");
-        if (name != null) out.append(' ').append(name);
+        StringBuilder out = new StringBuilder(CustomerGreeting.of(customerName, de));
         out.append(de ? ", vielen Dank für den Termin!" : ", thanks for the visit!");
         boolean heatPumpFunding = "HEAT_PUMP".equals(fundingMode);
         if (topics.isEmpty()) {

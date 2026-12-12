@@ -40,13 +40,22 @@ class HandoverHtmlTest {
         return out.toByteArray();
     }
 
+    static final String SVG = """
+            <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+              <rect x="10" y="10" width="380" height="280" fill="none" stroke="#071b71" stroke-width="4"/>
+              <text x="40" y="60" font-size="20">Kitchen</text>
+            </svg>
+            """;
+
     static Handover withExtras(Handover h, String customerName) throws Exception {
         Header head = h.header();
         Header renamed = new Header(head.title(), customerName, head.address(), head.visitDate(), head.start(), head.end(),
                 head.consultant(), head.scope(), head.completionPercent(), head.openRequiredTasks());
         return new Handover(h.visitId(), renamed, h.facts(), h.risks(), h.access(), h.promises(), h.openPoints(),
-                h.photos(), new FloorPlan("Ground floor, sketched on site", "image/jpeg", jpeg(800, 500)),
-                List.of(new OfferInterest("Wallbox", 1200, 1800, "Asked about charging the new car")),
+                h.photos(), List.of(new FloorPlan("Ground floor, sketched on site", "image/jpeg", jpeg(800, 500)),
+                        new FloorPlan("plan.svg", "image/svg+xml", SVG.getBytes(java.nio.charset.StandardCharsets.UTF_8))),
+                List.of(new OfferInterest("Wallbox", 1200, 1800, null, null, "Asked about charging the new car"),
+                        new OfferInterest("Energy management (HEMS)", 500, 1500, 3, 8, null)),
                 new FundingTotal(12500, null), h.paperwork(), h.generatedAt());
     }
 
@@ -64,7 +73,9 @@ class HandoverHtmlTest {
     @Test
     void optionalSectionsRenderWhenProvided() throws Exception {
         String html = web(withExtras(HandoverAssemblerTest.pvHandover(), "Jürgen Müller"));
-        assertThat(html).contains("Floor plan").contains("Wallbox").contains("1.200 € – 1.800 €")
+        assertThat(html).contains("Floor plans").contains("plan.svg").contains("Wallbox").contains("1.200 € – 1.800 €")
+                .contains("500 € – 1.500 € + 3 € – 8 € per month")
+                .contains("Rough total").contains("1.700 € – 3.300 € + 3 € – 8 € per month")
                 .contains("Expected funding total").contains("12.500 €");
     }
 
@@ -80,7 +91,7 @@ class HandoverHtmlTest {
             String text = new PDFTextStripper().getText(doc);
             assertThat(text).contains("Jürgen Müller", "Lindenstraße 4, 80331 München", "Risks and conflicts",
                     "Key facts", "Open points", "Grid operator registration", "Marktstammdatenregister",
-                    "reported by customer", "Wallbox");
+                    "reported by customer", "Wallbox", "Rough total", "Floor plans");
             for (var page : doc.getPages()) {
                 for (var name : page.getResources().getFontNames()) {
                     PDFont font = page.getResources().getFont(name);

@@ -235,7 +235,7 @@ class SiteVisitApiIT {
         JsonNode german = body(mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
                 .content(request)).andExpect(status().isOk()).andReturn());
         assertThat(german.get("subject").asText()).isEmpty();
-        assertThat(german.get("message").asText()).contains("Hallo Robin!", "Geburtsdatum")
+        assertThat(german.get("message").asText()).startsWith("Guten Tag,\n\n").contains("Geburtsdatum")
                 .doesNotContain("Zähler", "Weber", "[missing]", "Vor-Ort-Termin");
         mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
                         .content(request.replace("\"de\"", "\"en\""))).andExpect(status().isOk())

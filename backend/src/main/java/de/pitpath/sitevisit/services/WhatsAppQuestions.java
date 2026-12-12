@@ -149,11 +149,10 @@ public class WhatsAppQuestions {
 
     public static String compose(String customer, String language, List<Question> questions) {
         boolean de = "de".equals(language);
-        String greeting = de ? "Hallo" : "Hi";
-        if (customer != null && !customer.isBlank()) greeting += " " + customer.strip().split("\\s+")[0];
+        String greeting = CustomerGreeting.of(customer, de) + ",\n\n";
         String body = questions.size() == 1 ? questions.getFirst().text(de)
                 : (de ? "Ich habe noch ein paar Fragen zu unserem Termin:" : "A few quick questions after our visit:")
                 + questions.stream().map(q -> "\n• " + q.text(de)).collect(Collectors.joining());
-        return greeting + "! " + body + (de ? "\n\nVielen Dank!" : "\n\nThanks!");
+        return greeting + body + (de ? "\n\nVielen Dank!" : "\n\nThanks!");
     }
 }

@@ -11,8 +11,12 @@ public final class HandoverModels {
 
     private HandoverModels() {}
 
-    /** Where a value comes from. Only CUSTOMER values are marked "reported by customer". */
-    public enum Origin { PHOTO, CONSULTANT, CUSTOMER, DOCUMENT, OPERATOR, VISIT }
+    /**
+     * Where a value comes from. Only CUSTOMER values are marked "reported by customer": technical values the
+     * customer said that nobody measured, photographed or confirmed ({@link CustomerReported}). Anything else the
+     * customer said, such as wishes, plans and personal details, is CONVERSATION and carries no marker.
+     */
+    public enum Origin { PHOTO, CONSULTANT, CUSTOMER, CONVERSATION, DOCUMENT, OPERATOR, VISIT }
 
     public enum Owner { CUSTOMER, CONSULTANT, PLANNER, INSTALLER }
 
@@ -27,7 +31,7 @@ public final class HandoverModels {
             List<Promise> promises,
             List<OpenPoint> openPoints,
             List<KeyPhoto> photos,
-            FloorPlan floorPlan,
+            List<FloorPlan> floorPlans,
             List<OfferInterest> offers,
             FundingTotal funding,
             Paperwork paperwork,
@@ -66,11 +70,15 @@ public final class HandoverModels {
 
     public record KeyPhoto(UUID photoId, String filename, String subject, String caption) {}
 
-    /** Plugged in by the floor plan feature. The image is embedded as-is. */
+    /** Plugged in by the floor plan feature. The image is embedded as-is (SVG, PNG or JPEG). */
     public record FloorPlan(String caption, String contentType, @JsonIgnore byte[] image) {}
 
-    /** An offer the customer showed interest in, with a rough price range in whole euros. */
-    public record OfferInterest(String name, Integer fromEur, Integer toEur, String note) {}
+    /**
+     * An offer the customer showed interest in, with rough guide prices in whole euros: a one-off range and/or a
+     * monthly fee. Any of them can be null.
+     */
+    public record OfferInterest(String name, Integer fromEur, Integer toEur, Integer monthlyFromEur,
+                                Integer monthlyToEur, String note) {}
 
     /** Funding is shown as a total only. Never rates, bonuses or personal details. */
     public record FundingTotal(Integer totalEur, String label) {}

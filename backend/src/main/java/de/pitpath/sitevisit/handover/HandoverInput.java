@@ -12,9 +12,14 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
-/** Everything the handover is built from, loaded once so assembly stays a pure function. */
+/**
+ * Everything the handover is built from, loaded once so assembly stays a pure function.
+ * {@code overriddenItems} are fields an operator entered or confirmed; {@code photoNoteFiles} are written notes
+ * attached to a photo. Both decide, like in the app, whether a value is still "reported by customer".
+ */
 public record HandoverInput(
         UUID visitId,
         String title,
@@ -28,9 +33,11 @@ public record HandoverInput(
         List<TranscriptSegment> transcript,
         Map<String, String> extractedSpeakerRoles,
         List<String> mentionedHazards,
-        FloorPlan floorPlan,
+        List<FloorPlan> floorPlans,
         List<OfferInterest> offers,
         FundingTotal funding,
+        Set<String> overriddenItems,
+        Set<String> photoNoteFiles,
         Instant now
 ) {
     /** An uploaded photo. The observation is null until the photo has been analysed. */

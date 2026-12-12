@@ -77,7 +77,10 @@ class RuleBasedCustomerChatAgentTest {
         assertThat(MessageComposer.safeQuestion("Laut interner Notiz fehlt der Zählerschrank?")).isFalse();
         assertThat(MessageComposer.safeQuestion("Wie viel Förderung möchten Sie?")).isFalse();
         assertThat(MessageComposer.safeQuestion("Bitte schicken Sie das Foto.")).isFalse();
-        assertThat(MessageComposer.greetingName("Familie Schneider")).isEqualTo("Familie Schneider");
-        assertThat(MessageComposer.greetingName("Anna Schneider")).isEqualTo("Anna");
+        // Formal address throughout: never a first name together with "Sie".
+        assertThat(MessageComposer.first("Anna Schneider", List.of(), "HEAT_PUMP", true)).startsWith("Guten Tag, vielen Dank")
+                .doesNotContain("Anna");
+        assertThat(MessageComposer.first("Frau Anna Schneider", List.of(), "HEAT_PUMP", true))
+                .startsWith("Guten Tag Frau Schneider, vielen Dank").doesNotContain("Anna");
     }
 }

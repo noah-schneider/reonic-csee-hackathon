@@ -13,6 +13,8 @@ pub(crate) const EXPLANATION: &str =
 
 /// Measurable or visible facts in `datasets/checklist/checklist.example.en.json`.
 /// Wishes, plans, personal details and free notes are deliberately absent.
+/// The handover uses the same rule. Its source of truth is
+/// `backend/src/main/resources/customer-reported.json`; a test keeps both identical.
 pub(crate) const TECHNICAL_ITEMS: [&str; 16] = [
     "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13", // Can scaffolding be put up?
     "faf31360-166e-49e0-b2e1-0448c2138fc5", // Roof pitch
@@ -96,18 +98,19 @@ pub(crate) fn checked(item: &Item) -> bool {
         && is_technical(item)
 }
 
+/// Roles of people who work for the installer, not for the customer.
+const STAFF_WORDS: [&str; 5] = [
+    "consultant",
+    "installer",
+    "technician",
+    "electrician",
+    "berater",
+];
+
 /// Speaker names carry the role once a visit is loaded, e.g. "Franziska Lehmann, consultant".
 fn staff(speaker: &str) -> bool {
     let speaker = speaker.to_lowercase();
-    [
-        "consultant",
-        "installer",
-        "technician",
-        "electrician",
-        "berater",
-    ]
-    .iter()
-    .any(|role| speaker.contains(role))
+    STAFF_WORDS.iter().any(|role| speaker.contains(role))
 }
 
 impl Visit {
@@ -336,6 +339,33 @@ mod tests {
             }
         }
         items
+    }
+
+    #[test]
+    fn the_rule_matches_the_shared_list_the_handover_uses() {
+        let shared: serde_json::Value = serde_json::from_str(include_str!(
+            "../../backend/src/main/resources/customer-reported.json"
+        ))
+        .unwrap();
+        let strings = |key: &str| -> Vec<String> {
+            shared[key]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|v| v.as_str().unwrap().to_owned())
+                .collect()
+        };
+        let ids: Vec<String> = shared["technicalItems"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|i| i["id"].as_str().unwrap().to_owned())
+            .collect();
+        assert_eq!(ids, TECHNICAL_ITEMS);
+        assert_eq!(strings("technicalWords"), TECHNICAL_WORDS);
+        assert_eq!(strings("decisionWords"), DECISION_WORDS);
+        assert_eq!(strings("preferenceWords"), PREFERENCE_WORDS);
+        assert_eq!(strings("staffWords"), STAFF_WORDS);
     }
 
     #[test]

@@ -38,6 +38,10 @@ final class Answers {
     private final Set<String> hidden;
     private final List<TranscriptSegment> transcript;
     private final Map<String, Owner> speakers;
+    private final Map<String, String> declaredSpeakers;
+    private final Set<String> overridden;
+    private final Set<String> photoNotes;
+    private final CustomerReported reported = CustomerReported.standard();
 
     Answers(ChecklistEngine engine, HandoverInput in) {
         this.engine = engine;
@@ -46,7 +50,10 @@ final class Answers {
         this.filled = forScope(in.filled(), index, scope);
         this.hidden = engine.hiddenItemIds(in.checklist(), this.filled);
         this.transcript = in.transcript() == null ? List.of() : in.transcript();
-        this.speakers = speakers(in.details() == null ? null : in.details().speakers(), in.extractedSpeakerRoles());
+        this.declaredSpeakers = in.details() == null || in.details().speakers() == null ? Map.of() : in.details().speakers();
+        this.speakers = speakers(declaredSpeakers, in.extractedSpeakerRoles());
+        this.overridden = in.overriddenItems() == null ? Set.of() : in.overriddenItems();
+        this.photoNotes = in.photoNoteFiles() == null ? Set.of() : in.photoNoteFiles();
     }
 
     /** pv, hp or both: the ordered work from the visit details, otherwise what the checklist still covers. */
@@ -199,17 +206,54 @@ final class Answers {
 
     /**
      * Where a filled answer comes from. A photo beats the conversation. Conversation answers count as the
-     * customer's unless every cited passage was said by the consultant.
+     * customer's unless every cited passage was said by the consultant. Of those, only technical values that
+     * nobody measured, photographed or confirmed are CUSTOMER ("reported by customer"), with the same rule as
+     * the app; wishes and other customer statements are CONVERSATION.
      */
     Origin origin(String id) {
         FilledItem a = answer(id);
         if (a == null || a.evidence() == null || a.evidence().isEmpty()) return Origin.VISIT;
+        if (reportedByCustomer(id)) return Origin.CUSTOMER;
         List<Evidence> evidence = a.evidence();
         if (evidence.stream().anyMatch(e -> "photo".equals(e.type()))) return Origin.PHOTO;
         List<Evidence> spoken = evidence.stream().filter(e -> e.segment() != null).toList();
         if (spoken.isEmpty()) return Origin.DOCUMENT;
         boolean consultant = spoken.stream().allMatch(e -> speaker(e.segment()) == Owner.CONSULTANT);
-        return consultant ? Origin.CONSULTANT : Origin.CUSTOMER;
+        return consultant ? Origin.CONSULTANT : Origin.CONVERSATION;
+    }
+
+    /**
+     * Mirrors {@code Visit::customer_reported} in {@code frontend/src/customer_reported.rs}: a technical item,
+     * not entered or confirmed by an operator, filled or waiting for review, with no photo in the field and
+     * only spoken or written evidence that no staff member said and that is not a note on a photo.
+     */
+    boolean reportedByCustomer(String id) {
+        FilledItem a = answer(id);
+        if (a == null || a.evidence() == null || a.evidence().isEmpty()) return false;
+        if (!reported.technical(id, title(id)) || overridden.contains(id)) return false;
+        if (a.status() != FillStatus.FILLED && a.status() != FillStatus.NEEDS_HUMAN) return false;
+        if (a.value() == null || display(id).isBlank() || !photos(id).isEmpty()) return false;
+        return a.evidence().stream().allMatch(e -> {
+            if ("photo".equals(e.type())) return false;
+            if (e.file() != null && e.segment() == null) return !photoNotes.contains(e.file());
+            if (e.segment() != null) return !staffSegment(e.segment());
+            return true;
+        });
+    }
+
+    /** A said value the app would mark: technical by label, and not said by staff. */
+    boolean reportedByCustomer(String label, TranscriptSegment segment) {
+        return reported.technical(null, label) && !staff(segment.speaker());
+    }
+
+    private boolean staffSegment(int segment) {
+        return segment >= 0 && segment < transcript.size() && staff(transcript.get(segment).speaker());
+    }
+
+    /** Like the app: the speaker's name from the visit details, else the raw label, checked for a staff role. */
+    private boolean staff(String rawSpeaker) {
+        String shown = declaredSpeakers.getOrDefault(rawSpeaker, rawSpeaker);
+        return reported.staff(shown);
     }
 
     /** A short pointer to the strongest evidence: a photo filename or the cited quote. */

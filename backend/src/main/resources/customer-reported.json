@@ -1,0 +1,118 @@
+{
+  "_comment": "Single source of truth for the orange 'Reported by customer' marker. Used by the handover (backend) and checked against frontend/src/customer_reported.rs by its tests. Wishes, plans, personal details and free notes never get the marker.",
+  "technicalItems": [
+    {
+      "id": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+      "title": "Can scaffolding be put up?"
+    },
+    {
+      "id": "faf31360-166e-49e0-b2e1-0448c2138fc5",
+      "title": "Roof pitch"
+    },
+    {
+      "id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+      "title": "Tile type"
+    },
+    {
+      "id": "adf45a2f-3f33-4c4f-a737-c1ea25e40034",
+      "title": "Meter cabinet number"
+    },
+    {
+      "id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+      "title": "How is hot water supplied?"
+    },
+    {
+      "id": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+      "title": "Is there a solar thermal system?"
+    },
+    {
+      "id": "4de79312-09c1-4786-af04-56ff91d32a12",
+      "title": "Narrowest and lowest passage"
+    },
+    {
+      "id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+      "title": "Distance to neighbouring buildings"
+    },
+    {
+      "id": "0c08e347-ba0f-481b-875a-622e45450818",
+      "title": "Existing PV system"
+    },
+    {
+      "id": "f730f804-c238-4e42-aa2e-a58745297225",
+      "title": "Existing system details (kWp, inverter, year)"
+    },
+    {
+      "id": "02312763-1094-45f4-89a8-7df62a843f2e",
+      "title": "Meter number (PV)"
+    },
+    {
+      "id": "28e68255-1c6f-4cec-93a1-f13444060f26",
+      "title": "Meter location (PV)"
+    },
+    {
+      "id": "4e92c68d-178d-421d-bfe0-e730784e6feb",
+      "title": "Both meter numbers when merged"
+    },
+    {
+      "id": "bbb6898c-dffd-44d9-8e06-a42e5643d9de",
+      "title": "Meters need merging?"
+    },
+    {
+      "id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+      "title": "Meter number (heat pump)"
+    },
+    {
+      "id": "56a5c6e3-8b48-4181-9015-1ba7b54b6282",
+      "title": "Meter location (heat pump)"
+    }
+  ],
+  "technicalWords": [
+    "meter",
+    "fuse",
+    "amp",
+    "pitch",
+    "distance",
+    "how far",
+    "dimension",
+    "length",
+    "width",
+    "height",
+    "area",
+    "m²",
+    "kwh",
+    "consumption",
+    "kwp",
+    "inverter",
+    "year",
+    "age of",
+    "cable",
+    "tile",
+    "nameplate",
+    "capacity"
+  ],
+  "decisionWords": [
+    "change needed",
+    "replacement",
+    "apply for"
+  ],
+  "preferenceWords": [
+    "more information",
+    "anything else",
+    "notes",
+    "wish",
+    "want",
+    "desired",
+    "should",
+    "prefer",
+    "offer",
+    "customer's",
+    "apply for"
+  ],
+  "staffWords": [
+    "consultant",
+    "installer",
+    "technician",
+    "electrician",
+    "berater"
+  ]
+}

@@ -12,6 +12,7 @@ import de.pitpath.sitevisit.handover.HandoverModels.PaperworkGroup;
 import de.pitpath.sitevisit.pipeline.PipelineModels.OcrReading;
 import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoObservation;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptSegment;
+import de.pitpath.sitevisit.services.CustomerGreeting;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -195,7 +196,8 @@ final class PaperworkAssembler {
             Matcher amps = AMPS.matcher(text);
             if (FUSE_WORD.matcher(text).find() && amps.find()) {
                 Owner speaker = answers.speakerOf(segment);
-                Origin origin = speaker == Owner.CONSULTANT ? Origin.CONSULTANT : Origin.CUSTOMER;
+                Origin origin = speaker == Owner.CONSULTANT ? Origin.CONSULTANT
+                        : answers.reportedByCustomer("Main fuse", segment) ? Origin.CUSTOMER : Origin.CONVERSATION;
                 return new Value(amps.group(1) + " A", EntryStatus.CHECK, "“" + text.strip() + "”", origin);
             }
         }
@@ -213,9 +215,7 @@ final class PaperworkAssembler {
 
     /** German message listing what the customer still has to send or do. Formal address, like other customer drafts. */
     static String customerMessage(String customerName, boolean grant, Map<String, List<String>> open) {
-        String greeting = "Hallo";
-        if (customerName != null && !customerName.isBlank()) greeting += " " + customerName.strip().split("\\s+")[0];
-        StringBuilder text = new StringBuilder(greeting).append("! Vielen Dank für den Termin.");
+        StringBuilder text = new StringBuilder(CustomerGreeting.of(customerName, true)).append(", vielen Dank für den Termin.");
         if (open.values().stream().allMatch(List::isEmpty)) {
             return text.append(" Für die Anmeldung brauchen wir im Moment keine weiteren Unterlagen von Ihnen.").toString();
         }

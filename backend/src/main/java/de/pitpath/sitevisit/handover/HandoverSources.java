@@ -15,8 +15,9 @@ public final class HandoverSources {
 
     private HandoverSources() {}
 
+    /** All plans of the visit, oldest first. */
     public interface FloorPlanSource {
-        Optional<FloorPlan> floorPlan(UUID visitId);
+        List<FloorPlan> floorPlans(UUID visitId);
     }
 
     public interface OfferInterestSource {

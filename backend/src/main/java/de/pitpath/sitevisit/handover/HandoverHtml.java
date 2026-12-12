@@ -4,6 +4,7 @@ import de.pitpath.sitevisit.handover.HandoverModels.*;
 import java.text.NumberFormat;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Function;
@@ -45,7 +46,7 @@ public final class HandoverHtml {
         promises(out, h.promises());
         openPoints(out, h.openPoints());
         photos(out, h.photos(), mode);
-        floorPlan(out, h.floorPlan(), mode);
+        floorPlans(out, h.floorPlans(), mode);
         offers(out, h.offers());
         funding(out, h.funding());
         paperwork(out, h.paperwork(), mode);
@@ -201,25 +202,63 @@ public final class HandoverHtml {
         out.append("</table>");
     }
 
-    private static void floorPlan(StringBuilder out, FloorPlan plan, Mode mode) {
-        if (plan == null || plan.image() == null || plan.image().length == 0) return;
-        section(out, "Floor plan", null);
-        out.append("<div class=\"keep floorplan\"><img alt=\"Floor plan\" src=\"").append(esc(mode.floorPlanSrc().apply(plan)))
-                .append("\"/>");
-        if (!blank(plan.caption())) out.append("<div class=\"muted small\">").append(esc(plan.caption())).append("</div>");
-        out.append("</div>");
+    private static void floorPlans(StringBuilder out, List<FloorPlan> plans, Mode mode) {
+        List<FloorPlan> shown = plans == null ? List.of()
+                : plans.stream().filter(p -> p.image() != null && p.image().length > 0).toList();
+        if (shown.isEmpty()) return;
+        section(out, shown.size() == 1 ? "Floor plan" : "Floor plans", null);
+        for (FloorPlan plan : shown) {
+            out.append("<div class=\"keep floorplan\"><img alt=\"Floor plan\" src=\"")
+                    .append(esc(mode.floorPlanSrc().apply(plan))).append("\"/>");
+            if (!blank(plan.caption())) out.append("<div class=\"muted small\">").append(esc(plan.caption())).append("</div>");
+            out.append("</div>");
+        }
     }
 
     private static void offers(StringBuilder out, List<OfferInterest> offers) {
         if (offers == null || offers.isEmpty()) return;
         section(out, "Offers the customer is interested in", null);
         out.append("<table class=\"grid\"><tr><th>Offer</th><th class=\"how\">Rough range</th></tr>");
+        int low = 0;
+        int high = 0;
+        int monthlyLow = 0;
+        int monthlyHigh = 0;
+        boolean oneOff = false;
+        boolean monthly = false;
         for (OfferInterest o : offers) {
             out.append("<tr class=\"keep\"><td><div class=\"strong\">").append(esc(o.name())).append("</div>");
             if (!blank(o.note())) out.append("<div class=\"muted\">").append(esc(o.note())).append("</div>");
-            out.append("</td><td class=\"how\">").append(esc(range(o.fromEur(), o.toEur()))).append("</td></tr>");
+            out.append("</td><td class=\"how\">").append(esc(price(o))).append("</td></tr>");
+            if (o.fromEur() != null || o.toEur() != null) {
+                oneOff = true;
+                low += o.fromEur() == null ? 0 : o.fromEur();
+                high += o.toEur() == null ? (o.fromEur() == null ? 0 : o.fromEur()) : o.toEur();
+            }
+            if (o.monthlyFromEur() != null || o.monthlyToEur() != null) {
+                monthly = true;
+                monthlyLow += o.monthlyFromEur() == null ? 0 : o.monthlyFromEur();
+                monthlyHigh += o.monthlyToEur() == null ? (o.monthlyFromEur() == null ? 0 : o.monthlyFromEur()) : o.monthlyToEur();
+            }
+        }
+        if (oneOff || monthly) {
+            List<String> parts = new ArrayList<>();
+            if (oneOff) parts.add(range(low, high));
+            if (monthly) parts.add((oneOff ? "+ " : "") + range(monthlyLow, monthlyHigh) + " per month");
+            out.append("<tr class=\"keep total\"><td><div class=\"strong\">Rough total</div>")
+                    .append("<div class=\"muted\">Placeholder guide prices, not a quote</div></td><td class=\"how strong\">")
+                    .append(esc(String.join(" ", parts))).append("</td></tr>");
         }
         out.append("</table>");
+    }
+
+    /** One-off range, monthly fee, or both. */
+    static String price(OfferInterest o) {
+        boolean oneOff = o.fromEur() != null || o.toEur() != null;
+        boolean monthly = o.monthlyFromEur() != null || o.monthlyToEur() != null;
+        if (!oneOff && !monthly) return "On request";
+        String text = oneOff ? range(o.fromEur(), o.toEur()) : "";
+        if (monthly) text += (oneOff ? " + " : "") + range(o.monthlyFromEur(), o.monthlyToEur()) + " per month";
+        return text;
     }
 
     private static void funding(StringBuilder out, FundingTotal funding) {

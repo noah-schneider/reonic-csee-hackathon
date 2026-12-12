@@ -67,7 +67,7 @@ class CustomerChatIT {
         String chat = draft.path("id").asText();
         assertThat(draft.path("status").asText()).isEqualTo("draft");
         assertThat(draft.path("draftMessage").asText())
-                .startsWith("Hallo Anna, vielen Dank für den Termin!")
+                .startsWith("Guten Tag, vielen Dank für den Termin!")
                 .contains("1. Könnten Sie mir Ihre Stromzählernummer schicken?")
                 .contains("3. Wie wird bei Ihnen aktuell das Warmwasser erwärmt?")
                 .doesNotContain("Förderung");
@@ -133,7 +133,7 @@ class CustomerChatIT {
         List<String> topics = topics(visit, "Meter number", "Meter reading 1.8.0");
         String chat = send(API + visit + "/customer-chat", """
                 {"topics":%s,"language":"en"}""".formatted(json.writeValueAsString(topics)), 201).path("id").asText();
-        assertThat(read(API + visit + "/customer-chat/" + chat).path("draftMessage").asText()).startsWith("Hi Anna, thanks for the visit!");
+        assertThat(read(API + visit + "/customer-chat/" + chat).path("draftMessage").asText()).startsWith("Hello, thanks for the visit!");
         send(API + visit + "/customer-chat/" + chat + "/approve", "{}", 200);
         mvc.perform(customer(chat, "Hello!")).andExpect(status().isOk());
         mvc.perform(customer(chat, null).file(photo("dark1.jpg", true))).andExpect(status().isOk());
@@ -194,6 +194,28 @@ class CustomerChatIT {
         List<String> bodies = new ArrayList<>();
         for (String path : paths) bodies.add(raw(API + visit + path));
         bodies.add(raw("/api/v1/visits"));
+
+        // The planner handover shows the expected total and nothing else: not in its JSON, page or PDF.
+        // (Its paperwork list names the generic KfW documents, so "income" itself may appear there.)
+        String token = send(API + visit + "/handover/share", "{}", 200).path("share").path("token").asText();
+        List<String> handover = new ArrayList<>();
+        handover.add(raw(API + visit + "/handover"));
+        String page = raw("/handover/" + token);
+        assertThat(page).contains("Expected KfW heat pump grant").contains("19.600 €");
+        handover.add(page);
+        byte[] pdf = mvc.perform(get("/handover/" + token + ".pdf")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsByteArray();
+        try (var doc = org.apache.pdfbox.Loader.loadPDF(pdf)) {
+            String text = new org.apache.pdfbox.text.PDFTextStripper().getText(doc);
+            assertThat(text).contains("Expected KfW heat pump grant", "19.600 €");
+            handover.add(text);
+        }
+        List<String> personal = new ArrayList<>(List.of("38.000", "38000", "40.000", "40,000", "bis 40", "up to 40",
+                "Ölheizung", "OWNER_OCCUPIER", "Kindergeld", "70 %", "(70", "UP_TO"));
+        for (IncomeBand band : IncomeBand.values()) personal.add(band.name());
+        for (String body : handover) {
+            for (String word : personal) assertThat(body).as("handover leaks %s", word).doesNotContain(word);
+        }
         for (String body : bodies) {
             for (String word : forbidden) assertThat(body).as("consultant API leaks %s", word).doesNotContain(word);
         }

@@ -19,6 +19,8 @@ import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoObservation;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TextExtractionResult;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptSegment;
+import de.pitpath.sitevisit.entities.ItemOverrideEntity;
+import de.pitpath.sitevisit.repositories.ItemOverrideRepository;
 import de.pitpath.sitevisit.repositories.PipelineRunRepository;
 import de.pitpath.sitevisit.repositories.VisitPhotoRepository;
 import de.pitpath.sitevisit.repositories.VisitSourceRepository;
@@ -30,10 +32,13 @@ import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Base64;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -52,6 +57,7 @@ public class HandoverService {
     private final VisitPhotoRepository photos;
     private final VisitSourceRepository sources;
     private final PipelineRunRepository runs;
+    private final ItemOverrideRepository overrides;
     private final HandoverShareRepository shares;
     private final ContentStorageService storage;
     private final VisitJson json;
@@ -62,7 +68,8 @@ public class HandoverService {
     private final Clock clock;
 
     public HandoverService(VisitService visits, ChecklistTemplateService templates, VisitPhotoRepository photos,
-                           VisitSourceRepository sources, PipelineRunRepository runs, HandoverShareRepository shares,
+                           VisitSourceRepository sources, PipelineRunRepository runs, ItemOverrideRepository overrides,
+                           HandoverShareRepository shares,
                            ContentStorageService storage, VisitJson json, ChecklistEngine engine, ObjectMapper mapper,
                            ObjectProvider<FloorPlanSource> floorPlans, ObjectProvider<OfferInterestSource> offers,
                            ObjectProvider<FundingTotalSource> funding) {
@@ -71,6 +78,7 @@ public class HandoverService {
         this.photos = photos;
         this.sources = sources;
         this.runs = runs;
+        this.overrides = overrides;
         this.shares = shares;
         this.storage = storage;
         this.json = json;
@@ -95,7 +103,12 @@ public class HandoverService {
         List<HandoverInput.Photo> photoList = photos.findByVisitIdOrderByFilenameAsc(visitId).stream()
                 .map(p -> new HandoverInput.Photo(p.getId(), p.getFilename(), observation(p))).toList();
         List<TranscriptSegment> transcript = List.of();
+        Set<String> photoNotes = new HashSet<>();
         for (VisitSourceEntity source : sources.findByVisitIdOrderByCreatedAtAsc(visitId)) {
+            if (source.getPhotoFilename() != null && source.getFilename() != null) {
+                photoNotes.add(source.getFilename());
+                photoNotes.add("extra/" + source.getFilename());
+            }
             if (source.getSourceType() != SourceType.TRANSCRIPT) continue;
             TranscriptDocument document = json.read(source.getRawContentJson(), TranscriptDocument.class);
             if (document != null) transcript = document.safeSegments();
@@ -107,9 +120,12 @@ public class HandoverService {
                 visit.getVisitDate(), visit.getDetails(), checklist, filled, photoList, transcript,
                 text == null || text.speakerRoles() == null ? Map.of() : text.speakerRoles(),
                 text == null || text.mentionedHazards() == null ? List.of() : text.mentionedHazards(),
-                optional(() -> floorPlans.orderedStream().findFirst().flatMap(s -> s.floorPlan(visitId)).orElse(null)),
+                optional(() -> floorPlans.orderedStream().findFirst().map(s -> s.floorPlans(visitId)).orElse(List.of())),
                 optional(() -> offers.orderedStream().findFirst().map(s -> s.offers(visitId)).orElse(List.of())),
                 optional(() -> funding.orderedStream().findFirst().flatMap(s -> s.fundingTotal(visitId)).orElse(null)),
+                overrides.findByVisitId(visitId).stream().filter(ItemOverrideEntity::isLocked)
+                        .map(ItemOverrideEntity::getItemId).collect(Collectors.toSet()),
+                photoNotes,
                 Instant.now(clock));
     }
 

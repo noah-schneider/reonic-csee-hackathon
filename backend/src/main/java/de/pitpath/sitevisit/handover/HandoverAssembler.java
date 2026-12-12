@@ -127,7 +127,7 @@ public final class HandoverAssembler {
                 promises(answers),
                 openPoints(answers, in),
                 photos(answers, risks, photosByName),
-                in.floorPlan(),
+                in.floorPlans() == null ? List.of() : in.floorPlans(),
                 in.offers() == null ? List.of() : in.offers(),
                 in.funding(),
                 new PaperworkAssembler(rules).assemble(answers, in),

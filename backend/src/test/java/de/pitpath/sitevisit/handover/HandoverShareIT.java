@@ -46,6 +46,7 @@ class HandoverShareIT {
     @TestConfiguration
     static class Funding {
         @Bean
+        @org.springframework.core.annotation.Order(org.springframework.core.Ordered.HIGHEST_PRECEDENCE)
         FundingTotalSource fundingTotal() {
             return visitId -> Optional.of(new FundingTotal(9876, null));
         }
