@@ -355,6 +355,23 @@ class PhotoPlacementTest {
     }
 
     @Test
+    void clearMeterDescriptionDoesNotContradictTheObstructionCheck() throws Exception {
+        var clear = new PhotoObservation("clear", "a", true, true, false, null,
+                List.of("The upper breaker row is cropped; no breaker rating is legible. "
+                        + "The meter number and LCD are unobstructed."),
+                "meter", List.of(), "Meter", List.of(), List.of(), List.of(), false, .99, null);
+        var blocked = new PhotoObservation("blocked", "b", true, true, false, null,
+                List.of("The meter number is partially obstructed."),
+                "meter", List.of(), "Meter", List.of(), List.of(), List.of(), false, .99, null);
+        var placement = new PhotoPlacement(matching("Photo quality check"), List.of(clear, blocked));
+        var checks = placement.checks(json.readTree("""
+                {"glare":[],"exposure":[],"obstruction":[],"blur":[],"clear_obstruction":[0,1]}
+                """));
+        assertThat(checks.get("clear").confirmed()).containsExactly("obstruction");
+        assertThat(checks.get("blocked").confirmed()).isEmpty();
+    }
+
+    @Test
     void quality01RejectsContradictionsAndUnrelatedOrIdenticalViews() throws Exception {
         var field = matching("Photo quality check").getFirst();
         var first = view("one.jpg", true, true, "");

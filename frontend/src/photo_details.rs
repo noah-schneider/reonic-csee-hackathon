@@ -40,7 +40,7 @@ impl Landing {
     pub(super) fn photo_details(&self, photo: &Photo, cx: &mut Context<Self>) -> Div {
         let mut content = div().flex().flex_col().pb_4().pt_1();
         content = content
-            .child(self.photo_check(photo, cx))
+            .children(self.photo_check(photo, cx))
             .child(self.photo_marks(photo, cx));
         let file = photo.file.clone();
         let id = photo.id.clone();

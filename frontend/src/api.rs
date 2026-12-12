@@ -355,12 +355,9 @@ pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
     Ok(summary.id)
 }
 
-pub async fn attendance(
-    id: &str,
-    previous: crate::attendance::Attendance,
-    attendance: crate::attendance::Attendance,
-) -> Result<VisitChoice> {
-    let body = json!({"previous":previous,"attendance":attendance});
+pub async fn finish_visit(id: &str) -> Result<VisitChoice> {
+    use crate::attendance::Attendance;
+    let body = json!({"previous": Attendance::Planned, "attendance": Attendance::Attended});
     let summary: Summary = json("PUT", &format!("/{id}/attendance"), Some(body)).await?;
     Ok(summary.choice())
 }

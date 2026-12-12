@@ -131,7 +131,11 @@ impl Landing {
                 .flex()
                 .flex_col()
                 .gap_1()
-                .child(label(format!("Photo {}", i + 1), 14., MUTED))
+                .child(label(
+                    format!("Photo {}", self.visit.gallery_position(i) + 1),
+                    14.,
+                    MUTED,
+                ))
                 .child(p.marked_image(w, h, id).bg(rgb(0xf4f4f5)).rounded_md())
                 .child(
                     label(title, 15., INK)
@@ -139,7 +143,9 @@ impl Landing {
                         .font_weight(FontWeight::SEMIBOLD)
                         .pt_1(),
                 )
-                .child(label(p.check_label(), 13., MUTED).line_height(px(18.)))
+                .when_some(p.check_label(), |s, issue| {
+                    s.child(label(issue, 13., MUTED).line_height(px(18.)))
+                })
                 .when_some(p.slot.clone(), |s, title| {
                     s.child(label(title, 14., INK).line_height(px(19.)))
                 })

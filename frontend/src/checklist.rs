@@ -555,7 +555,7 @@ impl Landing {
                             .rounded_md()
                             .object_fit(ObjectFit::Cover),
                     )
-                    .child(photo.photo_badge(false))
+                    .children(photo.photo_badge(false))
                     .on_click(
                         cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx)),
                     )

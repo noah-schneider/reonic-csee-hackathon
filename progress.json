@@ -281,7 +281,7 @@
     "148134d0-069e-402e-8098-3799af32c279": {
       "label": "PV system › Photo quality check",
       "confidence": 0.63,
-      "note": "Of 55 visits, 40 had an applicable PV photo-quality check and 26 matched. Eight option checks passed incorrectly and eight were withheld. The new series review requires explicit per-photo confirmation. Unit tests cover absent and conflicting checks and independent angles. No new live benchmark yet."
+      "note": "Of 55 visits, 40 had an applicable PV photo-quality check and 26 matched. Eight option checks passed incorrectly and eight were withheld. Tests cover explicit per-photo confirmation, conflicting checks and independent angles. A meter described as unobstructed now retains its explicit clearance. A partially obstructed meter still blocks it. No new live benchmark yet."
     },
     "6e3005da-1499-4a57-91de-79d6f15719b5": {
       "label": "Heat pump › Customer's date of birth",
@@ -326,7 +326,7 @@
     "025b3032-678d-4113-828c-ac733e37f1cf": {
       "label": "Heat pump › Photo quality check",
       "confidence": 0.65,
-      "note": "Matched 21/31 applicable checks. Five option checks passed incorrectly and six were withheld. Five of the withheld checks concerned obstruction. New tests keep unconfirmed criteria open on both trades and preserve an operator correction through a rerun. No new live benchmark yet."
+      "note": "Matched 21/31 applicable checks. Five option checks passed incorrectly and six were withheld. Five of the withheld checks concerned obstruction. The shared photo review now distinguishes unobstructed from partially obstructed in a regression test. Unconfirmed criteria stay open and operator corrections survive reruns. No new live benchmark yet."
     }
   }
 }

@@ -17,7 +17,6 @@ pub(super) struct Schedule {
     pub editor: Option<AppointmentEditor>,
     recent: String,
     show_inactive: bool,
-    pub change_status: Option<(Attendance, Attendance)>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
@@ -651,13 +650,7 @@ impl Landing {
                 let appointment = self.appointment_for(&visit.id);
                 let selected = !self.day.visible && visit.id == self.visit.id;
                 let visit_id = visit.id.clone();
-                let location = if appointment.attendance.inactive() {
-                    format!(
-                        "{} · {}",
-                        appointment.attendance.label(),
-                        appointment.header_address()
-                    )
-                } else if appointment.address.is_empty() {
+                let location = if appointment.address.is_empty() {
                     visit.scope.label().to_owned()
                 } else {
                     appointment.address

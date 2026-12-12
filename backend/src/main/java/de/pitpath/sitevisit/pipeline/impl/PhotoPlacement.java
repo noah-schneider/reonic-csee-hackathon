@@ -12,6 +12,9 @@ import java.util.regex.Pattern;
 /** Resolve a visual comparison back to template IDs. Repeated registration slots share a decision. */
 final class PhotoPlacement {
     private static final Pattern REGISTER = Pattern.compile("\\b[12]\\.8\\.\\d+\\b");
+    // A note about a different limitation can explicitly describe the subject as unobstructed.
+    private static final Pattern OBSTRUCTION = Pattern.compile(
+            "\\b(?:obstruct\\w*|occlud\\w*|occlusions?|blocked|fingers?)\\b");
     private static final Pattern NAMEPLATE = Pattern.compile("(?iu)\\b(?:name[ -]?plate|rating plate|typenschild)\\b");
     private static final Pattern FOOTING = Pattern.compile(
             "(?iu)\\b(?:scaffolding (?:area|access|footing)|gerüst(?:stellfläche|fläche|bereich|standort))\\b");
@@ -273,8 +276,7 @@ final class PhotoPlacement {
         return photo.qualityDefects().stream().map(s -> s.toLowerCase(Locale.ROOT)).anyMatch(text -> switch (check) {
             case "glare" -> text.contains("glare") || text.contains("reflection");
             case "exposure" -> text.contains("dark") || text.contains("expos") || text.contains("dim light");
-            case "obstruction" -> text.contains("obstruct") || text.contains("finger")
-                    || text.contains("occlud") || text.contains("blocked");
+            case "obstruction" -> OBSTRUCTION.matcher(text).find();
             default -> false;
         });
     }

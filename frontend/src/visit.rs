@@ -166,7 +166,6 @@ pub struct Observation {
 #[serde(default)]
 pub struct SeriesCheck {
     pub issues: Vec<String>,
-    pub confirmed: Vec<String>,
 }
 
 pub struct Photo {
@@ -335,6 +334,8 @@ pub struct Visit {
     pub date: String,
     pub scope: Scope,
     pub photos: Vec<Photo>,
+    /// Visible positions map to stable indices in the original visit photo list.
+    pub gallery_order: Vec<usize>,
     pub cover: usize,
     /// The whole conversation; `Evidence::Transcript.segment` indexes into it.
     pub segments: Vec<Segment>,
@@ -357,8 +358,27 @@ pub(super) fn device_filename(file: &str) -> bool {
 }
 
 impl Visit {
-    /// Put the evidence for the first conflict beside its question on arrival.
+    pub(super) fn refresh_gallery_order(&mut self) {
+        self.gallery_order = (0..self.photos.len()).collect();
+        // Keep capture order within each group, including after a retry clears a warning.
+        self.gallery_order
+            .sort_by_cached_key(|&i| self.photos[i].check_label().is_none());
+    }
+
+    pub(super) fn gallery_position(&self, photo: usize) -> usize {
+        self.gallery_order
+            .iter()
+            .position(|&i| i == photo)
+            .unwrap_or(photo)
+    }
+
+    /// Show the first warning on arrival, otherwise lead with evidence for a conflict.
     pub fn lead_photo(&self) -> usize {
+        if let Some(&first) = self.gallery_order.first()
+            && self.photos[first].check_label().is_some()
+        {
+            return first;
+        }
         self.items
             .iter()
             .filter(|item| item.status == Status::Conflict)
@@ -383,7 +403,7 @@ impl Visit {
         if device_filename(file)
             && let Some(n) = self.photos.iter().position(|p| p.file == file)
         {
-            return format!("Photo {}", n + 1);
+            return format!("Photo {}", self.gallery_position(n) + 1);
         }
         file.to_owned()
     }
@@ -456,6 +476,7 @@ impl Visit {
             .collect();
         self.notes = checklist.flags;
         self.capture_titles();
+        self.refresh_gallery_order();
         // Keep unresolved citations visible so the operator can tell what is missing.
         for photo in &mut self.photos {
             photo.slot = self

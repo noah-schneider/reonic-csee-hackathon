@@ -345,10 +345,13 @@ impl Landing {
                             .get(self.gallery.selected)
                             .is_some_and(|p| &p.key == key);
                     let name = self.visit.photo_label(&photo.file);
-                    let issue = photo.check_label();
                     let key = key.clone();
-                    field = field.child(
-                        button(("inspect-retake", i), format!("Open {name}, {issue}"))
+                    field =
+                        field.child(
+                            button(
+                                ("inspect-retake", i),
+                                photo.with_check_label(format!("Open {name}")),
+                            )
                             .w_full()
                             .py_1()
                             .px_1()
@@ -371,17 +374,22 @@ impl Landing {
                                     .flex_col()
                                     .gap_1()
                                     .child(label(name, 14., INK).truncate())
-                                    .child(label(issue, 13., crate::review::CONFLICT).line_height(px(18.))),
+                                    .when_some(photo.check_label(), |s, issue| {
+                                        s.child(
+                                            label(issue, 13., crate::review::CONFLICT)
+                                                .line_height(px(18.)),
+                                        )
+                                    }),
                             )
                             .child(icon(
                                 include_bytes!("../assets/icons/chevron-right.svg"),
                                 16.,
                                 MUTED,
                             ))
-                            .on_click(cx.listener(move |this, _, win, cx| {
-                                this.open_photo_file(&key, win, cx)
-                            })),
-                    );
+                            .on_click(cx.listener(
+                                move |this, _, win, cx| this.open_photo_file(&key, win, cx),
+                            )),
+                        );
                 }
             } else {
                 let pictures = div()

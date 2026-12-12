@@ -285,49 +285,35 @@ impl Landing {
             .flex_1()
             .min_w_0()
             .items_center()
-            .children(
-                self.visit
-                    .photos
-                    .iter()
-                    .take(limit)
-                    .enumerate()
-                    .map(|(index, photo)| {
-                        let key = photo.key.clone();
-                        button(
-                            ("open-preview", index),
-                            format!(
-                                "Open {}. {}",
-                                self.visit.photo_label(&photo.file),
-                                photo.check_label()
-                            ),
-                        )
-                        .w(px(44.))
-                        .flex_shrink_0()
-                        .justify_center()
+            .children(self.visit.gallery_order.iter().take(limit).map(|&index| {
+                let photo = &self.visit.photos[index];
+                let key = photo.key.clone();
+                button(
+                    ("open-preview", index),
+                    photo.with_check_label(format!("Open {}", self.visit.photo_label(&photo.file))),
+                )
+                .w(px(44.))
+                .flex_shrink_0()
+                .justify_center()
+                .rounded_md()
+                .hover(|s| s.bg(rgb(TINT)))
+                .child(
+                    div()
+                        .relative()
+                        .size(px(38.))
+                        .overflow_hidden()
                         .rounded_md()
-                        .hover(|s| s.bg(rgb(TINT)))
                         .child(
-                            div()
-                                .relative()
+                            img(photo.image.clone())
                                 .size(px(38.))
-                                .overflow_hidden()
+                                .aspect_square()
                                 .rounded_md()
-                                .child(
-                                    img(photo.image.clone())
-                                        .size(px(38.))
-                                        .aspect_square()
-                                        .rounded_md()
-                                        .object_fit(ObjectFit::Cover),
-                                )
-                                .child(photo.photo_badge(true)),
+                                .object_fit(ObjectFit::Cover),
                         )
-                        .on_click(
-                            cx.listener(move |this, _, win, cx| {
-                                this.open_photo_file(&key, win, cx)
-                            }),
-                        )
-                    }),
-            )
+                        .children(photo.photo_badge(true)),
+                )
+                .on_click(cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx)))
+            }))
             .child(
                 button("checklist-gallery", name.clone())
                     .rounded_md()

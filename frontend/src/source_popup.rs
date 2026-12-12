@@ -150,7 +150,7 @@ impl Landing {
                         .rounded_lg(),
                 )
                 .child(label(self.visit.photo_label(&photo.file), 13., MUTED).min_w_0().truncate())
-                .child(self.photo_check(photo, cx))
+                .children(self.photo_check(photo, cx))
                 .when_some(reuse, |s, slot| s.child(label(
                     format!("Already used for “{slot}”. Only use it again if both views are clearly visible."),
                     14., 0x85420a).line_height(px(20.)).p_2().rounded_md().bg(rgb(0xfff3e5))))
@@ -248,16 +248,16 @@ impl Landing {
                         .pt_2(),
                 )
             })
-            .children(self.visit.photos.chunks(3).enumerate().map(|(row, group)| {
+            .children(self.visit.gallery_order.chunks(3).map(|group| {
                 div()
                     .flex()
                     .gap_2()
-                    .children(group.iter().enumerate().map(|(col, photo)| {
-                        let ix = row * 3 + col;
+                    .children(group.iter().map(|&ix| {
+                        let photo = &self.visit.photos[ix];
                         div()
                             .id(("pick-site-photo", ix))
                             .role(Role::Button)
-                            .aria_label(format!("Preview {}. {}", photo.file, photo.check_label()))
+                            .aria_label(photo.with_check_label(format!("Preview {}", photo.file)))
                             .relative()
                             .focusable()
                             .tab_stop(true)
@@ -278,7 +278,7 @@ impl Landing {
                                     .rounded_md()
                                     .object_fit(ObjectFit::Cover),
                             )
-                            .child(photo.photo_badge(false))
+                            .children(photo.photo_badge(false))
                             .on_click(cx.listener(move |this, _, win, cx| {
                                 if let Some(popup) = &mut this.nav.source {
                                     popup.selected_photo =

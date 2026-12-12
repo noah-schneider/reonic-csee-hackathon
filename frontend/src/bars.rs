@@ -138,13 +138,12 @@ impl Landing {
                         button(
                             "select-visit",
                             format!(
-                                "Visits. {time}, {}, {}, {location}",
+                                "Search visits. {time}, {}, {}, {location}",
                                 self.visit.homeowner,
                                 self.visit.scope.label()
                             ),
                         )
                         .track_focus(&self.focus.agenda)
-                        .flex_1()
                         .aria_expanded(self.schedule.open)
                         .when(!selectable, |s| s.tab_stop(false).cursor_default())
                         .min_w_0()
@@ -226,22 +225,21 @@ impl Landing {
                                         ),
                                 ),
                         )
-                        .when(!phone, |s| {
-                            s.child(
-                                div()
-                                    .flex()
-                                    .flex_shrink_0()
-                                    .flex_col()
-                                    .items_center()
-                                    .gap_1()
-                                    .child(icon(
-                                        include_bytes!("../assets/icons/calendar-days.svg"),
-                                        19.,
-                                        INK,
-                                    ))
-                                    .child(label("Visits", 12., INK)),
-                            )
-                        })
+                        .child(
+                            div()
+                                .size(px(32.))
+                                .flex_shrink_0()
+                                .rounded_lg()
+                                .flex()
+                                .items_center()
+                                .justify_center()
+                                .bg(rgb(TINT))
+                                .child(icon(
+                                    include_bytes!("../assets/icons/search.svg"),
+                                    18.,
+                                    BLUE,
+                                )),
+                        )
                         .when(selectable, |s| {
                             s.hover(|s| s.bg(rgb(TINT))).on_click(cx.listener(
                                 |this, _, win, cx| {
@@ -249,23 +247,6 @@ impl Landing {
                                 },
                             ))
                         }),
-                    )
-                    .child(
-                        button("new-visit-direct", "New appointment")
-                            .min_w(px(44.))
-                            .min_h(px(44.))
-                            .justify_center()
-                            .rounded_lg()
-                            .bg(rgb(TINT))
-                            .child(label("+", 24., BLUE))
-                            .when(selectable, |s| {
-                                s.on_click(cx.listener(|this, _, win, cx| {
-                                    this.appointment_form(true, win, cx)
-                                }))
-                            })
-                            .when(!selectable, |s| {
-                                s.opacity(0.55).cursor_default().tab_stop(false)
-                            }),
                     ),
             )
     }

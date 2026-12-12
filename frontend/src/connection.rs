@@ -1,6 +1,5 @@
 //! Only replace the visible visit after a successful read. Never acknowledge
 //! an edit until the API returns its updated checklist.
-use crate::attendance::Attendance;
 use crate::{
     Completed, INK, Landing, MUTED, Pane, WHITE, api, button, checklist, label, media,
     schedule::Appointment,
@@ -35,7 +34,7 @@ enum Operation {
     Edit(String, Option<serde_json::Value>, Option<Reminder>),
     Remind(String, Option<Reminder>),
     Schedule(Appointment),
-    Attendance(Attendance, Attendance, bool),
+    FinishVisit,
     Check(String),
     Marks(String, u64, Vec<crate::marks::Mark>),
     Remove(String, String, Option<String>),
@@ -49,7 +48,7 @@ enum Response {
     Edited(String, Checklist),
     Reminded(String, Checklist),
     Scheduled(VisitChoice),
-    Attendance(VisitChoice, bool),
+    Finished(VisitChoice),
     Source(api::Source),
     Empty,
     Created(String),
@@ -69,7 +68,7 @@ impl Operation {
             Self::Edit(..) => "Answer not saved.",
             Self::Remind(..) => "Reminder not saved.",
             Self::Schedule(_) | Self::Create(_) => "Appointment not saved.",
-            Self::Attendance(..) => "Status not saved.",
+            Self::FinishVisit => "Could not finish the visit.",
             Self::Source(_) => "File not saved.",
             Self::Remove(..) => "Check photo links again.",
             Self::Marks(..) => "Photo mark not saved.",
@@ -268,12 +267,17 @@ impl Landing {
         });
         self.checklist_state
             .reconcile(&self.visit.items, &visit.items);
+        let previous_position = self.visit.gallery_position(self.gallery.selected);
         self.gallery.selected = self
             .visit
             .photos
             .get(self.gallery.selected)
             .and_then(|old| visit.photos.iter().position(|photo| photo.id == old.id))
             .unwrap_or_else(|| visit.lead_photo());
+        let position = visit.gallery_position(self.gallery.selected);
+        if position != previous_position && (self.nav.wide || self.nav.pane == Pane::Photos) {
+            self.gallery.strip.scroll_to_item(position);
+        }
         self.open_document = self.open_document.and_then(|index| {
             let open = self.visit.documents.get(index)?;
             visit
@@ -304,15 +308,9 @@ impl Landing {
         self.connect(Operation::Source(std::sync::Arc::new(upload)), cx);
     }
 
-    pub(super) fn save_attendance(
-        &mut self,
-        previous: Attendance,
-        status: Attendance,
-        leave: bool,
-        cx: &mut Context<Self>,
-    ) {
+    pub(super) fn finish_visit(&mut self, cx: &mut Context<Self>) {
         if self.can_save() && !self.failed() {
-            self.connect(Operation::Attendance(previous, status, leave), cx);
+            self.connect(Operation::FinishVisit, cx);
         }
     }
 
@@ -524,10 +522,7 @@ impl Landing {
                         Ok(Response::Source(api::upload_source(&id, file).await?))
                     }
                     Operation::Create(new) => Ok(Response::Created(api::create(new).await?)),
-                    Operation::Attendance(previous, status, leave) => Ok(Response::Attendance(
-                        api::attendance(&id, *previous, *status).await?,
-                        *leave,
-                    )),
+                    Operation::FinishVisit => Ok(Response::Finished(api::finish_visit(&id).await?)),
                     Operation::Schedule(appointment) => Ok(Response::Scheduled(
                         api::schedule(&id, appointment.clone()).await?,
                     )),
@@ -598,6 +593,7 @@ impl Landing {
                             let _ = entity.update(cx, |this, cx| {
                                 if !this.visit.photos.iter().any(|p| p.key == photo.key) {
                                     this.visit.photos.push(photo);
+                                    this.visit.refresh_gallery_order();
                                 }
                                 cx.notify();
                             });
@@ -678,7 +674,7 @@ impl Landing {
                         eprintln!("{} {error}", op.error());
                         if matches!(
                             op,
-                            Operation::Source(_) | Operation::Attendance(..) | Operation::Check(_)
+                            Operation::Source(_) | Operation::FinishVisit | Operation::Check(_)
                         ) && error.len() <= 110
                         {
                             this.connection.detail = Some(error);
@@ -712,7 +708,6 @@ impl Landing {
             Response::Opened(choices, visit) => {
                 self.connection.empty = false;
                 self.schedule.editor = None;
-                self.schedule.change_status = None;
                 self.schedule.choices = choices;
                 self.visit = visit;
                 self.open_document = None;
@@ -748,9 +743,8 @@ impl Landing {
                 }
                 self.analysis = crate::visit_overview::Analysis::Syncing;
             }
-            Response::Attendance(visit, leave) => {
-                self.schedule.change_status = None;
-                self.record_attendance(&visit, leave, cx);
+            Response::Finished(visit) => {
+                self.visit_finished(&visit.id, cx);
                 if let Some(selected) = self.schedule.choices.iter_mut().find(|v| v.id == visit.id)
                 {
                     *selected = visit;
@@ -795,6 +789,10 @@ impl Landing {
             Response::Checked(id, quality) => {
                 if let Some(photo) = self.visit.photos.iter_mut().find(|p| p.id == id) {
                     photo.quality = Some(quality);
+                    self.visit.refresh_gallery_order();
+                    self.gallery
+                        .strip
+                        .scroll_to_item(self.visit.gallery_position(self.gallery.selected));
                 }
             }
             Response::Uploaded(focus, linked, failed) => {
@@ -968,7 +966,7 @@ impl Landing {
                     matches!(
                         op,
                         Operation::Source(_)
-                            | Operation::Attendance(..)
+                            | Operation::FinishVisit
                             | Operation::Check(_)
                             | Operation::Photos(_)
                     ),
@@ -979,7 +977,6 @@ impl Landing {
                                 .child(label("Dismiss", 14., WHITE))
                                 .on_click(cx.listener(|this, _, _, cx| {
                                     this.connection.retry = None;
-                                    this.schedule.change_status = None;
                                     this.sync_visits(cx);
                                     cx.notify();
                                 })),

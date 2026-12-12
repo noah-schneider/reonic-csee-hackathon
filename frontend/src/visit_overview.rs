@@ -535,7 +535,6 @@ impl Landing {
                         .line_height(px(22.)),
                     ),
             )
-            .child(self.attendance_row(appointment.attendance, cx))
             .child(
                 div().border_y_1().border_color(rgb(LINE)).child(
                     link(

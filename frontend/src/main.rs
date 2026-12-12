@@ -277,9 +277,6 @@ impl Landing {
         if pane != Pane::Photos {
             self.gallery.reference = None;
         }
-        if pane != Pane::Visit {
-            self.schedule.change_status = None;
-        }
         self.nav.pane = pane;
         cx.notify();
     }

@@ -223,40 +223,24 @@ impl Landing {
         }
     }
 
-    pub(super) fn record_attendance(
-        &mut self,
-        choice: &VisitChoice,
-        leave: bool,
-        cx: &mut Context<Self>,
-    ) {
+    pub(super) fn visit_finished(&mut self, id: &str, cx: &mut Context<Self>) {
         let r = &mut self.day.route;
-        let id = &choice.id;
-        let status = choice.appointment.attendance;
-        if r.selected == *id {
+        if r.selected == id {
             r.selected.clear();
         }
-        if status != Attendance::Planned && r.active == *id {
+        if r.active == id {
             r.active.clear();
         }
-        if status == Attendance::Planned {
-            r.departed.retain(|v| v != id);
-            r.skipped.retain(|v| v != id);
+        r.previous = id.to_owned();
+        if !r.departed.contains(&r.previous) {
+            r.departed.push(r.previous.clone());
         }
-        if r.previous == *id && status != Attendance::Attended {
-            r.previous.clear();
+        self.day.remaining = None;
+        self.day.counted = None;
+        if self.talk.open {
+            self.stop_talk(cx);
         }
-        if leave && status == Attendance::Attended {
-            r.previous = id.clone();
-            if !r.departed.contains(id) {
-                r.departed.push(id.clone());
-            }
-            self.day.remaining = None;
-            self.day.counted = None;
-            if self.talk.open {
-                self.stop_talk(cx);
-            }
-            self.day.visible = true;
-        }
+        self.day.visible = true;
         self.day.persist();
     }
 
@@ -277,7 +261,7 @@ impl Landing {
                 s.on_click(cx.listener(move |this, _, win, cx| {
                     win.dismiss_virtual_keyboard();
                     if active {
-                        this.save_attendance(Attendance::Planned, Attendance::Attended, true, cx);
+                        this.finish_visit(cx);
                     } else {
                         if this.talk.open {
                             this.stop_talk(cx);

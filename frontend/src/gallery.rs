@@ -79,7 +79,7 @@ impl Landing {
                     .rounded_md()
                     .object_fit(ObjectFit::Cover),
             )
-            .child(photo.photo_badge(size < 66.))
+            .children(photo.photo_badge(size < 66.))
             .on_click(cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx))),
         )
     }
@@ -93,15 +93,18 @@ impl Landing {
             viewer.zoom = 1;
             viewer.scroll.set_offset(Default::default());
         }
-        self.gallery.strip.scroll_to_item(index);
+        self.gallery
+            .strip
+            .scroll_to_item(self.visit.gallery_position(index));
         cx.notify();
     }
 
     pub(super) fn adjacent_photo(&self, step: isize) -> Option<usize> {
-        self.gallery
-            .selected
-            .checked_add_signed(step)
-            .filter(|&i| i < self.visit.photos.len())
+        let position = self
+            .visit
+            .gallery_position(self.gallery.selected)
+            .checked_add_signed(step)?;
+        self.visit.gallery_order.get(position).copied()
     }
 
     fn step_photo(&mut self, step: isize, cx: &mut Context<Self>) {
@@ -149,49 +152,55 @@ impl Landing {
                     this.set_pane(Pane::Photos, cx);
                 }
             }))
-            .children(self.visit.photos.iter().enumerate().map(|(index, item)| {
-                div()
-                    .id(("thumb", index))
-                    .role(Role::Button)
-                    .aria_label(format!(
-                        "Photo {} of {}. {}. {}",
-                        index + 1,
-                        self.visit.photos.len(),
-                        item.slot.as_ref().unwrap_or(&item.file),
-                        item.check_label()
-                    ))
-                    .aria_selected(selected && index == self.gallery.selected)
-                    .size(px(if compact { 68. } else { 72. }))
-                    .flex_shrink_0()
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .rounded_lg()
-                    .border_2()
-                    .border_color(if selected && index == self.gallery.selected {
-                        rgb(BLUE).into()
-                    } else {
-                        gpui::transparent_black()
-                    })
-                    .relative()
-                    .cursor_pointer()
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(
-                        img(item.image.clone())
-                            .size(px(if compact { 60. } else { 64. }))
-                            .aspect_square()
-                            .rounded_md()
-                            .object_fit(ObjectFit::Cover),
-                    )
-                    .child(item.photo_badge(false))
-                    .on_click(cx.listener(move |this, _, window, cx| {
-                        window.focus(&this.focus.photo, cx);
-                        this.select_photo(index, cx);
-                        if !selected {
-                            this.set_pane(Pane::Photos, cx);
-                        }
-                    }))
-            }))
+            .children(
+                self.visit
+                    .gallery_order
+                    .iter()
+                    .enumerate()
+                    .map(|(position, &index)| {
+                        let item = &self.visit.photos[index];
+                        div()
+                            .id(("thumb", index))
+                            .role(Role::Button)
+                            .aria_label(item.with_check_label(format!(
+                                "Photo {} of {}. {}",
+                                position + 1,
+                                self.visit.photos.len(),
+                                item.slot.as_ref().unwrap_or(&item.file)
+                            )))
+                            .aria_selected(selected && index == self.gallery.selected)
+                            .size(px(if compact { 68. } else { 72. }))
+                            .flex_shrink_0()
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .rounded_lg()
+                            .border_2()
+                            .border_color(if selected && index == self.gallery.selected {
+                                rgb(BLUE).into()
+                            } else {
+                                gpui::transparent_black()
+                            })
+                            .relative()
+                            .cursor_pointer()
+                            .hover(|s| s.bg(rgb(TINT)))
+                            .child(
+                                img(item.image.clone())
+                                    .size(px(if compact { 60. } else { 64. }))
+                                    .aspect_square()
+                                    .rounded_md()
+                                    .object_fit(ObjectFit::Cover),
+                            )
+                            .children(item.photo_badge(false))
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                window.focus(&this.focus.photo, cx);
+                                this.select_photo(index, cx);
+                                if !selected {
+                                    this.set_pane(Pane::Photos, cx);
+                                }
+                            }))
+                    }),
+            )
     }
 
     pub(super) fn gallery(
@@ -293,7 +302,7 @@ impl Landing {
                             .child(label(
                                 format!(
                                     "{} / {}",
-                                    self.gallery.selected + 1,
+                                    self.visit.gallery_position(self.gallery.selected) + 1,
                                     self.visit.photos.len()
                                 ),
                                 13.,
@@ -474,7 +483,7 @@ impl Landing {
                             .child(label(
                                 format!(
                                     "{} / {}",
-                                    self.gallery.selected + 1,
+                                    self.visit.gallery_position(self.gallery.selected) + 1,
                                     self.visit.photos.len()
                                 ),
                                 14.,
@@ -553,7 +562,8 @@ impl Landing {
             .flex_col()
             .p_4()
             .gap_1()
-            .children(self.visit.photos.iter().enumerate().map(|(index, photo)| {
+            .children(self.visit.gallery_order.iter().map(|&index| {
+                let photo = &self.visit.photos[index];
                 let active = index == self.gallery.selected;
                 div()
                     .id(("photo-file", index))
@@ -587,11 +597,7 @@ impl Landing {
                             .min_w_0()
                             .child(label(self.visit.photo_subject(photo), 14., INK))
                             .child(label(
-                                format!(
-                                    "{} · {}",
-                                    self.visit.photo_label(&photo.file),
-                                    photo.check_label()
-                                ),
+                                photo.with_check_label(self.visit.photo_label(&photo.file)),
                                 12.,
                                 MUTED,
                             )),
