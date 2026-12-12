@@ -97,6 +97,7 @@ class OpenAiBlockWriter {
         Set<String> incomplete = new LinkedHashSet<>(itemMap.keySet());
         incomplete.removeAll(items.keySet());
         if (!incomplete.isEmpty() && pipelineProperties.enableAutoRepair()) {
+            ctx.checkCurrent();
             completeMissing(block, systemPrompt, decisions, evidenceBundle, itemMap, incomplete, items, choices, parentSpan);
         }
 

@@ -79,7 +79,9 @@ Start with the [evaluation guide](eval/README.md) for running visits, comparing
 exports, interpreting scores and finding historical reports. From `backend/`,
 run `node eval/cli.mjs --help` to list commands or `node eval/cli.mjs test` to
 check the offline tools. The [Langfuse workflow](eval/reports/langfuse-evaluation.md)
-covers the optional pilot and visualizer refresh.
+covers the optional pilot and visualizer refresh. [The Langfuse walkthrough](../videos/langfuse/README.md)
+shows how a production trace led to a change in the pipeline, with the live
+dashboard, online evaluation rule and a reproducible timing and cost comparison.
 
 The API and evaluation runner share the same pipeline. Photo analysis and text
 extraction run concurrently. The writer and independent reviewers share

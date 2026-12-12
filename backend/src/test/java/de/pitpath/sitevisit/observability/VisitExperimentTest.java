@@ -77,8 +77,34 @@ class VisitExperimentTest {
             }
             assertThat(requests.get(1).toString()).contains(visit.traceId()).doesNotContain("langfuse.experiment.");
             assertThat(requests.getLast().has("comment")).isFalse();
+
+            var live = new LangfuseClient(properties, mapper, "");
+            var active = live.startTrace("site-visit-checklist", "session", List.of("visit"), Map.of(), Map.of());
+            var draft = live.startSpan(active, "stage-4-checklist-synthesis", Map.of(), Map.of());
+            for (boolean cached : List.of(true, false)) {
+                live.recordGeneration(draft, "stage4-synthesize-block-0:PRIVATE", "text", Map.of(), privateData,
+                        privateData, cached ? PipelineTracer.TokenUsage.empty() : new PipelineTracer.TokenUsage(50, 5, 55, 30),
+                        null, null, "DEFAULT", null, Map.of("cached", cached));
+            }
+            live.finishSpan(draft, null, "WARNING", "PRIVATE", Map.of());
+            live.finishTrace(active, Map.of("status", "superseded"), Map.of());
+            var sent = requests.getLast().at("/resourceSpans/0/scopeSpans/0/spans");
+            assertThat(sent.size()).isEqualTo(4);
+            assertThat(sent.toString()).doesNotContain("PRIVATE");
+            assertThat(attribute(sent.get(0), "output").path("draftCalls").asInt()).isOne();
+            assertThat(attribute(sent.get(2), "usage_details"))
+                    .isEqualTo(mapper.valueToTree(Map.of("input", 20, "input_cached_tokens", 30, "output", 5, "total", 55)));
         } finally {
             server.stop(0);
         }
+    }
+
+    private JsonNode attribute(JsonNode span, String suffix) throws Exception {
+        for (var a : span.path("attributes")) {
+            if (a.path("key").asText().equals("langfuse.observation." + suffix)) {
+                return mapper.readTree(a.at("/value/stringValue").asText());
+            }
+        }
+        throw new AssertionError("Missing observation attribute " + suffix);
     }
 }

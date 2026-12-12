@@ -2,6 +2,8 @@
 
 Challenge materials for the Reonic track of the 2026 CSEE × OpenAI Hackathon. Build a copilot that fills an installer's checklist from site visit photos and a transcript, shows the evidence for each answer, and flags gaps and conflicts.
 
+[Watch the one-minute Langfuse submission](videos/langfuse/Langfuse-Submission.mp4) · [See the traces, evaluation results and replay steps](videos/langfuse/README.md)
+
 ## Operator frontend
 
 The [GPUI app](frontend/) opens the last selected visit on this device with **Checklist** selected. The client selector groups appointments by day. Phones keep Visit, Checklist and Assistant below the capture controls. Larger screens use a leading navigation rail.

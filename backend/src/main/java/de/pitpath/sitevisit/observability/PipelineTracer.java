@@ -64,9 +64,9 @@ public interface PipelineTracer {
 
     void flush();
 
-    record TokenUsage(Integer inputTokens, Integer outputTokens, Integer totalTokens) {
+    record TokenUsage(Integer inputTokens, Integer outputTokens, Integer totalTokens, int cachedInputTokens) {
         public static TokenUsage empty() {
-            return new TokenUsage(null, null, null);
+            return new TokenUsage(null, null, null, 0);
         }
     }
 }

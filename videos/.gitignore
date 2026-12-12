@@ -1,4 +1,4 @@
-# Publish only the share copy of One More Look, its captions and credits.
+# Keep working files, source footage and alternate renders local.
 /*
 !/.gitignore
 !/site-visit/
@@ -8,3 +8,9 @@
 !/site-visit/renders/One-More-Look-Share.mp4
 !/site-visit/renders/One-More-Look-Share.srt
 !/site-visit/renders/One-More-Look-Share.md
+!/langfuse/
+/langfuse/*
+!/langfuse/Langfuse-Submission.mp4
+!/langfuse/Langfuse-Submission.srt
+!/langfuse/README.md
+!/langfuse/readback.mjs

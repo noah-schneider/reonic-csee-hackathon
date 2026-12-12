@@ -190,10 +190,10 @@ public class OpenAiClient {
         ));
 
         Exception lastError = null;
+        int attempts = 0;
         for (int attempt = 0; attempt < properties.maxRetries(); attempt++) {
-            if (Thread.currentThread().isInterrupted()) {
-                throw new IllegalStateException("Model request interrupted", lastError);
-            }
+            if (Thread.currentThread().isInterrupted()) break;
+            attempts++;
             try {
                 String rawResponse = restClient.post()
                         .uri("/chat/completions")
@@ -236,8 +236,20 @@ public class OpenAiClient {
                 if (attempt + 1 < properties.maxRetries()) sleepBackoff(attempt, apiFailure(ex));
             } catch (Exception ex) {
                 lastError = ex;
+                if (ex.getCause() instanceof InterruptedException) Thread.currentThread().interrupt();
+                if (Thread.currentThread().isInterrupted()) break;
                 if (attempt + 1 < properties.maxRetries()) sleepBackoff(attempt, apiFailure(ex));
             }
+        }
+
+        if (Thread.currentThread().isInterrupted()) {
+            // A cancellation during a retry delay still represents one logical request.
+            if (attempts > 0) {
+                tracer.recordGeneration(traceCtx, generationName, model, modelParams, traceInput, null,
+                        TokenUsage.empty(), start, Instant.now(), "WARNING", "interrupted",
+                        Map.of("cached", false, "attempt", attempts, "interrupted", true));
+            }
+            throw new IllegalStateException("Model request interrupted", lastError);
         }
 
         tracer.recordGeneration(
@@ -367,7 +379,8 @@ public class OpenAiClient {
         Integer in = tokenCount(usageNode, "prompt_tokens", "input_tokens");
         Integer out = tokenCount(usageNode, "completion_tokens", "output_tokens");
         Integer total = usageNode.has("total_tokens") ? usageNode.get("total_tokens").asInt() : null;
-        return new TokenUsage(in, out, total);
+        int cached = usageNode.path("prompt_tokens_details").path("cached_tokens").asInt();
+        return new TokenUsage(in, out, total, in != null && cached > 0 && cached <= in ? cached : 0);
     }
 
     private Integer tokenCount(JsonNode usage, String chatField, String audioField) {

@@ -35,6 +35,7 @@ public class DeterministicVerifier {
         Map<String, FilledItem> items = new LinkedHashMap<>();
         List<ChecklistFlag> flags = new ArrayList<>(orEmpty(proposed.flags()));
         Map<String, FilledItem> proposedItems = proposed.items() == null ? Map.of() : proposed.items();
+        context.checkCurrent();
         Map<String, FilledItem> visual = synthesizer.reviewPhotos(proposed, context, photos, trace);
         if (!visual.isEmpty()) audit.notes.add("Reviewed " + visual.size() + " fields against the visit photos.");
         var index = engine.indexById(context.checklist());
@@ -58,6 +59,7 @@ public class DeterministicVerifier {
             FilledItem verified = candidate == null ? null : normalize(item, candidate, context, filenames, audit);
             List<String> errors = errors(context, id, verified);
             if (!errors.isEmpty() && properties.enableAutoRepair()) {
+                context.checkCurrent();
                 try {
                     FilledItem repaired = synthesizer.repairItem(item, verified, errors, context, trace);
                     if (repaired != null) {
@@ -84,6 +86,7 @@ public class DeterministicVerifier {
         remaining.keySet().removeAll(visual.keySet());
         var originals = originalAnswers(draft, proposedItems, remaining, context, filenames, index);
         FilledChecklist candidate = new FilledChecklist(Map.copyOf(remaining), List.copyOf(flags));
+        context.checkCurrent();
         var review = synthesizer.review(candidate, originals, context, trace);
         if (review.isPresent()) {
             var decisions = review.get();

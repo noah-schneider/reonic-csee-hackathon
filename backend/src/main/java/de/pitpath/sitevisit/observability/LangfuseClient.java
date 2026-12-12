@@ -16,6 +16,7 @@ import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -93,7 +94,7 @@ public class LangfuseClient implements PipelineTracer {
         }
         PendingSpan root = new PendingSpan(rootId, null, name, "chain", Instant.now(), input);
         traces.put(id, new ActiveTrace(root, Map.copyOf(attributes), experiment == null && tags != null && tags.contains("eval"),
-                new ConcurrentLinkedQueue<>()));
+                new ConcurrentLinkedQueue<>(), new AtomicInteger()));
         return new TraceContext(id, rootId);
     }
 
@@ -119,6 +120,12 @@ public class LangfuseClient implements PipelineTracer {
         if (ctx == null || !ctx.isActive()) return;
         ActiveTrace trace = traces.remove(ctx.traceId());
         if (trace == null) return;
+        if (experiment == null && !trace.includeContent() && "site-visit-checklist".equals(trace.root().name())
+                && output instanceof Map<?, ?> summary) {
+            var visit = new LinkedHashMap<Object, Object>(summary);
+            visit.put("draftCalls", trace.draftCalls().get());
+            output = visit;
+        }
         String level = output instanceof Map<?, ?> result && result.containsKey("error") ? "ERROR" : "DEFAULT";
         List<Map<String, Object>> completed = new ArrayList<>();
         completed.add(completeSpan(ctx.traceId(), trace, trace.root(), Instant.now(), output, level, null, metadata, Map.of()));
@@ -154,6 +161,11 @@ public class LangfuseClient implements PipelineTracer {
         if (parent == null || !parent.isActive()) return;
         ActiveTrace trace = traces.get(parent.traceId());
         if (trace == null) return;
+        // Count logical model requests, including interrupted requests. Redis hits never reached the provider.
+        if ((name.startsWith("stage4-synthesize-block-") || name.equals("stage4-complete-items"))
+                && (metadata == null || !Boolean.TRUE.equals(metadata.get("cached")))) {
+            trace.draftCalls().incrementAndGet();
+        }
         Map<String, Object> attributes = new LinkedHashMap<>();
         attributes.put(OBS + "model.name", model);
         if (modelParameters != null) {
@@ -171,7 +183,9 @@ public class LangfuseClient implements PipelineTracer {
         }
         if (usage != null) {
             Map<String, Integer> counts = new LinkedHashMap<>();
-            if (usage.inputTokens() != null) counts.put("input", usage.inputTokens());
+            // Langfuse usage buckets are exclusive. Provider prompt caching still incurs a charge.
+            if (usage.inputTokens() != null) counts.put("input", usage.inputTokens() - usage.cachedInputTokens());
+            if (usage.cachedInputTokens() > 0) counts.put("input_cached_tokens", usage.cachedInputTokens());
             if (usage.outputTokens() != null) counts.put("output", usage.outputTokens());
             if (usage.totalTokens() != null) counts.put("total", usage.totalTokens());
             if (!counts.isEmpty()) attributes.put(OBS + "usage_details", json(counts));
@@ -258,7 +272,10 @@ public class LangfuseClient implements PipelineTracer {
             if (output != null) attributes.put(OBS + "output", json(output));
         }
         if (experiment == null) {
-            if (message != null) attributes.put(OBS + "status_message", message);
+            // Stage exceptions can include source text or filenames. Keep only fixed generation statuses.
+            if (message != null && (trace.includeContent() || "generation".equals(span.type()))) {
+                attributes.put(OBS + "status_message", message);
+            }
             addMetadata(attributes, OBS + "metadata.", span.metadata());
             addMetadata(attributes, OBS + "metadata.", metadata);
         }
@@ -316,7 +333,7 @@ public class LangfuseClient implements PipelineTracer {
     }
 
     private record ActiveTrace(PendingSpan root, Map<String, Object> attributes, boolean includeContent,
-                               Queue<Map<String, Object>> completed) {}
+                               Queue<Map<String, Object>> completed, AtomicInteger draftCalls) {}
 
     private record PendingSpan(String id, String parentId, String name, String type, Instant start,
                                Object input, Map<String, Object> metadata) {

@@ -18,6 +18,7 @@ import de.pitpath.sitevisit.pipeline.PipelineModels.TextExtractionResult;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
 import de.pitpath.sitevisit.pipeline.PipelineModels.VerificationReport;
 import java.util.*;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
@@ -99,12 +100,18 @@ public class PipelineExecution {
                 Map.of("candidateItems", candidate.items().size(), "lockedItems", locked.size()), Map.of());
         try {
             DeterministicVerifier.Result verified = verifier.verify(candidate, context, photos, strategies.synthesis, span);
-            tracer.finishSpan(span, verified.report(), "DEFAULT", null, Map.of());
+            // The verification notes may quote customer statements or name uploaded files.
+            var report = verified.report();
+            tracer.finishSpan(span, Map.of("valid", report.valid(), "quotesVerified", report.quotesVerified(),
+                    "quotesRepaired", report.quotesRepaired(), "quotesDropped", report.quotesDropped(),
+                    "itemsRepaired", report.itemsRepaired(), "itemsDowngraded", report.itemsDowngraded(),
+                    "remainingIssueCount", report.remainingIssues().size()), "DEFAULT", null, Map.of());
             return new PipelineExecutionOutput(verified.checklist(), context.audit().reviewed(imageResult),
                     textResult, verified.report(),
                     trace.traceId(), candidate, context.evidence());
         } catch (RuntimeException e) {
-            tracer.finishSpan(span, null, "ERROR", e.getClass().getSimpleName(), Map.of());
+            tracer.finishSpan(span, null, e instanceof CancellationException ? "WARNING" : "ERROR",
+                    e.getClass().getSimpleName(), Map.of());
             throw e;
         }
     }

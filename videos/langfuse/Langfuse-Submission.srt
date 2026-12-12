@@ -1,0 +1,83 @@
+1
+00:00:00,260 --> 00:00:02,650
+A homeowner says eight kilowatts.
+
+2
+00:00:02,850 --> 00:00:04,960
+A moment later, they correct it to ten.
+
+3
+00:00:05,180 --> 00:00:07,990
+How long should the installer wait for that correction?
+
+4
+00:00:08,120 --> 00:00:11,060
+In Langfuse, we found seven checklist runs.
+
+5
+00:00:11,130 --> 00:00:13,550
+Three had been replaced by newer evidence.
+
+6
+00:00:13,960 --> 00:00:17,050
+So we replayed a correction with live models.
+
+7
+00:00:17,250 --> 00:00:18,640
+Look at these two calls.
+
+8
+00:00:18,800 --> 00:00:21,220
+Both started after the correction arrived.
+
+9
+00:00:21,390 --> 00:00:23,570
+Together, they cost six cents.
+
+10
+00:00:24,170 --> 00:00:27,150
+And the new run waits thirty seconds just to start.
+
+11
+00:00:27,990 --> 00:00:30,530
+Now we check for new evidence before we write.
+
+12
+00:00:30,680 --> 00:00:33,280
+If a draft’s already underway, we stop it.
+
+13
+00:00:34,040 --> 00:00:35,260
+Same visit.
+
+14
+00:00:35,410 --> 00:00:36,960
+Both calls disappear.
+
+15
+00:00:37,130 --> 00:00:39,120
+The wait drops to two seconds.
+
+16
+00:00:39,910 --> 00:00:42,860
+Estimated cost falls 37 percent.
+
+17
+00:00:43,600 --> 00:00:46,320
+Langfuse checks every run for wasted work.
+
+18
+00:00:47,670 --> 00:00:48,610
+And that ten?
+
+19
+00:00:48,690 --> 00:00:50,310
+It fits two ranges.
+
+20
+00:00:51,210 --> 00:00:53,270
+So the copilot quotes the customer,
+
+21
+00:00:53,450 --> 00:00:55,400
+and leaves the choice to the installer.

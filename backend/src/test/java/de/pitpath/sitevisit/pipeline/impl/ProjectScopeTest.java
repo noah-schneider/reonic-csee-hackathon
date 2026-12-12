@@ -18,15 +18,21 @@ import de.pitpath.sitevisit.pipeline.PipelineModels.SynthesisContext;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TextExtractionResult;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptSegment;
+import de.pitpath.sitevisit.pipeline.PipelineModels.VisitProgress;
 import de.pitpath.sitevisit.pipeline.VisitEvidence;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static de.pitpath.sitevisit.checklist.Trade.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 class ProjectScopeTest {
@@ -73,6 +79,53 @@ class ProjectScopeTest {
                 }
             }
         }
+    }
+
+    @Test
+    void correctionDuringRoutingSkipsAllBlockCalls() {
+        var progress = mock(VisitProgress.class);
+        var routing = mock(DecisionRouting.class);
+        when(routing.route(any(), any(), any())).thenAnswer(call -> {
+            doThrow(new CancellationException()).when(progress).checkCurrent();
+            return Map.of();
+        });
+        var writer = synthesizer(routing, true);
+        assertThatThrownBy(() -> writer.synthesize(liveVisit(progress))).isInstanceOf(CancellationException.class);
+        verifyNoInteractions(client);
+    }
+
+    @Test
+    void newEvidenceInterruptsInFlightBlocksAndSkipsPendingOnes() {
+        var progress = mock(VisitProgress.class);
+        var started = new CountDownLatch(2);
+        var interrupted = new CountDownLatch(2);
+        var replaced = new AtomicBoolean();
+        doAnswer(call -> {
+            if (replaced.get()) throw new CancellationException();
+            return null;
+        }).when(progress).checkCurrent();
+        when(client.chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any())).thenAnswer(call -> {
+            started.countDown();
+            if (!started.await(5, TimeUnit.SECONDS)) throw new AssertionError("Missing second writer");
+            replaced.set(true);
+            try {
+                Thread.sleep(10000);
+                throw new AssertionError("Writer was not interrupted");
+            } catch (InterruptedException stopped) {
+                interrupted.countDown();
+                throw new IllegalStateException(stopped);
+            }
+        });
+        var writer = synthesizer(mock(DecisionRouting.class), true);
+        assertThatThrownBy(() -> writer.synthesize(liveVisit(progress))).isInstanceOf(CancellationException.class);
+        assertThat(interrupted.getCount()).isZero();
+        verify(client, times(2)).chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any());
+    }
+
+    private SynthesisContext liveVisit(VisitProgress progress) {
+        var v = visit();
+        return new SynthesisContext(template, v.imageResult(), v.textResult(), v.transcript(), List.of(),
+                Map.of(), Map.of(), List.of(), true, TraceContext.noop(), progress);
     }
 
     private OpenAiChecklistSynthesizer synthesizer(DecisionRouting routing, boolean repair) {

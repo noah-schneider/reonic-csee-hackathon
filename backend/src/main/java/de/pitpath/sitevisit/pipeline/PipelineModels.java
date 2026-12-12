@@ -157,6 +157,11 @@ public final class PipelineModels {
         }
     }
 
+    /** Persisted visits can receive newer evidence while a model is drafting. */
+    public interface VisitProgress extends Consumer<PipelineStageEvent> {
+        void checkCurrent();
+    }
+
     public record SynthesisContext(
             Checklist checklist,
             ImageAnalysisResult imageResult,
@@ -184,6 +189,10 @@ public final class PipelineModels {
         public SynthesisContext withEvidence(VisitEvidence facts) {
             return new SynthesisContext(checklist, imageResult, textResult, transcript, extraDocuments, lockedOverrides,
                     previousItems, sourcePhotos, incremental, traceContext, progressListener, facts, audit);
+        }
+
+        public void checkCurrent() {
+            if (progressListener instanceof VisitProgress live) live.checkCurrent();
         }
 
         public boolean superseded(Evidence citation) {

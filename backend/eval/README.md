@@ -459,10 +459,14 @@ can implement their own review without this extra model call.
 
 The [verified Docker evaluation](reports/planning-evaluation.md) scored all 55 standard visits with trace export disabled. The [Langfuse pilot and run instructions](reports/langfuse-evaluation.md) cover eight separately traced visits, versioned dataset items, restricted exports, score verification and the human review queue.
 
-With `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, and `LANGFUSE_BASE_URL` exported:
+For operator visits, see [the recorded correction and online checks](../../videos/langfuse/README.md).
+The hosted rule evaluates visit roots. Fixture runs keep their separate reference scores.
+
+Export `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` and `LANGFUSE_BASE_URL`. Use a trace ID from the first command to inspect its generations and scores.
 
 ```sh
-npx @langfuse/cli api traces list --tags eval --limit 10
-npx @langfuse/cli api traces get <traceId>
-npx @langfuse/cli api scores list --trace-id <traceId>
+export LANGFUSE_HOST="$LANGFUSE_BASE_URL"
+npx @langfuse/cli api observations list --name site-visit-checklist --is-root-observation --fields core,basic,trace_context --limit 10
+npx @langfuse/cli api observations list --trace-id "$TRACE_ID" --type GENERATION --fields core,basic,usage,model --all
+npx @langfuse/cli api scores list --trace-id "$TRACE_ID" --fields subject,details --all
 ```

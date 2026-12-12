@@ -19,7 +19,6 @@ import java.time.Instant;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Consumer;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -99,7 +98,7 @@ public class PipelineOrchestrator {
         }
     }
 
-    private static final class Superseded extends RuntimeException {}
+    private static final class Superseded extends java.util.concurrent.CancellationException {}
 
     private void checkCurrent(UUID visitId) {
         if (runs.existsByVisitIdAndStatusIn(visitId, List.of(RunStatus.QUEUED))) throw new Superseded();
@@ -178,7 +177,7 @@ public class PipelineOrchestrator {
         return runs.findById(id).orElseThrow(() -> new ResourceNotFoundException("Pipeline run not found"));
     }
 
-    private final class RunProgress implements Consumer<PipelineStageEvent> {
+    private final class RunProgress implements PipelineModels.VisitProgress {
         private final UUID runId;
         private final UUID visitId;
         private final Thread worker = Thread.currentThread();
@@ -190,9 +189,14 @@ public class PipelineOrchestrator {
         }
 
         @Override
+        public void checkCurrent() {
+            PipelineOrchestrator.this.checkCurrent(visitId);
+        }
+
+        @Override
         public synchronized void accept(PipelineStageEvent event) {
             // Let parallel photo reads finish and cache their results before stopping.
-            if (Thread.currentThread() == worker) checkCurrent(visitId);
+            if (Thread.currentThread() == worker) checkCurrent();
             if (event.progressPercent() < progress) return;
             progress = event.progressPercent();
             PipelineRunEntity run = requireRun(runId);

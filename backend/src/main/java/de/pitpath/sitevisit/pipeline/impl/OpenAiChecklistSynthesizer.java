@@ -19,8 +19,11 @@ import de.pitpath.sitevisit.pipeline.impl.OpenAiBlockWriter.BlockSynthesisOutput
 import de.pitpath.sitevisit.pipeline.spi.ChecklistSynthesizer;
 import java.util.*;
 import java.util.concurrent.Callable;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -64,6 +67,7 @@ public class OpenAiChecklistSynthesizer implements ChecklistSynthesizer {
 
         try {
             var excluded = projectScope.excluded(ctx, stageSpan);
+            ctx.checkCurrent();
             VisitEvidence evidence = ctx.evidence() == null ? compareClaims(ctx) : ctx.evidence();
             String evidenceBundle = writer.buildEvidenceBundle(ctx, evidence);
             var decisions = decisionRouting.route(ctx.withEvidence(evidence), excluded, stageSpan);
@@ -77,6 +81,9 @@ public class OpenAiChecklistSynthesizer implements ChecklistSynthesizer {
                     "DEFAULT", null, Map.of()
             );
             return checklist;
+        } catch (CancellationException replaced) {
+            tracer.finishSpan(stageSpan, Map.of("status", "superseded"), "WARNING", null, Map.of());
+            throw replaced;
         } catch (InterruptedException | ExecutionException | RuntimeException e) {
             if (e instanceof InterruptedException) Thread.currentThread().interrupt();
             tracer.finishSpan(stageSpan, null, "ERROR", e.getMessage(), Map.of());
@@ -88,6 +95,7 @@ public class OpenAiChecklistSynthesizer implements ChecklistSynthesizer {
             Map<String, List<VisitEvidence.Claim>> decisions, String evidenceBundle, TraceContext trace)
             throws InterruptedException, ExecutionException {
         var blocks = ctx.checklist().blocks();
+        int limit = pipelineProperties.maxSynthesisConcurrency();
         var completed = new AtomicInteger();
         List<Callable<BlockSynthesisOutput>> jobs = new ArrayList<>();
         for (var block : blocks) {
@@ -99,18 +107,39 @@ public class OpenAiChecklistSynthesizer implements ChecklistSynthesizer {
                 continue;
             }
             jobs.add(() -> {
+                if (index >= limit) ctx.checkCurrent(); // This block may have waited behind another writer.
                 var result = writer.write(index, block, evidenceBundle, decisions, ctx, trace);
                 int percent = 58 + (int) Math.round(completed.incrementAndGet() * 27.0 / blocks.size());
                 emit(ctx, "synthesis", "running", percent, "Synthesized block: " + block.name());
                 return result;
             });
         }
-        // invokeAll returns futures in template order, regardless of completion order.
-        int limit = pipelineProperties.maxSynthesisConcurrency();
+        // Routing may have taken seconds. Don't fan out a draft for obsolete evidence.
+        ctx.checkCurrent();
         try (var pool = Executors.newFixedThreadPool(limit, Thread.ofVirtual().factory())) {
-            List<BlockSynthesisOutput> results = new ArrayList<>();
-            for (var future : pool.invokeAll(jobs)) results.add(future.get());
-            return results;
+            var futures = jobs.stream().map(pool::submit).toList();
+            try {
+                List<BlockSynthesisOutput> results = new ArrayList<>();
+                for (var future : futures) {
+                    // Preserve template order. Check the committed queue while a writer is in flight.
+                    while (true) {
+                        try {
+                            results.add(future.get(1, TimeUnit.SECONDS));
+                            break;
+                        } catch (TimeoutException waiting) {
+                            ctx.checkCurrent();
+                        } catch (ExecutionException failed) {
+                            // A worker can detect a replacement before the coordinating thread does.
+                            if (failed.getCause() instanceof CancellationException stopped) throw stopped;
+                            throw failed;
+                        }
+                    }
+                }
+                return results;
+            } finally {
+                // Interrupt any outstanding calls and join their cleanup before closing the trace.
+                pool.shutdownNow();
+            }
         }
     }
 
