@@ -156,8 +156,11 @@ impl Landing {
                     }
                     let choice = entity
                         .read_with(cx, |this, _| {
-                            // Keep a broken link on the appointment picker across background refreshes.
-                            if this.connection.link_missing && first_visit {
+                            // A background refresh must not pick a customer or discard a search.
+                            if first_visit
+                                && (this.connection.link_missing
+                                    || (!opening && !this.schedule.choices.is_empty()))
+                            {
                                 return None;
                             }
                             this.day
@@ -742,6 +745,9 @@ impl Landing {
                     }
                     self.connection.empty = false;
                     self.day.visible = self.day.has_overview;
+                    if !self.day.visible && self.schedule.search.is_none() {
+                        self.schedule.search = Some(Self::agenda_input(cx));
+                    }
                 }
                 self.schedule.choices = choices;
             }
@@ -1049,11 +1055,20 @@ impl Landing {
     }
 
     pub(super) fn loading_screen(&self, height: f32, cx: &mut Context<Self>) -> Div {
-        if self.connection.empty
-            && !self.connection.loading
-            && !self.connection.saving
-            && let Some(editor) = &self.schedule.editor
-        {
+        let editor = self
+            .schedule
+            .editor
+            .as_ref()
+            .filter(|_| self.connection.empty);
+        let pick =
+            !self.connection.empty && self.visit.id.is_empty() && !self.schedule.choices.is_empty();
+        if !self.connection.loading && !self.connection.saving && (editor.is_some() || pick) {
+            let panel = match editor {
+                Some(e) if e.picker.open => e.picker.page.panel(),
+                Some(e) if e.month.is_some() => "first-date-form",
+                Some(_) => "first-visit-form",
+                None => "choose-first-visit",
+            };
             return div()
                 .size_full()
                 .flex()
@@ -1094,18 +1109,12 @@ impl Landing {
                 )
                 .child(
                     div()
-                        .id(if editor.picker.open {
-                            editor.picker.page.panel()
-                        } else if editor.month.is_some() {
-                            "first-date-form"
-                        } else {
-                            "first-visit-form"
-                        })
+                        .id(panel)
                         .flex_1()
                         .min_h_0()
                         .overflow_y_scroll()
                         .when_some(
-                            self.schedule.templates.page_scroll(&editor.picker),
+                            editor.and_then(|e| self.schedule.templates.page_scroll(&e.picker)),
                             |s, handle| s.track_scroll(handle),
                         )
                         .child(
@@ -1117,8 +1126,11 @@ impl Landing {
                                 .child(
                                     div()
                                         .w_full()
-                                        .max_w(gpui::px(472.))
-                                        .child(self.render_appointment_editor(editor, false, cx)),
+                                        .max_w(gpui::px(if pick { 620. } else { 472. }))
+                                        .child(match editor {
+                                            Some(e) => self.render_appointment_editor(e, false, cx),
+                                            None => self.agenda(cx),
+                                        }),
                                 ),
                         ),
                 )

@@ -1,6 +1,6 @@
 # Talking between visits
 
-On laptops and desktops, the app opens the checklist directly. Use **Visit** to start or finish the appointment. Opening a checklist leaves attendance unchanged. Use the customer name at the top right to switch appointments.
+On laptops and desktops, choose a customer from the appointment list on first use. The checklist opens directly for an active, recently viewed or single available appointment. Use **Visit** to start or finish the appointment. Opening a checklist leaves attendance unchanged. Use the customer name at the top right to switch appointments.
 
 On phones and tablets, start a visit on the day screen. In **Visit**, choose **Finish visit** to return to the schedule. The next stop stays first even if it is overdue. Use **Skip** to set it aside on this device. Choose a stop first if times are missing or overlap. Appointment lookup leaves the active visit and the last debrief intact. Directions uses the saved address. The app does not track location.
 

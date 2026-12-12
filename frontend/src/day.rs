@@ -87,9 +87,13 @@ impl Day {
                     .find(|v| v.id == recent && !v.appointment.attendance.inactive())
             })
             .or_else(|| {
-                let (groups, _) =
-                    attendance::group_visits(choices, self.date().parse().ok(), false, |_| true);
-                groups.into_values().flatten().next().map(|(_, v)| v)
+                // A shared workstation has no implicit customer. Resume a known
+                // visit above, otherwise let the operator choose between visits.
+                let mut available = choices
+                    .iter()
+                    .filter(|v| !v.appointment.attendance.inactive());
+                let only = available.next()?;
+                available.next().is_none().then_some(only)
             })
     }
 
@@ -719,7 +723,7 @@ mod tests {
     }
 
     #[test]
-    fn desktop_opens_the_active_visit_then_the_last_opened_then_the_first_in_the_agenda() {
+    fn desktop07_resumes_active_then_recent_and_only_defaults_to_an_unambiguous_visit() {
         let mut day = Day::default();
         day.rollover("2026-12-05".into());
         let mut choices = [
@@ -733,7 +737,17 @@ mod tests {
                 .id
                 .as_str()
         };
-        assert_eq!(open(&day, "deleted"), "early");
+        assert!(
+            day.visit_to_open(&choices, "", || "deleted".into())
+                .is_none()
+        );
+        assert!(day.visit_to_open(&choices, "", String::new).is_none());
+        assert_eq!(
+            day.visit_to_open(&choices[..1], "", String::new)
+                .unwrap()
+                .id,
+            "late"
+        );
         assert_eq!(open(&day, "late"), "late");
         assert!(day.active().is_empty());
         day.route.active = "current".into();

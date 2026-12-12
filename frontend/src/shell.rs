@@ -129,7 +129,9 @@ impl Render for Landing {
             if self.connection.empty && !self.connection.loading && self.schedule.editor.is_none() {
                 self.appointment_form(true, window, cx);
             }
-            if self.connection.empty && !self.connection.loading {
+            if !self.connection.loading
+                && (self.connection.empty || !self.schedule.choices.is_empty())
+            {
                 self.remember_step(false);
             }
             return div()

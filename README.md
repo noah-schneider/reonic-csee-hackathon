@@ -6,7 +6,7 @@ Challenge materials for the Reonic track of the 2026 CSEE × OpenAI Hackathon. B
 
 ## Operator frontend
 
-On laptops and desktops, the [GPUI app](frontend/) opens **Checklist** for the active visit, the last visit viewed on this device, or the first available appointment in schedule order. Phones and tablets open the day overview. A direct visit link opens that customer's checklist on every device. The client selector groups appointments by day. Phones keep Visit, Checklist and Conversation below the capture controls. Larger screens use a leading navigation rail.
+On laptops and desktops, the [GPUI app](frontend/) resumes the active visit or the last available visit viewed on this device. When several appointments are available on a new device, choose one from the schedule. A single available visit opens directly. Phones and tablets open the day overview. A direct visit link opens that customer's checklist on every device. The client selector groups appointments by day. Phones keep Visit, Checklist and Conversation below the capture controls. Larger screens use a leading navigation rail.
 
 - **Appointments** start with a form when there are no visits. Otherwise open the customer selector at the top right to search by name, address or date and create an appointment.
 - **Photos**, **Record** and **Upload** are always together in the bottom bar. Upload accepts images, text, searchable PDFs, structured JSON transcripts and audio. Stopping a recording saves and uploads it to the selected visit.

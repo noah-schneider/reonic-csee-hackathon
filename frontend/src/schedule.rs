@@ -292,11 +292,16 @@ impl Landing {
         self.appointment_form(false, window, cx);
     }
 
-    pub(super) fn open_agenda(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.sync_visits(cx);
+    pub(super) fn agenda_input(cx: &mut Context<Self>) -> Entity<FieldInput> {
         let input = cx
             .new(|cx| FieldInput::new("Search visits", "Name, date or address", String::new(), cx));
         cx.observe(&input, |_, _, cx| cx.notify()).detach();
+        input
+    }
+
+    pub(super) fn open_agenda(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.sync_visits(cx);
+        let input = Self::agenda_input(cx);
         if window.viewport_size().width >= px(768.) {
             window.focus(&input.focus_handle(cx), cx);
         } else {
@@ -632,7 +637,7 @@ impl Landing {
             )
     }
 
-    fn agenda(&self, cx: &mut Context<Self>) -> Div {
+    pub(super) fn agenda(&self, cx: &mut Context<Self>) -> Div {
         let query = self
             .schedule
             .search

@@ -143,7 +143,7 @@ impl Landing {
                         button(
                             "select-visit",
                             format!(
-                                "Search visits. {time}, {}, {}, {location}",
+                                "Choose appointment. {time}, {}, {}, {location}",
                                 self.visit.homeowner,
                                 self.visit.scope.label()
                             ),
@@ -240,7 +240,7 @@ impl Landing {
                                 .justify_center()
                                 .bg(rgb(TINT))
                                 .child(icon(
-                                    include_bytes!("../assets/icons/search.svg"),
+                                    include_bytes!("../assets/icons/chevron-down.svg"),
                                     18.,
                                     BLUE,
                                 )),
