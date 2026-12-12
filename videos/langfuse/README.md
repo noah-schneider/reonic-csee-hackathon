@@ -2,11 +2,12 @@
 
 [Watch the one-minute submission](Langfuse-Submission.mp4) · [English captions](Langfuse-Submission.srt)
 
-The submission uses recordings and stills from our Langfuse Cloud project. The opening and closing shots show the full Site Visit Copilot window during a scripted visit. After Effects highlights the customer's correction, the two draft calls, and the measured results. The 1080p video includes optional English captions and a short end credit. OpenAI’s Marin voice narrates.
+The submission uses recordings and stills from our Langfuse Cloud project. The opening and closing shots show the full Site Visit Copilot window during a scripted visit. After Effects highlights the customer's correction, the two draft calls, and the measured results. The 1080p video includes optional English captions and a short end credit. Both voices are AI-generated. OpenAI’s Ash plays the homeowner and Marin narrates.
 
 - **0:06** The production dashboard shows seven runs and three replacements.
-- **0:14** The original replay shows the two draft calls in the trace timeline.
-- **0:28** The updated build stops synthesis and reports zero draft calls.
+- **0:15** The original trace opens. The timeline shows two draft calls that started after the correction.
+- **0:28** The updated build stops drafting when new evidence arrives.
+- **0:34** The replay shows zero obsolete draft calls and a 2.1-second wait for the next run.
 - **0:40** The Sessions table shows total estimated cost for each replay. The code evaluator and the resulting scores follow.
 - **0:47** The installer sees the quoted correction and the overlapping ranges.
 
