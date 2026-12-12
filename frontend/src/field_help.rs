@@ -8,9 +8,9 @@ fn guide(title: &str) -> Option<(&'static str, &'static str)> {
             "What is kWp?",
             "Kilowatt-peak measures the rated output of the panels. For example, 24 panels at 450 Wp total 10.8 kWp. Choose Max if the customer wants as many panels as will fit.",
         )),
-        "Roof pitch" => Some((
+        "Roof pitch" | "Dachneigung" => Some((
             "How to check pitch",
-            "Measure the slope from horizontal in degrees (°). Use a site measurement or a dimensioned plan. If the photo has no reliable reference, leave the angle open.",
+            "Measure the angle from horizontal in degrees (°) or use a dimensioned plan. Include % for a percentage slope. Leave the field open if you only have a photo.",
         )),
         "Photo quality check" => Some((
             "How checks work",

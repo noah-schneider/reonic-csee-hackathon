@@ -135,6 +135,9 @@ fn plural(count: usize, one: &str, many: &str) -> String {
 /// The answer as an installer would say it.
 pub(crate) fn answer(item: &Item) -> String {
     if !item.values.is_empty() {
+        if item.values.len() == 1 && item.degree_suffix(&item.values[0]) == Ok(true) {
+            return format!("{} · Unit missing", item.values[0]);
+        }
         return item.values.join(" · ");
     }
     if let [(_, files)] = item.photos.as_slice() {
@@ -220,7 +223,9 @@ impl Landing {
                 continue;
             }
             let value = item.values.first().cloned().unwrap_or_default();
-            let placeholder = if item.title == "Meter cabinet number" {
+            let placeholder = if item.is_pitch() {
+                "Angle in degrees (°)"
+            } else if item.title == "Meter cabinet number" {
                 "Enter cabinet number"
             } else {
                 PLACEHOLDER
@@ -231,8 +236,7 @@ impl Landing {
             cx.observe(&input, |_, _, cx| cx.notify()).detach();
             let field = item.id.clone();
             cx.subscribe_in(&input, window, move |this, _, Submit(value), win, cx| {
-                if !value.is_empty() && this.can_save() {
-                    this.save_entry(&field, value, cx);
+                if this.save_entry(&field, value.trim(), cx) {
                     win.dismiss_virtual_keyboard();
                 }
             })
@@ -241,14 +245,17 @@ impl Landing {
         }
     }
 
-    fn save_entry(&mut self, field: &str, value: &str, cx: &mut Context<Self>) {
+    fn save_entry(&mut self, field: &str, value: &str, cx: &mut Context<Self>) -> bool {
         let Some(item) = self.visit.items.iter().find(|item| item.id == field) else {
-            return;
+            return false;
         };
         if !self.can_save() || value.is_empty() {
-            return;
+            return false;
         }
-        let unchanged = item.values.first().map_or("", String::as_str) == value;
+        let Ok(suffix) = item.degree_suffix(value) else {
+            return false;
+        };
+        let unchanged = !suffix && item.values.first().map_or("", String::as_str) == value;
         if !unchanged || is_open(item.status) {
             self.save_text_answer(field, value, cx);
         }
@@ -257,6 +264,7 @@ impl Landing {
         }
 
         cx.notify();
+        true
     }
 
     fn target(&self, index: usize) -> Option<gpui::ScrollAnchor> {
@@ -412,24 +420,26 @@ impl Landing {
         );
         row.children(self.field_help(item, false, cx)).when_some(
             self.checklist_state.inputs.get(&item.id).cloned(),
-            |s, input| s.child(self.entry(&item.id, input, cx)),
+            |s, input| s.child(self.entry(item, input, cx)),
         )
     }
 
     /// The text field with its save button.
     pub(super) fn entry(
         &self,
-        field: &str,
+        item: &Item,
         input: Entity<FieldInput>,
         cx: &mut Context<Self>,
     ) -> Div {
-        let disabled = input.read(cx).text().trim().is_empty() || !self.can_save();
+        let value = input.read(cx).text().trim();
+        let suffix = item.degree_suffix(value);
+        let disabled = value.is_empty() || suffix.is_err() || !self.can_save();
         let review = self.checklist_state.review.is_some() && self.nav.source.is_none();
         let multiline = input.read(cx).multiline();
         let review = review && multiline;
-        let field = field.to_owned();
+        let field = item.id.clone();
         let read = input.clone();
-        div()
+        let row = div()
             .mt_1()
             .flex()
             .when(multiline, |s| s.flex_col().items_end())
@@ -442,6 +452,7 @@ impl Landing {
                     .min_w_0()
                     .child(input),
             )
+            .when(suffix == Ok(true), |s| s.child(label("°", 19., INK)))
             .child(
                 crate::button("save-entry", if review { "Save answer" } else { "Save" })
                     .when(review, |s| s.w_full().justify_center())
@@ -462,11 +473,22 @@ impl Landing {
                     .when(!disabled, |s| {
                         s.on_click(cx.listener(move |this, _, win, cx| {
                             let value = read.read(cx).text().trim().to_owned();
-                            this.save_entry(&field, &value, cx);
-                            win.dismiss_virtual_keyboard();
+                            if this.save_entry(&field, &value, cx) {
+                                win.dismiss_virtual_keyboard();
+                            }
                         }))
                     }),
-            )
+            );
+        if let Err(message) = suffix {
+            div()
+                .flex()
+                .flex_col()
+                .gap_1()
+                .child(row)
+                .child(label(message, 14., 0x9b2518).line_height(px(19.)))
+        } else {
+            row
+        }
     }
 
     pub(crate) fn sources(&self, index: usize, item: &Item, cx: &mut Context<Self>) -> Div {

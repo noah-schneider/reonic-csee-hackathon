@@ -52,7 +52,11 @@ public class VisitChecklistService {
         // keeping the recorded run, operator decisions and audit data intact.
         var items = new LinkedHashMap<>(fill.items());
         engine.indexById(checklist).forEach((id, field) -> {
-            if (!locked.containsKey(id) && RoofPitch.matches(field.item())) {
+            if (!RoofPitch.matches(field.item())) return;
+            if (locked.containsKey(id)) {
+                locked.computeIfPresent(id, (key, edit) -> new VisitChecklistResponse.LockedOverride(
+                        edit.locked(), edit.updatedAt(), RoofPitch.review(edit.original(), citation -> true)));
+            } else {
                 items.computeIfPresent(id, (key, answer) -> RoofPitch.review(answer, citation -> true));
             }
         });

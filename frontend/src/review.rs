@@ -117,6 +117,8 @@ impl Landing {
         let conflict = item.status == Status::Conflict;
         let action = if conflict {
             "Resolve conflict"
+        } else if item.is_pitch() {
+            "Check on site"
         } else if matches!(item.control, AnswerControl::Photos) {
             if item.slots.len() == 1 {
                 "Check photo"
@@ -403,7 +405,7 @@ impl Landing {
                     )
                     .font_weight(FontWeight::SEMIBOLD),
                 )
-                .child(self.entry(&item.id, input.clone(), cx));
+                .child(self.entry(item, input.clone(), cx));
         }
         div()
             .flex()

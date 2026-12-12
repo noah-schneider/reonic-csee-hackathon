@@ -348,7 +348,7 @@ impl Landing {
                     return s;
                 };
                 if popup.editing {
-                    s.child(self.entry(&item.id, input, cx).pb_3())
+                    s.child(self.entry(item, input, cx).pb_3())
                 } else {
                     s.child(
                         button("edit-answer", "Edit answer")

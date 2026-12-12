@@ -393,6 +393,9 @@ pub fn answer(item: &Item, input: &str) -> Result<Option<Value>> {
             return Err("Unknown checklist choice".into());
         }
         AnswerControl::Photos => return Err("Specify a photo slot".into()),
+        AnswerControl::Text { .. } if item.degree_suffix(input)? => {
+            json!(format!("{}°", input.trim()))
+        }
         _ => json!(input),
     };
     if value.as_array().is_some_and(Vec::is_empty) {

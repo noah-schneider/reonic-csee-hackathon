@@ -434,6 +434,32 @@ class SiteVisitApiIT {
     }
 
     @Test
+    void pitch13LegacyReviewRemainsOpenAfterAnEditAndRestore(
+            @Autowired de.pitpath.sitevisit.repositories.VisitRepository visits) throws Exception {
+        String path = newPhotoVisit();
+        String id = "faf31360-166e-49e0-b2e1-0448c2138fc5";
+        var visit = visits.require(java.util.UUID.fromString(path.substring(path.lastIndexOf('/') + 1)));
+        var legacy = new FilledItem("2", FillStatus.FILLED, .9, List.of(), null);
+        visit.setFilledChecklistJson(json.writeValueAsString(new FilledChecklist(Map.of(id, legacy), List.of())));
+        visits.saveAndFlush(visit);
+        String field = path + "/items/" + id;
+        String answer = "$.items['" + id + "']";
+        mvc.perform(get(path + "/checklist")).andExpect(status().isOk())
+                .andExpect(jsonPath(answer + ".status").value("needs_human"))
+                .andExpect(jsonPath(answer + ".value").doesNotExist());
+        mvc.perform(patch(field).contentType(MediaType.APPLICATION_JSON).content("""
+                {"status":"filled","value":"2,5°"}
+                """)).andExpect(status().isOk());
+        mvc.perform(get(path + "/checklist")).andExpect(jsonPath(answer + ".value").value("2,5°"))
+                .andExpect(jsonPath("$.lockedOverrides['" + id + "'].original.status").value("needs_human"));
+        mvc.perform(delete(field)).andExpect(status().isOk());
+        mvc.perform(get(path + "/checklist")).andExpect(jsonPath(answer + ".status").value("needs_human"))
+                .andExpect(jsonPath("$.lockedOverrides").isEmpty());
+        // The historical result itself is untouched.
+        mvc.perform(get(path + "/checklist/export")).andExpect(jsonPath(answer + ".value").value("2"));
+    }
+
+    @Test
     void photoMarks05AreScopedEditableVersionedAndDoNotTouchTheOriginal() throws Exception {
         String path = newPhotoVisit();
         byte[] bytes = image();
