@@ -499,9 +499,13 @@ impl Landing {
                         let mut photos = vec![];
                         let mut linked = None;
                         for local in imports {
-                            let photo =
-                                api::upload(&id, &local.filename(), media::preview(&local.preview))
-                                    .await?;
+                            let photo = api::upload(
+                                &id,
+                                &local.filename(),
+                                &local.name,
+                                media::preview(&local.preview),
+                            )
+                            .await?;
                             if let Some(field) = local.field.strip_prefix("evidence:") {
                                 let reminder = Reminder {
                                     reason: "CHECK_PHOTO".into(),

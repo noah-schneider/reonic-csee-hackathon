@@ -34,8 +34,16 @@ public class VisitPhotoService {
 
     @Transactional
     public VisitPhotoResponse uploadPhoto(UUID id, String filename, String mime, byte[] bytes, boolean updateChecklist) {
+        return uploadPhoto(id, filename, mime, bytes, updateChecklist, null);
+    }
+
+    @Transactional
+    public VisitPhotoResponse uploadPhoto(UUID id, String filename, String mime, byte[] bytes, boolean updateChecklist,
+                                           String sourceFilename) {
         VisitEntity visit = visits.lock(id);
         String safeName = VisitFiles.requireFilename(filename);
+        String label = sourceFilename == null || sourceFilename.isBlank() ? null
+                : VisitFiles.requireFilename(sourceFilename.strip());
         if (mime == null || !mime.matches("image/[a-zA-Z0-9.+-]{1,120}") || bytes.length == 0) {
             throw new BadRequestException("Upload a nonempty image with an image content type");
         }
@@ -56,6 +64,7 @@ public class VisitPhotoService {
         var entity = new VisitPhotoEntity();
         entity.setVisitId(id);
         entity.setFilename(safeName);
+        entity.setSourceFilename(label);
         entity.setContentType(mime);
         entity.setSizeBytes(bytes.length);
         entity.setSha256(sha256);

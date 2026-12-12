@@ -181,6 +181,7 @@ pub(super) struct PhotoInfo {
     observation: Option<crate::visit::Observation>,
     quality: Option<crate::visit::Quality>,
     series_check: Option<crate::visit::SeriesCheck>,
+    source_filename: Option<String>,
 }
 impl PhotoInfo {
     fn image(&self, bytes: Vec<u8>) -> Arc<Image> {
@@ -206,6 +207,7 @@ impl PhotoInfo {
             id: self.id,
             quality: self.quality,
             series_check: self.series_check,
+            source_filename: self.source_filename,
             observation: self.observation,
             image,
         }
@@ -462,13 +464,19 @@ pub async fn recheck(id: &str, photo: &str) -> Result<crate::visit::Quality> {
         .ok_or_else(|| "Photo saved. Check failed.".into())
 }
 
-pub async fn upload(id: &str, name: &str, bytes: Vec<u8>) -> Result<Photo> {
+pub async fn upload(id: &str, name: &str, label: &str, bytes: Vec<u8>) -> Result<Photo> {
+    let source = label.trim();
+    let include_name = !source.is_empty()
+        && !source.starts_with('.')
+        && source.len() <= 240
+        && !source.contains(['\\', '/'])
+        && !source.chars().any(char::is_control);
     let response = multipart(
         &format!("/{id}/photos?updateChecklist=true"),
         name,
         "image/jpeg",
         &bytes,
-        None,
+        include_name.then_some(("sourceFilename", source)),
     )
     .await?;
     let info: PhotoInfo = serde_json::from_slice(&response).map_err(|e| e.to_string())?;
@@ -488,7 +496,7 @@ async fn multipart(
     name: &str,
     mime: &str,
     bytes: &[u8],
-    transcript: Option<&str>,
+    text_part: Option<(&str, &str)>,
 ) -> Result<Vec<u8>> {
     if bytes.is_empty() {
         return Err("The file is empty.".into());
@@ -503,8 +511,8 @@ async fn multipart(
     )
     .into_bytes();
     body.extend_from_slice(bytes);
-    if let Some(text) = transcript {
-        body.extend_from_slice(format!("\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"transcript\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n{text}").as_bytes());
+    if let Some((field, text)) = text_part {
+        body.extend_from_slice(format!("\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"{field}\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n{text}").as_bytes());
     }
     body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
     request(
@@ -583,7 +591,10 @@ pub async fn upload_source(id: &str, upload: &Upload) -> Result<Source> {
         &upload.name,
         mime,
         &upload.bytes,
-        upload.transcript.as_deref(),
+        upload
+            .transcript
+            .as_deref()
+            .map(|text| ("transcript", text)),
     )
     .await?;
     serde_json::from_slice(&bytes).map_err(|e| e.to_string())

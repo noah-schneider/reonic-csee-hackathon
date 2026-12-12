@@ -39,8 +39,10 @@ public class VisitMediaController {
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Upload a visit photo")
     public VisitPhotoResponse uploadPhoto(@PathVariable UUID visitId, @RequestPart MultipartFile file,
+                                          @RequestParam(required = false) String sourceFilename,
                                           @RequestParam(defaultValue = "false") boolean updateChecklist) throws IOException {
-        return photos.uploadPhoto(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(), updateChecklist);
+        return photos.uploadPhoto(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(),
+                updateChecklist, sourceFilename);
     }
 
     @PostMapping("/photos/{photoId}/quality")

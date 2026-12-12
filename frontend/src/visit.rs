@@ -169,6 +169,7 @@ pub struct SeriesCheck {
 
 pub struct Photo {
     pub series_check: Option<SeriesCheck>,
+    pub source_filename: Option<String>,
     pub sha256: Option<String>,
     pub id: String,
     pub quality: Option<Quality>,
@@ -366,6 +367,14 @@ impl Visit {
     }
 
     pub fn photo_label(&self, file: &str) -> String {
+        if let Some(name) = self
+            .photos
+            .iter()
+            .find(|p| p.file == file)
+            .and_then(|p| p.source_filename.as_ref())
+        {
+            return name.clone();
+        }
         // Device captures use a timestamp and UUID as a storage key.
         if device_filename(file)
             && let Some(n) = self.photos.iter().position(|p| p.file == file)
@@ -800,6 +809,7 @@ mod tests {
         // Identical filenames from two sources must open the correct original.
         visit.photos.push(Photo {
             series_check: None,
+            source_filename: None,
             sha256: None,
             id: Default::default(),
             quality: None,

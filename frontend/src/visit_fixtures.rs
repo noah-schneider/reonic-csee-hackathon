@@ -116,6 +116,7 @@ impl Visit {
                     .contents();
                 Photo {
                     series_check: None,
+                    source_filename: None,
                     sha256: None,
                     id: Default::default(),
                     quality: None,

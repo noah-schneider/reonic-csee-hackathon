@@ -23,6 +23,9 @@ public class VisitPhotoEntity extends BaseEntity {
     @Column(name = "filename", nullable = false)
     private String filename;
 
+    @Column(name = "source_filename", length = 240)
+    private String sourceFilename;
+
     @Column(name = "content_type", nullable = false, length = 128)
     private String contentType;
 

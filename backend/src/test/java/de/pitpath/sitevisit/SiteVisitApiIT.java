@@ -434,6 +434,21 @@ class SiteVisitApiIT {
     }
 
     @Test
+    void sourceFilename06aIsALabelAndCannotReplaceThePhotoKeyOrCrossVisits() throws Exception {
+        for (String name : List.of("device-first.jpg", "device-second.jpg")) {
+            String visit = newPhotoVisit();
+            mvc.perform(multipart(visit + "/photos").file(new MockMultipartFile("file", name, "image/png", image()))
+                    .param("sourceFilename", "../out.jpg")).andExpect(status().isBadRequest());
+            mvc.perform(multipart(visit + "/photos").file(new MockMultipartFile("file", name, "image/png", image()))
+                    .param("sourceFilename", "IMG_5430.jpg")).andExpect(status().isCreated());
+            mvc.perform(get(visit + "/photos")).andExpect(status().isOk())
+                    .andExpect(jsonPath("$[0].filename").value(name))
+                    .andExpect(jsonPath("$[0].sourceFilename").value("IMG_5430.jpg"));
+            mvc.perform(delete(visit)).andExpect(status().isNoContent());
+        }
+    }
+
+    @Test
     void uploadChecks08RemainIndependentAndRetryUsesTheOriginalInTheSameVisit() throws Exception {
         String path = newPhotoVisit();
         for (String file : List.of("a.png", "b-retry-once.png", "c.png")) {
