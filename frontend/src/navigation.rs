@@ -32,7 +32,9 @@ enum Screen {
     Remaining,
     Review(usize),
     Transcript,
+    Document(usize),
     Gallery,
+    LinkedPhoto(usize),
     Viewer,
     Find,
     Source(usize),
@@ -50,6 +52,9 @@ struct Step {
     pane: Pane,
     photo_origin: Pane,
     photo: usize,
+    reference: Option<String>,
+    document: Option<String>,
+    document_anchor: Option<gpui::ScrollAnchor>,
     viewer: Option<Viewer>,
     find: Option<Find>,
     popup: Option<SourcePopup>,
@@ -72,6 +77,12 @@ impl Step {
             pane: app.nav.pane,
             photo_origin: app.gallery.origin,
             photo: app.gallery.selected,
+            reference: app.gallery.reference.clone(),
+            document: app
+                .open_document
+                .and_then(|i| app.visit.documents.get(i))
+                .map(|d| d.filename.clone()),
+            document_anchor: app.document_anchor.clone(),
             viewer: app.gallery.enlarged.clone(),
             find: app.nav.find.clone(),
             popup: app.nav.source.clone(),
@@ -124,6 +135,14 @@ impl Step {
         app.assistant_state = self.conversation;
         app.nav.pane = self.pane;
         app.gallery.origin = self.photo_origin;
+        app.gallery.reference = self.reference;
+        app.open_document = self.document.and_then(|name| {
+            app.visit
+                .documents
+                .iter()
+                .position(|doc| doc.filename == name)
+        });
+        app.document_anchor = self.document_anchor;
         app.gallery.selected = self.photo.min(app.visit.photos.len().saturating_sub(1));
         app.gallery.enlarged = self.viewer.filter(|_| !app.visit.photos.is_empty());
         app.nav.find = self.find;
@@ -264,7 +283,12 @@ impl Landing {
                 }
             }
             Pane::Audio if self.assistant_state.in_detail() => Screen::Transcript,
-            Pane::Photos => Screen::Gallery,
+            Pane::Photos => self
+                .gallery
+                .reference
+                .as_ref()
+                .and_then(|key| self.visit.photos.iter().position(|p| &p.key == key))
+                .map_or(Screen::Gallery, Screen::LinkedPhoto),
             Pane::Visit
                 if self.follow_up.open
                     && self.follow_up.choosing
@@ -273,6 +297,9 @@ impl Landing {
                 Screen::ChangeQuestions
             }
             Pane::Visit if self.follow_up.open => Screen::FollowUp,
+            Pane::Visit if self.open_document.is_some() => {
+                Screen::Document(self.open_document.unwrap())
+            }
             pane => Screen::Root(pane),
         }
     }

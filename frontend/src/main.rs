@@ -25,6 +25,7 @@ mod media;
 mod navigation;
 mod photo_details;
 mod photo_quality;
+mod references;
 mod review;
 mod schedule;
 mod shell;
@@ -116,6 +117,7 @@ struct Landing {
     assistant_state: assistant::AssistantState,
     follow_up: follow_up::FollowUp,
     open_document: Option<usize>,
+    document_anchor: Option<gpui::ScrollAnchor>,
     media: media::Media,
     watching_media: bool,
     connection: connection::Connection,
@@ -236,6 +238,7 @@ impl Landing {
             assistant_state: Default::default(),
             follow_up: Default::default(),
             open_document: None,
+            document_anchor: None,
             media: media::Media {
                 mode: "idle".into(),
                 ..Default::default()
@@ -268,6 +271,9 @@ impl Landing {
         self.checklist_state.help_for = None;
         self.checklist_state.completed = None;
         self.nav.find = None;
+        if pane != Pane::Photos {
+            self.gallery.reference = None;
+        }
         if pane != Pane::Visit {
             self.schedule.change_status = None;
         }

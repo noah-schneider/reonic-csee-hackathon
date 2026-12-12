@@ -139,6 +139,45 @@ impl Landing {
         .detach();
     }
 
+    pub(super) fn go_to_recording(
+        &mut self,
+        id: &str,
+        seconds: u32,
+        win: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if !self
+            .media
+            .clips
+            .iter()
+            .any(|clip| clip.id == id && seconds < clip.duration)
+        {
+            return;
+        }
+        let state = &mut self.assistant_state;
+        if !state.notes || self.nav.pane != Pane::Audio {
+            state.return_to = Some((
+                self.nav.pane,
+                self.nav.scroll[self.nav.pane as usize].offset(),
+            ));
+        }
+        let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Audio as usize].clone());
+        state.anchor = Some(anchor.clone());
+        state.clip = Some(id.to_owned());
+        state.notes = true;
+        state.transcript = false;
+        state.segment = None;
+        win.focus(&self.focus.root, cx);
+        self.set_pane(Pane::Audio, cx);
+        crate::find::scroll_to_anchor(anchor, win);
+        if self.media.mode == "playing" {
+            self.media_action("stop", "", cx);
+        }
+        if self.media.mode == "idle" {
+            self.media_action("play-at", &format!("{seconds}/{id}"), cx);
+        }
+    }
+
     fn play_clip(&mut self, id: &str, cx: &mut Context<Self>) {
         let playing = self.media.playing == id;
         if self.media.mode == "playing" {
@@ -408,7 +447,10 @@ impl Landing {
                             }),
                     )
                     .when_some(item.note.clone(), |s, note| {
-                        s.child(label(note, 14., MUTED).line_height(px(20.)))
+                        s.child(
+                            self.linked_text(("summary-note", ix), &note, 14., MUTED, cx)
+                                .line_height(px(20.)),
+                        )
                     })
                     .when_some(seg, |s, seg| s.child(passage_link(ix, seg, cx)))
                     .child(
@@ -528,6 +570,7 @@ impl Landing {
                 let can_retry = media::TRANSCRIBES && matches!(clip.transcription.as_str(), "denied" | "failed" | "none" | "unavailable");
                 div()
                     .id(("recording", index))
+                    .when(chosen, |s| s.anchor_scroll(self.assistant_state.anchor.clone()))
                     .flex()
                     .flex_col()
                     .gap_2()
@@ -600,8 +643,14 @@ impl Landing {
                     .when(chosen && !added && self.can_save() && media.mode=="idle",|s|s.child(
                         action(("share-clip",index),"Upload recording to visit").self_start().rounded_md().px_2().hover(|s|s.bg(rgb(TINT)))
                             .child(label("Add to visit",15.,0x2350c8)).on_click(cx.listener(move|this,_,_,cx|this.media_action("share-recording",&upload_id,cx)))))
-                    .children(clip.lines.iter().map(|line| {
-                        div()
+                    .children(clip.lines.iter().enumerate().map(|(n,line)| {
+                        let time = line.seconds;
+                        let key = clip.id.clone();
+                        action(("recording-line",n),format!("Play from {}",timecode(time)))
+                            .w_full().rounded_md().hover(|s|s.bg(rgb(TINT)))
+                            .when(idle, |s|s.on_click(cx.listener(move|this,_,win,cx|{
+                                this.go_to_recording(&key,time,win,cx)
+                            })))
                             .flex()
                             .gap_2()
                             .child(label(timecode(line.seconds), 13., BLUE).font_weight(FontWeight::MEDIUM).flex_shrink_0())

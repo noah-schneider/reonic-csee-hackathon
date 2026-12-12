@@ -289,7 +289,7 @@ impl Landing {
                 "The overview is on file. Show the seam profile for the mounting check.", 15., MUTED).line_height(px(21.))))
             .when_some(item.note.as_ref().filter(|_| item.capture_title.is_none()), |s, note| {
                 let explanation = note.trim_end_matches(" Ask for a new photo.").trim_end_matches(" Retake needed.");
-                s.child(label(explanation.to_owned(), 15., MUTED).line_height(px(21.)))
+                s.child(self.linked_text("review-note",explanation,15.,MUTED,cx).line_height(px(21.)))
             })
             .when(photos && item.title.starts_with("Photo of meter ") && item.retake_needed(), |s| {
                 let code = if item.title.contains("2.8.0") { "2.8.0" } else { "1.8.0" };

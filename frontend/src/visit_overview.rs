@@ -470,7 +470,10 @@ impl Landing {
                         .children(priority_flags.into_iter().enumerate().map(
                             |(i, (text, file))| {
                                 div()
-                                    .child(label(text, 15., INK).line_height(px(22.)))
+                                    .child(
+                                        self.linked_text(("priority-note", i), &text, 15., INK, cx)
+                                            .line_height(px(22.)),
+                                    )
                                     .when_some(file, |s, file| {
                                         s.child(
                                             button(("risk", i), "View source photo")
@@ -626,6 +629,8 @@ impl Landing {
                             .as_deref()
                             .unwrap_or_else(|| self.recording_status());
                         div()
+                            .id(("visit-source", index))
+                            .when(open, |s| s.anchor_scroll(self.document_anchor.clone()))
                             .flex()
                             .flex_col()
                             .border_b_1()
@@ -651,13 +656,16 @@ impl Landing {
                                         0x2350c8,
                                     ))
                                     .on_click(cx.listener(move |this, _, _, cx| {
+                                        this.document_anchor = None;
                                         this.open_document = (!open).then_some(index);
                                         cx.notify();
                                     })),
                             )
                             .when(open, |s| {
                                 s.child(
-                                    label(text.to_owned(), 15., INK).line_height(px(22.)).pb_3(),
+                                    self.linked_text(("document-text", index), text, 15., INK, cx)
+                                        .line_height(px(22.))
+                                        .pb_3(),
                                 )
                                 .when_some(
                                     source.photo_filename.clone(),
@@ -684,11 +692,10 @@ impl Landing {
                         .gap_3()
                         .py_4()
                         .child(heading("visit-notes", "Visit notes", 2, 17.))
-                        .children(
-                            regular
-                                .iter()
-                                .map(|n| label(n.text.clone(), 15., INK).line_height(px(22.))),
-                        ),
+                        .children(regular.iter().enumerate().map(|(i, n)| {
+                            self.linked_text(("visit-note", i), &n.text, 15., INK, cx)
+                                .line_height(px(22.))
+                        })),
                 )
             })
     }

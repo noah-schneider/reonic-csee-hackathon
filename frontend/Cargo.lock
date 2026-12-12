@@ -4207,6 +4207,7 @@ dependencies = [
  "include_dir",
  "jiff",
  "js-sys",
+ "regex",
  "serde",
  "serde_json",
  "unicode-segmentation",

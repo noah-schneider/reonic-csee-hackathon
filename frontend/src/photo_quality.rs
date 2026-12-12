@@ -326,11 +326,11 @@ impl Landing {
                         })),
                 )
                 .when(open, |s| {
-                    s.children(
-                        details
-                            .iter()
-                            .map(|d| label(d.clone(), 14., INK).line_height(px(20.)).pb_1()),
-                    )
+                    s.children(details.iter().enumerate().map(|(i, d)| {
+                        self.linked_text(("quality-source", i), d, 14., INK, cx)
+                            .line_height(px(20.))
+                            .pb_1()
+                    }))
                 });
         }
         let id = photo.id.clone();

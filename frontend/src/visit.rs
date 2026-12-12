@@ -451,14 +451,7 @@ impl Visit {
             .collect();
         self.notes = checklist.flags;
         self.capture_titles();
-        for item in &mut self.items {
-            item.evidence.retain(|source| match source {
-                Evidence::Transcript {
-                    segment: Some(i), ..
-                } => *i < self.segments.len(),
-                _ => true,
-            });
-        }
+        // Keep unresolved citations visible so the operator can tell what is missing.
         for photo in &mut self.photos {
             photo.slot = self
                 .items

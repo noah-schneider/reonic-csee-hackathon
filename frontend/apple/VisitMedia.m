@@ -528,11 +528,20 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
         self.recordingPhoto = item;
         [self record];
     }
+    NSTimeInterval start = 0;
+    if ([action isEqual:@"play-at"]) {
+        NSRange slash = [item rangeOfString:@"/"];
+        if (slash.location == NSNotFound || slash.location == 0) return;
+        start = [[item substringToIndex:slash.location] doubleValue];
+        item = [item substringFromIndex:slash.location + 1];
+        action = @"play";
+    }
     if ([action isEqual:@"play"] && [[self.clips valueForKey:@"id"] containsObject:item]) {
         self.player =
             [[AVAudioPlayer alloc] initWithContentsOfURL:[self.folder URLByAppendingPathComponent:item]
                                                    error:NULL];
         self.player.delegate = self;
+        if (start > 0 && start < self.player.duration) self.player.currentTime = start;
         if ([self.player play]) {
             self.playing = item;
             self.mode = @"playing";

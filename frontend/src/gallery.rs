@@ -4,6 +4,7 @@ use super::*;
 pub(super) struct GalleryState {
     pub selected: usize,
     pub origin: Pane,
+    pub reference: Option<String>,
     pub enlarged: Option<Viewer>,
     pub notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     pub checks_open: bool,

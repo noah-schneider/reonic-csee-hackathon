@@ -648,6 +648,7 @@ impl Landing {
                 self.schedule.choices = choices;
                 self.visit = visit;
                 self.open_document = None;
+                self.document_anchor = None;
                 self.restore_draft(cx);
                 self.gallery = crate::gallery::GalleryState {
                     selected: self.visit.lead_photo(),

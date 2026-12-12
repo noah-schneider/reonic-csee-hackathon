@@ -500,7 +500,9 @@ impl Landing {
                         .enumerate()
                         .find(|(_, photo)| photo.key == file)
                     else {
-                        return label(file.to_owned(), 14., MUTED).into_any_element();
+                        return self
+                            .linked_text(("missing-photo", index), file, 14., MUTED, cx)
+                            .into_any_element();
                     };
                     let key = photo.key.clone();
                     // The gallery already displays the full photo next to the decision.
@@ -577,15 +579,37 @@ impl Landing {
             else {
                 let name = file
                     .as_deref()
-                    .and_then(|path| path.rsplit('/').next())
-                    .unwrap_or("Document");
-                return Some(
-                    div()
+                    .map(|s| s.strip_prefix("extra/").unwrap_or(s))
+                    .unwrap_or("Transcript");
+                let target = file
+                    .as_deref()
+                    .map(|path| self.visit.file_reference(path))
+                    .unwrap_or(Err("Passage unavailable in this visit"));
+                return Some(match target {
+                    Ok(target) => crate::button(("document-quote", i), format!("Open {name}"))
+                        .w_full()
+                        .flex_col()
+                        .items_start()
+                        .gap_1()
                         .py_2()
-                        .child(label(name.to_owned(), 14., MUTED).line_height(px(20.)))
+                        .rounded_md()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(
+                            label(format!("{name} ›"), 14., 0x2350c8)
+                                .max_w_full()
+                                .truncate(),
+                        )
+                        .child(passage)
+                        .on_click(cx.listener(move |this, _, win, cx| {
+                            this.open_reference(&target, win, cx)
+                        }))
+                        .into_any_element(),
+                    Err(reason) => div()
+                        .py_2()
+                        .child(label(format!("{name} · {reason}"), 14., CHECK_TEXT))
                         .child(passage)
                         .into_any_element(),
-                );
+                });
             };
             let time = crate::timecode(said.time_seconds as u32);
             Some(
@@ -657,7 +681,11 @@ impl Landing {
                     && item.entered_at.is_none(),
                 |s| {
                     s.when_some(item.note.clone(), |s, note| {
-                        s.child(label(note, 13., MUTED).line_height(px(19.)).pb_2())
+                        s.child(
+                            self.linked_text("filled-note", &note, 13., MUTED, cx)
+                                .line_height(px(19.))
+                                .pb_2(),
+                        )
                     })
                 },
             )

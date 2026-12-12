@@ -346,7 +346,11 @@ impl Landing {
                 !picking && item.status != Status::Filled && self.checklist_state.review.is_none(),
                 |s| {
                     s.when_some(item.note.clone(), |s, note| {
-                        s.child(label(note, 14., MUTED).line_height(px(20.)).pb_2())
+                        s.child(
+                            self.linked_text("answer-note", &note, 14., MUTED, cx)
+                                .line_height(px(20.))
+                                .pb_2(),
+                        )
                     })
                 },
             )
@@ -366,7 +370,12 @@ impl Landing {
                         n.level.eq_ignore_ascii_case("high")
                             && self.visit.flag_targets(&n.text).contains(&popup.index)
                     })
-                    .map(|n| label(n.text.clone(), 14., INK).line_height(px(20.)).py_2()),
+                    .enumerate()
+                    .map(|(i, n)| {
+                        self.linked_text(("answer-risk", i), &n.text, 14., INK, cx)
+                            .line_height(px(20.))
+                            .py_2()
+                    }),
             )
         });
         let content = content.when(

@@ -155,11 +155,12 @@ impl Landing {
                     }),
             );
         }
-        for source in self
+        for (i, source) in self
             .visit
             .documents
             .iter()
             .filter(|d| d.photo_filename.as_ref() == Some(&photo.file))
+            .enumerate()
         {
             let voice = source.kind == "AUDIO_VOICE_NOTE";
             content = content.child(
@@ -174,13 +175,15 @@ impl Landing {
                         MUTED,
                     ))
                     .child(
-                        label(
+                        self.linked_text(
+                            ("photo-note", i),
                             source
                                 .text
-                                .clone()
-                                .unwrap_or_else(|| self.recording_status().into()),
+                                .as_deref()
+                                .unwrap_or_else(|| self.recording_status()),
                             15.,
                             INK,
+                            cx,
                         )
                         .line_height(px(21.)),
                     ),
@@ -281,13 +284,13 @@ impl Landing {
             }
         }
         if !photo.hazards().is_empty() {
-            content = content
-                .child(heading("Site risks"))
-                .children(photo.hazards().iter().map(|text| {
-                    label(text.clone(), 14., CAUTION)
+            content = content.child(heading("Site risks")).children(
+                photo.hazards().iter().enumerate().map(|(i, text)| {
+                    self.linked_text(("photo-hazard", i), text, 14., CAUTION, cx)
                         .line_height(px(20.))
                         .py_1()
-                }));
+                }),
+            );
         }
         content
     }

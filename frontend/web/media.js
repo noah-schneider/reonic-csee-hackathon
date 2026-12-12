@@ -184,10 +184,12 @@ function stopPlayer() {
   }
   idle();
 }
-async function play(id) {
+async function play(id, seconds = 0) {
   state.mode = 'loading';
   const clip = await request('readonly', store => store.get(id));
   if (clip?.visit !== visit || clip.kind !== 'audio') throw new Error('Recording unavailable.');
+  if (!Number.isInteger(seconds) || seconds < 0 || (seconds && seconds >= clip.duration))
+    throw new Error('Time outside this recording.');
   player = new Audio(URL.createObjectURL(clip.original));
   player.onended = stopPlayer;
   player.onerror = () => {
@@ -195,6 +197,7 @@ async function play(id) {
     idle('Unable to play this recording.');
   };
   try {
+    if (seconds) player.currentTime = seconds;
     await player.play();
     state.mode = 'playing';
     state.playing = id;
@@ -251,6 +254,11 @@ export function mediaAction(action, target, item) {
     }
     if (action === 'record' || action === 'record-offline') await record(item, action === 'record-offline');
     if (action === 'play') await play(item);
+    if (action === 'play-at') {
+      const split = item.indexOf('/');
+      if (split <= 0) throw new Error('Missing recording time.');
+      await play(item.slice(split + 1), Number(item.slice(0, split)));
+    }
   }
   run().catch(
       error => idle(
