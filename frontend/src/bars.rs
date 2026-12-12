@@ -226,20 +226,22 @@ impl Landing {
                                         ),
                                 ),
                         )
-                        .child(
-                            div()
-                                .flex()
-                                .flex_shrink_0()
-                                .flex_col()
-                                .items_center()
-                                .gap_1()
-                                .child(icon(
-                                    include_bytes!("../assets/icons/calendar-days.svg"),
-                                    19.,
-                                    INK,
-                                ))
-                                .child(label("Visits", 12., INK)),
-                        )
+                        .when(!phone, |s| {
+                            s.child(
+                                div()
+                                    .flex()
+                                    .flex_shrink_0()
+                                    .flex_col()
+                                    .items_center()
+                                    .gap_1()
+                                    .child(icon(
+                                        include_bytes!("../assets/icons/calendar-days.svg"),
+                                        19.,
+                                        INK,
+                                    ))
+                                    .child(label("Visits", 12., INK)),
+                            )
+                        })
                         .when(selectable, |s| {
                             s.hover(|s| s.bg(rgb(TINT))).on_click(cx.listener(
                                 |this, _, win, cx| {
