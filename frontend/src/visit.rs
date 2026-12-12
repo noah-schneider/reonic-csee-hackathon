@@ -160,7 +160,15 @@ pub struct Observation {
     pub pixel_stats: Option<Quality>,
 }
 
+#[derive(Default, Deserialize)]
+#[serde(default)]
+pub struct SeriesCheck {
+    pub issues: Vec<String>,
+    pub confirmed: Vec<String>,
+}
+
 pub struct Photo {
+    pub series_check: Option<SeriesCheck>,
     pub sha256: Option<String>,
     pub id: String,
     pub quality: Option<Quality>,
@@ -791,6 +799,7 @@ mod tests {
         };
         // Identical filenames from two sources must open the correct original.
         visit.photos.push(Photo {
+            series_check: None,
             sha256: None,
             id: Default::default(),
             quality: None,

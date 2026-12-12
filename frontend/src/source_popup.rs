@@ -131,6 +131,7 @@ impl Landing {
                         .rounded_lg(),
                 )
                 .child(label(self.visit.photo_label(&photo.file), 13., MUTED))
+                .child(self.photo_check(photo, cx))
                 .when_some(reuse, |s, slot| s.child(label(
                     format!("Already used for “{slot}”. Only use it again if both views are clearly visible."),
                     14., 0x85420a).line_height(px(20.)).p_2().rounded_md().bg(rgb(0xfff3e5))))
@@ -236,7 +237,8 @@ impl Landing {
                         div()
                             .id(("pick-site-photo", ix))
                             .role(Role::Button)
-                            .aria_label(format!("Preview {}", photo.file))
+                            .aria_label(format!("Preview {}. {}", photo.file, photo.check_label()))
+                            .relative()
                             .focusable()
                             .tab_stop(true)
                             .cursor_pointer()
@@ -256,6 +258,7 @@ impl Landing {
                                     .rounded_md()
                                     .object_fit(ObjectFit::Cover),
                             )
+                            .child(photo.photo_badge(false))
                             .on_click(cx.listener(move |this, _, win, cx| {
                                 if let Some(popup) = &mut this.nav.source {
                                     popup.selected_photo = Some(ix);

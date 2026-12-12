@@ -68,6 +68,7 @@ impl Landing {
             .rounded_lg()
             .when(selected, |s| s.border_color(rgb(BLUE)))
             .when(!selected, |s| s.hover(|s| s.opacity(0.85)))
+            .relative()
             .child(
                 img(photo.image.clone())
                     .size(px(size))
@@ -75,6 +76,7 @@ impl Landing {
                     .rounded_md()
                     .object_fit(ObjectFit::Cover),
             )
+            .child(photo.photo_badge(size < 66.))
             .on_click(cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx))),
         )
     }
@@ -149,10 +151,11 @@ impl Landing {
                     .id(("thumb", index))
                     .role(Role::Button)
                     .aria_label(format!(
-                        "Photo {} of {}. {}",
+                        "Photo {} of {}. {}. {}",
                         index + 1,
                         self.visit.photos.len(),
-                        item.slot.as_ref().unwrap_or(&item.file)
+                        item.slot.as_ref().unwrap_or(&item.file),
+                        item.check_label()
                     ))
                     .aria_selected(selected && index == self.gallery.selected)
                     .size(px(if compact { 68. } else { 72. }))
@@ -167,6 +170,7 @@ impl Landing {
                     } else {
                         gpui::transparent_black()
                     })
+                    .relative()
                     .cursor_pointer()
                     .hover(|s| s.bg(rgb(TINT)))
                     .child(
@@ -176,6 +180,7 @@ impl Landing {
                             .rounded_md()
                             .object_fit(ObjectFit::Cover),
                     )
+                    .child(item.photo_badge(false))
                     .on_click(cx.listener(move |this, _, window, cx| {
                         window.focus(&this.focus.photo, cx);
                         this.select_photo(index, cx);
@@ -588,7 +593,15 @@ impl Landing {
                             .flex_col()
                             .min_w_0()
                             .child(label(self.visit.photo_subject(photo), 14., INK))
-                            .child(label(self.visit.photo_label(&photo.file), 12., MUTED)),
+                            .child(label(
+                                format!(
+                                    "{} · {}",
+                                    self.visit.photo_label(&photo.file),
+                                    photo.check_label()
+                                ),
+                                12.,
+                                MUTED,
+                            )),
                     )
                     .on_click(cx.listener(move |this, _, _, cx| this.select_photo(index, cx)))
             }))

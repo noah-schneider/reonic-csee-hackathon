@@ -16,56 +16,6 @@ impl Photo {
             .and_then(|o| o.hazards.as_deref())
             .unwrap_or_default()
     }
-
-    fn defects(&self) -> &[String] {
-        self.observation
-            .as_ref()
-            .and_then(|o| o.quality_defects.as_deref())
-            .unwrap_or_default()
-    }
-
-    pub(super) fn quality_warning(&self) -> Option<&'static str> {
-        let observation = self.observation.as_ref();
-        let stats = observation
-            .and_then(|o| o.pixel_stats.as_ref())
-            .or(self.quality.as_ref());
-        if stats.is_some_and(|s| s.exact_duplicate)
-            || self.quality.as_ref().is_some_and(|s| s.exact_duplicate)
-        {
-            return Some("Duplicate photo · Already in this visit");
-        }
-        let defects = self.defects().join(" ").to_lowercase();
-        let dark = stats.is_some_and(|s| s.likely_dark);
-        let blurry = stats.is_some_and(|s| s.likely_blurry)
-            || defects.contains("blurry")
-            || defects.contains("out of focus");
-        if dark && blurry {
-            return Some("Dark and possibly blurred · Retake in better light");
-        }
-        if dark {
-            return Some("Too dark · Try more light");
-        }
-        if blurry {
-            return Some("Possible blur · Check focus or retake");
-        }
-        if defects.contains("glare") && !defects.contains("no glare") {
-            return Some("Possible glare · Try a different angle");
-        }
-        if observation.is_some_and(|o| o.usable == Some(false)) {
-            return Some("Hard to see · Try a clearer view");
-        }
-        if observation.is_some_and(|o| o.usable_for_reading == Some(false))
-            && !self.defects().is_empty()
-        {
-            return Some("Detail hard to read · Try a close-up");
-        }
-        if stats.is_some_and(|s| s.likely_duplicate_of.is_some())
-            || observation.is_some_and(|o| o.duplicate_of.is_some())
-        {
-            return Some("Similar photo in this visit");
-        }
-        None
-    }
 }
 
 impl Visit {
@@ -89,87 +39,7 @@ impl Visit {
 impl Landing {
     pub(super) fn photo_details(&self, photo: &Photo, cx: &mut Context<Self>) -> Div {
         let mut content = div().flex().flex_col().pb_4().pt_1();
-        let warning = photo.quality_warning();
-        let mut details = photo.defects().to_vec();
-        let dupe = photo
-            .observation
-            .as_ref()
-            .and_then(|o| o.duplicate_of.as_ref())
-            .or_else(|| {
-                photo
-                    .quality
-                    .as_ref()
-                    .and_then(|q| q.likely_duplicate_of.as_ref())
-            });
-        if let Some(other) = dupe {
-            details.push(format!("Compare with {}", self.visit.photo_label(other)));
-        }
-        let open = self.gallery.checks_open;
-        let color = if warning.is_some() { CAUTION } else { MUTED };
-        let message = warning.unwrap_or(if !details.is_empty() {
-            "View photo limitations"
-        } else if photo.quality.is_some()
-            || photo
-                .observation
-                .as_ref()
-                .is_some_and(|o| o.pixel_stats.is_some())
-        {
-            "No blur or low light detected"
-        } else {
-            "Photo quality unchecked"
-        });
-        let status = div()
-            .flex()
-            .items_center()
-            .gap_2()
-            .flex_1()
-            .min_w_0()
-            .when(warning.is_some(), |s| {
-                s.child(icon(
-                    include_bytes!("../assets/icons/alert.svg"),
-                    16.,
-                    color,
-                ))
-            })
-            .child(
-                label(message, 14., color)
-                    .flex_1()
-                    .min_w_0()
-                    .line_height(px(19.)),
-            );
-        if details.is_empty() {
-            content = content.child(status.py_2());
-        } else {
-            content = content
-                .child(
-                    button("photo-quality", message)
-                        .aria_expanded(open)
-                        .w_full()
-                        .rounded_md()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(status)
-                        .child(icon(
-                            if open {
-                                include_bytes!("../assets/icons/chevron-up.svg")
-                            } else {
-                                include_bytes!("../assets/icons/chevron-down.svg")
-                            },
-                            15.,
-                            MUTED,
-                        ))
-                        .on_click(cx.listener(move |this, _, _, cx| {
-                            this.gallery.checks_open = !open;
-                            cx.notify();
-                        })),
-                )
-                .when(open, |s| {
-                    s.children(
-                        details
-                            .into_iter()
-                            .map(|d| label(d, 14., INK).line_height(px(20.)).pb_2()),
-                    )
-                });
-        }
+        content = content.child(self.photo_check(photo, cx));
         let file = photo.file.clone();
         let id = photo.id.clone();
         let enabled = self.can_save() && self.media.mode == "idle";

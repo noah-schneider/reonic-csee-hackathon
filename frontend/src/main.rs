@@ -23,6 +23,7 @@ mod guidance;
 mod media;
 mod navigation;
 mod photo_details;
+mod photo_quality;
 mod review;
 mod schedule;
 mod shell;

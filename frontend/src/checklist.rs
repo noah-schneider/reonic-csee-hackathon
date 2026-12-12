@@ -545,12 +545,14 @@ impl Landing {
                     .bg(rgb(NEUTRAL))
                     .when(selected, |s| s.border_color(rgb(crate::BLUE)))
                     .hover(|s| s.opacity(0.9))
+                    .relative()
                     .child(
                         img(photo.image.clone())
                             .size_full()
                             .rounded_md()
                             .object_fit(ObjectFit::Cover),
                     )
+                    .child(photo.photo_badge(false))
                     .on_click(
                         cx.listener(move |this, _, win, cx| this.open_photo_file(&key, win, cx)),
                     )

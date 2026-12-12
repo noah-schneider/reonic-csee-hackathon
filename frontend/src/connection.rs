@@ -35,6 +35,7 @@ enum Operation {
     Remind(String, Option<Reminder>),
     Schedule(Appointment),
     Attendance(Attendance, Attendance, bool),
+    Check(String),
     Photos(Vec<media::ImportedPhoto>),
     Source(std::sync::Arc<api::Upload>),
 }
@@ -49,6 +50,7 @@ enum Response {
     Source(api::Source),
     Empty,
     Created(String),
+    Checked(String, crate::visit::Quality),
     Uploaded(Vec<Photo>, Option<(String, Checklist)>),
 }
 
@@ -60,6 +62,7 @@ impl Operation {
             Self::Schedule(_) | Self::Create(_) => "Appointment not saved.",
             Self::Attendance(..) => "Status not saved.",
             Self::Source(_) => "File not saved.",
+            Self::Check(_) => "Photo saved. Check failed.",
             Self::Photos(_) => "Photo saved on this device only.",
         }
     }
@@ -419,6 +422,10 @@ impl Landing {
         cx.notify();
     }
 
+    pub(super) fn check_photo(&mut self, id: String, cx: &mut Context<Self>) {
+        self.connect(Operation::Check(id), cx);
+    }
+
     fn connect(&mut self, op: Operation, cx: &mut Context<Self>) {
         if self.connection.loading || self.connection.saving {
             return;
@@ -484,6 +491,10 @@ impl Landing {
                         field.clone(),
                         api::remind(&id, field, reminder.clone()).await?,
                     )),
+                    Operation::Check(photo) => Ok(Response::Checked(
+                        photo.clone(),
+                        api::recheck(&id, photo).await?,
+                    )),
                     Operation::Photos(imports) => {
                         let mut photos = vec![];
                         let mut linked = None;
@@ -547,8 +558,10 @@ impl Landing {
                     }
                     Err(error) => {
                         eprintln!("{} {error}", op.error());
-                        if matches!(op, Operation::Source(_) | Operation::Attendance(..))
-                            && error.len() <= 110
+                        if matches!(
+                            op,
+                            Operation::Source(_) | Operation::Attendance(..) | Operation::Check(_)
+                        ) && error.len() <= 110
                         {
                             this.connection.detail = Some(error);
                         }
@@ -637,6 +650,11 @@ impl Landing {
             Response::Edited(field, checklist) => self.update_answers(&field, checklist, false, cx),
             Response::Reminded(field, checklist) => {
                 self.update_answers(&field, checklist, true, cx)
+            }
+            Response::Checked(id, quality) => {
+                if let Some(photo) = self.visit.photos.iter_mut().find(|p| p.id == id) {
+                    photo.quality = Some(quality);
+                }
             }
             Response::Uploaded(photos, linked) => {
                 self.analysis = crate::visit_overview::Analysis::Syncing;
@@ -768,7 +786,10 @@ impl Landing {
                     .min_w_0(),
                 )
                 .when(
-                    matches!(op, Operation::Source(_) | Operation::Attendance(..)),
+                    matches!(
+                        op,
+                        Operation::Source(_) | Operation::Attendance(..) | Operation::Check(_)
+                    ),
                     |s| {
                         s.child(
                             button("cancel-file", "Dismiss")

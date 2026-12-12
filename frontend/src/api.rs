@@ -180,6 +180,7 @@ pub(super) struct PhotoInfo {
     content_type: String,
     observation: Option<crate::visit::Observation>,
     quality: Option<crate::visit::Quality>,
+    series_check: Option<crate::visit::SeriesCheck>,
 }
 impl PhotoInfo {
     fn image(&self, bytes: Vec<u8>) -> Arc<Image> {
@@ -204,6 +205,7 @@ impl PhotoInfo {
                 .unwrap_or(self.filename),
             id: self.id,
             quality: self.quality,
+            series_check: self.series_check,
             observation: self.observation,
             image,
         }
@@ -448,6 +450,16 @@ pub async fn save(id: &str, field: &str, value: Option<Value>) -> Result<Checkli
         value,
     )
     .await
+}
+
+pub async fn recheck(id: &str, photo: &str) -> Result<crate::visit::Quality> {
+    let checked: PhotoInfo = json("POST", &format!("/{id}/photos/{photo}/quality"), None).await?;
+    if checked.id != photo {
+        return Err("Photo changed. Refresh the visit.".into());
+    }
+    checked
+        .quality
+        .ok_or_else(|| "Photo saved. Check failed.".into())
 }
 
 pub async fn upload(id: &str, name: &str, bytes: Vec<u8>) -> Result<Photo> {

@@ -266,33 +266,75 @@ impl Landing {
     }
 
     fn gallery_link(&self, width: f32, cx: &mut Context<Self>) -> Div {
-        let name = format!("{} photos", self.visit.photos.len());
-        div().flex().flex_1().min_w_0().child(
-            button("checklist-gallery", name.clone())
-                .gap_2()
-                .rounded_md()
-                .hover(|s| s.bg(rgb(TINT)))
-                .child(
-                    div()
-                        .flex()
-                        .children(
-                            self.visit
-                                .photos
-                                .iter()
-                                .take(if width < 360. { 2 } else { 3 })
-                                .map(|photo| {
+        let total = self.visit.photos.len();
+        let name = if total == 1 {
+            "1 photo".to_owned()
+        } else {
+            format!("{total} photos")
+        };
+        let limit = if width >= 390. {
+            3
+        } else if width >= 338. {
+            2
+        } else {
+            1
+        };
+        div()
+            .flex()
+            .flex_1()
+            .min_w_0()
+            .items_center()
+            .children(
+                self.visit
+                    .photos
+                    .iter()
+                    .take(limit)
+                    .enumerate()
+                    .map(|(index, photo)| {
+                        let key = photo.key.clone();
+                        button(
+                            ("open-preview", index),
+                            format!(
+                                "Open {}. {}",
+                                self.visit.photo_label(&photo.file),
+                                photo.check_label()
+                            ),
+                        )
+                        .w(px(44.))
+                        .flex_shrink_0()
+                        .justify_center()
+                        .rounded_md()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(
+                            div()
+                                .relative()
+                                .size(px(38.))
+                                .overflow_hidden()
+                                .rounded_md()
+                                .child(
                                     img(photo.image.clone())
-                                        .size(px(34.))
+                                        .size(px(38.))
                                         .aspect_square()
                                         .rounded_md()
-                                        .object_fit(ObjectFit::Cover)
-                                }),
+                                        .object_fit(ObjectFit::Cover),
+                                )
+                                .child(photo.photo_badge(true)),
                         )
-                        .gap(px(2.)),
-                )
-                .child(label(name, 14., INK).font_weight(FontWeight::MEDIUM))
-                .on_click(cx.listener(|this, _, win, cx| this.open_gallery(win, cx))),
-        )
+                        .on_click(
+                            cx.listener(move |this, _, win, cx| {
+                                this.open_photo_file(&key, win, cx)
+                            }),
+                        )
+                    }),
+            )
+            .child(
+                button("checklist-gallery", name.clone())
+                    .rounded_md()
+                    .px_1()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(label(name, 14., INK).font_weight(FontWeight::MEDIUM))
+                    .on_click(cx.listener(|this, _, win, cx| this.open_gallery(win, cx))),
+            )
     }
 
     fn index_bar(&self, split: bool, width: f32, cx: &mut Context<Self>) -> Div {
