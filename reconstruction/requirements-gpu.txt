@@ -1,0 +1,9 @@
+gsplat==1.5.3
+numpy==2.4.3
+scipy==1.17.1
+pillow==12.1.1
+ninja==1.13.2
+jaxtyping==0.3.11
+rich==15.0.0
+setuptools==79.0.1
+packaging==26.0

@@ -1,0 +1,30 @@
+{
+  "cuda_nvcc": {
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_nvcc/windows-x86_64/cuda_nvcc-windows-x86_64-12.8.93-archive.zip",
+    "sha256": "9fdc70b4271ed9aad4d64cd7076a7d96ec36512d074b9995fe638de669197391"
+  },
+  "cuda_cccl": {
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cccl/windows-x86_64/cuda_cccl-windows-x86_64-12.8.90-archive.zip",
+    "sha256": "bd8548fa1ae82f92910bebc3079e14bd58c5a92aa64596d46bd610a478cb39d7"
+  },
+  "cuda_cudart": {
+    "url": "https://developer.download.nvidia.com/compute/cuda/redist/cuda_cudart/windows-x86_64/cuda_cudart-windows-x86_64-12.8.90-archive.zip",
+    "sha256": "4a39058fd8519444a81cfc7ae055d136f48d1a31ffa41ae255b35b2edd61e13b"
+  },
+  "CRT.Headers": {
+    "url": "https://download.visualstudio.microsoft.com/download/pr/ec3eaa61-e46b-4bc9-8f37-6de6009fd3f6/b5658c4697b7f1c54d22ed0ab2624af90a7d031b42ddb8cc0da4f140d6d311d7/Microsoft.VC.14.39.17.9.CRT.Headers.base.vsix",
+    "sha256": "b5658c4697b7f1c54d22ed0ab2624af90a7d031b42ddb8cc0da4f140d6d311d7"
+  },
+  "CRT.x64.Desktop": {
+    "url": "https://download.visualstudio.microsoft.com/download/pr/01d07079-a39d-47e6-a7f5-8ceb662e0bbf/c05bc72320e0f91298f839e3b5b9be324585a7018052731726c29584a3d74934/Microsoft.VC.14.39.17.9.CRT.x64.Desktop.base.vsix",
+    "sha256": "c05bc72320e0f91298f839e3b5b9be324585a7018052731726c29584a3d74934"
+  },
+  "Tools.HostX64.TargetX64": {
+    "url": "https://download.visualstudio.microsoft.com/download/pr/76697fd9-5c84-4e10-9209-374cb27a9f53/e35eb4be1c72d8419f5a1fa7d59e11a5aecfc4b96e0e0e7e67b0aa59ad4b52b9/Microsoft.VC.14.39.17.9.Tools.HostX64.TargetX64.base.vsix",
+    "sha256": "e35eb4be1c72d8419f5a1fa7d59e11a5aecfc4b96e0e0e7e67b0aa59ad4b52b9"
+  },
+  "Tools.HostX64.TargetX64.Res": {
+    "url": "https://download.visualstudio.microsoft.com/download/pr/76697fd9-5c84-4e10-9209-374cb27a9f53/1bc064b34d4fbe798e278dd461dd095cdf030d2b9d9cc2a1e8f0ef5dd610c65f/Microsoft.VC.14.39.17.9.Tools.HostX64.TargetX64.Res.base.enu.vsix",
+    "sha256": "1bc064b34d4fbe798e278dd461dd095cdf030d2b9d9cc2a1e8f0ef5dd610c65f"
+  }
+}

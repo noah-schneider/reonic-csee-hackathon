@@ -47,6 +47,16 @@
       "note": "30 realistic cases (3,254 transcript segments via gpt-6.2-sol, 216 photos via gpt-image-2.6-sunburst with high-quality OCR/detail shots + gpt-6.2-astra QA) in test-suite/ covering core, conflicts, hazards, photo quality, metering, and novel edge cases; validate.py passes 100% with realism lint and golden-set holdout."
     },
     {
+      "name": "Reconstruct visible building surfaces from video",
+      "confidence": 0.5,
+      "note": "Two real clips of separate properties. Registered 118/118 exterior and 48/48 interior frames. Exported PLYs match 15 and 6 withheld views at 32.17 and 38.43 dB PSNR. Bedroom required relaxed camera initialization. One synthetic tracked walkthrough joined 289/289 frames at 27.56 dB on 37 withheld views. Unseen surfaces remain unreliable."
+    },
+    {
+      "name": "Connected walkthroughs, floor plans and calibrated measurements",
+      "confidence": 0.45,
+      "note": "One continuous synthetic walkthrough with a metric camera track recovered two rectangular rooms within 1 cm on each span. A second pose-only run without a track recovered both rooms after correcting cabinet interference, with a known length required for scale. One camera still missed by 39 cm. The two real clips lack scale and closed rooms. Real indoor/outdoor measurement accuracy remains unverified."
+    },
+    {
       "name": "End-to-end demo",
       "confidence": 0.5,
       "note": "REST tests passed with stubbed AI. Both Docker outputs passed visualizer validation. Case-01 completed 21/26 required tasks (1 not applicable) and case-05 completed 23/26 (16 not applicable)."

@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Checklist visualizer</title>
+    <title>Reonic · 3D-Rekonstruktion</title>
     <script>
       // before first paint, so there is no light flash; the header button stores an explicit choice
       try {
-        document.documentElement.classList.toggle('dark', localStorage.theme ? localStorage.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.remove('dark')
       } catch {}
     </script>
   </head>

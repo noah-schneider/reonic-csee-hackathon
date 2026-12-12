@@ -2,6 +2,14 @@
 
 Challenge materials for the Reonic track of the 2026 CSEE × OpenAI Hackathon. Build a copilot that fills an installer's checklist from site visit photos and a transcript, shows the evidence for each answer, and flags gaps and conflicts.
 
+## Video reconstruction
+
+The [local video-to-3D workflow](reconstruction/README.md) reconstructs visible exterior and interior surfaces from moving video using COLMAP and 3D Gaussian Splatting. Open the reconstruction tab in the visualizer to upload a capture, inspect the recovered views and compare rendered details to held-out camera images. Use the checklist tab for the existing checklist demo.
+
+The [connected walkthrough demo](reconstruction/demo/README.md) includes an automatically derived floor plan, room areas and two-point measurements in the plan and 3D model. Ordinary uploads need a known length to obtain metric scale.
+
+The [reconstruction test report](reconstruction/RESULTS.md) records the source footage, per-scene results and limitations.
+
 ## Backend & evaluation
 
 The Java 21 / Spring Boot 3.5 backend lives in [backend/](backend/) (see [backend/README.md](backend/README.md) for server setup, API endpoints, and all evaluation options).
