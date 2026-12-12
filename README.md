@@ -1,90 +1,142 @@
 # Reonic Site Visit Copilot
 
-Challenge materials for the Reonic track of the 2026 CSEE × OpenAI Hackathon. Build a copilot that fills an installer's checklist from site visit photos and a transcript, shows the evidence for each answer, and flags gaps and conflicts.
+Site Visit Copilot fills an installer’s checklist from site photos, a meeting transcript, voice notes and documents. It assigns photos to upload slots and links answers to the evidence behind them. Installers and planners can review missing information, resolve conflicting answers and correct the checklist as new evidence arrives.
 
-[Watch the one-minute Langfuse submission](videos/langfuse/Langfuse-Submission.mp4) · [See the traces, evaluation results and replay steps](videos/langfuse/README.md)
+This repository contains the operator app, API and evaluation tools built for the [Reonic track of the 2026 CSEE × OpenAI Hackathon](docs/site-visit-copilot-context.md).
 
-## Operator frontend
+## Quick start
 
-The browser opens the active or last viewed checklist directly. On first use it opens the next planned visit or, if none remains, the latest past visit. On laptops and desktops, the [native GPUI app](frontend/) resumes the active visit or the last available visit viewed on this device. When several appointments are available on a new device, choose one from the schedule. A single available visit opens directly. Native phone and tablet apps open the day overview. A direct visit link opens that customer's checklist on every device. The client selector groups appointments by day. Native phone and tablet apps show **Visit**, **AI assistant** and **Checklist**. Web and desktop show **Visit**, **Checklist** and **AI assistant**.
+Run each command block from the repository root. The operator app uses the API. To inspect checklist JSON without running either service, skip to the [standalone visualizer](#standalone-visualizer).
 
-- **Appointments** start with a form when there are no visits. Otherwise open the customer selector at the top right to search by name, address or date and create an appointment.
-- **Record** and **Upload** appear at the bottom of the desktop and web sidebar or in the mobile toolbar. The Visit view also offers **Camera** for a new photo. Under **Upload**, choose **Gallery** for saved photos or **Files** for text, searchable PDFs, structured JSON transcripts and audio. Stopping a recording saves and uploads it to the selected visit.
-- **Visit** separates high-priority flags from routine notes and lists the saved files. New evidence automatically updates the checklist in place, preserving operator edits. The schedule and saved answers sync in the background. Interrupted reads retry automatically. Failed saves and uploads stay available for manual retry.
-- **WhatsApp follow-up** separates questions the customer can answer from checks that may need a specialist on site. Open a check to review its checklist field. Choose up to five questions, including an optional request for a visit time. Review the German or English draft and copy it into WhatsApp. Installer checks stay out of the message. The app never sends a message or books a visit.
-- **Checklist** keeps applicable [sections](design-references/operator/iphone-checklist.png) in template order. Completed categories fold and can be reopened by tapping their heading. Tap a section name to see every field in template order. Tap its open count to jump to a conflict, an on-site check or the first missing answer. The count inside a section steps through its open fields.
-- **Review a field** from the checklist, visit overview, photo, conversation or follow-up. Read the summary and expand **Evidence** to inspect photos, quotes and timestamps. A sparkle marks a suggested choice. Choose an answer at the bottom and tap **Save**. Confirm a suggested number as shown or correct it in the same input. A single missing photo opens its named slot directly when no review is needed.
-- **Photo suggestions** appear with the field they describe. **Keep detail**, **Edit** and **Dismiss** affect only the photo. **Show dismissed** lets you restore a detail. If the checklist answer also needs review, resolve it separately on the same screen. Saving the answer returns to where you started once the suggestions have been handled.
-- **Before leaving** groups required work, on-site checks and office follow-up. Use Undo within six seconds of completing a field. On wide screens, the section list stays beside the current fields.
-- **Search the transcript** by word or speaker from Conversation with the magnifying glass or Cmd/Ctrl+F. Tap a [completed answer](design-references/operator/iphone-checklist-filled.png) to [inspect its source or change it](design-references/operator/iphone-source.png). Edits keep the original evidence available.
-- **Site photos** under Visit show quality checks as soon as the upload finishes. The gallery lists cited checklist answers, readable markings and risks for the selected image. **Add note** saves written context for the photo and starts a checklist update. Open a named slot to use a visit photo or add one with **Camera** or **Photo library**. Tap a [photo in the checklist](design-references/operator/iphone-photo-answer.png) to open it in the [gallery](design-references/operator/iphone-gallery.png). Tap the large image to inspect it at 1×, 2× or 4×. **Unlink photo** removes a photo you added from that field only. The original stays in the gallery and any other fields that use it.
-- **AI assistant** starts a live voice session for the current visit. If a call is already open, tap the assistant to return to it.
-- In **Visit**, expand **Conversation & files** below **Site photos** to open the meeting summary, voice notes and imported files. Open **Transcript** to search by word or speaker, or tap a timestamp to read the [passage in context](design-references/operator/iphone-transcript.png). You can save answers during a recording. Apple builds request permission for on-device transcription and keep the audio if recognition fails. The web build supports local recording and playback.
+### Start the API
 
-Swipe horizontally between **Visit** and **Checklist**. Swiping never starts the assistant. Inside a checklist section, swipe to the previous or next section in template order. In the gallery, swipe the picture to change photos or scroll the thumbnail strip separately. Double-tap an enlarged picture to zoom. Drag to pan while zoomed in. Pull down at 1× to close the viewer. Swipe from the left edge on iOS or press Escape on a keyboard to go back.
-
-### Run the operator app against the local API
-
-The app loads the schedule, checklist, transcript and photos over HTTP. Answer edits, linked photos and appointments persist on the API. Restoring an answer removes the operator override and brings back the original answer and its citations. The app needs the API to open a visit.
-
-From the repository root, start the local API and import the five visits with Docker Compose and Node 24.
+Install Docker with Compose v2. Compose builds the Java API (port 8080) and starts PostgreSQL (5432) and Redis (6379).
 
 ```sh
 docker compose -f backend/compose.yaml -f backend/compose.api.yaml up -d --build --wait api
-node backend/scripts/ingest-visits.mjs
+curl -fsS http://127.0.0.1:8080/api/v1/checklists
 ```
 
-The local API uses **cached model responses only** by default. A fresh Redis instance lacks the responses needed to process new visits. Once ingested, the visits remain in PostgreSQL and the media volume independently of the model cache. See [local ingestion](backend/README.md#local-operator-api) for prerequisites, verification and reruns.
+The response should include a template with `"isDefault": true`. You can now create appointments and edit checklists without a model key. [Swagger UI](http://127.0.0.1:8080/swagger-ui.html) lists the available endpoints.
 
-Desktop and simulator builds use `http://127.0.0.1:8080/api/v1` by default. Set `VISIT_API_URL` at build time to target another API. The desktop app also reads this variable at launch. For web builds, allow the origin of the static site in the backend CORS configuration.
+### Run the operator app
 
-Apple builds keep originals in Application Support and browsers use IndexedDB. New photos sync as oriented JPEGs up to 2048 pixels on their longest edge. New recordings sync automatically when stopped. Older recordings that only exist on the device can still be added from Voice notes. The API transcribes audio when a transcript is unavailable. With live analysis enabled, the configured model service processes visit material. The server uses the spoken words to match a photo. When a note refers to “this photo”, it uses the image visible when recording started. See the [Reonic product references](design-references/reonic/index.md) and the [operator interface reference guide](design-references/operator/index.md) for the layouts and workflows behind the app.
-
-From `frontend/`, run `cargo run --locked` to open the desktop app. Rustup selects the pinned Rust toolchain. The build embeds the Reonic wordmark and Geist fonts.
-
-On an Apple silicon Mac with Xcode, run `rustup target add aarch64-apple-ios-sim` and `./build-ios-simulator.sh` from `frontend/`. Drag the resulting `SiteVisitCopilot.app` onto a booted iPhone or iPad simulator, then open **Site Visit Copilot** from its Home Screen.
-
-For a browser build, run these commands from `frontend/` and open `http://localhost:8000`.
+Install rustup and your platform’s build tools, including Xcode on macOS. Rustup selects the [pinned Rust toolchain](frontend/rust-toolchain.toml).
 
 ```sh
+cd frontend
+cargo run --locked
+```
+
+The desktop and local web clients use `http://127.0.0.1:8080/api/v1`. Set `VISIT_API_URL` at build time to change it. Desktop also reads it at launch.
+
+<details>
+<summary>Browser and mobile builds</summary>
+
+For the browser, build the WebAssembly client and serve it with Python 3.
+
+```sh
+cd frontend
 rustup target add wasm32-unknown-unknown
 cargo install wasm-bindgen-cli --version 0.2.129 --locked
 ./build-web.sh
 python3 -m http.server 8000 --directory dist --bind 127.0.0.1
 ```
 
-For a physical device, serve `frontend/dist/` over HTTPS and build with the URL of an HTTPS API reachable from that device. Loopback refers to the device itself.
+Open [localhost:8000](http://localhost:8000/). For a different origin, set `OPERATOR_ORIGINS` before starting Compose.
 
-## Backend & evaluation
-
-The Java 21 / Spring Boot 3.5 backend lives in [backend/](backend/). See [server setup and API endpoints](backend/README.md) and [evaluation commands and reports](backend/eval/README.md).
-
-Docker Compose is the preferred way to run evaluations. It uses PostgreSQL, a Redis stage cache, temporary local file storage, and keys from `.env`. The held-out photos and transcripts stay outside the container.
+The iOS and Android build scripts default to the hosted API. To use the local API on an Apple silicon Mac with Xcode, build the iOS Simulator app with an explicit URL.
 
 ```sh
-cd backend
-docker compose --profile eval run --rm --build eval \
-  --cases=case-01,case-05 --label=docker-smoke
+cd frontend
+rustup target add aarch64-apple-ios-sim
+VISIT_API_URL=http://127.0.0.1:8080/api/v1 ./build-ios-simulator.sh
 ```
 
-Omit `--cases=...` to evaluate all visits listed in [the suite manifest](test-suite/manifest.json).
+Install the resulting `SiteVisitCopilot.app` on a booted simulator. For physical devices, see [iOS signing, Android prerequisites and voice support](docs/voice-assistant.md#builds-and-limits).
 
-## What to read
+</details>
 
-1. **Start here.** The one-pager covers the task and minimum deliverable. [Challenge one-pager](docs/site-visit-copilot-one-pager.pdf)
-2. **Before building.** Sections 5–7 cover the checklist, expected output, and goals. Sections 9–10 cover judging, the demo, and submission. [Detailed challenge context](docs/site-visit-copilot-context.md)
-3. **For the demo and schedule.** Slides 7–10 cover the challenge, demo flow, and weekend schedule. [Reonic kickoff deck](docs/reonic-kickoff-deck.pdf#page=7)
+### Enable automatic filling
 
-## While building
+The local API defaults to cached responses. **A fresh Redis cache is empty.** New analysis needs a server-side OpenAI key unless all required responses are already cached. Live requests send visit material to the provider and can incur charges.
 
-Use the supplied TypeScript definitions when working with checklist fields and conditional rules. [Checklist types](docs/reference/checklist.types.ts)
+With `OPENAI_API_KEY` exported in your shell and Node.js 24 installed, restart the API with model access and import one generated visit.
 
-## Datasets
+```sh
+export OPERATOR_OPENAI_API_KEY="$OPENAI_API_KEY"
+docker compose -f backend/compose.yaml -f backend/compose.api.yaml up -d --wait api
+node backend/scripts/ingest-visits.mjs case-01
+```
 
-| Files | Contents |
+The [importer](backend/scripts/ingest-visits.mjs) prints `case-01 verified` after checking the uploaded files, citations, exported answers and completion counts. Open the imported appointment in the app to review the checklist. Omit the case ID to import the five default visits. See the [backend guide](backend/README.md) for configuration, storage and deployment.
+
+### Standalone visualizer
+
+With Node.js 24 and npm, run the following without Docker or model credentials.
+
+```sh
+cd visualizer
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints. The visualizer loads the [English template](datasets/checklist/checklist.example.en.json). Use **Load filled** with the [example JSON](visualizer/fixtures/filled.example.json) or an API export to check validity and completion.
+
+## Repository layout
+
+| Path | Responsibility |
 | --- | --- |
-| [Photos](datasets/photos/) | 48 AI-generated site visit images |
-| [Transcripts](datasets/transcripts/) | 3 fictional site visit conversations |
-| [Checklist template](datasets/checklist/checklist.example.en.json) | 1 example checklist in English |
+| [frontend/](frontend/) | Rust and GPUI operator app for desktop, web, iOS and Android |
+| [backend/](backend/) | Java 21 and Spring Boot 3.5 API, pipeline, persistence and voice relay |
+| [visualizer/](visualizer/) | React and Vite checklist inspector and [validation rules](visualizer/src/lib/checklist.ts) |
+| [datasets/](datasets/) | Checklist template, supplied media, [bilingual terminology](datasets/terminology/README.md) and [installation references](datasets/solar-reference/README.md) |
+| [test-suite/](test-suite/README.md) | Generated visits, reference answers and fixture validation |
+| [backend/eval/](backend/eval/README.md) | Evaluation runner, source audits, reports and optional Langfuse tracing |
+| [docs/](docs/) | [Checklist types](docs/reference/checklist.types.ts), [design language](docs/reonic-design-language.md) and [voice assistant](docs/voice-assistant.md) |
+| [videos/](videos/) | [App recording and credits](videos/site-visit/renders/One-More-Look-Share.md) and [Langfuse trace analysis](videos/langfuse/README.md) |
 
-The photos and transcripts are unpaired examples. The organizers supplied these datasets for use in this hackathon.
+## Pipeline design
+
+The API and evaluation runner share [one pipeline](backend/src/main/java/de/pitpath/sitevisit/pipeline/PipelineExecution.java). Photo analysis and text extraction run in parallel.
+
+1. **Prepare sources.** Use the supplied transcript or transcribe audio. Preserve speaker timestamps and source filenames.
+2. **Analyze photos.** Check sharpness, exposure and duplicates. Identify equipment and candidate photo slots. Run a second OCR pass on details such as meter readings and serial numbers.
+3. **Extract claims.** Collect verbatim quotes, measurements, project scope and revisions from the transcript and documents. Use the German and English terminology lists to identify ambiguous wording.
+4. **Fill the checklist.** Compare claims with photo observations, distinguish corrections from disagreements and draft answers for applicable blocks.
+5. **Verify answers.** Check option IDs, quotes, filenames, measurements and conditional visibility. Separate model reviews assess photo placement and whether the sources support the answer.
+
+Uploads with `updateChecklist=true` queue an incremental run. The [run coordinator](backend/src/main/java/de/pitpath/sitevisit/pipeline/PipelineOrchestrator.java) prevents superseded runs from publishing stale results. Manual corrections stay locked until restored. PostgreSQL stores visits and answers, the local `operator_media` volume holds uploads and Redis caches model responses.
+
+### Output
+
+`GET /api/v1/visits/{id}/checklist/export` returns JSON with `items` keyed by checklist item ID and a list of `flags`. Each answer can include a value, status, evidence, confidence and a note. Evidence points to a photo, a quoted transcript segment or a quoted document.
+
+Radio values contain one option, checkboxes contain a list, text fields contain a string and image values map slot IDs to lists of filenames. Signatures stay empty.
+
+The five statuses are `filled`, `missing`, `conflict`, `needs_human` and `not_applicable`. Completion counts required tasks on visible items, with each checkbox and photo slot counted separately. A task marked `not_applicable` counts as done. A populated field can still require review.
+
+## Tests and evaluation
+
+The following checks run without live model calls. Use Java 21 and Maven 3.9+ for the backend, the pinned Rust toolchain for the client, and Node.js 24 and Python 3.10+ for the remaining checks.
+
+```sh
+(cd backend && mvn test)
+(cd frontend && cargo test --locked)
+(cd visualizer && npm test)
+node backend/eval/cli.mjs test
+python3 test-suite/validate.py
+```
+
+The fixture validator includes file modification times in its fingerprint of the supplied data. A fresh clone can therefore report a fingerprint mismatch.
+
+For a [full pipeline evaluation](backend/eval/README.md#1-docker-compose-preferred), the Docker runner reads `OPENAI_API_KEY` from the root or backend `.env`. Inference and grading can incur charges. Only each case’s `input/` and the template go to the pipeline. The evaluator uses `expected.json` and `meta.json` for scoring.
+
+When changing pipeline behavior, update [progress.json](progress.json) from measured results and run the visualizer tests. See [AGENTS.md](AGENTS.md) for contribution guidelines.
+
+## Known limitations and data use
+
+- **Access control.** The API has no operator authentication. Anyone with access can modify visits and trigger paid requests. Use only fictional data on the [hosted instance](https://reonic.pitpath.net/).
+- **Accuracy.** In the [55-visit evaluation](backend/eval/reports/refactor-evaluation.md), 1,224 of 1,364 applicable answers matched the reference status and value. The pipeline also filled 44 fields that should have stayed empty and missed 3 of 16 conflicts. A valid citation alone cannot establish that an answer is correct.
+- **Test coverage.** The visits are synthetic. The [separate holdout study](test-suite/holdout/README.md) found more equipment identification errors with less legible photos. Performance on real visits and custom templates remains unverified.
+- **Reuse.** Reonic supplied the checklist, photos and transcripts for this hackathon only. The generated test visits are separate. [Product screenshots](design-references/reonic/index.md) document the UI references. [Geist](frontend/assets/Geist-LICENSE.txt) and [Lucide](frontend/assets/icons/LICENSE) have their own licenses.
