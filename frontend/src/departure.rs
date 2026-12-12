@@ -193,7 +193,8 @@ impl Landing {
         };
         button("departure", name)
             .my_2()
-            .px_3()
+            .pl_3()
+            .pr_1()
             .py_2()
             .gap_2()
             .rounded_lg()
@@ -206,29 +207,24 @@ impl Landing {
                     .min_w_0()
                     .gap_1()
                     .child(
-                        div()
-                            .flex()
-                            .items_center()
-                            .justify_between()
-                            .gap_2()
-                            .child(
-                                label("Before leaving", 16., INK)
-                                    .font_weight(FontWeight::SEMIBOLD)
-                                    .line_height(px(21.)),
-                            )
-                            .when(status.is_none(), |s| {
-                                s.child(icon(
-                                    include_bytes!("../assets/icons/check.svg"),
-                                    18.,
-                                    DONE,
-                                ))
-                            })
-                            .when_some(status, |s, text| {
-                                s.child(label(text, 14., LINK).font_weight(FontWeight::MEDIUM))
-                            }),
+                        label("Before leaving", 16., INK)
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .line_height(px(21.)),
                     )
                     .child(label(preview, 14., MUTED).line_height(px(19.))),
             )
+            .when(status.is_none(), |s| {
+                s.child(icon(include_bytes!("../assets/icons/check.svg"), 18., DONE))
+            })
+            .when_some(status, |s, text| {
+                s.child(
+                    label(text, 14., LINK)
+                        .font_weight(FontWeight::MEDIUM)
+                        .line_height(px(20.))
+                        .whitespace_nowrap()
+                        .flex_shrink_0(),
+                )
+            })
             .child(icon(NEXT, 16., LINK))
             .on_click(cx.listener(|this, _, win, cx| {
                 this.checklist_page(Page::Departure(Departure::new(&this.visit.items)), win, cx)
