@@ -55,7 +55,10 @@ mod bridge {
         r#"{"state":"error","events":[{"type":"error","text":"Use Talk in your browser."}]}"#.into()
     }
     pub fn day() -> String {
-        String::new()
+        let date = jiff::Timestamp::now()
+            .to_zoned(jiff::tz::TimeZone::UTC)
+            .date();
+        serde_json::json!({"date": date.to_string()}).to_string()
     }
 }
 pub(super) use bridge::action;

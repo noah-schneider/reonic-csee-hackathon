@@ -35,7 +35,7 @@ impl Day {
         let (date, saved) = talk::local_day();
         let route: Route = serde_json::from_str(&saved).unwrap_or_default();
         let mut day = Self {
-            visible: route.active.is_empty(),
+            visible: true,
             route,
             ..Default::default()
         };
@@ -60,16 +60,6 @@ impl Day {
             talk::action("day", &saved);
         }
     }
-    pub fn initial_visit(&self) -> String {
-        if !self.route.active.is_empty() {
-            self.route.active.clone()
-        } else if !self.route.previous.is_empty() {
-            self.route.previous.clone()
-        } else {
-            media::preferred_visit()
-        }
-    }
-
     fn upcoming<'a>(&self, choices: &'a [VisitChoice]) -> Vec<&'a VisitChoice> {
         let today = self.route.date.parse::<Date>().ok();
         let mut visits: Vec<_> = choices
@@ -417,7 +407,33 @@ impl Landing {
             .px(px(if width < 600. { 20. } else { 32. }))
             .pb_8()
             .child(header)
-            .child(label(date, 15., MUTED).mt_5());
+            .child(
+                div()
+                    .mt_2()
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .gap_1()
+                    .child(
+                        label(date, if width < 380. { 13. } else { 15. }, MUTED)
+                            .flex_1()
+                            .min_w_0(),
+                    )
+                    .child(text_button("day-new", "+ New appointment").on_click(
+                        cx.listener(|this, _, win, cx| this.appointment_form(true, win, cx)),
+                    )),
+            )
+            .when(self.connection.link_missing, |s| {
+                s.child(
+                    label(
+                        "That visit is unavailable in this schedule. Choose another appointment.",
+                        14.,
+                        0x855307,
+                    )
+                    .py_2(),
+                )
+            })
+            .children(self.retry_notice(cx));
         if self.connection.reconnecting {
             page =
                 page.child(label("Offline · Showing the last known address", 14., 0x855307).pt_2());
@@ -518,16 +534,6 @@ impl Landing {
                 "No upcoming visits"
             };
             body = body.child(heading("day-status", title, 1, 25.).py_4());
-            if !ambiguous {
-                body = body.child(
-                    text_button("day-new", "New appointment")
-                        .self_start()
-                        .on_click(cx.listener(|this, _, win, cx| {
-                            this.schedule.open = true;
-                            this.appointment_form(true, win, cx)
-                        })),
-                );
-            }
         }
         if done && !ambiguous {
             page = page.child(talk).child(body);

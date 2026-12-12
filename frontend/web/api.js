@@ -6,6 +6,15 @@ export function practiceDay() {
   return day.toLowerCase();
 }
 
+// The link is a request to select an entry in the current schedule.
+// The caller resolves it against that list before fetching any visit data.
+export function requestedVisit() {
+  const params = new URLSearchParams(globalThis.location?.search);
+  const id = params.get('visit') ?? params.get('visitId');
+  if (id === null) return '';
+  return /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id) ? id.toLowerCase() : 'invalid';
+}
+
 export function visitKey(key) {
   const day = practiceDay();
   return day ? key + ':' + day : key;

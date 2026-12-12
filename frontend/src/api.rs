@@ -38,6 +38,22 @@ fn endpoint(path: &str) -> String {
     format!("{}{}", base_url(), visit_path(path, PRACTICE_DAY))
 }
 
+#[cfg(target_family = "wasm")]
+pub fn requested_visit() -> String {
+    use wasm_bindgen::prelude::*;
+    #[wasm_bindgen(module = "/web/api.js")]
+    extern "C" {
+        #[wasm_bindgen(js_name = requestedVisit)]
+        fn linked() -> String;
+    }
+    linked()
+}
+
+#[cfg(not(target_family = "wasm"))]
+pub fn requested_visit() -> String {
+    String::new()
+}
+
 pub fn voice_url() -> String {
     format!("{}/talk", base_url().replacen("http", "ws", 1))
 }

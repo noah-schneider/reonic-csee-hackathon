@@ -66,7 +66,8 @@ impl Render for Landing {
         if (self.talk.open && (!self.talk.compact || self.connection.loading || self.day.visible))
             || (self.day.visible
                 && !self.connection.empty
-                && (!self.visit.id.is_empty()
+                && (!self.schedule.choices.is_empty()
+                    || !self.visit.id.is_empty()
                     || (self.connection.reconnecting && self.day.cached())))
         {
             if !self.talk.open {
