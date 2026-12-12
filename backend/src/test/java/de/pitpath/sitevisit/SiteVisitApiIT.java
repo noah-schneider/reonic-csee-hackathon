@@ -83,6 +83,8 @@ class SiteVisitApiIT {
         byte[] image = image();
         JsonNode uploaded = body(mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file",
                 "cabinet.png", "image/png", image))).andExpect(status().isCreated()).andReturn());
+        assertThat(uploaded.path("quality").path("likelyBlurry").asBoolean()).isTrue();
+        String photoId = uploaded.path("id").asText();
         String photoPath = uploaded.path("originalUrl").asText();
         String etag = "\"" + uploaded.path("sha256").asText() + "\"";
         mvc.perform(get(photoPath)).andExpect(status().isOk()).andExpect(content().bytes(image))
@@ -97,13 +99,22 @@ class SiteVisitApiIT {
         mvc.perform(put(path + "/transcript").contentType(MediaType.APPLICATION_JSON).content("""
                 {"meetingName":"Visit","segments":[{"timeSeconds":5,"speaker":"Customer","text":"It's a single-family house."}]}
                 """)).andExpect(status().isOk());
-        mvc.perform(post(path + "/documents").contentType(MediaType.APPLICATION_JSON).content("""
-                {"filename":"email.txt","text":"The meter is in the basement."}
-                """)).andExpect(status().isCreated()).andExpect(jsonPath("$.filename").value("extra/email.txt"));
-        mvc.perform(multipart(path + "/audio").file(new MockMultipartFile("file", "memo.wav", "audio/wav", new byte[]{1, 2})))
-                .andExpect(status().isCreated()).andExpect(jsonPath("$.text").doesNotExist());
+        mvc.perform(post(path + "/transcript").contentType(MediaType.APPLICATION_JSON).content("""
+                {"segments":[{"timeSeconds":7,"speaker":"Installer","text":"Thank you."}]}
+                """)).andExpect(status().isOk()).andExpect(jsonPath("$.transcript.segments[0].timeSeconds").value(5))
+                .andExpect(jsonPath("$.transcript.segments[1].timeSeconds").value(7));
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "email.txt", "text/plain",
+                        "The meter is in the basement.".getBytes())).param("photoId", photoId))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.photoFilename").value("cabinet.png"));
+        mvc.perform(get(path + "/runs")).andExpect(jsonPath("$").isEmpty());
+        mvc.perform(multipart(path + "/audio").file(new MockMultipartFile("file", "memo.wav", "audio/wav", new byte[]{1, 2}))
+                        .param("contextPhotoId", photoId).param("updateChecklist", "true"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.photoFilename").doesNotExist()).andExpect(jsonPath("$.text").doesNotExist());
 
-        String firstRun = queue(path, false);
+        JsonNode automatic = body(mvc.perform(get(path + "/runs")).andExpect(status().isOk()).andReturn());
+        assertThat(automatic.size()).isOne();
+        assertThat(automatic.get(0).path("incremental").asBoolean()).isTrue();
+        String firstRun = path + "/runs/" + automatic.get(0).path("id").asText();
         JsonNode first = waitForRun(firstRun);
         assertThat(first.path("status").asText()).isEqualTo("COMPLETED");
         assertThat(first.path("verification").path("valid").asBoolean()).isTrue();
@@ -117,7 +128,8 @@ class SiteVisitApiIT {
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("\"status\":\"completed\"")));
         JsonNode sourceList = body(mvc.perform(get(path + "/sources")).andExpect(status().isOk()).andReturn());
         assertThat(sourceList.size()).isEqualTo(3);
-        assertThat(sourceList.get(2).path("text").asText()).isEqualTo("Transcribed note");
+        assertThat(sourceList.get(2).path("text").asText()).isEqualTo("In this photo the meter is on the left.");
+        assertThat(sourceList.get(2).path("photoFilename").asText()).isEqualTo("cabinet.png");
         assertThat(stages.transcriptions.get()).isEqualTo(1);
         JsonNode listed = body(mvc.perform(get(path + "/photos")).andExpect(status().isOk()).andReturn());
         assertThat(listed.get(0).path("observation").path("summary").asText()).isEqualTo("Visit photo");
@@ -127,10 +139,19 @@ class SiteVisitApiIT {
                 .andExpect(status().isCreated());
         stages.pauseNewPhoto = true;
         String nextRun = queue(path, true);
+        String latest;
         try {
             assertThat(stages.newPhotoStarted.await(5, TimeUnit.SECONDS)).isTrue();
             mvc.perform(post(path + "/runs").contentType(MediaType.APPLICATION_JSON).content("{}"))
                     .andExpect(status().isConflict()).andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
+            for (String name : List.of("roof.png", "wall.png")) {
+                mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", name, "image/png", image))
+                        .param("updateChecklist", "true")).andExpect(status().isCreated());
+            }
+            JsonNode pending = body(mvc.perform(get(path + "/runs")).andExpect(status().isOk()).andReturn());
+            assertThat(pending.size()).isEqualTo(3);
+            assertThat(pending.get(0).path("status").asText()).isEqualTo("QUEUED");
+            latest = path + "/runs/" + pending.get(0).path("id").asText();
             mvc.perform(patch(path + "/items/" + PROPERTY).contentType(MediaType.APPLICATION_JSON).content("""
                     {"value":"Semi-detached house","status":"filled","note":"Confirmed on site"}
                     """)).andExpect(status().isOk())
@@ -139,13 +160,16 @@ class SiteVisitApiIT {
         } finally {
             stages.resume.countDown();
         }
-        assertThat(waitForRun(nextRun).path("status").asText()).isEqualTo("COMPLETED");
+        assertThat(waitForRun(nextRun).path("status").asText()).isEqualTo("SUPERSEDED");
+        assertThat(waitForRun(latest).path("status").asText()).isEqualTo("COMPLETED");
         mvc.perform(get(path + "/checklist/export")).andExpect(status().isOk())
                 .andExpect(jsonPath("$.items['" + PROPERTY + "'].value").value("Semi-detached house"));
         mvc.perform(get(path + "/photos")).andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].analyzedAt").value(initialAnalyzedAt))
-                .andExpect(jsonPath("$[1].observation.filename").value("new.png"));
-        assertThat(stages.analyzed.get()).isEqualTo(2);
+                .andExpect(jsonPath("$[1].observation.filename").value("new.png"))
+                .andExpect(jsonPath("$[3].observation.filename").value("wall.png"));
+        assertThat(stages.analyzed.get()).isEqualTo(4);
+        assertThat(stages.synthesized.get()).isEqualTo(2);
         assertThat(stages.transcriptions.get()).isEqualTo(1);
 
         mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
@@ -166,6 +190,95 @@ class SiteVisitApiIT {
         try (var files = java.nio.file.Files.walk(storageDir)) {
             assertThat(files.filter(java.nio.file.Files::isRegularFile).toList()).isEmpty();
         }
+    }
+
+    @Test
+    void whatsappDraftUsesOnlySelectedOpenQuestionsAndNeverRepeatsAnAnsweredRequest() throws Exception {
+        var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"title":"Solar visit","customerName":"Robin Weber","details":{"scope":"pv"}}
+                        """)).andExpect(status().isCreated()).andReturn());
+        String path = API + "/visits/" + visit.get("id").asText();
+        JsonNode checklist = body(mvc.perform(get(path + "/checklist")).andReturn());
+        JsonNode options = checklist.get("followUpQuestions");
+        JsonNode checks = checklist.get("followUpSiteChecks");
+        assertThat(options.get(0).path("label").asText()).isEqualTo("Date of birth");
+        assertThat(options.toString()).doesNotContain("Hot water supply", "Geburtsdatum", "Scaffolding");
+        assertThat(checks.toString()).contains("Scaffolding feasibility", "Meter cabinet interior")
+                .doesNotContain("Date of birth", "Indoor unit", "Wall penetration", "heat pump");
+        String birthday = options.get(0).get("id").asText();
+        String request = json.writeValueAsString(Map.of("language","de","channel","whatsapp","itemIds",List.of(birthday)));
+        mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
+                .content(request.replace(birthday, checks.get(0).get("id").asText()))).andExpect(status().isConflict());
+        var combined = body(mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(Map.of("channel", "whatsapp", "language", "de",
+                        "itemIds", List.of(birthday), "requestVisitTime", true))))
+                .andExpect(status().isOk()).andReturn());
+        assertThat(combined.path("message").asText()).contains("Geburtsdatum", "Vor-Ort-Termin")
+                .doesNotContain("Scaffolding", "Meter cabinet");
+        mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"channel":"whatsapp","language":"en","requestVisitTime":true}
+                        """)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("specialist")));
+        JsonNode german = body(mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
+                .content(request)).andExpect(status().isOk()).andReturn());
+        assertThat(german.get("subject").asText()).isEmpty();
+        assertThat(german.get("message").asText()).contains("Hallo Robin!", "Geburtsdatum")
+                .doesNotContain("Zähler", "Weber", "[missing]", "Vor-Ort-Termin");
+        mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
+                        .content(request.replace("\"de\"", "\"en\""))).andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("date of birth")));
+        mvc.perform(patch(path + "/items/" + birthday).contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"value":"01.01.1980","status":"filled"}
+                        """)).andExpect(status().isOk());
+        mvc.perform(post(path + "/follow-up").contentType(MediaType.APPLICATION_JSON)
+                .content(request)).andExpect(status().isConflict());
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void acceptsSearchablePdfsAndRejectsUnreadableOrUnrelatedEvidence() throws Exception {
+        var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"title\":\"Documents\"}")).andExpect(status().isCreated()).andReturn());
+        String path = API + "/visits/" + visit.path("id").asText();
+        var out = new ByteArrayOutputStream();
+        try (var pdf = new org.apache.pdfbox.pdmodel.PDDocument()) {
+            var page = new org.apache.pdfbox.pdmodel.PDPage();
+            pdf.addPage(page);
+            try (var stream = new org.apache.pdfbox.pdmodel.PDPageContentStream(pdf, page)) {
+                stream.beginText();
+                stream.setFont(new org.apache.pdfbox.pdmodel.font.PDType1Font(
+                        org.apache.pdfbox.pdmodel.font.Standard14Fonts.FontName.HELVETICA), 12);
+                stream.showText("Cabinet in cellar");
+                stream.endText();
+            }
+            pdf.save(out);
+        }
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "survey.pdf",
+                "application/pdf", out.toByteArray()))).andExpect(status().isCreated())
+                .andExpect(jsonPath("$.text").value(org.hamcrest.Matchers.containsString("Cabinet in cellar")));
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "broken.pdf",
+                "application/pdf", new byte[]{1,2}))).andExpect(status().isBadRequest());
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "note.txt",
+                "text/plain", "Note".getBytes())).param("photoId", java.util.UUID.randomUUID().toString()))
+                .andExpect(status().isNotFound());
+        for (String file : List.of("first.png", "copy.png")) {
+            mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", file,
+                    "image/png", image()))).andExpect(status().isCreated());
+        }
+        var files = body(mvc.perform(get(path + "/photos")).andReturn());
+        String context = files.get(0).get("id").asText();
+        mvc.perform(multipart(path + "/audio").file(new MockMultipartFile("file", "general.wav", "audio/wav", new byte[]{1}))
+                        .param("contextPhotoId",context).param("transcript","The visit is over."))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.photoFilename").doesNotExist());
+        mvc.perform(multipart(path + "/audio").file(new MockMultipartFile("file", "spoken.wav", "audio/wav", new byte[]{2}))
+                        .param("contextPhotoId",context).param("transcript","Auf diesem Foto sieht man den Zähler."))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.photoFilename").value("copy.png"));
+        mvc.perform(get(path + "/photos")).andExpect(jsonPath("$[0].quality.exactDuplicate").value(true))
+                .andExpect(jsonPath("$[0].quality.likelyDuplicateOf").value("first.png"));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
     }
 
     @Test
@@ -249,7 +362,7 @@ class SiteVisitApiIT {
     private JsonNode waitForRun(String path) throws Exception {
         await().atMost(Duration.ofSeconds(8)).until(() -> {
             String state = body(mvc.perform(get(path)).andReturn()).path("status").asText();
-            return state.equals("COMPLETED") || state.equals("FAILED");
+            return state.equals("COMPLETED") || state.equals("FAILED") || state.equals("SUPERSEDED");
         });
         return body(mvc.perform(get(path)).andExpect(status().isOk()).andReturn());
     }
@@ -271,6 +384,7 @@ class SiteVisitApiIT {
 
     static class StageStubs {
         final AtomicInteger analyzed = new AtomicInteger();
+        final AtomicInteger synthesized = new AtomicInteger();
         final AtomicInteger transcriptions = new AtomicInteger();
         final CountDownLatch newPhotoStarted = new CountDownLatch(1);
         final CountDownLatch resume = new CountDownLatch(1);
@@ -314,13 +428,17 @@ class SiteVisitApiIT {
         }
 
         @Bean
-        ChecklistSynthesizer fixtureSynthesis() {
+        ChecklistSynthesizer fixtureSynthesis(StageStubs stages) {
             ChecklistSynthesizer stub = mock(ChecklistSynthesizer.class);
             when(stub.strategyName()).thenReturn("fixture");
             when(stub.synthesize(any())).thenAnswer(invocation -> {
+                stages.synthesized.incrementAndGet();
                 SynthesisContext context = invocation.getArgument(0);
                 assertThat(context.extraDocuments()).extracting(ExtraDocument::filename)
                         .containsExactly("extra/email.txt", "extra/memo.wav");
+                assertThat(context.extraDocuments()).extracting(ExtraDocument::text)
+                        .containsExactly("Operator note for photo cabinet.png\nThe meter is in the basement.",
+                                "Operator note for photo cabinet.png\nIn this photo the meter is on the left.");
                 return new FilledChecklist(Map.of(PROPERTY, new FilledItem("Single-family house", FillStatus.FILLED,
                         .9, List.of(Evidence.transcript(0, "It's a single-family house.")), null)), List.of());
             });
@@ -333,16 +451,19 @@ class SiteVisitApiIT {
             when(stub.strategyName()).thenReturn("fixture");
             when(stub.transcribe(any(), anyString(), anyString(), any())).thenAnswer(invocation -> {
                 stages.transcriptions.incrementAndGet();
-                return "Transcribed note";
+                return "In this photo the meter is on the left.";
             });
             return stub;
         }
 
         @Bean
         @Primary
-        FollowUpGenerator fixtureFollowUp() {
-            return (checklist, fill, recipient, customer, language, trace) ->
-                    new FollowUpDraft(recipient, "Visit follow-up", "Please upload a roof photo.", List.of("Roof photo"));
+        FollowUpGenerator fixtureFollowUp(de.pitpath.sitevisit.checklist.ChecklistEngine engine) {
+            var offline = new de.pitpath.sitevisit.pipeline.impl.OpenAiFollowUpGenerator(
+                    mock(de.pitpath.sitevisit.ai.OpenAiClient.class), null, engine);
+            return (checklist, fill, recipient, customer, language, questions, trace) -> questions != null
+                    ? offline.generate(checklist, fill, recipient, customer, language, questions, trace)
+                    : new FollowUpDraft(recipient, "Visit follow-up", "Please upload a roof photo.", List.of("Roof photo"));
         }
     }
 }

@@ -31,13 +31,6 @@ impl AssistantState {
     pub(super) fn in_detail(&self) -> bool {
         self.transcript || self.notes
     }
-
-    pub(super) fn voice_notes() -> Self {
-        Self {
-            notes: true,
-            ..Default::default()
-        }
-    }
 }
 
 /// First transcript passage cited by this answer.
@@ -506,6 +499,8 @@ impl Landing {
                 let id = clip.id.clone();
                 let select_id = clip.id.clone();
                 let retry_id = clip.id.clone();
+                let upload_id=clip.id.clone();
+                let added=self.visit.documents.iter().any(|d| d.kind=="AUDIO_VOICE_NOTE" && d.filename.strip_prefix("extra/").is_some_and(|file|file==clip.id||file.rsplit_once('.').is_some_and(|(stem,_)|stem==clip.id)));
                 let status: Option<&str> = match clip.transcription.as_str() {
                     "done" if clip.lines.is_empty() => Some("No speech was recognised in this recording."),
                     "done" => None,
@@ -515,7 +510,8 @@ impl Landing {
                     "unavailable" => Some("On-device transcription is not available for this language on this device."),
                     "failed" => Some("The transcription stopped before it finished."),
                     "none" => Some("Not transcribed yet."),
-                    _ => Some("Transcription runs on iPhone, iPad and Mac. The recording is kept here."),
+                    _ if !added => Some("Only on this device."),
+                    _=>None,
                 };
                 let can_retry = media::TRANSCRIBES && matches!(clip.transcription.as_str(), "denied" | "failed" | "none" | "unavailable");
                 div()
@@ -588,6 +584,10 @@ impl Landing {
                                     ),
                             ),
                     )
+                    .when(added,|s|s.child(label("Added to visit",14.,MUTED)))
+                    .when(chosen && !added && self.can_save() && media.mode=="idle",|s|s.child(
+                        action(("share-clip",index),"Upload recording to visit").self_start().rounded_md().px_2().hover(|s|s.bg(rgb(TINT)))
+                            .child(label("Add to visit",15.,0x2350c8)).on_click(cx.listener(move|this,_,_,cx|this.media_action("share-recording",&upload_id,cx)))))
                     .children(clip.lines.iter().map(|line| {
                         div()
                             .flex()

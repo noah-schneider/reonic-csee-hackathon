@@ -1,6 +1,8 @@
 package de.pitpath.sitevisit.responses;
 
 import de.pitpath.sitevisit.checklist.ChecklistModels.*;
+import de.pitpath.sitevisit.services.WhatsAppQuestions.Question;
+import de.pitpath.sitevisit.services.WhatsAppQuestions.SiteCheck;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -14,7 +16,10 @@ public record VisitChecklistResponse(
         Set<String> hiddenItemIds,
         List<VisitPhotoResponse> photos,
         List<ChecklistFlag> flags,
-        CompletionStats completion
+        CompletionStats completion,
+        boolean cachedAnalysisOnly,
+        List<Question> followUpQuestions,
+        List<SiteCheck> followUpSiteChecks
 ) {
     public record LockedOverride(boolean locked, Instant updatedAt, FilledItem original) {}
 }

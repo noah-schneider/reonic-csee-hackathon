@@ -88,6 +88,7 @@ impl Visit {
             .map(|bundle| {
                 let meta: Metadata = serde_json::from_str(bundle.meta).expect("visit metadata");
                 VisitChoice {
+                    updated_at: None,
                     id: meta.id.clone(),
                     appointment: meta.appointment.clone(),
                     client: homeowner(&meta),
@@ -114,6 +115,9 @@ impl Visit {
                     .expect("photo named by the visit")
                     .contents();
                 Photo {
+                    id: Default::default(),
+                    quality: None,
+                    observation: None,
                     key: file.clone(),
                     slot: None,
                     file: file.clone(),
@@ -163,6 +167,17 @@ impl Visit {
             .collect();
         links.extend_from_slice(entries);
         self.apply_entries(&links);
+    }
+
+    pub fn applicable_ids(index: usize) -> std::collections::BTreeSet<String> {
+        let data: serde_json::Value = serde_json::from_str(BUNDLES[index].checklist).unwrap();
+        data["items"]
+            .as_object()
+            .unwrap()
+            .iter()
+            .filter(|(_, item)| item["status"] != "not_applicable")
+            .map(|(id, _)| id.clone())
+            .collect()
     }
 
     // Simulate the API envelope so all UI tests use the real request and response mappings.

@@ -26,6 +26,7 @@ async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) ->
         ureq::Agent::config_builder()
             .timeout_global(Some(Duration::from_secs(45)))
             .max_redirects(0)
+            .http_status_as_error(false)
             .build()
             .into()
     });
@@ -50,14 +51,24 @@ async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) ->
                 .send(&body[..]),
             _ => unreachable!(),
         }
+        .map_err(|e| e.to_string())
         .and_then(|mut response| {
-            response
+            let status = response.status();
+            let bytes = response
                 .body_mut()
                 .with_config()
                 .limit(50 * 1024 * 1024)
                 .read_to_vec()
+                .map_err(|e| e.to_string())?;
+            if !status.is_success() {
+                let detail = serde_json::from_slice::<Value>(&bytes)
+                    .ok()
+                    .and_then(|v| v["detail"].as_str().map(str::to_owned));
+                return Err(detail.unwrap_or_else(|| format!("Visit API returned HTTP {status}")));
+            }
+            Ok(bytes)
         });
-        let _ = tx.send(response.map_err(|e| e.to_string()));
+        let _ = tx.send(response);
     });
     rx.await.map_err(|_| "Request interrupted")?
 }
@@ -109,6 +120,8 @@ struct Details {
 #[serde(rename_all = "camelCase")]
 struct Summary {
     id: String,
+    #[serde(skip_serializing)]
+    updated_at: Option<String>,
     title: String,
     customer_name: Option<String>,
     visit_date: Option<String>,
@@ -122,6 +135,7 @@ impl Summary {
         let details = self.details.as_ref();
         VisitChoice {
             id: self.id.clone(),
+            updated_at: self.updated_at.clone(),
             client: self
                 .customer_name
                 .clone()
@@ -144,16 +158,14 @@ impl Summary {
 }
 
 #[derive(Deserialize)]
-struct Source {
+#[serde(rename_all = "camelCase")]
+pub(super) struct Source {
     #[serde(rename = "sourceType")]
-    kind: String,
-    filename: String,
-    text: Option<String>,
-    transcript: Option<Transcript>,
-}
-#[derive(Deserialize)]
-struct Observation {
-    summary: Option<String>,
+    pub kind: String,
+    pub filename: String,
+    pub text: Option<String>,
+    pub transcript: Option<Transcript>,
+    pub photo_filename: Option<String>,
 }
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -161,24 +173,33 @@ pub(super) struct PhotoInfo {
     id: String,
     filename: String,
     content_type: String,
-    observation: Option<Observation>,
+    observation: Option<crate::visit::Observation>,
+    quality: Option<crate::visit::Quality>,
 }
 impl PhotoInfo {
-    fn photo(self, bytes: Vec<u8>) -> Photo {
+    fn image(&self, bytes: Vec<u8>) -> Arc<Image> {
         let format = if self.content_type == "image/png" {
             ImageFormat::Png
         } else {
             ImageFormat::Jpeg
         };
+        Arc::new(Image::from_bytes(format, bytes))
+    }
+
+    fn photo(self, image: Arc<Image>) -> Photo {
         Photo {
             key: self.filename.clone(),
             file: self.filename.clone(),
             slot: None,
             caption: self
                 .observation
-                .and_then(|o| o.summary)
+                .as_ref()
+                .and_then(|o| o.summary.clone())
                 .unwrap_or(self.filename),
-            image: Arc::new(Image::from_bytes(format, bytes)),
+            id: self.id,
+            quality: self.quality,
+            observation: self.observation,
+            image,
         }
     }
 }
@@ -207,11 +228,32 @@ impl Run {
     }
 }
 
-pub async fn analyze(id: &str) -> Result<Run> {
+#[derive(Deserialize)]
+pub struct FollowUpDraft {
+    pub message: String,
+}
+
+#[derive(Deserialize, PartialEq)]
+pub struct FollowUpItem {
+    pub id: String,
+    pub label: String,
+}
+
+pub async fn follow_up(
+    id: &str,
+    english: bool,
+    selected: Vec<String>,
+    visit_time: bool,
+) -> Result<FollowUpDraft> {
     json(
         "POST",
-        &format!("/{id}/runs"),
-        Some(json!({"incremental":false})),
+        &format!("/{id}/follow-up"),
+        Some(json!({
+            "language": if english { "en" } else { "de" },
+            "channel": "whatsapp",
+            "itemIds": selected,
+            "requestVisitTime": visit_time
+        })),
     )
     .await
 }
@@ -220,7 +262,7 @@ pub async fn poll(id: &str, run: &str) -> Result<Run> {
     json("GET", &format!("/{id}/runs/{run}"), None).await
 }
 
-pub async fn load(id: &str) -> Result<Visit> {
+pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<Visit> {
     let summary: Summary = json("GET", &format!("/{id}"), None).await?;
     let choice = summary.choice();
     let sources: Vec<Source> = json("GET", &format!("/{id}/sources"), None).await?;
@@ -229,10 +271,8 @@ pub async fn load(id: &str) -> Result<Visit> {
     for source in sources {
         if let Some(transcript) = source.transcript {
             segments = transcript.segments;
-        } else if source.kind == "EXTRA_DOCUMENT"
-            && let Some(text) = source.text
-        {
-            documents.push((source.filename, text));
+        } else {
+            documents.push(source);
         }
     }
     let runs: Vec<Run> = json("GET", &format!("/{id}/runs"), None).await?;
@@ -247,14 +287,20 @@ pub async fn load(id: &str) -> Result<Visit> {
     let mut checklist: Checklist = json("GET", &format!("/{id}/checklist"), None).await?;
     let mut photos = Vec::new();
     for photo in std::mem::take(&mut checklist.photos) {
-        let bytes = request(
-            "GET",
-            &format!("/{id}/photos/{}/content", photo.id),
-            "",
-            vec![],
-        )
-        .await?;
-        photos.push(photo.photo(bytes));
+        // Content IDs are immutable. Analysis can change the observations on an existing image.
+        let image = match images.remove(&photo.id) {
+            Some(image) => image,
+            None => photo.image(
+                request(
+                    "GET",
+                    &format!("/{id}/photos/{}/content", photo.id),
+                    "",
+                    vec![],
+                )
+                .await?,
+            ),
+        };
+        photos.push(photo.photo(image));
     }
     let mut visit = Visit {
         id: choice.id,
@@ -269,6 +315,15 @@ pub async fn load(id: &str) -> Result<Visit> {
     };
     visit.apply_checklist(checklist);
     Ok(visit)
+}
+
+pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
+    let a = &new.appointment;
+    let summary:Summary=json("POST","",Some(json!({
+        "title":new.client,"customerName":new.client,"visitDate":new.date,"address":a.address,
+        "details":{"scope":new.scope,"start":(!a.start.is_empty()).then_some(&a.start),"end":(!a.end.is_empty()).then_some(&a.end)}
+    }))).await?;
+    Ok(summary.id)
 }
 
 pub async fn schedule(id: &str, appointment: Appointment) -> Result<VisitChoice> {
@@ -349,30 +404,130 @@ pub async fn save(id: &str, field: &str, value: Option<Value>) -> Result<Checkli
 }
 
 pub async fn upload(id: &str, name: &str, bytes: Vec<u8>) -> Result<Photo> {
-    let boundary = "----reonic-visit-photo";
-    if bytes.is_empty()
-        || !name
-            .bytes()
-            .all(|c| c.is_ascii_alphanumeric() || b".-_".contains(&c))
-    {
-        return Err("Missing photo data or invalid filename".into());
-    }
-    let mut body = format!(
-        "--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{name}\"\r\n\
-        Content-Type: image/jpeg\r\n\r\n"
-    )
-    .into_bytes();
-    body.extend_from_slice(&bytes);
-    body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
-    let response = request(
-        "POST",
-        &format!("/{id}/photos"),
-        &format!("multipart/form-data; boundary={boundary}"),
-        body,
+    let response = multipart(
+        &format!("/{id}/photos?updateChecklist=true"),
+        name,
+        "image/jpeg",
+        &bytes,
+        None,
     )
     .await?;
     let info: PhotoInfo = serde_json::from_slice(&response).map_err(|e| e.to_string())?;
-    Ok(info.photo(bytes))
+    let image = info.image(bytes);
+    Ok(info.photo(image))
+}
+
+pub fn timestamp() -> u128 {
+    web_time::SystemTime::now()
+        .duration_since(web_time::UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos()
+}
+
+async fn multipart(
+    path: &str,
+    name: &str,
+    mime: &str,
+    bytes: &[u8],
+    transcript: Option<&str>,
+) -> Result<Vec<u8>> {
+    if bytes.is_empty() {
+        return Err("The file is empty.".into());
+    }
+    if name.is_empty() || name.contains(['"', '\\', '/']) || name.chars().any(char::is_control) {
+        return Err("Choose a simpler filename.".into());
+    }
+    let boundary = format!("----reonic-{}", timestamp());
+    let mut body = format!(
+        "--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"{name}\"\r\n\
+        Content-Type: {mime}\r\n\r\n"
+    )
+    .into_bytes();
+    body.extend_from_slice(bytes);
+    if let Some(text) = transcript {
+        body.extend_from_slice(format!("\r\n--{boundary}\r\nContent-Disposition: form-data; name=\"transcript\"\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n{text}").as_bytes());
+    }
+    body.extend_from_slice(format!("\r\n--{boundary}--\r\n").as_bytes());
+    request(
+        "POST",
+        path,
+        &format!("multipart/form-data; boundary={boundary}"),
+        body,
+    )
+    .await
+}
+
+pub struct Upload {
+    pub name: String,
+    pub bytes: Vec<u8>,
+    pub photo: String,
+    pub transcript: Option<String>,
+}
+pub async fn upload_source(id: &str, upload: &Upload) -> Result<Source> {
+    let ext = upload
+        .name
+        .rsplit('.')
+        .next()
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    let mime = match ext.as_str() {
+        "json" => {
+            let mut value: Value = serde_json::from_slice(&upload.bytes)
+                .map_err(|_| "Choose a JSON transcript with speaker, text and timeSeconds.")?;
+            if value.is_array() {
+                value = json!({"segments":value});
+            }
+            if !value["segments"].as_array().is_some_and(|s| {
+                !s.is_empty()
+                    && s.iter().all(|v| {
+                        v["timeSeconds"].is_number()
+                            && v["speaker"].is_string()
+                            && v["text"].is_string()
+                    })
+            }) {
+                return Err("Transcript segments need speaker, text and timeSeconds.".into());
+            }
+            return json(
+                "POST",
+                &format!("/{id}/transcript?updateChecklist=true"),
+                Some(value),
+            )
+            .await;
+        }
+        "txt" | "md" | "srt" | "vtt" => "text/plain",
+        "pdf" => "application/pdf",
+        "wav" => "audio/wav",
+        "mp3" => "audio/mpeg",
+        "m4a" | "mp4" => "audio/mp4",
+        "webm" => "audio/webm",
+        "ogg" => "audio/ogg",
+        "flac" => "audio/flac",
+        "aac" => "audio/aac",
+        _ => return Err("Choose text, a PDF, a JSON transcript or an audio file.".into()),
+    };
+    let endpoint = if mime.starts_with("audio/") {
+        "audio"
+    } else {
+        "documents"
+    };
+    let mut path = format!("/{id}/{endpoint}?updateChecklist=true");
+    if !upload.photo.is_empty() {
+        let key = if endpoint == "audio" {
+            "contextPhotoId"
+        } else {
+            "photoId"
+        };
+        path.push_str(&format!("&{key}={}", upload.photo));
+    }
+    let bytes = multipart(
+        &path,
+        &upload.name,
+        mime,
+        &upload.bytes,
+        upload.transcript.as_deref(),
+    )
+    .await?;
+    serde_json::from_slice(&bytes).map_err(|e| e.to_string())
 }
 
 #[cfg(test)]
@@ -433,12 +588,13 @@ mod tests {
                     .iter()
                     .find(|v| v.client == name)
                     .expect("ingested visit");
-                let visit = load(&choice.id).await.unwrap();
+                let visit = load(&choice.id, BTreeMap::new()).await.unwrap();
                 assert_eq!(visit.homeowner, name);
                 assert!(visit.run.as_ref().is_some_and(|r| r.status == "COMPLETED"));
                 if name == "Martina Winkler" {
-                    assert!(visit.documents.iter().any(|(file, text)| {
-                        file.ends_with("email_followup.txt") && !text.is_empty()
+                    assert!(visit.documents.iter().any(|document| {
+                        document.filename.ends_with("email_followup.txt")
+                            && document.text.as_ref().is_some_and(|s| !s.is_empty())
                     }));
                 }
                 assert!(visit.photos.len() >= photos);

@@ -39,7 +39,7 @@
     {
       "name": "User can correct a field or add a photo",
       "confidence": 0.5,
-      "note": "REST integration tests verify photo upload and locked edits across an incremental run, including edits made during the run."
+      "note": "API tests cover upload checks, PDFs, transcript append, photo notes and spoken photo references through synthesis. Two photos added during a run superseded it, with one replacement, four unique photo reads and a preserved operator edit. All five saved visits showed separate customer questions and potential site checks. Tests reject installer checks and answered questions in WhatsApp drafts. Speech and model stages use test doubles."
     },
     {
       "name": "Own generated test cases",
@@ -49,7 +49,7 @@
     {
       "name": "End-to-end demo",
       "confidence": 0.68,
-      "note": "All 55 Docker outputs validated. Matched 333/394 key checks and 1,224/1,364 applicable answers. On the 35 outside development, 18 visits improved, 12 regressed and 5 tied on applicable answers. Cache hits limit timing claims."
+      "note": "With nine photos already uploaded, submitting the case 02 transcript in the app automatically completed 26/26 required tasks from cache. Uncached uploads saved but could not be analyzed on the cache-only API. Docker scored and validated 55/55 visits. Matched 333/394 key checks and 1,224/1,364 applicable answers. Of 140 mismatches, 76 were filled, 34 needed review, 11 flagged a conflict and 19 were missing."
     }
   ],
   "items": {

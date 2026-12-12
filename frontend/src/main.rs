@@ -8,9 +8,11 @@ mod checklist_navigation;
 mod connection;
 mod field_input;
 mod find;
+mod follow_up;
 mod gallery;
 mod gestures;
 mod media;
+mod photo_details;
 mod review;
 mod schedule;
 mod source_popup;
@@ -100,15 +102,20 @@ struct Landing {
     photo_origin: Pane,
     source_popup: Option<source_popup::SourcePopup>,
     visit_choices: Vec<VisitChoice>,
-    selected_visit: usize,
     switcher_open: bool,
+    agenda_search: Option<gpui::Entity<field_input::FieldInput>>,
     appointment_editor: Option<schedule::AppointmentEditor>,
     checklist_state: checklist::ChecklistState,
     field_inputs: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     media: media::Media,
     connection: connection::Connection,
     analysis: visit_overview::Analysis,
+    follow_up: follow_up::FollowUp,
     open_document: Option<usize>,
+    photo_notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
+    photo_checks_open: bool,
+    note_anchor: Option<gpui::ScrollAnchor>,
+    gallery_scroll: ScrollHandle,
     watching_media: bool,
     completed: Option<Completed>,
     assistant_state: assistant::AssistantState,
@@ -205,6 +212,7 @@ fn button(id: impl Into<gpui::ElementId>, name: impl Into<SharedString>) -> Stat
         .border_color(gpui::transparent_black())
         .focus_visible(|s| s.border_color(rgb(BLUE)))
         .cursor_pointer()
+        .active(|s| s.opacity(0.76))
 }
 
 fn back_button(name: impl Into<SharedString>) -> Stateful<Div> {
@@ -239,15 +247,20 @@ impl Landing {
             photo_origin: Pane::Checklist,
             source_popup: None,
             visit_choices: vec![],
-            selected_visit: 0,
             switcher_open: false,
+            agenda_search: None,
             appointment_editor: None,
             checklist_state: Default::default(),
             field_inputs: Default::default(),
             media: Default::default(),
             connection: Default::default(),
             analysis: Default::default(),
+            follow_up: Default::default(),
             open_document: None,
+            photo_notes: Default::default(),
+            photo_checks_open: false,
+            note_anchor: None,
+            gallery_scroll: ScrollHandle::new(),
             watching_media: false,
             completed: None,
             photo: 0,
@@ -263,6 +276,12 @@ impl Landing {
             pane_scroll: Default::default(),
         };
         view.load_visit(media::preferred_visit(), cx);
+        cx.observe_window_activation(window, |this, window, cx| {
+            if window.is_window_active() {
+                this.sync_visits(cx);
+            }
+        })
+        .detach();
         view
     }
 
@@ -291,13 +310,8 @@ impl Landing {
         }
     }
     fn set_pane(&mut self, pane: Pane, cx: &mut Context<Self>) {
-        if pane == Pane::Checklist
-            && matches!(self.analysis, visit_overview::Analysis::Ready)
-            && self.can_save()
-            && self.media.mode == "idle"
-        {
-            self.load_visit(self.visit.id.clone(), cx);
-            return;
+        if pane == Pane::Visit && self.pane != Pane::Visit {
+            self.sync_visits(cx);
         }
         if pane == Pane::Photos && self.pane != Pane::Photos {
             self.photo_origin = self.pane;
@@ -314,16 +328,17 @@ impl Landing {
             Pane::Checklist if self.checklist_state.review.is_some() => self.leave_review(win, cx),
             Pane::Checklist if !self.checklist_state.is_index() => self.show_sections(win, cx),
             Pane::Audio => self.leave_transcript(win, cx),
+            Pane::Visit if self.follow_up.open => self.leave_follow_up(win, cx),
             _ => {}
         }
     }
 
-    fn switch_visit(&mut self, index: usize, cx: &mut Context<Self>) {
+    fn switch_visit(&mut self, id: &str, cx: &mut Context<Self>) {
         self.swipe = Default::default();
         self.switcher_open = false;
         self.appointment_editor = None;
-        if self.selected_visit != index && self.media.mode == "idle" {
-            self.load_visit(self.visit_choices[index].id.clone(), cx);
+        if self.visit.id != id && self.media.mode == "idle" {
+            self.load_visit(id.to_owned(), cx);
         }
         cx.notify();
     }
@@ -445,28 +460,41 @@ impl Landing {
                     .gap(px(if phone { 10. } else { 24. }))
                     .child(
                         div()
-                            .id("wordmark")
-                            .role(Role::Image)
-                            .aria_label("Reonic")
+                            .flex()
+                            .flex_col()
+                            .gap_1()
                             .flex_shrink_0()
                             .child(
                                 svg()
                                     .data(include_bytes!("../../docs/brand/reonic-wordmark.svg"))
+                                    .id("wordmark")
+                                    .role(Role::Image)
+                                    .aria_label("Reonic")
                                     .w(px(logo_width))
                                     .h(px(logo_width * 106. / 511.))
                                     .text_color(rgb(INK)),
-                            ),
+                            )
+                            .when_some(self.update_status(), |s, status| {
+                                let color =
+                                    if matches!(self.analysis, visit_overview::Analysis::Failed) {
+                                        0x9b390b
+                                    } else {
+                                        MUTED
+                                    };
+                                s.child(label(status, 12., color).whitespace_nowrap())
+                            }),
                     )
                     .child(
                         button(
                             "select-visit",
                             format!(
-                                "Choose visit. {time}, {}, {}, {location}",
+                                "Search or add visits. {time}, {}, {}, {location}",
                                 self.visit.homeowner, self.visit.scope
                             ),
                         )
                         .track_focus(&self.agenda_trigger)
                         .aria_expanded(self.switcher_open)
+                        .when(!selectable, |s| s.tab_stop(false).cursor_default())
                         .min_w_0()
                         .justify_end()
                         .items_center()
@@ -550,18 +578,15 @@ impl Landing {
                             if self.switcher_open {
                                 include_bytes!("../assets/icons/chevron-up.svg")
                             } else {
-                                include_bytes!("../assets/icons/chevron-down.svg")
+                                include_bytes!("../assets/icons/search.svg")
                             },
-                            14.,
+                            17.,
                             MUTED,
                         ))
                         .when(selectable, |s| {
                             s.hover(|s| s.bg(rgb(TINT))).on_click(cx.listener(
                                 |this, _, win, cx| {
-                                    this.switcher_open = true;
-                                    win.focus(&this.modal_focus, cx);
-                                    this.appointment_editor = None;
-                                    cx.notify();
+                                    this.open_agenda(win, cx);
                                 },
                             ))
                         }),
@@ -634,33 +659,50 @@ impl Landing {
     }
 
     fn capture_bar(&self, cx: &mut Context<Self>) -> Div {
-        let mode = if self.connection.saving && self.media.mode == "idle" {
-            "saving"
-        } else {
-            self.media.mode.as_str()
-        };
+        let mode = self.media.mode.as_str();
         let recording = mode == "recording";
-        let playing = mode == "playing";
-        let name = match mode {
-            "recording" | "playing" => format!("Stop · {}", timecode(self.media.seconds)),
-            "requesting" => "Opening mic…".into(),
-            "saving" => "Saving…".into(),
-            _ => "Record audio".into(),
-        };
-        let tool = |id: &'static str, name: SharedString, symbol: &'static [u8], enabled, color| {
-            button(id, name.clone())
+        let stopping = recording || mode == "playing";
+        let ready = mode == "idle" && self.can_save() && !self.failed();
+        let tool = |id: &'static str,
+                    action: &'static str,
+                    title: &'static str,
+                    name: String,
+                    symbol: &'static [u8],
+                    enabled: bool,
+                    color| {
+            button(id, title)
                 .flex_1()
                 .min_w_0()
                 .h(px(48.))
-                .gap_2()
+                .gap(px(6.))
                 .justify_center()
                 .rounded_full()
-                .px_2()
                 .child(icon(symbol, 19., color))
-                .child(label(name, 14., color).font_weight(FontWeight::MEDIUM))
-                .when(enabled, |s| s.hover(|s| s.bg(rgb(TINT))))
-                .when(!enabled, |s| s.opacity(0.55))
+                .child(
+                    label(name, 14., color)
+                        .font_weight(FontWeight::MEDIUM)
+                        .whitespace_nowrap(),
+                )
+                .when(enabled, |s| {
+                    s.hover(|s| s.bg(rgb(TINT)))
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            let context = this
+                                .visit
+                                .photos
+                                .get(this.photo)
+                                .filter(|_| {
+                                    action == "record" && (this.wide || this.pane == Pane::Photos)
+                                })
+                                .map(|p| p.id.clone())
+                                .unwrap_or_default();
+                            this.media_action(action, &context, cx);
+                        }))
+                })
+                .when(!enabled, |s| {
+                    s.opacity(0.55).cursor_default().tab_stop(false)
+                })
         };
+        let rule = || div().w_px().h(px(20.)).bg(rgb(LINE));
         div()
             .flex()
             .items_center()
@@ -668,56 +710,51 @@ impl Landing {
             .gap_1()
             .px_1()
             .py(px(2.))
-            .child(
-                tool(
-                    "add-photos",
-                    if mode == "picking" {
-                        "Adding…"
-                    } else {
-                        "Add photos"
-                    }
-                    .into(),
-                    include_bytes!("../assets/icons/photos.svg"),
-                    mode == "idle",
-                    INK,
-                )
-                .when(mode == "idle", |s| {
-                    s.on_click(cx.listener(|this, _, _, cx| this.media_action("photos", "", cx)))
-                }),
-            )
-            .child(div().w_px().h(px(20.)).bg(rgb(LINE)))
-            .child(
-                tool(
-                    "record-audio",
-                    name.into(),
-                    if recording || playing {
-                        include_bytes!("../assets/icons/stop.svg")
-                    } else {
-                        include_bytes!("../assets/icons/mic.svg")
-                    },
-                    mode == "idle" || recording || playing,
-                    if recording { 0xa81d12 } else { INK },
-                )
-                .when(mode == "idle" || recording || playing, |s| {
-                    s.on_click(cx.listener(move |this, _, _, cx| {
-                        this.switcher_open = false;
-                        if recording {
-                            this.assistant_state = assistant::AssistantState::voice_notes();
-                            this.pane_scroll[Pane::Audio as usize].set_offset(Default::default());
-                            this.set_pane(Pane::Audio, cx);
-                        }
-                        this.media_action(
-                            if recording || playing {
-                                "stop"
-                            } else {
-                                "record"
-                            },
-                            "",
-                            cx,
-                        );
-                    }))
-                }),
-            )
+            .child(tool(
+                "add-photos",
+                "photos",
+                "Add photos",
+                "Photos".into(),
+                include_bytes!("../assets/icons/photos.svg"),
+                ready,
+                INK,
+            ))
+            .child(rule())
+            .child(tool(
+                "record-audio",
+                if stopping { "stop" } else { "record" },
+                if recording {
+                    "Stop and upload recording to this visit"
+                } else if stopping {
+                    "Stop playback"
+                } else {
+                    "Record audio"
+                },
+                if stopping {
+                    timecode(self.media.seconds)
+                } else if mode == "requesting" {
+                    "Mic…".into()
+                } else {
+                    "Record".into()
+                },
+                if stopping {
+                    include_bytes!("../assets/icons/stop.svg")
+                } else {
+                    include_bytes!("../assets/icons/mic.svg")
+                },
+                ready || stopping,
+                if recording { 0xa81d12 } else { INK },
+            ))
+            .child(rule())
+            .child(tool(
+                "upload-source",
+                "document",
+                "Upload a file",
+                "Upload".into(),
+                include_bytes!("../assets/icons/upload.svg"),
+                ready,
+                INK,
+            ))
     }
 }
 
@@ -737,12 +774,41 @@ impl Render for ControlHint {
 
 impl Render for Landing {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        if self.connection.loading || self.connection.empty || self.visit.id.is_empty() {
-            return self.loading_screen(cx).into_any_element();
-        }
         let safe = window.insets().safe_area;
         let width: f32 = (window.viewport_size().width - safe.left - safe.right).into();
         let height: f32 = (window.viewport_size().height - safe.top - safe.bottom).into();
+        if self.connection.loading || self.connection.empty || self.visit.id.is_empty() {
+            let available = height - f32::from(window.insets().effective().bottom - safe.bottom);
+            if self.connection.empty
+                && !self.connection.loading
+                && self.appointment_editor.is_none()
+            {
+                self.appointment_form(true, window, cx);
+            }
+            return div()
+                .id("first-visit-page")
+                .size_full()
+                .pt(safe.top)
+                .pb(window.insets().effective().bottom)
+                .pl(safe.left)
+                .pr(safe.right)
+                .font_family("Geist")
+                .bg(rgb(WHITE))
+                .track_focus(&self.root_focus)
+                .key_context("SiteVisits")
+                .on_action(cx.listener(|this, _: &Dismiss, win, cx| this.go_back(win, cx)))
+                .on_action(
+                    cx.listener(|this, _: &FocusNext, win, cx| this.move_focus(true, win, cx)),
+                )
+                .on_action(
+                    cx.listener(|this, _: &FocusPrevious, win, cx| this.move_focus(false, win, cx)),
+                )
+                .child(self.loading_screen(available, cx))
+                .when(self.switcher_open, |s| {
+                    s.child(self.calendar_popover(width, available, safe.top, cx))
+                })
+                .into_any_element();
+        }
         let wide = width >= 900.;
         self.wide = wide;
         let phone = width < 600.;
@@ -785,10 +851,10 @@ impl Render for Landing {
             px(0.)
         };
         let gallery_height = if wide {
-            (height - 330.).clamp(gallery_width * 0.38, gallery_width * 0.94)
+            (height - 495.).clamp(gallery_width * 0.40, gallery_width * 0.81)
         } else {
             // Reserve the header, photo controls, two caption lines, filename and thumbnails.
-            (height - f32::from(dock_space) - 292.)
+            (height - f32::from(dock_space) - 392.)
                 .min(width * 0.94)
                 .clamp(152., 600.)
         };
@@ -799,6 +865,7 @@ impl Render for Landing {
             match pane {
                 Pane::Checklist => Some(self.checklist_bar(split, width, cx)),
                 Pane::Audio => Some(self.assistant_bar(cx)),
+                Pane::Visit if self.follow_up.open => Some(self.follow_up_bar(cx)),
                 Pane::Visit | Pane::Photos => None,
             }
         };
@@ -813,6 +880,8 @@ impl Render for Landing {
             .restrict_scroll_to_axis()
             .track_scroll(if let Some(find) = &self.find {
                 &find.scroll
+            } else if pane == Pane::Visit && self.follow_up.open {
+                &self.follow_up.scroll
             } else if pane == Pane::Checklist
                 && let Some(review) = &self.checklist_state.review
             {
@@ -826,6 +895,7 @@ impl Render for Landing {
                 self.find_results(find, cx)
             } else {
                 match pane {
+                    Pane::Visit if self.follow_up.open => self.follow_up_page(height, cx),
                     Pane::Visit => self.visit_overview(cx),
                     Pane::Photos => div()
                         .flex()
@@ -957,6 +1027,7 @@ impl Render for Landing {
                                 s.child(
                                     div()
                                         .id("gallery-scroll")
+                                        .track_scroll(&self.gallery_scroll)
                                         .border_l_1()
                                         .border_color(rgb(LINE))
                                         .overflow_y_scroll()
@@ -1019,7 +1090,7 @@ impl Render for Landing {
                             .when(media::SUPPORTED, |s| {
                                 s.child(
                                     div()
-                                        .w(px(316f32.min(width - 16.)))
+                                        .w(px(396f32.min(width - 16.)))
                                         .rounded_full()
                                         .border_1()
                                         .border_color(rgb(0xd4d4d8))

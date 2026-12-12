@@ -21,6 +21,16 @@ The importer uses `VISIT_API_URL` (default `http://127.0.0.1:8080/api/v1`). It u
 
 `POST /visits` and `PUT /visits/{id}` accept optional `details` with `scope` (pv, hp or both), `start`, `end` (HH:mm) and a `speakers` map. Omit details to retain them on update. `PATCH /visits/{id}/items/{itemId}` keeps the original value and sources in `lockedOverrides`. `DELETE` on the same path restores that answer or clears an originally empty field. Overrides created before migration V2 have no original snapshot and cannot be restored automatically.
 
+The operator app passes `updateChecklist=true` to photo, audio, multipart document and transcript uploads. An accepted change queues an incremental run in the same transaction. Repeated uploads share one waiting run. A running analysis stops at a checkpoint and reports `SUPERSEDED` when a newer request exists. The visit lock prevents outdated answers from being published. Completed photo observations and audio transcripts are reusable. Bulk imports that omit the parameter retain explicit run control.
+
+Photo uploads return immediate sharpness, exposure and exact duplicate checks under `quality`. Multipart `POST /visits/{id}/documents` accepts UTF-8 text or a searchable PDF of up to 15 MB, 100 pages and 100,000 characters. Only the extracted text is stored. Use `photoId` to attach a written note. `POST /visits/{id}/transcript` appends JSON segments without renumbering earlier evidence. PUT still replaces the transcript.
+
+Multipart `POST /visits/{id}/audio` accepts an optional on-device `transcript` and `contextPhotoId`. Otherwise the next run transcribes the audio. The context alone does not attach a recording to a photo. A reference to the current photo, a filename or an unambiguous supported subject can resolve a link. The resolved `photoFilename` appears in the source list.
+
+For customer messages, select up to five IDs from `followUpQuestions` in the visit checklist and POST `{"channel":"whatsapp","language":"de","itemIds":["…"]}` to `/visits/{id}/follow-up`. Use `en` for English. The server rechecks the selection and returns an editable `message`. The built-in wording also works without model credentials. No message is sent. Omitting `channel` retains the email draft endpoint.
+
+`followUpSiteChecks` lists open technical fields in checklist order for installer review. Their IDs are rejected in `itemIds`. When there are site checks, set `requestVisitTime` to `true` to ask about availability, alone or with up to four other questions. Only the scheduling question is added to the draft. No appointment is booked.
+
 Use `node scripts/ingest-visits.mjs --appointments-only` to fill missing addresses
 and time slots on previously imported visits. Supply case IDs after the flag
 to limit it to those visits. It checks the date, title and transcript before

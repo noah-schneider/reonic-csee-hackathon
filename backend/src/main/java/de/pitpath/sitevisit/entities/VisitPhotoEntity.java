@@ -44,6 +44,9 @@ public class VisitPhotoEntity extends BaseEntity {
     @Column(name = "height")
     private Integer height;
 
+    @Column(name = "quality_json", columnDefinition = "TEXT")
+    private String qualityJson;
+
     @Column(name = "observation_json", columnDefinition = "TEXT")
     private String observationJson;
 

@@ -30,8 +30,8 @@
         </dict>
     </dict>
     <key>NSCameraUsageDescription</key><string>Take equipment and installation photos for the selected visit.</string>
-    <key>NSMicrophoneUsageDescription</key><string>Record a conversation or voice note for the selected site visit.</string>
-    <key>NSSpeechRecognitionUsageDescription</key><string>Transcribe your visit recordings on this device. Audio is not sent anywhere.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Record a voice note. When you stop, the audio is uploaded to this visit to update the checklist.</string>
+    <key>NSSpeechRecognitionUsageDescription</key><string>Create an on-device transcript for your visit. Recordings also sync to the visit for checklist analysis.</string>
     <key>UILaunchScreen</key><dict/>
     <key>UIUserInterfaceStyle</key><string>Light</string>
     <key>UISupportedInterfaceOrientations</key>

@@ -26,6 +26,12 @@ public class VisitSourceEntity extends BaseEntity {
     @Column(name = "source_type", nullable = false, length = 32)
     private SourceType sourceType;
 
+    @Column(name = "photo_context")
+    private String photoContext;
+
+    @Column(name = "photo_filename")
+    private String photoFilename;
+
     @Column(name = "filename", nullable = false)
     private String filename;
 

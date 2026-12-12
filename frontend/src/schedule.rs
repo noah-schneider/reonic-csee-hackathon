@@ -84,11 +84,69 @@ impl Appointment {
     }
 }
 
+#[derive(Clone)]
+pub struct NewVisit {
+    pub client: String,
+    pub date: String,
+    pub scope: &'static str,
+    pub appointment: Appointment,
+}
+
+struct NewFields {
+    client: Entity<FieldInput>,
+    date: Entity<FieldInput>,
+    scope: &'static str,
+}
+
+fn visit_date(input: &str) -> Option<jiff::civil::Date> {
+    let value = input.trim();
+    value
+        .parse()
+        .ok()
+        .or_else(|| jiff::civil::Date::strptime("%d.%m.%Y", value).ok())
+}
+
+fn matches_customer(choice: &crate::visit::VisitChoice, query: &str) -> bool {
+    let date = jiff::civil::Date::strptime("%d %b %Y", &choice.date)
+        .ok()
+        .map(|d| {
+            d.strftime("%Y-%m-%d %d.%m.%Y %-d.%-m.%Y %d/%m/%Y %A %B")
+                .to_string()
+        })
+        .unwrap_or_default();
+    let text = format!(
+        "{} {} {} {}",
+        choice.client, choice.appointment.address, choice.date, date
+    )
+    .to_lowercase();
+    query
+        .split_whitespace()
+        .all(|word| text.contains(&word.to_lowercase()))
+}
+
 pub struct AppointmentEditor {
+    new: Option<NewFields>,
     start: Entity<FieldInput>,
     end: Entity<FieldInput>,
     address: Entity<FieldInput>,
     error: Option<&'static str>,
+}
+
+impl AppointmentEditor {
+    pub(super) fn untouched(&self, cx: &gpui::App) -> bool {
+        self.new.as_ref().is_some_and(|new| {
+            new.scope == "both"
+                && [
+                    &new.client,
+                    &new.date,
+                    &self.start,
+                    &self.end,
+                    &self.address,
+                ]
+                .iter()
+                .all(|input| input.read(cx).text().is_empty())
+        })
+    }
 }
 
 impl Landing {
@@ -102,6 +160,7 @@ impl Landing {
     }
 
     pub(crate) fn close_calendar(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        window.dismiss_virtual_keyboard();
         window.focus(&self.agenda_trigger, cx);
         self.switcher_open = false;
         self.appointment_editor = None;
@@ -121,7 +180,14 @@ impl Landing {
         } else {
             ((width - 1440.) / 2.).max(20.)
         };
-        let top = if phone { 66. } else { 74. };
+        let compact = height < 625. && self.appointment_editor.is_some();
+        let top = if compact {
+            8.
+        } else if phone {
+            66.
+        } else {
+            74.
+        };
         let menu_width = (width - 2. * margin).min(392.);
         let panel = div()
             .id("calendar-panel")
@@ -144,7 +210,7 @@ impl Landing {
             .rounded_xl()
             .shadow_lg()
             .child(if let Some(editor) = &self.appointment_editor {
-                self.render_appointment_editor(editor, cx)
+                self.render_appointment_editor(editor, compact, cx)
             } else {
                 self.agenda(cx)
             });
@@ -166,7 +232,41 @@ impl Landing {
     }
 
     pub(super) fn edit_appointment(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let appointment = self.appointment_for(&self.visit.id);
+        self.appointment_form(false, window, cx);
+    }
+
+    pub(super) fn open_agenda(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.sync_visits(cx);
+        let input = cx
+            .new(|cx| FieldInput::new("Search visits", "Name, date or address", String::new(), cx));
+        cx.observe(&input, |_, _, cx| cx.notify()).detach();
+        if window.viewport_size().width >= px(768.) {
+            window.focus(&input.focus_handle(cx), cx);
+        } else {
+            window.focus(&self.modal_focus, cx);
+        }
+        self.agenda_search = Some(input);
+        self.switcher_open = true;
+        self.appointment_editor = None;
+        cx.notify();
+    }
+
+    pub(super) fn appointment_form(
+        &mut self,
+        create: bool,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let appointment = if create {
+            Appointment::default()
+        } else {
+            self.appointment_for(&self.visit.id)
+        };
+        let new = create.then(|| NewFields {
+            client: cx.new(|cx| FieldInput::new("Customer name", "Full name", String::new(), cx)),
+            date: cx.new(|cx| FieldInput::new("Appointment date", "DD.MM.YYYY", String::new(), cx)),
+            scope: "both",
+        });
         let start = cx.new(|cx| FieldInput::new("Start time", "HH:MM", appointment.start, cx));
         let end = cx.new(|cx| FieldInput::new("End time", "HH:MM", appointment.end, cx));
         let address = cx.new(|cx| {
@@ -193,9 +293,32 @@ impl Landing {
             this.save_appointment(window, cx)
         })
         .detach();
-        self.switcher_open = true;
-        window.focus(&start.focus_handle(cx), cx);
+        self.switcher_open = !self.connection.empty;
+        if let Some(fields) = &new {
+            if self.switcher_open {
+                window.focus(&fields.client.focus_handle(cx), cx);
+            }
+            cx.subscribe_in(&fields.client, window, |this, _, _: &Submit, win, cx| {
+                if let Some(new) = this
+                    .appointment_editor
+                    .as_ref()
+                    .and_then(|e| e.new.as_ref())
+                {
+                    win.focus(&new.date.focus_handle(cx), cx);
+                }
+            })
+            .detach();
+            cx.subscribe_in(&fields.date, window, |this, _, _: &Submit, win, cx| {
+                if let Some(editor) = &this.appointment_editor {
+                    win.focus(&editor.start.focus_handle(cx), cx);
+                }
+            })
+            .detach();
+        } else {
+            window.focus(&start.focus_handle(cx), cx);
+        }
         self.appointment_editor = Some(AppointmentEditor {
+            new,
             start,
             end,
             address,
@@ -214,8 +337,38 @@ impl Landing {
             editor.address.read(cx).text(),
         );
         match result {
+            Ok(appointment) if appointment.address.chars().count() > 512 => {
+                editor.error = Some("Enter a shorter address.");
+                cx.notify();
+            }
             Ok(appointment) => {
-                if self.can_save() {
+                if let Some(new) = &editor.new {
+                    let client = new.client.read(cx).text().trim().to_owned();
+                    let date = visit_date(new.date.read(cx).text());
+                    if client.is_empty() || client.chars().count() > 255 {
+                        editor.error = Some("Enter a customer name (up to 255 characters).");
+                        cx.notify();
+                        return;
+                    }
+                    let Some(date) = date else {
+                        editor.error = Some("Enter a valid date, e.g. 24.12.2026.");
+                        cx.notify();
+                        return;
+                    };
+                    let values = NewVisit {
+                        client,
+                        date: date.to_string(),
+                        scope: new.scope,
+                        appointment,
+                    };
+                    self.create_visit(values, cx);
+                    if self.switcher_open {
+                        self.close_calendar(window, cx);
+                    } else {
+                        window.dismiss_virtual_keyboard();
+                        window.focus(&self.root_focus, cx);
+                    }
+                } else if self.can_save() {
                     self.save_schedule(appointment, cx);
                     self.close_calendar(window, cx);
                 }
@@ -227,7 +380,13 @@ impl Landing {
         }
     }
 
-    fn render_appointment_editor(&self, editor: &AppointmentEditor, cx: &mut Context<Self>) -> Div {
+    pub(super) fn render_appointment_editor(
+        &self,
+        editor: &AppointmentEditor,
+        compact: bool,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let first = self.connection.empty;
         let field = |name, control: Entity<FieldInput>| {
             div()
                 .flex()
@@ -239,12 +398,84 @@ impl Landing {
                 .child(control)
         };
         div()
-            .p_4()
+            .px_4()
             .flex()
             .flex_col()
-            .gap_3()
-            .child(label(self.visit.homeowner.clone(), 17., INK).font_weight(FontWeight::SEMIBOLD))
-            .child(label(self.visit.date.clone(), 13., MUTED))
+            .when(compact, |s| s.py_2().gap_1())
+            .when(!compact, |s| s.py_4().gap_3())
+            .when_some(editor.new.as_ref(), |s, new| {
+                s.when(first, |s| {
+                    s.child(
+                        div()
+                            .flex()
+                            .flex_col()
+                            .gap_1()
+                            .pb_2()
+                            .child(
+                                label("Schedule your first visit", 25., INK)
+                                    .font_weight(FontWeight::SEMIBOLD)
+                                    .line_height(px(32.)),
+                            )
+                            .child(
+                                label(
+                                    "Save the appointment to open the installation checklist.",
+                                    15.,
+                                    MUTED,
+                                )
+                                .line_height(px(21.)),
+                            ),
+                    )
+                })
+                .when(!first, |s| {
+                    s.child(label("New appointment", 18., INK).font_weight(FontWeight::SEMIBOLD))
+                })
+                .child(field("Customer", new.client.clone()))
+                .child(
+                    div()
+                        .flex()
+                        .gap_1()
+                        .when(first, |s| {
+                            s.bg(rgb(crate::PAPER))
+                                .rounded_lg()
+                                .p_1()
+                                .border_1()
+                                .border_color(rgb(LINE))
+                        })
+                        .children(
+                            [("pv", "Solar"), ("hp", "Heat pump"), ("both", "Both")]
+                                .into_iter()
+                                .enumerate()
+                                .map(|(i, (key, name))| {
+                                    let selected = new.scope == key;
+                                    button(("scope", i), name)
+                                        .flex_1()
+                                        .justify_center()
+                                        .rounded_md()
+                                        .aria_selected(selected)
+                                        .when(selected, |s| s.bg(rgb(TINT)))
+                                        .hover(|s| s.bg(rgb(TINT)))
+                                        .child(label(name, 14., if selected { BLUE } else { INK }))
+                                        .on_click(cx.listener(move |this, _, _, cx| {
+                                            if let Some(n) = this
+                                                .appointment_editor
+                                                .as_mut()
+                                                .and_then(|e| e.new.as_mut())
+                                            {
+                                                n.scope = key;
+                                                cx.notify();
+                                            }
+                                        }))
+                                }),
+                        ),
+                )
+                .child(field("Date", new.date.clone()))
+            })
+            .when(editor.new.is_none(), |s| {
+                s.child(
+                    label(self.visit.homeowner.clone(), 17., INK).font_weight(FontWeight::SEMIBOLD),
+                )
+                .child(label(self.visit.date.clone(), 13., MUTED))
+            })
             .child(
                 div()
                     .w_full()
@@ -263,23 +494,29 @@ impl Landing {
                     .justify_end()
                     .items_center()
                     .gap_2()
-                    .child(
-                        button("cancel-schedule", "Cancel")
-                            .rounded_md()
-                            .px_3()
-                            .child(label("Cancel", 14., MUTED))
-                            .on_click(cx.listener(|this, _, window, cx| {
-                                this.appointment_editor = None;
-                                window.focus(&this.modal_focus, cx);
-                                cx.notify();
-                            })),
-                    )
+                    .when(!first, |s| {
+                        s.child(
+                            button("cancel-schedule", "Cancel")
+                                .rounded_md()
+                                .px_3()
+                                .hover(|s| s.bg(rgb(TINT)))
+                                .child(label("Cancel", 14., MUTED))
+                                .on_click(cx.listener(|this, _, window, cx| {
+                                    this.close_calendar(window, cx);
+                                })),
+                        )
+                    })
                     .child(
                         button("save-schedule", "Save appointment")
+                            .when(first, |s| s.flex_1().mt_2().justify_center().min_h(px(50.)))
                             .rounded_md()
                             .px_4()
                             .bg(rgb(INK))
-                            .child(label("Save appointment", 14., WHITE))
+                            .hover(|s| s.bg(rgb(0x34343a)))
+                            .child(
+                                label("Save appointment", 15., WHITE)
+                                    .font_weight(FontWeight::MEDIUM),
+                            )
                             .on_click(
                                 cx.listener(|this, _, window, cx| {
                                     this.save_appointment(window, cx)
@@ -291,13 +528,48 @@ impl Landing {
 
     fn agenda(&self, cx: &mut Context<Self>) -> Div {
         let mut days = BTreeMap::new();
+        let query = self
+            .agenda_search
+            .as_ref()
+            .map(|s| s.read(cx).text())
+            .unwrap_or_default();
         for (index, choice) in self.visit_choices.iter().enumerate() {
+            if !matches_customer(choice, query) {
+                continue;
+            }
             let day = jiff::civil::Date::strptime("%d %b %Y", &choice.date).ok();
             days.entry(day)
                 .or_insert_with(Vec::new)
                 .push((index, choice));
         }
-        let mut list = div().p_3().flex().flex_col().gap_1();
+        let mut list =
+            div()
+                .p_3()
+                .flex()
+                .flex_col()
+                .gap_1()
+                .child(
+                    div()
+                        .flex()
+                        .items_center()
+                        .justify_between()
+                        .px_1()
+                        .child(label("Visits", 18., INK).font_weight(FontWeight::SEMIBOLD))
+                        .child(
+                            button("new-visit", "New appointment")
+                                .rounded_md()
+                                .px_2()
+                                .hover(|s| s.bg(rgb(TINT)))
+                                .child(label("+ New appointment", 14., 0x2350c8))
+                                .on_click(cx.listener(|this, _, win, cx| {
+                                    this.appointment_form(true, win, cx)
+                                })),
+                        ),
+                )
+                .children(self.agenda_search.clone())
+                .when(days.is_empty(), |s| {
+                    s.child(label("No visits match this search.", 14., MUTED).p_3())
+                });
         for (day, mut visits) in days.into_iter().rev() {
             visits.sort_by_key(|(_, visit)| self.appointment_for(&visit.id).start);
             list = list.child(
@@ -313,7 +585,8 @@ impl Landing {
             );
             for (index, visit) in visits {
                 let appointment = self.appointment_for(&visit.id);
-                let selected = index == self.selected_visit;
+                let selected = visit.id == self.visit.id;
+                let visit_id = visit.id.clone();
                 let location = if appointment.address.is_empty() {
                     visit.scope.to_owned()
                 } else {
@@ -382,12 +655,12 @@ impl Landing {
                         })
                         .on_click(cx.listener(move |this, _, win, cx| {
                             win.focus(&this.agenda_trigger, cx);
-                            this.switch_visit(index, cx)
+                            this.switch_visit(&visit_id, cx)
                         })),
                 );
             }
         }
-        list.when(self.can_save(), |s| {
+        list.when(self.can_save() && query.is_empty(), |s| {
             s.child(
                 button("edit-appointment", "Edit selected appointment")
                     .min_h(px(44.))
@@ -411,6 +684,35 @@ impl Landing {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn search_combines_customer_address_and_local_or_iso_dates() {
+        let choice = crate::visit::VisitChoice {
+            updated_at: None,
+            id: "1".into(),
+            client: "Klara Weber".into(),
+            date: "5 Dec 2026".into(),
+            scope: "Solar",
+            appointment: Appointment {
+                address: "Bahnweg 1, 10115 Berlin".into(),
+                ..Default::default()
+            },
+        };
+        for query in [
+            "weber",
+            "klara Berlin",
+            "10115",
+            "5.12.2026",
+            "05.12.2026",
+            "2026-12-05",
+            "December 2026",
+        ] {
+            assert!(matches_customer(&choice, query), "{query}");
+        }
+        assert!(!matches_customer(&choice, "weber 2027"));
+        assert_eq!(visit_date("05.12.2026"), visit_date("2026-12-05"));
+        assert!(visit_date("31.02.2026").is_none());
+    }
+
     #[test]
     fn header_omits_the_postcode_and_keeps_street_numbers_and_towns() {
         for (address, header) in [

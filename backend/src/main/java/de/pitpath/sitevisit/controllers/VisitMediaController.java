@@ -10,7 +10,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
+import de.pitpath.sitevisit.services.DocumentText;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -36,8 +36,9 @@ public class VisitMediaController {
     @PostMapping(value = "/photos", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Upload a visit photo")
-    public VisitPhotoResponse uploadPhoto(@PathVariable UUID visitId, @RequestPart MultipartFile file) throws IOException {
-        return visits.uploadPhoto(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes());
+    public VisitPhotoResponse uploadPhoto(@PathVariable UUID visitId, @RequestPart MultipartFile file,
+                                          @RequestParam(defaultValue = "false") boolean updateChecklist) throws IOException {
+        return visits.uploadPhoto(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(), updateChecklist);
     }
 
     @GetMapping("/photos/{photoId}/content")
@@ -58,6 +59,13 @@ public class VisitMediaController {
         return visits.listSources(visitId);
     }
 
+    @PostMapping("/transcript")
+    @Operation(summary = "Append transcript passages without changing earlier evidence indices")
+    public VisitSourceResponse appendTranscript(@PathVariable UUID visitId, @RequestBody TranscriptDocument document,
+                                                @RequestParam(defaultValue = "false") boolean updateChecklist) {
+        return visits.appendTranscript(visitId, document, updateChecklist);
+    }
+
     @PutMapping("/transcript")
     @Operation(summary = "Replace the visit transcript")
     public VisitSourceResponse transcript(@PathVariable UUID visitId, @RequestBody TranscriptDocument document) {
@@ -68,8 +76,12 @@ public class VisitMediaController {
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Upload a voice note with optional immediate transcription")
     public VisitSourceResponse audio(@PathVariable UUID visitId, @RequestPart MultipartFile file,
-                                    @RequestParam(defaultValue = "false") boolean transcribe) throws IOException {
-        return visits.uploadAudio(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(), transcribe);
+                                    @RequestParam(defaultValue = "false") boolean transcribe,
+                                    @RequestParam(required = false) UUID contextPhotoId,
+                                    @RequestParam(required = false) String transcript,
+                                     @RequestParam(defaultValue = "false") boolean updateChecklist) throws IOException {
+        return visits.uploadAudio(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(),
+                transcribe, contextPhotoId, transcript, updateChecklist);
     }
 
     @PostMapping(value = "/documents", consumes = MediaType.APPLICATION_JSON_VALUE)
@@ -81,8 +93,10 @@ public class VisitMediaController {
 
     @PostMapping(value = "/documents", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
-    @Operation(summary = "Upload a UTF-8 written source")
-    public VisitSourceResponse uploadDocument(@PathVariable UUID visitId, @RequestPart MultipartFile file) throws IOException {
-        return visits.uploadDocument(visitId, file.getOriginalFilename(), new String(file.getBytes(), StandardCharsets.UTF_8));
+    @Operation(summary = "Upload a text PDF or UTF-8 written source")
+    public VisitSourceResponse uploadDocument(@PathVariable UUID visitId, @RequestPart MultipartFile file,
+                                              @RequestParam(required = false) UUID photoId,
+                                              @RequestParam(defaultValue = "false") boolean updateChecklist) throws IOException {
+        return visits.uploadDocument(visitId, file.getOriginalFilename(), DocumentText.read(file), photoId, updateChecklist);
     }
 }

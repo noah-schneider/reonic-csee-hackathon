@@ -26,6 +26,33 @@ pub struct ChecklistState {
 }
 
 impl ChecklistState {
+    /// Keep a section or open-items snapshot anchored to field IDs as conditions change.
+    pub(super) fn reconcile(&mut self, before: &[Item], after: &[Item]) {
+        self.forget_reopened_trades(after);
+        if before.iter().map(|i| &i.id).eq(after.iter().map(|i| &i.id)) {
+            return;
+        }
+        let moved = |index: usize| {
+            let item = before.get(index)?;
+            after.iter().position(|i| i.id == item.id)
+        };
+        self.target = None;
+        self.editing = None;
+        self.page = match &self.page {
+            Page::Index => Page::Index,
+            Page::Section(i) => moved(*i).map(Page::Section).unwrap_or_default(),
+            Page::Remaining(fields) => {
+                let mut anchors: Vec<_> = fields.iter().copied().filter_map(moved).collect();
+                anchors.sort_unstable();
+                if anchors.is_empty() {
+                    Page::Index
+                } else {
+                    Page::Remaining(anchors)
+                }
+            }
+        };
+    }
+
     pub(super) fn trade_expanded(&self, trade: &str) -> bool {
         self.expanded_trades.contains(trade)
     }
@@ -231,8 +258,7 @@ impl Landing {
                 }
                 let target = self.target(index);
                 let highlight = target.is_some() && self.checklist_state.editing != Some(index);
-                let compact = item.status == Status::NotApplicable
-                    || crate::review::needs_review(item)
+                let compact = crate::review::needs_review(item)
                     || crate::checklist_fields::compact_answer(item, remaining);
                 list = list.child(
                     div()
@@ -300,46 +326,11 @@ impl Landing {
         if crate::review::needs_review(item) {
             return self.review_row(index, item, cx);
         }
-        if item.status != Status::NotApplicable
-            && (item.choices().is_some() || item.status == Status::Filled || !item.slots.is_empty())
-        {
+        if item.choices().is_some() || item.status == Status::Filled || !item.slots.is_empty() {
             return self.typed_checklist_row(index, item, cx);
         }
         let title = crate::checklist_fields::detail_title(item).to_owned();
         let mut row = div().id(("checklist-row", index)).flex().flex_col().gap_1();
-        if item.status == Status::NotApplicable {
-            let details = item.note.is_some() || source_count(item) > 0;
-            let name = item.title.clone();
-            return row.child(
-                crate::button("not-applicable", format!("{title}, not applicable"))
-                    .gap_2()
-                    .py_2()
-                    .rounded_md()
-                    .child(
-                        label(title, 14., MUTED)
-                            .line_height(px(20.))
-                            .min_w_0()
-                            .flex_1(),
-                    )
-                    .child(label("Not applicable", 13., MUTED))
-                    .when(!details, |s| {
-                        s.cursor_default()
-                            .tab_stop(false)
-                            .role(gpui::Role::GenericContainer)
-                    })
-                    .when(details, |s| {
-                        s.hover(|s| s.bg(rgb(TINT)))
-                            .child(icon(
-                                include_bytes!("../assets/icons/chevron-right.svg"),
-                                14.,
-                                MUTED,
-                            ))
-                            .on_click(cx.listener(move |this, ev, win, cx| {
-                                this.open_source(index, name.clone(), ev, win, cx)
-                            }))
-                    }),
-            );
-        }
         row = row.child(
             label(title, 16., INK)
                 .font_weight(FontWeight::MEDIUM)
@@ -573,6 +564,26 @@ impl Landing {
 mod tests {
     use super::*;
     use crate::visit::Visit;
+
+    #[test]
+    fn sync_keeps_the_same_section_and_open_fields_as_conditions_change() {
+        let before = Visit::load(0).items;
+        let mut after = Visit::load(0).items;
+        after.remove(0);
+        after[1].status = Status::Filled;
+        let mut state = ChecklistState {
+            page: Page::Section(2),
+            ..Default::default()
+        };
+        state.reconcile(&before, &after);
+        assert!(matches!(state.page, Page::Section(1)));
+        state.page = Page::Remaining(vec![0, 2, 3]);
+        state.reconcile(&before, &after);
+        assert!(matches!(state.page, Page::Remaining(ref fields) if fields == &[1, 2]));
+        state.page = Page::Section(0);
+        state.reconcile(&before, &after);
+        assert!(state.is_index());
+    }
 
     #[test]
     fn filled_answers_have_a_photo_a_source_or_an_uncited_label() {

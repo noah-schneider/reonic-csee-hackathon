@@ -1,4 +1,4 @@
-// Originals and recordings stay local. The Rust client uploads the JPEG for each new visit photo.
+// Keep a local original before submitting a new recording to the visit.
 let visit, dbPromise, recorder, player;
 let started = 0;
 const previews = new Map();
@@ -98,7 +98,37 @@ function pickPhotos(field) {
   };
   input.click();
 }
-async function record() {
+async function attach(file, name, photo = '') {
+  if (file.size > 50 * 1024 * 1024) return idle('Choose a file under 50 MB.');
+  const preview = uniqueID();
+  previews.set(preview, new Uint8Array(await file.arrayBuffer()));
+  state.attachment = {preview, name, photo};
+  idle();
+}
+function pickDocument() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*,.txt,.md,.pdf,.json,.srt,.vtt,.wav,.mp3,.m4a,.mp4,.ogg,.webm,.flac,.aac';
+  input.oncancel = () => idle();
+  input.onchange = () => {
+    const file = input.files[0];
+    if (!file) return idle();
+    state.mode = 'saving';
+    if (file.type.startsWith('image/')) {
+      importPhoto(file, '').then(reload).then(() => idle()).catch(() => idle('Unable to read this photo.'));
+      return;
+    }
+    attach(file, file.name).catch(() => idle('Unable to read this file.'));
+  };
+  state.mode = 'picking';
+  input.click();
+}
+function attachRecording(clip) {
+  const type = clip.original.type;
+  const ext = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm';
+  return attach(clip.original, clip.id + '.' + ext, clip.photo);
+}
+async function record(photo) {
   state.mode = 'requesting';
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder !== 'function') {
     idle('Microphone recording requires a supported browser and a secure connection.');
@@ -119,11 +149,10 @@ async function record() {
       chunks = [];
       try {
         if (!original.size) throw new Error('Empty recording');
-        await request(
-            'readwrite',
-            store => store.add({id: uniqueID(), kind: 'audio', visit, duration, original}));
+        const clip = {id: uniqueID(), kind: 'audio', visit, duration, original, photo};
+        await request('readwrite', store => store.add(clip));
         await reload();
-        idle();
+        await attachRecording(clip);
       } catch {
         idle('The recording could not be saved on this device.');
       }
@@ -198,7 +227,18 @@ export function mediaAction(action, target, item) {
     }
     if (target !== visit) return;
     if (action === 'photos') pickPhotos(item);
-    if (action === 'record') await record();
+    if (action === 'document') pickDocument();
+    if (action === 'consume') {
+      previews.delete(state.attachment?.preview);
+      state.attachment = null;
+    }
+    if (action === 'share-recording') {
+      state.mode = 'loading';
+      const clip = await request('readonly', store => store.get(item));
+      if (clip?.visit !== visit || clip.kind !== 'audio') throw new Error('Recording unavailable.');
+      await attachRecording(clip);
+    }
+    if (action === 'record') await record(item);
     if (action === 'play') await play(item);
   }
   run().catch(

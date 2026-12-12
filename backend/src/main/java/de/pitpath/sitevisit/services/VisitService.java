@@ -3,7 +3,9 @@ package de.pitpath.sitevisit.services;
 import de.pitpath.sitevisit.checklist.ChecklistEngine;
 import de.pitpath.sitevisit.checklist.ChecklistModels.*;
 import de.pitpath.sitevisit.config.AppProperties;
+import de.pitpath.sitevisit.config.OpenAiProperties;
 import de.pitpath.sitevisit.entities.*;
+import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.enums.RunStatus;
 import de.pitpath.sitevisit.enums.SourceType;
 import de.pitpath.sitevisit.exceptions.types.BadRequestException;
@@ -14,6 +16,7 @@ import de.pitpath.sitevisit.observability.TraceContext;
 import de.pitpath.sitevisit.pipeline.PipelineModels.*;
 import de.pitpath.sitevisit.pipeline.PipelineOrchestrator;
 import de.pitpath.sitevisit.pipeline.spi.FollowUpGenerator;
+import de.pitpath.sitevisit.pipeline.spi.PhotoPreProcessor;
 import de.pitpath.sitevisit.repositories.*;
 import de.pitpath.sitevisit.requests.*;
 import de.pitpath.sitevisit.responses.*;
@@ -49,11 +52,15 @@ public class VisitService {
     private final ContentStorageService storage;
     private final ImageThumbnailService images;
     private final VisitJson json;
+    private final PhotoPreProcessor preProcessor;
+    private final PhotoReferences photoReferences;
     private final VisitChecklistState state;
     private final VisitInputFolder inputFolders;
     private final AppProperties properties;
+    private final OpenAiProperties model;
     private final PipelineOrchestrator pipeline;
     private final FollowUpGenerator followUp;
+    private final WhatsAppQuestions whatsAppQuestions;
     private final PipelineTracer tracer;
 
     public List<VisitResponse> list() {
@@ -115,8 +122,8 @@ public class VisitService {
     }
 
     @Transactional
-    public VisitPhotoResponse uploadPhoto(UUID id, String filename, String mime, byte[] bytes) {
-        lock(id);
+    public VisitPhotoResponse uploadPhoto(UUID id, String filename, String mime, byte[] bytes, boolean updateChecklist) {
+        VisitEntity visit = lock(id);
         String safeName = requireFilename(filename);
         if (mime == null || !mime.matches("image/[a-zA-Z0-9.+-]{1,120}") || bytes.length == 0) {
             throw new BadRequestException("Upload a nonempty image with an image content type");
@@ -145,6 +152,17 @@ public class VisitService {
         entity.setThumbnailKey(key + "-thumb");
         entity.setWidth(image.width());
         entity.setHeight(image.height());
+        PhotoInput input = new PhotoInput(null, safeName, mime, sha256, () -> bytes, null);
+        PixelStats stats = preProcessor.preProcess(List.of(input)).get(safeName);
+        if (stats != null) {
+            var match = photos.findFirstByVisitIdAndSha256OrderByCreatedAtAsc(id, sha256);
+            if (match.isPresent()) {
+                stats = new PixelStats(stats.width(), stats.height(), stats.sharpnessScore(), stats.meanBrightness(),
+                        stats.dHashHex(), stats.likelyBlurry(), stats.likelyDark(), match.get().getFilename(), true);
+            }
+            entity.setQualityJson(json.write(stats));
+        }
+        if (updateChecklist) pipeline.queueAfterUpload(visit);
         return photoResponse(photos.save(entity));
     }
 
@@ -171,7 +189,29 @@ public class VisitService {
     }
 
     private VisitPhotoResponse photoResponse(VisitPhotoEntity photo) {
-        return VisitPhotoResponse.from(photo, json.read(photo.getObservationJson(), PhotoObservation.class));
+        return VisitPhotoResponse.from(photo, json.read(photo.getObservationJson(), PhotoObservation.class),
+                json.read(photo.getQualityJson(), PixelStats.class));
+    }
+
+    @Transactional
+    public VisitSourceResponse appendTranscript(UUID id, TranscriptDocument incoming, boolean updateChecklist) {
+        VisitEntity visit = lock(id);
+        if (incoming == null || incoming.safeSegments().isEmpty()) {
+            throw new BadRequestException("Choose a transcript with at least one passage");
+        }
+        var previous = sources.findByVisitIdOrderByCreatedAtAsc(id).stream()
+                .filter(s -> s.getSourceType() == SourceType.TRANSCRIPT).findFirst().orElse(null);
+        if (previous == null) {
+            if (updateChecklist) pipeline.queueAfterUpload(visit);
+            return uploadTranscript(id, incoming);
+        }
+        var original = sourceResponse(previous);
+        var segments = new ArrayList<>(original.transcript().safeSegments());
+        int offset = segments.size() - incoming.segments().size();
+        if (offset >= 0 && segments.subList(offset, segments.size()).equals(incoming.segments())) return original;
+        if (updateChecklist) pipeline.queueAfterUpload(visit);
+        segments.addAll(incoming.segments());
+        return uploadTranscript(id, new TranscriptDocument(original.transcript().meetingName(), segments));
     }
 
     @Transactional
@@ -191,8 +231,9 @@ public class VisitService {
     }
 
     @Transactional
-    public VisitSourceResponse uploadAudio(UUID id, String filename, String mime, byte[] bytes, boolean immediate) {
-        lock(id);
+    public VisitSourceResponse uploadAudio(UUID id, String filename, String mime, byte[] bytes, boolean immediate,
+                                          UUID contextPhotoId, String transcript, boolean updateChecklist) {
+        VisitEntity visit = lock(id);
         if (bytes.length == 0) throw new BadRequestException("Upload a nonempty voice note");
         String name = "extra/" + requireFilename(filename);
         String type = mime == null ? "application/octet-stream" : mime;
@@ -201,21 +242,43 @@ public class VisitService {
         }
         requireUniqueSource(id, name);
         var audio = source(id, SourceType.AUDIO_VOICE_NOTE, name, type, bytes);
+        audio.setPhotoContext(photoFilename(id, contextPhotoId));
+        if (transcript != null && !transcript.isBlank()) {
+            if (transcript.length() > 100_000) throw new BadRequestException("Recording transcript is too long");
+            audio.setExtractedText(transcript);
+        }
         String key = id + "/audio/" + UUID.randomUUID();
         store(key, bytes, type);
         audio.setStorageKey(key);
-        if (immediate) audio.setExtractedText(pipeline.transcribeVoiceNote(id, bytes, filename, type));
+        if (immediate && audio.getExtractedText() == null) {
+            audio.setExtractedText(pipeline.transcribeVoiceNote(id, bytes, filename, type));
+        }
+        if (updateChecklist) pipeline.queueAfterUpload(visit);
+        photoReferences.resolve(audio);
         return sourceResponse(sources.save(audio));
     }
 
     @Transactional
     public VisitSourceResponse uploadDocument(UUID id, String filename, String text) {
-        lock(id);
+        return uploadDocument(id, filename, text, null, false);
+    }
+
+    private String photoFilename(UUID visitId, UUID photoId) {
+        if (photoId == null) return null;
+        return photos.findByIdAndVisitId(photoId, visitId)
+                .orElseThrow(() -> new ResourceNotFoundException("Visit photo not found")).getFilename();
+    }
+
+    @Transactional
+    public VisitSourceResponse uploadDocument(UUID id, String filename, String text, UUID photoId, boolean updateChecklist) {
+        VisitEntity visit = lock(id);
         String name = "extra/" + requireFilename(filename);
         if (text == null || text.isBlank()) throw new BadRequestException("The document is empty");
         requireUniqueSource(id, name);
         var source = source(id, SourceType.EXTRA_DOCUMENT, name, "text/plain", text.getBytes(StandardCharsets.UTF_8));
+        source.setPhotoFilename(photoFilename(id, photoId));
         source.setExtractedText(text);
+        if (updateChecklist) pipeline.queueAfterUpload(visit);
         return sourceResponse(sources.save(source));
     }
 
@@ -263,8 +326,11 @@ public class VisitService {
                         json.read(override.getOriginalItemJson(), FilledItem.class))));
         List<VisitPhotoResponse> responses = photos.findByVisitIdOrderByFilenameAsc(visit.getId()).stream()
                 .map(this::photoResponse).toList();
+        var options = whatsAppQuestions.available(checklist, forCustomer(visit, checklist, fill));
         return new VisitChecklistResponse(ChecklistTemplateResponse.Summary.from(entity), checklist, fill.items(),
-                Map.copyOf(locked), engine.hiddenItemIds(checklist, fill), responses, fill.flags(), engine.computeStats(checklist, fill));
+                Map.copyOf(locked), engine.hiddenItemIds(checklist, fill), responses, fill.flags(),
+                engine.computeStats(checklist, fill), !model.isConfigured(),
+                options.questions(), options.siteChecks());
     }
 
     @Transactional
@@ -352,15 +418,43 @@ public class VisitService {
         return i >= 0 && i < segments.size() && segments.get(i).text().contains(citation.quote());
     }
 
+    private FilledChecklist forCustomer(VisitEntity visit, Checklist checklist, FilledChecklist filled) {
+        // Limit the draft to the work ordered, without altering the stored checklist or its decisions.
+        String scope = visit.getDetails() == null ? null : visit.getDetails().scope();
+        if ("pv".equals(scope) || "hp".equals(scope)) {
+            var items = new LinkedHashMap<>(filled.items());
+            for (var index : engine.indexAllItems(checklist)) {
+                if (!index.item().isFillable()) continue;
+                boolean other = "pv".equals(scope)
+                        ? "Heat pump".equals(index.blockName()) || "Heat pump".equals(index.segmentName())
+                        : "PV".equals(index.blockName()) || "PV system".equals(index.segmentName());
+                var answer = items.get(index.item().id());
+                if (other && (answer == null || answer.status() != FillStatus.FILLED)) {
+                    items.put(index.item().id(), new FilledItem(null,
+                            FillStatus.NOT_APPLICABLE, null, null, null));
+                }
+            }
+            filled = new FilledChecklist(items, filled.flags());
+        }
+        return filled;
+    }
+
     public FollowUpDraft followUp(UUID id, FollowUpRequest request) {
         VisitEntity visit = get(id);
         Checklist checklist = templates.read(templates.get(visit.getChecklistTemplateId()));
         FilledChecklist filled = json.filled(visit.getFilledChecklistJson());
+        List<WhatsAppQuestions.Question> questions = null;
+        if ("whatsapp".equals(request.channel())) {
+            questions = whatsAppQuestions.available(checklist, forCustomer(visit, checklist, filled))
+                    .select(request.itemIds(), request.requestVisitTime());
+        } else if (request.requestVisitTime()) {
+            throw new BadRequestException("Visit time requests are available for WhatsApp only");
+        }
         String language = request.language() == null || request.language().isBlank() ? "en" : request.language();
         TraceContext trace = tracer.startTrace("site-visit-follow-up", id.toString(), List.of("visit", "follow-up"),
                 Map.of("language", language, "completion", engine.computeStats(checklist, filled)), Map.of());
         try {
-            FollowUpDraft draft = followUp.generate(checklist, filled, request.recipient(), visit.getCustomerName(), language, trace);
+            FollowUpDraft draft = followUp.generate(checklist, filled, request.recipient(), visit.getCustomerName(), language, questions, trace);
             tracer.finishTrace(trace, Map.of("missingItems", draft.missingItems().size()), Map.of());
             return draft;
         } catch (RuntimeException e) {
@@ -392,7 +486,7 @@ public class VisitService {
             VisitResponse visit = create(visitRequest);
             if (input.transcript() != null) uploadTranscript(visit.id(), input.transcript());
             for (VisitInputFolder.PhotoFile photo : input.photos()) {
-                uploadPhoto(visit.id(), photo.filename(), photo.contentType(), photo.bytes());
+                uploadPhoto(visit.id(), photo.filename(), photo.contentType(), photo.bytes(), false);
             }
             for (ExtraDocument doc : input.extraDocuments()) {
                 uploadDocument(visit.id(), doc.filename().substring("extra/".length()), doc.text());

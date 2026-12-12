@@ -362,11 +362,11 @@ impl Landing {
                             .min_w(px(44.))
                             .border_1()
                             .rounded_md()
-                            .focus_visible(|s| s.border_2().border_color(rgb(BLUE)));
+                            .focus_visible(|s| s.border_color(rgb(BLUE)));
                         if multi {
                             control = control
                                 .border_color(gpui::transparent_black())
-                                .hover(|s| s.bg(rgb(TINT)))
+                                .when(writable, |s| s.hover(|s| s.bg(rgb(TINT))))
                                 .child(
                                     div()
                                         .size(px(19.))
@@ -404,7 +404,7 @@ impl Landing {
                                 .when(compact, |s| s.flex_1())
                                 .border_color(rgb(edge))
                                 .bg(rgb(fill))
-                                .when(!selected, |s| s.hover(|s| s.bg(rgb(TINT))))
+                                .when(writable && !selected, |s| s.hover(|s| s.bg(rgb(TINT))))
                                 .child(
                                     label(short, 14., ink)
                                         .font_weight(FontWeight::MEDIUM)
@@ -413,32 +413,37 @@ impl Landing {
                         }
                         let opens_source = !multi && selected && item.status == Status::Filled;
                         let option = option.clone();
-                        control.when(writable || opens_source, |s| {
-                            s.cursor_pointer()
-                                .on_click(cx.listener(move |this, event, win, cx| {
-                                    let item = &this.visit.items[index];
-                                    if let Some(r) = &mut this.checklist_state.review
-                                        && r.index == index
-                                    {
-                                        r.choose(item, &option);
-                                        cx.notify();
-                                    } else if opens_source {
-                                        if this.source_popup.is_none() {
-                                            this.open_source(
-                                                index,
-                                                item.title.clone(),
-                                                event,
-                                                win,
-                                                cx,
-                                            );
+                        control
+                            .when(!writable && !opens_source, |s| {
+                                s.tab_stop(false).cursor_default()
+                            })
+                            .when(writable || opens_source, |s| {
+                                s.cursor_pointer().on_click(cx.listener(
+                                    move |this, event, win, cx| {
+                                        let item = &this.visit.items[index];
+                                        if let Some(r) = &mut this.checklist_state.review
+                                            && r.index == index
+                                        {
+                                            r.choose(item, &option);
+                                            cx.notify();
+                                        } else if opens_source {
+                                            if this.source_popup.is_none() {
+                                                this.open_source(
+                                                    index,
+                                                    item.title.clone(),
+                                                    event,
+                                                    win,
+                                                    cx,
+                                                );
+                                            }
+                                        } else {
+                                            let field = item.id.clone();
+                                            let value = item.choice_entry(&option);
+                                            this.save_text_answer(&field, &value, cx);
                                         }
-                                    } else {
-                                        let field = item.id.clone();
-                                        let value = item.choice_entry(&option);
-                                        this.save_text_answer(&field, &value, cx);
-                                    }
-                                }))
-                        })
+                                    },
+                                ))
+                            })
                     }),
             )
     }

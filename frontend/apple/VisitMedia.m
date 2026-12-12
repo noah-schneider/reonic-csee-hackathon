@@ -13,12 +13,15 @@
 @interface VisitMedia : NSObject <AVAudioRecorderDelegate, AVAudioPlayerDelegate
 #if TARGET_OS_IOS
                                   ,
-                                  PHPickerViewControllerDelegate, UIAdaptivePresentationControllerDelegate,
+                                  UIDocumentPickerDelegate, PHPickerViewControllerDelegate, UIAdaptivePresentationControllerDelegate,
                                   UIImagePickerControllerDelegate, UINavigationControllerDelegate
 #endif
                                   >
 @property(copy) NSString *visit, *mode, *message, *playing, *captureField;
 @property(strong) NSURL *recordingURL;
+@property(copy) NSString *recordingPhoto;
+@property(copy) NSDictionary *attachment;
+@property(strong) NSURL *temporaryAttachment;
 @property(strong) AVAudioRecorder *recorder;
 @property(strong) AVAudioPlayer *player;
 @property(copy) NSArray *photos, *clips;
@@ -327,6 +330,72 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     });
 }
 #endif
+- (void)attachDocument:(NSURL *)url {
+    if (!url) {
+        [self idle:@""];
+        return;
+    }
+    self.mode = @"saving";
+    self.captureField = @"";
+    NSURL *folder = self.folder;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        BOOL scoped = [url startAccessingSecurityScopedResource];
+        if ([[UTType typeWithFilenameExtension:url.pathExtension] conformsToType:UTTypeImage]) {
+            BOOL imported = [self importPhoto:url name:url.lastPathComponent folder:folder];
+            if (scoped) [url stopAccessingSecurityScopedResource];
+            dispatch_async(dispatch_get_main_queue(), ^{
+                [self reload];
+                [self idle:imported ? @"" : @"Unable to read this photo."];
+            });
+            return;
+        }
+        NSNumber *size = nil;
+        [url getResourceValue:&size forKey:NSURLFileSizeKey error:NULL];
+        NSURL *copy = [[NSURL fileURLWithPath:NSTemporaryDirectory()] URLByAppendingPathComponent:NSUUID.UUID.UUIDString];
+        BOOL large = size.longLongValue > 50 * 1024 * 1024;
+        BOOL ok = !large && [NSFileManager.defaultManager copyItemAtURL:url toURL:copy error:NULL];
+        if (scoped) [url stopAccessingSecurityScopedResource];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (ok) {
+                self.temporaryAttachment = copy;
+                self.attachment = @{@"name":url.lastPathComponent, @"preview":copy.path, @"photo":@""};
+            }
+            [self idle:ok ? @"" : large ? @"Choose a file under 50 MB." : @"Unable to read this file."];
+        });
+    });
+}
+
+- (void)pickDocument {
+    self.mode = @"picking";
+    NSArray *types = @[UTTypeImage, UTTypePDF, UTTypeText, UTTypeJSON, UTTypeAudio, UTTypeMPEG4Movie, [UTType typeWithFilenameExtension:@"webm"]];
+#if TARGET_OS_IOS
+    UIViewController *vc = [self presenter];
+    if (!vc) {
+        [self idle:@"Files could not open."];
+        return;
+    }
+    UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc]
+        initForOpeningContentTypes:types asCopy:YES];
+    picker.delegate = self;
+    [vc presentViewController:picker animated:YES completion:nil];
+    picker.presentationController.delegate = self;
+#else
+    NSOpenPanel *panel = NSOpenPanel.openPanel;
+    panel.allowedContentTypes = types;
+    [panel beginWithCompletionHandler:^(NSModalResponse result) {
+        [self attachDocument:result == NSModalResponseOK ? panel.URL : nil];
+    }];
+#endif
+}
+#if TARGET_OS_IOS
+- (void)documentPicker:(UIDocumentPickerViewController *)controller didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls {
+    [self attachDocument:urls.firstObject];
+}
+- (void)documentPickerWasCancelled:(UIDocumentPickerViewController *)controller {
+    [self idle:@""];
+}
+#endif
+
 - (void)record {
     self.mode = @"requesting";
     [AVCaptureDevice
@@ -386,6 +455,15 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     if (saved)
         [self transcribe:self.recordingURL.lastPathComponent];
     [self reload];
+    if (saved && self.recordingPhoto.length) {
+        [self.recordingPhoto writeToURL:[self.recordingURL URLByAppendingPathExtension:@"context"]
+                             atomically:YES encoding:NSUTF8StringEncoding error:NULL];
+    }
+    if (saved) {
+        self.attachment = @{@"name":self.recordingURL.lastPathComponent, @"preview":self.recordingURL.path,
+                             @"photo":self.recordingPhoto ?: @""};
+    }
+    self.recordingPhoto = nil;
     [self idle:saved ? @"" : @"The recording could not be saved."];
 }
 - (void)audioRecorderDidFinishRecording:(AVAudioRecorder *)recorder successfully:(BOOL)flag {
@@ -433,8 +511,23 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     }
     if ([action isEqual:@"transcribe"] && [[self.clips valueForKey:@"id"] containsObject:item])
         [self transcribe:item];
-    if ([action isEqual:@"record"])
+    if ([action isEqual:@"document"]) [self pickDocument];
+    if ([action isEqual:@"consume"]) {
+        self.attachment = nil;
+        if (self.temporaryAttachment)
+            [NSFileManager.defaultManager removeItemAtURL:self.temporaryAttachment error:NULL];
+        self.temporaryAttachment = nil;
+    }
+    if ([action isEqual:@"share-recording"] && [[self.clips valueForKey:@"id"] containsObject:item]) {
+        NSURL *url = [self.folder URLByAppendingPathComponent:item];
+        NSString *context = [NSString stringWithContentsOfURL:[url URLByAppendingPathExtension:@"context"]
+                                                    encoding:NSUTF8StringEncoding error:NULL];
+        self.attachment = @{@"name":item, @"preview":url.path, @"photo":context ?: @""};
+    }
+    if ([action isEqual:@"record"]) {
+        self.recordingPhoto = item;
         [self record];
+    }
     if ([action isEqual:@"play"] && [[self.clips valueForKey:@"id"] containsObject:item]) {
         self.player =
             [[AVAudioPlayer alloc] initWithContentsOfURL:[self.folder URLByAppendingPathComponent:item]
@@ -464,6 +557,7 @@ char *reonic_media_snapshot(void) {
         @"mode" : media.mode,
         @"message" : media.message,
         @"photos" : media.photos,
+        @"attachment" : media.attachment ?: NSNull.null,
         @"clips" : media.clips,
         @"playing" : media.playing ?: @"",
         @"seconds" : @((NSInteger)(media.recorder.currentTime + media.player.currentTime))

@@ -50,6 +50,6 @@ public class VisitChecklistController {
     @PostMapping("/follow-up")
     @Operation(summary = "Draft a follow-up about missing visit evidence")
     public FollowUpDraft followUp(@PathVariable UUID visitId, @Valid @RequestBody(required = false) FollowUpRequest request) {
-        return visits.followUp(visitId, request == null ? new FollowUpRequest(null, null) : request);
+        return visits.followUp(visitId, request == null ? new FollowUpRequest(null, null, null, null, false) : request);
     }
 }

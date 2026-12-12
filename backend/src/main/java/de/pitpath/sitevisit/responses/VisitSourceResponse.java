@@ -7,9 +7,10 @@ import java.time.Instant;
 import java.util.UUID;
 
 public record VisitSourceResponse(UUID id, SourceType sourceType, String filename, String contentType,
-                                   String sha256, Instant createdAt, TranscriptDocument transcript, String text) {
+                                   String sha256, Instant createdAt, TranscriptDocument transcript, String text,
+                                   String photoFilename) {
     public static VisitSourceResponse from(VisitSourceEntity entity, TranscriptDocument transcript) {
         return new VisitSourceResponse(entity.getId(), entity.getSourceType(), entity.getFilename(), entity.getContentType(),
-                entity.getSha256(), entity.getCreatedAt(), transcript, entity.getExtractedText());
+                entity.getSha256(), entity.getCreatedAt(), transcript, entity.getExtractedText(), entity.getPhotoFilename());
     }
 }

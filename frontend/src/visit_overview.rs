@@ -6,45 +6,44 @@ use crate::{INK, LINE, Landing, MUTED, TINT, api, button, heading, icon, label};
 pub(super) enum Analysis {
     #[default]
     Idle,
-    Confirm,
     Running {
         percent: u8,
         _task: gpui::Task<()>,
     },
-    Ready,
+    Syncing,
     Failed,
-    Disconnected,
 }
 
 impl Landing {
+    // Uploads enqueue their own work on the server. Watching a visit only reads
+    // status, including after a lost response or a run superseded by newer input.
     pub(super) fn resume_analysis(&mut self, cx: &mut Context<Self>) {
-        self.analysis = Analysis::Idle;
-        if self.visit.run.as_ref().is_some_and(api::Run::active) {
-            let run = self.visit.run.take();
-            self.track_analysis(run, cx);
-        } else if self
-            .visit
-            .run
-            .as_ref()
-            .is_some_and(|r| r.status == "FAILED")
-        {
-            self.analysis = Analysis::Failed;
-        }
-    }
-
-    // Only the explicit confirmation starts a run. Reopening a visit attaches
-    // to the existing run instead. Dropping this task stops polling on switch.
-    fn track_analysis(&mut self, existing: Option<api::Run>, cx: &mut Context<Self>) {
-        let id = self.visit.id.clone();
-        let percent = existing.as_ref().map_or(0, |r| r.progress_percent);
-        let task = cx.spawn(async move |entity, cx| {
-            let mut result = match existing {
-                Some(run) => Ok(run),
-                None => api::analyze(&id).await,
+        let Some(mut run) = self.visit.run.take() else {
+            self.analysis = Analysis::Idle;
+            return;
+        };
+        if !run.active() {
+            self.analysis = if run.status == "FAILED" {
+                Analysis::Failed
+            } else {
+                Analysis::Idle
             };
-            while let Ok(run) = &result
-                && run.active()
-            {
+            return;
+        }
+        let id = self.visit.id.clone();
+        let percent = run.progress_percent;
+        let task = cx.spawn(async move |entity, cx| {
+            loop {
+                cx.background_executor()
+                    .timer(std::time::Duration::from_secs(2))
+                    .await;
+                let Ok(next) = api::poll(&id, &run.id).await else {
+                    break;
+                };
+                run = next;
+                if !run.active() {
+                    break;
+                }
                 if entity
                     .update(cx, |this, cx| {
                         if let Analysis::Running { percent, .. } = &mut this.analysis {
@@ -56,17 +55,10 @@ impl Landing {
                 {
                     return;
                 }
-                cx.background_executor()
-                    .timer(std::time::Duration::from_secs(2))
-                    .await;
-                result = api::poll(&id, &run.id).await;
             }
             let _ = entity.update(cx, |this, cx| {
-                this.analysis = match result {
-                    Ok(run) if run.status == "COMPLETED" => Analysis::Ready,
-                    Ok(_) => Analysis::Failed,
-                    Err(_) => Analysis::Disconnected,
-                };
+                this.analysis = Analysis::Syncing;
+                this.sync_visits(cx);
                 cx.notify();
             });
         });
@@ -74,74 +66,95 @@ impl Landing {
             percent,
             _task: task,
         };
-        cx.notify();
     }
 
-    fn analysis_controls(&self, cx: &mut Context<Self>) -> Div {
-        let row = div().flex().gap_3().items_center().min_h(px(48.));
-        let action = |id: &'static str, text: &'static str| {
-            button(id, text).child(label(text, 15., 0x2350c8))
+    pub(super) fn update_status(&self) -> Option<String> {
+        if self.connection.reconnecting {
+            return Some("Reconnecting…".into());
+        }
+        if self.connection.saving {
+            return Some("Saving…".into());
+        }
+        match self.analysis {
+            Analysis::Idle => None,
+            Analysis::Syncing | Analysis::Running { percent: 0, .. } => Some("Updating…".into()),
+            Analysis::Running { percent, .. } => Some(format!("Updating {percent}%")),
+            Analysis::Failed => Some("Update failed".into()),
+        }
+    }
+
+    pub(super) fn recording_status(&self) -> &'static str {
+        if self.visit.cached_only {
+            "Recording saved. Transcription needs live analysis."
+        } else if matches!(self.analysis, Analysis::Syncing | Analysis::Running { .. }) {
+            "Transcribing recording…"
+        } else {
+            "Recording saved. No transcript available."
+        }
+    }
+
+    fn priority_flags(&self) -> Vec<(String, Option<String>)> {
+        let mut flags: Vec<_> = self
+            .visit
+            .notes
+            .iter()
+            .filter(|n| priority(&n.level, &n.text))
+            .map(|n| (n.text.clone(), None))
+            .collect();
+        for photo in &self.visit.photos {
+            for hazard in photo.hazards().iter().filter(|h| priority("", h)) {
+                if let Some((_, file)) = flags.iter_mut().find(|(t, _)| t == hazard) {
+                    *file = Some(photo.key.clone());
+                } else {
+                    flags.push((hazard.clone(), Some(photo.key.clone())));
+                }
+            }
+        }
+        flags
+    }
+
+    pub(super) fn priority_link(&self, cx: &mut Context<Self>) -> Option<gpui::Stateful<Div>> {
+        let flags = self.priority_flags();
+        if flags.is_empty() {
+            return None;
+        }
+        let asbestos = flags.iter().any(|(t, _)| mentions_asbestos(t));
+        let title = if asbestos {
+            "Asbestos · Review notes".to_string()
+        } else {
+            format!("High priority ({})", flags.len())
         };
-        if let Analysis::Running { percent, .. } = &self.analysis {
-            return row.child(label(
-                format!("Updating checklist · {percent}%"),
-                15.,
-                MUTED,
-            ));
-        }
-        let enabled = self.can_save() && self.media.mode == "idle";
-        if matches!(self.analysis, Analysis::Confirm) {
-            let question = "Analyze the photos, transcript and documents with the configured model service? Your saved answers stay locked.";
-            let cancel =
-                action("cancel-analysis", "Cancel").on_click(cx.listener(|this, _, _, cx| {
-                    this.analysis = Analysis::Idle;
-                    cx.notify();
-                }));
-            let start = action("start-analysis", "Analyze visit").on_click(cx.listener(
-                |this, _, _, cx| {
-                    this.track_analysis(None, cx);
-                },
-            ));
-            return div()
-                .flex()
-                .flex_col()
-                .pt_2()
-                .child(label(question, 14., INK).line_height(px(20.)))
-                .child(row.child(cancel).when(enabled, |s| s.child(start)));
-        }
-        if matches!(self.analysis, Analysis::Ready) {
-            return div();
-        }
-        let message = match self.analysis {
-            Analysis::Failed => Some("Analysis failed. Your saved answers are unchanged."),
-            Analysis::Disconnected => Some("Refresh to check the latest analysis."),
-            _ => None,
-        };
-        let has_input = !self.visit.photos.is_empty()
-            || !self.visit.segments.is_empty()
-            || !self.visit.documents.is_empty();
-        div()
-            .flex()
-            .flex_col()
-            .when_some(message, |s, m| s.child(label(m, 14., MUTED).pt_2()))
-            .child(row.when(enabled, |s| {
-                s.child(action("refresh-visits", "Refresh visits").on_click(
-                    cx.listener(|this, _, _, cx| this.load_visit(this.visit.id.clone(), cx)),
+        Some(
+            button("priority-notes", title.clone())
+                .w_full()
+                .mt_2()
+                .rounded_md()
+                .px_2()
+                .gap_2()
+                .bg(rgb(0xfff3e5))
+                .hover(|s| s.bg(rgb(0xffe6c6)))
+                .child(icon(
+                    include_bytes!("../assets/icons/alert.svg"),
+                    16.,
+                    0x85420a,
                 ))
-                .when(
-                    has_input && !matches!(self.analysis, Analysis::Disconnected),
-                    |s| {
-                        s.child(
-                            action("analyze-visit", "Analyze visit").on_click(cx.listener(
-                                |this, _, _, cx| {
-                                    this.analysis = Analysis::Confirm;
-                                    cx.notify();
-                                },
-                            )),
-                        )
-                    },
+                .child(
+                    label(title, 14., 0x85420a)
+                        .flex_1()
+                        .min_w_0()
+                        .font_weight(FontWeight::MEDIUM),
                 )
-            }))
+                .child(icon(
+                    include_bytes!("../assets/icons/chevron-right.svg"),
+                    15.,
+                    0x85420a,
+                ))
+                .on_click(cx.listener(|this, _, _, cx| {
+                    this.follow_up.open = false;
+                    this.pane_scroll[crate::Pane::Visit as usize].set_offset(Default::default());
+                    this.set_pane(crate::Pane::Visit, cx);
+                })),
+        )
     }
 
     pub(super) fn visit_overview(&self, cx: &mut Context<Self>) -> Div {
@@ -171,11 +184,61 @@ impl Landing {
                 ))
         };
         let photos = self.visit.photos.len();
+        let priority_flags = self.priority_flags();
+        let regular: Vec<_> = self
+            .visit
+            .notes
+            .iter()
+            .filter(|n| !priority(&n.level, &n.text))
+            .collect();
         div()
             .flex()
             .flex_col()
             .px_4()
             .py_2()
+            .when(!priority_flags.is_empty(), |s| {
+                s.child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap_2()
+                        .py_3()
+                        .border_b_1()
+                        .border_color(rgb(LINE))
+                        .child(
+                            div()
+                                .flex()
+                                .items_center()
+                                .gap_2()
+                                .child(icon(
+                                    include_bytes!("../assets/icons/alert.svg"),
+                                    17.,
+                                    0x9b390b,
+                                ))
+                                .child(
+                                    label("High priority", 16., 0x9b390b)
+                                        .font_weight(FontWeight::SEMIBOLD),
+                                ),
+                        )
+                        .children(priority_flags.into_iter().enumerate().map(
+                            |(i, (text, file))| {
+                                div()
+                                    .child(label(text, 15., INK).line_height(px(22.)))
+                                    .when_some(file, |s, file| {
+                                        s.child(
+                                            button(("risk", i), "View source photo")
+                                                .rounded_md()
+                                                .hover(|s| s.bg(rgb(TINT)))
+                                                .child(label("View photo", 14., 0x2350c8))
+                                                .on_click(cx.listener(move |this, _, win, cx| {
+                                                    this.open_photo_file(&file, win, cx)
+                                                })),
+                                        )
+                                    })
+                            },
+                        )),
+                )
+            })
             .child(
                 div()
                     .flex()
@@ -187,7 +250,9 @@ impl Landing {
                         s.child(
                             button("edit-visit", "Edit appointment")
                                 .min_w(px(44.))
-                                .justify_end()
+                                .justify_center()
+                                .rounded_md()
+                                .hover(|s| s.bg(rgb(TINT)))
                                 .child(label("Edit", 15., 0x2350c8))
                                 .on_click(
                                     cx.listener(|this, _, win, cx| this.edit_appointment(win, cx)),
@@ -224,22 +289,39 @@ impl Landing {
                     link(
                         "visit-checklist",
                         "Checklist",
-                        if matches!(self.analysis, Analysis::Ready) {
-                            "View update".into()
-                        } else if open == 0 {
+                        if open == 0 {
                             "Complete".into()
                         } else {
                             format!("{open} open")
                         },
                     )
                     .on_click(cx.listener(|this, _, win, cx| {
-                        if matches!(this.analysis, Analysis::Ready) {
-                            this.set_pane(crate::Pane::Checklist, cx);
-                        } else {
-                            this.show_open_fields(win, cx);
-                        }
+                        this.show_open_fields(win, cx);
                     })),
                 ),
+            )
+            .when(matches!(self.analysis, Analysis::Failed), |s| {
+                let reason = if self.visit.cached_only {
+                    "Files saved. This server needs live analysis to update the checklist from new material."
+                } else {
+                    "Files saved. The checklist could not be updated. Your answers are unchanged."
+                };
+                s.child(label(reason, 14., 0x9b390b).py_2().line_height(px(20.)))
+            })
+            .when(
+                self.visit.has_follow_up() || self.follow_up.draft.is_some(),
+                |s| {
+                    s.child(
+                        div().border_b_1().border_color(rgb(LINE)).child(
+                            link(
+                                "follow-up",
+                                "WhatsApp follow-up",
+                                self.follow_up.action().into(),
+                            )
+                            .on_click(cx.listener(|this, _, win, cx| this.open_follow_up(win, cx))),
+                        ),
+                    )
+                },
             )
             .when(!self.wide, |s| {
                 s.child(
@@ -265,40 +347,87 @@ impl Landing {
                     .documents
                     .iter()
                     .enumerate()
-                    .map(|(index, (file, text))| {
+                    .map(|(index, source)| {
+                        let file = &source.filename;
+                        let name = if let Some(photo) = &source.photo_filename {
+                            let photo = self.visit.photo_label(photo);
+                            format!(
+                                "{} · {photo}",
+                                if source.kind == "AUDIO_VOICE_NOTE" {
+                                    "Voice note"
+                                } else {
+                                    "Photo note"
+                                }
+                            )
+                        } else if source.kind == "AUDIO_VOICE_NOTE"
+                            && file
+                                .strip_prefix("extra/")
+                                .is_some_and(crate::visit::device_filename)
+                        {
+                            let number = self.visit.documents[..=index]
+                                .iter()
+                                .filter(|d| d.kind == "AUDIO_VOICE_NOTE")
+                                .count();
+                            format!("Voice note {number}")
+                        } else {
+                            file.strip_prefix("extra/")
+                                .unwrap_or(file)
+                                .replace('_', " ")
+                        };
                         let open = self.open_document == Some(index);
-                        let name = file
-                            .strip_prefix("extra/")
-                            .unwrap_or(file)
-                            .replace('_', " ");
+                        let text = source.text.as_deref().unwrap_or_else(|| self.recording_status());
                         div()
                             .flex()
                             .flex_col()
                             .border_b_1()
                             .border_color(rgb(LINE))
                             .child(
-                                button(
-                                    ("document", index),
-                                    format!("{} {name}", if open { "Close" } else { "Read" }),
-                                )
-                                .w_full()
-                                .min_h(px(48.))
-                                .child(label(name, 15., INK).flex_1().min_w_0().truncate())
-                                .child(label(if open { "Close" } else { "Read" }, 15., 0x2350c8))
-                                .on_click(cx.listener(
-                                    move |this, _, _, cx| {
+                                button(("document", index), name.clone())
+                                    .aria_expanded(open)
+                                    .w_full()
+                                    .min_h(px(48.))
+                                    .gap_2()
+                                    .rounded_md()
+                                    .hover(|s| s.bg(rgb(TINT)))
+                                    .child(label(name, 15., INK).flex_1().min_w_0().truncate())
+                                    .child(label(
+                                        if open {
+                                            "Close"
+                                        } else if source.text.is_none() {
+                                            "Details"
+                                        } else {
+                                            "Read"
+                                        },
+                                        14.,
+                                        0x2350c8,
+                                    ))
+                                    .on_click(cx.listener(move |this, _, _, cx| {
                                         this.open_document = (!open).then_some(index);
                                         cx.notify();
-                                    },
-                                )),
+                                    })),
                             )
                             .when(open, |s| {
-                                s.child(label(text.clone(), 15., INK).line_height(px(22.)).pb_3())
+                                s.child(
+                                    label(text.to_owned(), 15., INK).line_height(px(22.)).pb_3(),
+                                )
+                                .when_some(
+                                    source.photo_filename.clone(),
+                                    |s, file| {
+                                        s.child(
+                                            button(("related-photo", index), "View photo")
+                                                .rounded_md()
+                                                .hover(|s| s.bg(rgb(TINT)))
+                                                .child(label("View photo", 14., 0x2350c8))
+                                                .on_click(cx.listener(move |this, _, win, cx| {
+                                                    this.open_photo_file(&file, win, cx)
+                                                })),
+                                        )
+                                    },
+                                )
                             })
                     }),
             )
-            .child(self.analysis_controls(cx))
-            .when(!self.visit.notes.is_empty(), |s| {
+            .when(!regular.is_empty(), |s| {
                 s.child(
                     div()
                         .flex()
@@ -306,14 +435,21 @@ impl Landing {
                         .gap_3()
                         .py_4()
                         .child(heading("visit-notes", "Visit notes", 2, 17.))
-                        .children(self.visit.notes.iter().map(|note| {
-                            label(note.text.clone(), 15., INK)
-                                .line_height(px(22.))
-                                .when(note.level == "high", |s| {
-                                    s.border_l_2().border_color(rgb(0x7a5a0a)).pl_3()
-                                })
-                        })),
+                        .children(
+                            regular
+                                .iter()
+                                .map(|n| label(n.text.clone(), 15., INK).line_height(px(22.))),
+                        ),
                 )
             })
     }
+}
+
+fn mentions_asbestos(text: &str) -> bool {
+    let t = text.to_lowercase();
+    t.contains("asbest")
+}
+
+fn priority(level: &str, text: &str) -> bool {
+    level.eq_ignore_ascii_case("high") || mentions_asbestos(text)
 }

@@ -17,14 +17,19 @@ import de.pitpath.sitevisit.repositories.*;
 import de.pitpath.sitevisit.services.ChecklistTemplateService;
 import de.pitpath.sitevisit.services.VisitChecklistState;
 import de.pitpath.sitevisit.services.VisitJson;
+import de.pitpath.sitevisit.services.PhotoReferences;
 import de.pitpath.sitevisit.storage.ContentStorageService;
 import java.time.Instant;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
@@ -44,6 +49,7 @@ public class PipelineOrchestrator {
     private final ChecklistTemplateService templates;
     private final VisitChecklistState state;
     private final VisitJson json;
+    private final PhotoReferences photoReferences;
     private final ContentStorageService storage;
     private final VisitRepository visits;
     private final VisitPhotoRepository photos;
@@ -56,7 +62,7 @@ public class PipelineOrchestrator {
                                 List<TextClaimExtractor> texts, List<ChecklistSynthesizer> synthesizers,
                                 List<SpeechTranscriber> transcribers, DeterministicVerifier verifier,
                                 PipelineTracer tracer, ChecklistEngine checklistEngine, ChecklistTemplateService templates,
-                                VisitChecklistState state, VisitJson json, ContentStorageService storage,
+                                VisitChecklistState state, VisitJson json, PhotoReferences photoReferences, ContentStorageService storage,
                                 VisitRepository visits, VisitPhotoRepository photos, VisitSourceRepository sources,
                                 PipelineRunRepository runs, TransactionTemplate transactions, PipelineRunEvents events) {
         image = select(images, ImageAnalysisPipeline::strategyName, properties.imageStrategy());
@@ -69,6 +75,7 @@ public class PipelineOrchestrator {
         this.templates = templates;
         this.state = state;
         this.json = json;
+        this.photoReferences = photoReferences;
         this.storage = storage;
         this.visits = visits;
         this.photos = photos;
@@ -95,7 +102,7 @@ public class PipelineOrchestrator {
         TraceContext trace = startTrace(sessionId, tags, photos.size(), false);
         try {
             PipelineExecutionOutput output = execute(checklist, photos, transcript, extras, lockedOverrides,
-                    Map.of(), false, trace, listener == null ? ignored -> {} : listener);
+                    Map.of(), false, trace, listener == null ? ignored -> {} : listener, ignored -> {});
             finishTrace(trace, checklist, output.filledChecklist(), output.verificationReport());
             return output;
         } catch (RuntimeException e) {
@@ -110,15 +117,57 @@ public class PipelineOrchestrator {
             if (runs.existsByVisitIdAndStatusIn(visitId, ACTIVE)) {
                 throw new ConflictException("This visit already has a pipeline run in progress");
             }
-            var queued = new PipelineRunEntity();
-            queued.setVisitId(visitId);
-            queued.setStatus(RunStatus.QUEUED);
-            queued.setCurrentStage("queued");
-            queued.setIncremental(incremental);
-            return runs.save(queued);
+            return enqueue(visitId, incremental);
         }));
-        Thread.startVirtualThread(() -> runVisit(run.getId(), visitId, incremental));
+        Thread.startVirtualThread(() -> drain(visitId));
         return run;
+    }
+
+    private PipelineRunEntity enqueue(UUID visitId, boolean incremental) {
+        var queued = new PipelineRunEntity();
+        queued.setVisitId(visitId);
+        queued.setStatus(RunStatus.QUEUED);
+        queued.setCurrentStage("queued");
+        queued.setIncremental(incremental);
+        return runs.save(queued);
+    }
+
+    // The upload transaction holds the visit lock. Both evidence and the request to
+    // process it commit together. Until a worker claims it, one run covers every upload.
+    public void queueAfterUpload(VisitEntity visit) {
+        UUID id = visit.getId();
+        visit.setUpdatedAt(Instant.now());
+        if (runs.existsByVisitIdAndStatusIn(id, List.of(RunStatus.QUEUED))) return;
+        enqueue(id, true);
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                CompletableFuture.delayedExecutor(750, TimeUnit.MILLISECONDS, Thread::startVirtualThread)
+                        .execute(() -> drain(id));
+            }
+        });
+    }
+
+    private void drain(UUID visitId) {
+        while (true) {
+            PipelineRunEntity next = transactions.execute(tx -> {
+                if (visits.findForUpdate(visitId).isEmpty()
+                        || runs.existsByVisitIdAndStatusIn(visitId, List.of(RunStatus.RUNNING))) return null;
+                return runs.findFirstByVisitIdAndStatus(visitId, RunStatus.QUEUED).map(run -> {
+                    run.setStatus(RunStatus.RUNNING);
+                    run.setStartedAt(Instant.now());
+                    return run;
+                }).orElse(null);
+            });
+            if (next == null) return;
+            runVisit(next.getId(), visitId, next.isIncremental());
+        }
+    }
+
+    private static final class Superseded extends RuntimeException {}
+
+    private void checkCurrent(UUID visitId) {
+        if (runs.existsByVisitIdAndStatusIn(visitId, List.of(RunStatus.QUEUED))) throw new Superseded();
     }
 
     public List<PipelineRunEntity> list(UUID visitId) {
@@ -150,9 +199,11 @@ public class PipelineOrchestrator {
 
     private PipelineExecutionOutput execute(Checklist checklist, List<PhotoInput> photos, TranscriptDocument transcript,
             List<ExtraDocument> extras, Map<String, FilledItem> locked, Map<String, FilledItem> previous,
-            boolean incremental, TraceContext trace, Consumer<PipelineStageEvent> listener) {
+            boolean incremental, TraceContext trace, Consumer<PipelineStageEvent> listener,
+            Consumer<ImageAnalysisResult> imagesReady) {
         listener.accept(PipelineStageEvent.of("image_analysis", "running", 10, "Inspecting visit photos"));
         ImageAnalysisResult imageResult = image.analyze(new ImageAnalysisContext(checklist, photos, incremental, trace, listener));
+        imagesReady.accept(imageResult);
         listener.accept(PipelineStageEvent.of("text_extraction", "running", 48, "Reading transcript and documents"));
         TextExtractionResult textResult = text.extract(checklist, transcript, extras, trace);
         listener.accept(PipelineStageEvent.of("synthesis", "running", 55, "Comparing source claims"));
@@ -183,11 +234,9 @@ public class PipelineOrchestrator {
             List<VisitPhotoEntity> uploaded = photos.findByVisitIdOrderByFilenameAsc(visitId);
             trace = startTrace(visitId.toString(), List.of("visit"), uploaded.size(), incremental);
             PipelineRunEntity started = requireRun(runId);
-            started.setStatus(RunStatus.RUNNING);
             started.setLangfuseTraceId(trace.traceId());
-            started.setStartedAt(Instant.now());
             runs.save(started);
-            RunProgress progress = new RunProgress(runId);
+            RunProgress progress = new RunProgress(runId, visitId);
             progress.accept(PipelineStageEvent.of("transcription", "running", 3, "Preparing visit sources"));
             VisitText visitText = loadSources(visitId, trace);
             List<PhotoInput> photoInputs = uploaded.stream().map(photo -> new PhotoInput(photo.getId(), photo.getFilename(),
@@ -195,11 +244,24 @@ public class PipelineOrchestrator {
                     incremental ? json.reusableObservation(photo.getObservationJson(), image.observationVersion()) : null)).toList();
             Map<String, FilledItem> previous = incremental ? json.filled(visit.getFilledChecklistJson()).items() : Map.of();
             PipelineExecutionOutput output = execute(checklist, photoInputs, visitText.transcript(), visitText.extras(),
-                    state.locked(visitId), previous, incremental, trace, progress);
-            FilledChecklist committed = complete(runId, visitId, checklist, output, photoInputs);
+                    state.locked(visitId), previous, incremental, trace, progress,
+                    result -> saveObservations(photoInputs, result));
+            FilledChecklist committed = complete(runId, visitId, checklist, output);
             events.publish(runId, PipelineStageEvent.of("complete", "completed", 100, "Checklist ready"), true);
             finishTrace(trace, checklist, committed, output.verificationReport());
         } catch (RuntimeException e) {
+            // Stages may wrap an exception raised by the progress listener.
+            if (e instanceof Superseded || runs.existsByVisitIdAndStatusIn(visitId, List.of(RunStatus.QUEUED))) {
+                runs.findById(runId).filter(run -> run.getStatus() == RunStatus.RUNNING).ifPresent(run -> {
+                    run.setStatus(RunStatus.SUPERSEDED);
+                    run.setCompletedAt(Instant.now());
+                    runs.save(run);
+                    events.publish(runId, PipelineStageEvent.of(run.getCurrentStage(), "superseded",
+                            run.getProgressPercent(), "New evidence received"), true);
+                });
+                tracer.finishTrace(trace, Map.of("status", "superseded"), Map.of());
+                return;
+            }
             log.error("Pipeline run {} failed: {}", runId, failureReason(e));
             runs.findById(runId).filter(run -> ACTIVE.contains(run.getStatus())).ifPresent(run -> {
                 run.setStatus(RunStatus.FAILED);
@@ -219,6 +281,7 @@ public class PipelineOrchestrator {
         TraceContext span = tracer.startSpan(trace, "stage-1-prepare-sources", Map.of(), Map.of());
         try {
             for (VisitSourceEntity source : sources.findByVisitIdOrderByCreatedAtAsc(visitId)) {
+                checkCurrent(visitId);
                 if (source.getSourceType() == SourceType.TRANSCRIPT) {
                     transcript = json.read(source.getRawContentJson(), TranscriptDocument.class);
                     continue;
@@ -226,10 +289,15 @@ public class PipelineOrchestrator {
                 if (source.getSourceType() == SourceType.AUDIO_VOICE_NOTE && source.getExtractedText() == null) {
                     String transcription = speech.transcribe(storage.get(source.getStorageKey()), source.getFilename().substring(source.getFilename().lastIndexOf('/') + 1), source.getContentType(), span);
                     source.setExtractedText(transcription);
+                    photoReferences.resolve(source);
                     sources.save(source);
                 }
+                String text = source.getExtractedText();
+                if (source.getPhotoFilename() != null) {
+                    text = "Operator note for photo " + source.getPhotoFilename() + "\n" + text;
+                }
                 extras.add(new ExtraDocument(source.getFilename(),
-                        source.getSourceType() == SourceType.AUDIO_VOICE_NOTE ? "voice_note" : "document", source.getExtractedText()));
+                        source.getSourceType() == SourceType.AUDIO_VOICE_NOTE ? "voice_note" : "document", text));
             }
             tracer.finishSpan(span, Map.of("segments", transcript == null ? 0 : transcript.safeSegments().size(),
                     "extraDocuments", extras.size()), "DEFAULT", null, Map.of());
@@ -240,14 +308,13 @@ public class PipelineOrchestrator {
         }
     }
 
-    private FilledChecklist complete(UUID runId, UUID visitId, Checklist checklist, PipelineExecutionOutput output,
-                                     List<PhotoInput> photoInputs) {
-        return Objects.requireNonNull(transactions.execute(status -> {
-            VisitEntity visit = lockVisit(visitId);
-            PipelineRunEntity run = requireRun(runId);
+    // Per-photo observations are independent of later uploads. Keep the work
+    // even if new evidence supersedes the visit before synthesis can finish.
+    private void saveObservations(List<PhotoInput> photoInputs, ImageAnalysisResult result) {
+        transactions.executeWithoutResult(tx -> {
             Instant now = Instant.now();
             Map<String, PhotoObservation> observations = new HashMap<>();
-            output.imageResult().observations().forEach(obs -> observations.put(obs.filename(), obs));
+            result.observations().forEach(obs -> observations.put(obs.filename(), obs));
             for (PhotoInput input : photoInputs) {
                 if (input.existingObservation() != null) continue;
                 PhotoObservation observation = observations.get(input.filename());
@@ -256,6 +323,22 @@ public class PipelineOrchestrator {
                     photo.setObservationJson(json.writeObservation(observation, image.observationVersion()));
                     photo.setAnalyzedAt(now);
                     photos.save(photo);
+                }
+            }
+        });
+    }
+
+    private FilledChecklist complete(UUID runId, UUID visitId, Checklist checklist, PipelineExecutionOutput output) {
+        return Objects.requireNonNull(transactions.execute(status -> {
+            VisitEntity visit = lockVisit(visitId);
+            // Serialize publication with uploads, including one arriving during verification.
+            checkCurrent(visitId);
+            PipelineRunEntity run = requireRun(runId);
+            Instant now = Instant.now();
+            // The first pass may be the first time a spoken subject can be matched to a photo.
+            for (var source : sources.findByVisitIdOrderByCreatedAtAsc(visitId)) {
+                if (source.getSourceType() == SourceType.AUDIO_VOICE_NOTE && source.getPhotoFilename() == null) {
+                    photoReferences.resolve(source);
                 }
             }
             FilledChecklist filled = state.apply(checklist, output.filledChecklist(), state.locked(visitId));
@@ -331,14 +414,19 @@ public class PipelineOrchestrator {
 
     private final class RunProgress implements Consumer<PipelineStageEvent> {
         private final UUID runId;
+        private final UUID visitId;
+        private final Thread worker = Thread.currentThread();
         private int progress;
 
-        private RunProgress(UUID runId) {
+        private RunProgress(UUID runId, UUID visitId) {
+            this.visitId = visitId;
             this.runId = runId;
         }
 
         @Override
         public synchronized void accept(PipelineStageEvent event) {
+            // Let parallel photo reads finish and cache their results before stopping.
+            if (Thread.currentThread() == worker) checkCurrent(visitId);
             if (event.progressPercent() < progress) return;
             progress = event.progressPercent();
             PipelineRunEntity run = requireRun(runId);

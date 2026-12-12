@@ -9,6 +9,7 @@ import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PipelineRunRepository extends JpaRepository<PipelineRunEntity, UUID> {
+    Optional<PipelineRunEntity> findFirstByVisitIdAndStatus(UUID visitId, RunStatus status);
     boolean existsByVisitIdAndStatusIn(UUID visitId, Collection<RunStatus> statuses);
     List<PipelineRunEntity> findByVisitIdOrderByCreatedAtDesc(UUID visitId);
     Optional<PipelineRunEntity> findByIdAndVisitId(UUID id, UUID visitId);

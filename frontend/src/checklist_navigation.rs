@@ -453,7 +453,7 @@ impl Landing {
     }
 
     pub(super) fn section_index(&self, cx: &mut Context<Self>) -> Div {
-        let mut list = div().flex().flex_col();
+        let mut list = div().flex().flex_col().children(self.priority_link(cx));
         let all = sections(&self.visit.items);
         for group in all.chunk_by(|a, b| a.trade() == b.trade()) {
             let index = group[0].start;
@@ -503,7 +503,7 @@ impl Landing {
         list
     }
 
-    fn section_row(&self, section: &Section<'_>, cx: &mut Context<Self>) -> Div {
+    fn section_row(&self, section: &Section<'_>, cx: &mut Context<Self>) -> gpui::Stateful<Div> {
         let index = section.start;
         let selected = self
             .selected_field()
@@ -533,6 +533,8 @@ impl Landing {
             LINK
         };
         div()
+            .id(("section-hover", index))
+            .hover(|s| s.bg(rgb(TINT)))
             .flex()
             .items_center()
             .rounded_md()
@@ -544,7 +546,6 @@ impl Landing {
                     .pl(px(26.))
                     .gap_2()
                     .rounded_md()
-                    .hover(|s| s.bg(rgb(TINT)))
                     .child(
                         label(name, 15., INK)
                             .line_height(px(20.))
@@ -566,7 +567,6 @@ impl Landing {
                     button(("section-open", index), name)
                         .gap_2()
                         .rounded_md()
-                        .hover(|s| s.bg(rgb(TINT)))
                         .when(mixed, |s| {
                             s.child(icon(
                                 include_bytes!("../assets/icons/alert.svg"),
@@ -678,26 +678,35 @@ mod tests {
     }
 
     #[test]
-    fn visits_with_different_gaps_share_the_same_sections_and_field_order() {
+    fn applicable_fields_keep_the_same_section_and_template_order_across_visits() {
+        let first = Visit::load(0);
+        let other = Visit::load(1);
+        let common = Visit::applicable_ids(0)
+            .intersection(&Visit::applicable_ids(1))
+            .cloned()
+            .collect::<std::collections::BTreeSet<_>>();
         let directory = |visit: &Visit| {
             sections(&visit.items)
                 .iter()
-                .map(|section| {
-                    (
-                        section.trade().to_owned(),
-                        section.name().to_owned(),
-                        section
-                            .items
-                            .iter()
-                            .map(|i| i.id.clone())
-                            .collect::<Vec<_>>(),
-                    )
+                .flat_map(|section| {
+                    section
+                        .items
+                        .iter()
+                        .filter(|item| common.contains(&item.id))
+                        .map(|item| {
+                            (
+                                section.trade().to_owned(),
+                                section.name().to_owned(),
+                                item.id.clone(),
+                            )
+                        })
+                        .collect::<Vec<_>>()
                 })
                 .collect::<Vec<_>>()
         };
-        let first = Visit::load(0);
-        let other = Visit::load(1);
-        assert_eq!(directory(&first).len(), 9);
+        assert_eq!(sections(&first.items).len(), 9);
+        assert_eq!(sections(&other.items).len(), 9);
+        assert_eq!(directory(&first).len(), common.len());
         assert_eq!(directory(&first), directory(&other));
         assert_ne!(
             visible(&Page::remaining(&first.items), &first.items),

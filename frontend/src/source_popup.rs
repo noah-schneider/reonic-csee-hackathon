@@ -119,7 +119,7 @@ impl Landing {
                         .object_fit(ObjectFit::Contain)
                         .rounded_lg(),
                 )
-                .child(label(photo.file.clone(), 13., MUTED))
+                .child(label(self.visit.photo_label(&photo.file), 13., MUTED))
                 .child(
                     div()
                         .flex()

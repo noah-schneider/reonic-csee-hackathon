@@ -61,6 +61,12 @@ pub struct Segment {
 
 #[derive(Deserialize)]
 pub(super) struct Checklist {
+    #[serde(default, rename = "cachedAnalysisOnly")]
+    cached_only: bool,
+    #[serde(default, rename = "followUpQuestions")]
+    questions: Vec<crate::api::FollowUpItem>,
+    #[serde(default, rename = "followUpSiteChecks")]
+    site_checks: Vec<crate::api::FollowUpItem>,
     checklist: Template,
     #[serde(default, rename = "lockedOverrides")]
     locks: BTreeMap<String, Lock>,
@@ -119,7 +125,40 @@ pub struct Flag {
     pub text: String,
 }
 
+#[derive(Default, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Quality {
+    pub likely_blurry: bool,
+    pub likely_dark: bool,
+    pub likely_duplicate_of: Option<String>,
+    pub exact_duplicate: bool,
+}
+
+#[derive(Deserialize)]
+pub struct Reading {
+    pub field: String,
+    pub value: String,
+    pub legible: bool,
+    pub confidence: f32,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(rename_all = "camelCase", default)]
+pub struct Observation {
+    pub summary: Option<String>,
+    pub usable: Option<bool>,
+    pub usable_for_reading: Option<bool>,
+    pub quality_defects: Option<Vec<String>>,
+    pub duplicate_of: Option<String>,
+    pub hazards: Option<Vec<String>>,
+    pub ocr_readings: Option<Vec<Reading>>,
+    pub pixel_stats: Option<Quality>,
+}
+
 pub struct Photo {
+    pub id: String,
+    pub quality: Option<Quality>,
+    pub observation: Option<Observation>,
     pub key: String,
     pub file: String,
     pub slot: Option<String>,
@@ -226,8 +265,10 @@ impl Item {
 }
 
 /// What a visit switcher shows before a visit is loaded.
+#[derive(PartialEq)]
 pub struct VisitChoice {
     pub appointment: crate::schedule::Appointment,
+    pub updated_at: Option<String>,
     /// Same as `Visit::id`.
     pub id: String,
     pub client: String,
@@ -246,7 +287,11 @@ pub struct Visit {
     pub cover: usize,
     /// The whole conversation; `Evidence::Transcript.segment` indexes into it.
     pub segments: Vec<Segment>,
-    pub documents: Vec<(String, String)>,
+    pub documents: Vec<crate::api::Source>,
+    pub cached_only: bool,
+    pub questions: Vec<crate::api::FollowUpItem>,
+    /// Indices into the visible checklist and concise labels for the installer.
+    pub site_checks: Vec<(usize, String)>,
     pub run: Option<crate::api::Run>,
     pub items: Vec<Item>,
     pub notes: Vec<Flag>,
@@ -261,6 +306,12 @@ pub(super) fn scope_name(scope: &str) -> &'static str {
     }
 }
 
+pub(super) fn device_filename(file: &str) -> bool {
+    file.split_once('-').is_some_and(|(stamp, rest)| {
+        stamp.len() == 13 && stamp.bytes().all(|c| c.is_ascii_digit()) && rest.len() >= 32
+    })
+}
+
 impl Visit {
     /// Put the evidence for the first conflict beside its question on arrival.
     pub fn lead_photo(&self) -> usize {
@@ -273,6 +324,16 @@ impl Visit {
                 _ => None,
             })
             .unwrap_or(self.cover)
+    }
+
+    pub fn photo_label(&self, file: &str) -> String {
+        // Device captures use a timestamp and UUID as a storage key.
+        if device_filename(file)
+            && let Some(n) = self.photos.iter().position(|p| p.file == file)
+        {
+            return format!("Photo {}", n + 1);
+        }
+        file.to_owned()
     }
 
     pub fn photo_subject(&self, photo: &Photo) -> String {
@@ -295,6 +356,8 @@ impl Visit {
     }
 
     pub(super) fn apply_checklist(&mut self, mut checklist: Checklist) {
+        self.cached_only = checklist.cached_only;
+        self.questions = checklist.questions;
         let template = checklist.checklist;
         self.items = map_items(
             template,
@@ -302,6 +365,29 @@ impl Visit {
             &checklist.hidden,
             &checklist.locks,
         );
+        // Keep the template order, dropping empty sections along with their inapplicable fields.
+        self.items.retain(|item| {
+            if item.status == Status::NotApplicable {
+                return false;
+            }
+            // Scope controls the blank workbook. Never hide an existing answer or conflict.
+            item.status != Status::Missing
+                || !matches!(
+                    (self.scope, crate::Trade::section(&item.section)),
+                    ("Solar", Some((crate::Trade::HeatPump, _)))
+                        | ("Heat pump", Some((crate::Trade::Solar, _)))
+                )
+        });
+        self.site_checks = checklist
+            .site_checks
+            .into_iter()
+            .filter_map(|check| {
+                let index = self.items.iter().position(|item| {
+                    item.id == check.id && crate::checklist::is_open(item.status)
+                })?;
+                Some((index, check.label))
+            })
+            .collect();
         self.notes = checklist.flags;
         for item in &mut self.items {
             item.evidence.retain(|source| match source {
@@ -570,6 +656,9 @@ mod tests {
         };
         // Identical filenames from two sources must open the correct original.
         visit.photos.push(Photo {
+            id: Default::default(),
+            quality: None,
+            observation: None,
             key: local.id.clone(),
             file: local.name.clone(),
             image: original.image.clone(),
@@ -757,8 +846,14 @@ mod tests {
 
     #[test]
     fn answers_read_as_words() {
-        for visit in visits() {
-            assert_eq!(visit.items.len(), 55, "{}", visit.id);
+        for (index, visit) in visits().into_iter().enumerate() {
+            let ids = visit
+                .items
+                .iter()
+                .map(|item| item.id.clone())
+                .collect::<std::collections::BTreeSet<_>>();
+            assert_eq!(ids, Visit::applicable_ids(index));
+            assert_eq!(ids.len(), visit.items.len());
             for item in &visit.items {
                 for value in &item.values {
                     // Unresolved option ids would look like 36-char UUIDs.

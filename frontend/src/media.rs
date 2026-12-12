@@ -5,10 +5,17 @@ pub struct Media {
     pub mode: String,
     pub message: String,
     pub photos: Vec<ImportedPhoto>,
+    pub attachment: Option<Attachment>,
 
     pub clips: Vec<Clip>,
     pub playing: String,
     pub seconds: u32,
+}
+#[derive(Deserialize, PartialEq)]
+pub struct Attachment {
+    pub name: String,
+    pub preview: String,
+    pub photo: String,
 }
 impl Media {
     pub fn can_save(&self) -> bool {
@@ -57,7 +64,7 @@ pub struct Line {
 }
 
 pub const SUPPORTED: bool = cfg!(any(target_vendor = "apple", target_family = "wasm"));
-/// Recordings are transcribed on the device itself (Apple Speech), never by a server.
+/// Apple builds can also show a local transcript in the recordings list.
 pub const TRANSCRIBES: bool = cfg!(target_vendor = "apple");
 
 #[cfg(target_vendor = "apple")]

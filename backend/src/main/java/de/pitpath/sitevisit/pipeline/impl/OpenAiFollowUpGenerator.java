@@ -8,6 +8,7 @@ import de.pitpath.sitevisit.checklist.ChecklistModels.*;
 import de.pitpath.sitevisit.config.OpenAiProperties;
 import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.observability.TraceContext;
+import de.pitpath.sitevisit.services.WhatsAppQuestions;
 import de.pitpath.sitevisit.pipeline.PipelineModels.FollowUpDraft;
 import de.pitpath.sitevisit.pipeline.spi.FollowUpGenerator;
 import java.util.*;
@@ -37,15 +38,32 @@ public class OpenAiFollowUpGenerator implements FollowUpGenerator {
             String recipient,
             String customerName,
             String language,
+            java.util.List<WhatsAppQuestions.Question> questions,
             TraceContext traceContext
     ) {
         String effectiveRecipient = (recipient == null || recipient.isBlank()) ? "homeowner" : recipient;
         String effectiveLang = (language == null || language.isBlank()) ? "en" : language;
+        if (questions != null) {
+            String message = WhatsAppQuestions.compose(customerName, effectiveLang, questions);
+            if (openAiClient.isConfigured()) {
+                // Only the greeting and requested questions are needed, never field values or installer notes.
+                JsonNode result = openAiClient.chatJson(openAiProperties.textModel(),
+                        "Write a short WhatsApp message from an installer. Keep the language and greeting. "
+                        + "Ask exactly the questions in the supplied text. Never add requests, facts, subject lines, "
+                        + "signatures or links. Return only the customer-facing message.",
+                        message, "visit_whatsapp", JsonSchemaBuilder.obj().prop("message", JsonSchemaBuilder.str()).build(),
+                        "low", traceContext, "follow-up-whatsapp", null);
+                String generated = result.path("message").asText("").strip();
+                if (!generated.isBlank()) message = generated;
+            }
+            return new FollowUpDraft(effectiveRecipient, "", message, questions.stream().map(WhatsAppQuestions.Question::label).toList());
+        }
         Set<String> hidden = checklistEngine.hiddenItemIds(checklist, filledChecklist);
         Map<String, FilledItem> items = filledChecklist != null && filledChecklist.items() != null
                 ? filledChecklist.items() : Map.of();
 
         List<String> gaps = new ArrayList<>();
+        Set<String> requests = new LinkedHashSet<>();
         for (IndexedItem idx : checklistEngine.indexAllItems(checklist)) {
             ChecklistItem it = idx.item();
             if (!it.isFillable() || hidden.contains(it.id())) continue;
@@ -57,6 +75,8 @@ public class OpenAiFollowUpGenerator implements FollowUpGenerator {
                     line += " — " + f.note();
                 }
                 gaps.add(line);
+                // Keep internal notes, status codes and checklist paths out of the customer message.
+                if (it.title() != null && !it.title().isBlank()) requests.add(it.title());
             }
         }
 
@@ -71,14 +91,15 @@ public class OpenAiFollowUpGenerator implements FollowUpGenerator {
 
         if (!openAiClient.isConfigured()) {
             String fallbackBody = "Hello" + (customerName != null ? " " + customerName : "") + ",\n\n"
-                    + "To finalize your installation plan, could you please provide the following details/photos:\n- "
-                    + String.join("\n- ", gaps) + "\n\nThank you!";
+                    + "Thank you for meeting with us. Could you help us confirm these details and share any missing photos?\n\n• "
+                    + String.join("\n• ", requests) + "\n\nThank you!";
             return new FollowUpDraft(effectiveRecipient, "Quick follow-up on your site visit", fallbackBody, gaps);
         }
 
         String systemPrompt = """
                 Draft a concise, friendly, practical follow-up message from a solar/heat-pump installer asking only for the missing photos, clarifications, or conflict checks listed.
-                Avoid technical jargon when writing to a homeowner; give simple photo instructions (e.g. open cabinet door, avoid flash glare on meter LCD).
+                Avoid technical jargon and internal notes. Ask for existing photos or information the homeowner can provide.
+                Leave equipment inspection and access to the installer.
                 Write in the requested language.
                 """;
         String userPrompt = "Recipient: " + effectiveRecipient

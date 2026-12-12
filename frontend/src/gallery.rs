@@ -68,6 +68,9 @@ impl Landing {
 
     pub(super) fn select_photo(&mut self, index: usize, cx: &mut Context<Self>) {
         self.photo = index;
+        self.photo_checks_open = false;
+        self.gallery_scroll.set_offset(Default::default());
+        self.pane_scroll[Pane::Photos as usize].set_offset(Default::default());
         if let Some(viewer) = &mut self.enlarged {
             viewer.zoom = 1;
             viewer.scroll.set_offset(Default::default());
@@ -206,17 +209,7 @@ impl Landing {
             .w(px(width))
             .h(px(height))
             .aspect_ratio(width / height)
-            .object_fit(
-                if self.photo == self.visit.cover
-                    && self.wide
-                    && self.pane != Pane::Photos
-                    && reviewing.is_none()
-                {
-                    ObjectFit::Cover
-                } else {
-                    ObjectFit::Contain
-                },
-            )
+            .object_fit(ObjectFit::Contain)
             .relative()
             .left(self.swipe.offset(Surface::Photo, window, cx).x)
             .id("visit-photo")
@@ -242,13 +235,13 @@ impl Landing {
                 .size(px(44.))
                 .rounded_md()
                 .justify_center()
-                .hover(|s| s.bg(rgb(TINT)))
                 .child(icon(arrow, 17., INK))
                 .when(self.adjacent_photo(step).is_none(), |s| {
                     s.opacity(0.3).tab_stop(false).cursor_default()
                 })
                 .when(self.adjacent_photo(step).is_some(), |s| {
-                    s.on_click(cx.listener(move |this, _, _, cx| this.step_photo(step, cx)))
+                    s.hover(|s| s.bg(rgb(TINT)))
+                        .on_click(cx.listener(move |this, _, _, cx| this.step_photo(step, cx)))
                 })
         };
         div()
@@ -343,7 +336,7 @@ impl Landing {
                     .pt_3()
                     .flex()
                     // A long slot name must not push the filmstrip away from the thumb.
-                    .when(compact, |s| s.flex_col().gap(px(2.)).min_h(px(76.)))
+                    .when(compact, |s| s.flex_col().gap(px(2.)).min_h(px(56.)))
                     .when(!compact, |s| s.items_center().gap_2())
                     .child(
                         label(caption, 16., INK)
@@ -353,13 +346,14 @@ impl Landing {
                             .font_weight(FontWeight::SEMIBOLD),
                     )
                     .child(
-                        label(photo.file.clone(), 13., MUTED)
+                        label(self.visit.photo_label(&photo.file), 13., MUTED)
                             .min_w_0()
                             .truncate()
                             .when(!compact, |s| s.max_w(gpui::relative(0.42))),
                     ),
             )
             .child(self.photo_strip(compact, inset, true, cx))
+            .child(self.photo_details(photo, cx).px(px(inset)))
     }
 
     pub(super) fn enlarge_photo(&mut self, win: &mut Window, cx: &mut Context<Self>) {
@@ -466,7 +460,11 @@ impl Landing {
                             .child(arrow(true)),
                     )
                     .when(width > px(600.), |s| {
-                        s.child(label(photo.file.clone(), 14., WHITE).min_w_0().truncate())
+                        s.child(
+                            label(self.visit.photo_label(&photo.file), 14., WHITE)
+                                .min_w_0()
+                                .truncate(),
+                        )
                     })
                     .child(
                         tool("zoom", "Change zoom")
@@ -540,7 +538,7 @@ impl Landing {
                 div()
                     .id(("photo-file", index))
                     .role(Role::Button)
-                    .aria_label(photo.file.clone())
+                    .aria_label(self.visit.photo_label(&photo.file))
                     .aria_selected(active)
                     .focusable()
                     .tab_stop(true)
@@ -554,6 +552,7 @@ impl Landing {
                     .border_color(gpui::transparent_black())
                     .focus_visible(|s| s.border_color(rgb(BLUE)))
                     .when(active, |s| s.bg(rgb(TINT)))
+                    .hover(|s| s.bg(rgb(TINT)))
                     .child(
                         img(photo.image.clone())
                             .size(px(44.))
@@ -567,7 +566,7 @@ impl Landing {
                             .flex_col()
                             .min_w_0()
                             .child(label(self.visit.photo_subject(photo), 14., INK))
-                            .child(label(photo.file.clone(), 12., MUTED)),
+                            .child(label(self.visit.photo_label(&photo.file), 12., MUTED)),
                     )
                     .on_click(cx.listener(move |this, _, _, cx| this.select_photo(index, cx)))
             }))

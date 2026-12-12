@@ -10,5 +10,6 @@ public interface VisitPhotoRepository extends JpaRepository<VisitPhotoEntity, UU
     List<VisitPhotoEntity> findByVisitIdOrderByFilenameAsc(UUID visitId);
     Optional<VisitPhotoEntity> findByIdAndVisitId(UUID id, UUID visitId);
     Optional<VisitPhotoEntity> findByVisitIdAndFilename(UUID visitId, String filename);
+    Optional<VisitPhotoEntity> findFirstByVisitIdAndSha256OrderByCreatedAtAsc(UUID visitId, String sha256);
     long countByVisitId(UUID visitId);
 }

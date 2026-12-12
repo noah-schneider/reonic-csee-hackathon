@@ -21,7 +21,7 @@ class PipelineRunEvents {
         emitter.onTimeout(() -> remove(id, emitter));
         emitter.onError(error -> remove(id, emitter));
         String status = run.getStatus().name().toLowerCase(Locale.ROOT);
-        boolean terminal = run.getStatus() == RunStatus.COMPLETED || run.getStatus() == RunStatus.FAILED;
+        boolean terminal = run.getStatus() != RunStatus.RUNNING && run.getStatus() != RunStatus.QUEUED;
         PipelineStageEvent current = PipelineStageEvent.of(run.getCurrentStage(), status, run.getProgressPercent(),
                 run.getErrorMessage() == null ? "Pipeline " + status : run.getErrorMessage());
         if (!terminal) subscribers.computeIfAbsent(id, ignored -> new HashSet<>()).add(emitter);
