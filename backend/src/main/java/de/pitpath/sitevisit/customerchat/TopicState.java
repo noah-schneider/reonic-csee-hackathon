@@ -27,8 +27,10 @@ public record TopicState(
         return status == Status.ASKED || status == Status.UNCLEAR;
     }
 
+    /** Usable new photos replace earlier ones, which were rejected (e.g. too dark) or the topic would not be open. */
     public TopicState answered(String answer, String quote, List<String> newPhotos) {
-        return new TopicState(id, label, question, photo, Status.ANSWERED, answer, quote, merge(newPhotos), null);
+        List<String> kept = newPhotos == null || newPhotos.isEmpty() ? photos : List.copyOf(newPhotos);
+        return new TopicState(id, label, question, photo, Status.ANSWERED, answer, quote, kept, null);
     }
 
     public TopicState unclear(String answer, String quote, List<String> newPhotos, String reason) {

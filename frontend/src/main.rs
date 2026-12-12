@@ -6,6 +6,7 @@ mod checklist;
 mod checklist_fields;
 mod checklist_navigation;
 mod connection;
+mod customer_chat;
 mod departure;
 mod field_input;
 mod find;

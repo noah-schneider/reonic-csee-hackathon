@@ -316,7 +316,8 @@ public class CustomerChatService {
             }
             boolean badPhotos = !files.isEmpty() && files.stream().allMatch(f -> photos.get(f).unusable());
             if ("answered".equals(u.status()) && !badPhotos && (quote != null || !files.isEmpty())) {
-                out.set(index, topic.answered(u.answer() == null ? "Photo sent" : u.answer(), quote, files));
+                List<String> usable = files.stream().filter(f -> !photos.get(f).unusable()).toList();
+                out.set(index, topic.answered(u.answer() == null ? "Photo sent" : u.answer(), quote, usable));
             } else if ("answered".equals(u.status()) || "unclear".equals(u.status())) {
                 String reason = u.reason();
                 if (badPhotos && (reason == null || !reason.startsWith("Photo too"))) {

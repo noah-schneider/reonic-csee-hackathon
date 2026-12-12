@@ -101,6 +101,9 @@ class CustomerChatIT {
         assertThat(done.path("topics").findValuesAsText("status")).containsOnly("answered");
         assertThat(lastOutbound(done)).startsWith("Vielen Dank, damit haben wir alles");
         assertThat(done.path("followUpRounds").asInt()).isEqualTo(1);
+        // The dark photo was rejected; only the readable one stays attached to the answer.
+        assertThat(topic(done, "Meter reading 1.8.0").path("photos")).hasSize(1);
+        assertThat(topic(done, "Meter reading 1.8.0").path("photos").get(0).asText()).endsWith("-2.jpg");
         String sourceName = done.path("sourceFilename").asText();
         assertThat(sourceName).startsWith("extra/Customer WhatsApp answers, ");
 

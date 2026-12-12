@@ -15,8 +15,9 @@
   html, body { margin: 0; height: 100%; }
   body { background: var(--offwhite); color: var(--offblack); font: 15px/1.4 var(--font); display: flex; flex-direction: column; align-items: center; }
   .demo-banner { width: 100%; max-width: 440px; padding: 10px 16px 8px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
-  .pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; background: var(--warn-bg); color: var(--warn-fg); }
-  .hint { font-size: 12px; color: var(--zinc-500); text-align: right; }
+  .pill { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; background: var(--warn-bg); color: var(--warn-fg); }
+  .hint { font-size: 12px; color: var(--zinc-500); text-align: right; white-space: nowrap; }
+  @media (max-width: 420px) { .hint { display: none; } }
   .phone { width: 100%; max-width: 440px; flex: 1; min-height: 0; display: flex; flex-direction: column; border: 1px solid var(--zinc-200); border-radius: 28px 28px 0 0; overflow: hidden; background: var(--chat-bg); box-shadow: 0 16px 32px -14px rgba(0,0,0,.2); }
   @media (min-height: 760px) and (min-width: 480px) { .phone { max-height: 860px; border-radius: 28px; margin-bottom: 16px; } }
   header { background: #fff; border-bottom: 1px solid var(--zinc-200); padding: 12px 16px; display: flex; gap: 12px; align-items: center; }
@@ -97,10 +98,12 @@
   let files = [];
   let lastSignature = '';
   let language = 'de';
+  let stick = true;
   const sentFunding = (() => { try { return JSON.parse(sessionStorage.getItem('funding-' + id) || '{}'); } catch { return {}; } })();
   const remember = () => { try { sessionStorage.setItem('funding-' + id, JSON.stringify(sentFunding)); } catch {} };
 
-  const fmt = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const locale = () => (language === 'de' ? 'de-DE' : 'en-GB');
+  const fmt = (iso) => new Date(iso).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' });
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
   function render(view) {
@@ -114,11 +117,16 @@
     lastSignature = signature;
     const atBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 80;
     chat.replaceChildren();
-    if (view.messages.length) chat.append(el('div', 'day', new Date(view.messages[0].at).toLocaleDateString()));
+    if (view.messages.length) chat.append(el('div', 'day', new Date(view.messages[0].at).toLocaleDateString(locale())));
     for (const m of view.messages) {
       // Installer messages arrive on the left; the customer's own messages are on the right.
       const bubble = el('div', 'msg ' + (m.direction === 'outbound' ? 'in' : 'out'));
-      for (const url of m.photoUrls || []) { const img = el('img'); img.src = url; img.alt = 'Photo'; bubble.append(img); }
+      for (const url of m.photoUrls || []) {
+        const img = el('img'); img.alt = 'Photo';
+        // Photos load after the scroll position is set; keep the newest message in view.
+        img.addEventListener('load', () => { if (stick) chat.scrollTop = chat.scrollHeight; });
+        img.src = url; bubble.append(img);
+      }
       if (m.text) bubble.append(document.createTextNode(m.text));
       else if (m.fundingReply) {
         const local = sentFunding[m.id];
@@ -132,7 +140,8 @@
     if (view.status === 'completed' || view.status === 'closed') {
       chat.append(el('div', 'status', 'Demo: conversation finished'));
     }
-    if (atBottom || view.typing) chat.scrollTop = chat.scrollHeight;
+    stick = atBottom || view.typing;
+    if (stick) chat.scrollTop = chat.scrollHeight;
   }
 
   async function poll() {
