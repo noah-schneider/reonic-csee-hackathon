@@ -65,7 +65,7 @@ public class VisitMediaController {
     }
 
     @PutMapping("/photos/{photoId}/marks")
-    @Operation(summary = "Save commented rectangles without modifying the photo")
+    @Operation(summary = "Save rectangles and freehand outlines without modifying the photo")
     public VisitPhotoResponse markPhoto(@PathVariable UUID visitId, @PathVariable UUID photoId,
                                         @Valid @RequestBody PhotoMarksRequest request) {
         return photos.saveMarks(visitId, photoId, request);

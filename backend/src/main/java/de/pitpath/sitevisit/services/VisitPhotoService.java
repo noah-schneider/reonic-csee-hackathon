@@ -151,7 +151,7 @@ public class VisitPhotoService {
         var photo = photos.findByIdAndVisitId(photoId, visitId)
                 .orElseThrow(() -> new ResourceNotFoundException("Visit photo not found"));
         if (!request.marks().stream().allMatch(Mark::withinPhoto)) {
-            throw new BadRequestException("Each rectangle must be inside the photo");
+            throw new BadRequestException("Choose a non-empty area entirely inside the photo");
         }
         // Repeating a completed write is safe, even after a lost response.
         if (marks(photo).equals(request.marks())) return photoResponse(photo);

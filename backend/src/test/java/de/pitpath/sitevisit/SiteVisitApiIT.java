@@ -513,6 +513,49 @@ class SiteVisitApiIT {
         mvc.perform(delete(path)).andExpect(status().isNoContent());
     }
 
+    @Test
+    void lasso05PreservesSlantedPointsAlongsideExistingRectanglesAcrossEditsAndReplacement() throws Exception {
+        String path = newPhotoVisit();
+        var id = attachPhoto(path, "roof.png", "Garage.png", image());
+        String route = path + "/photos/" + id;
+        String link = route + "/marks";
+        String points = """
+                [{"x":0.1,"y":0.2},{"x":0.5,"y":0.1},{"x":0.9,"y":0.4},{"x":0.3,"y":0.6}]
+                """.strip();
+        String mixed = """
+                {"expectedVersion":0,"marks":[
+                 {"x":0.25,"y":0.4,"width":0.1,"height":0.2,"comment":"Hinge"},
+                 {"x":0.1,"y":0.1,"width":0.8,"height":0.5,"comment":"Standing seams","points":%s}]}
+                """;
+        for (String invalid : List.of("[]", "[null,null,null]",
+                "[{\"x\":0.1,\"y\":0.1},{\"x\":0.9,\"y\":0.6}]",
+                "[{\"x\":0.1,\"y\":0.1},{\"x\":0.5,\"y\":0.35},{\"x\":0.9,\"y\":0.6}]",
+                points.replace("0.9", "1.1"), points.replace("0.3", "-0.2"),
+                points.replace("0.9", "0.8"), points.replace("0.5", "null"),
+                "[" + "{\"x\":0.1,\"y\":0.1},".repeat(256) + points.substring(1))) {
+            mvc.perform(put(link).contentType(MediaType.APPLICATION_JSON).content(mixed.formatted(invalid)))
+                    .andExpect(status().isBadRequest());
+        }
+        String payload = mixed.formatted(points);
+        for (int attempt = 0; attempt < 2; attempt++) {
+            mvc.perform(put(link).contentType(MediaType.APPLICATION_JSON).content(payload))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(1))
+                    .andExpect(jsonPath("$.marks[0].points").doesNotExist())
+                    .andExpect(jsonPath("$.marks[1].points.length()").value(4));
+        }
+        String revised = payload.replace("0.3,", "0.32,").replace("Standing seams", "Roof edge");
+        mvc.perform(put(link).contentType(MediaType.APPLICATION_JSON).content(revised)).andExpect(status().isConflict());
+        mvc.perform(put(link).contentType(MediaType.APPLICATION_JSON).content(revised.replace("Version\":0", "Version\":1")))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.marksVersion").value(2));
+        String copy = attachPhoto(path, "other.png", "Copy.png", image());
+        mvc.perform(delete(route).param("version", usage(route).path("version").asText()).param("replacementId", copy))
+                .andExpect(status().isOk());
+        var saved = body(mvc.perform(get(path + "/checklist")).andExpect(status().isOk()).andReturn());
+        assertThat(saved.path("photos").get(0).path("marks")).isEqualTo(json.readTree(revised).path("marks"));
+        mvc.perform(get(path + "/photos/" + copy + "/content")).andExpect(content().bytes(image()));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
     private String attachPhoto(String path, String key, String label, byte[] bytes) throws Exception {
         var saved = body(mvc.perform(multipart(path + "/photos").file(
                 new MockMultipartFile("file", key, "image/png", bytes)).param("sourceFilename", label))
