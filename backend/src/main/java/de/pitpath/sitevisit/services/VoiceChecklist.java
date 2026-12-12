@@ -9,6 +9,7 @@ import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.repositories.ItemOverrideRepository;
 import de.pitpath.sitevisit.repositories.VisitRepository;
 import de.pitpath.sitevisit.requests.FollowUpRequest;
+import de.pitpath.sitevisit.requests.ItemReminder;
 import java.time.Instant;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
@@ -37,7 +38,7 @@ public class VoiceChecklist {
     public record Brief(String customer, List<Field> fields, List<String> customerQuestions,
                         List<String> specialistChecks, List<ChecklistFlag> flags) {}
     public record Edit(String id, List<String> values, String quote) {}
-    public record Previous(FilledItem answer, boolean locked, UUID turn, String original) {}
+    public record Previous(FilledItem answer, boolean locked, UUID turn, String original, ItemReminder reminder) {}
     public record Turn(UUID visit, UUID token, Map<String, Previous> previous, Map<String, FilledItem> hidden) {}
     public record Result(Turn undo, List<String> changed, List<String> skipped) {}
 
@@ -148,7 +149,9 @@ public class VoiceChecklist {
                 skipped.add(field.label());
                 continue;
             }
-            previous.put(field.id(), new Previous(prior, row.getId() != null, row.getVoiceTurn(), row.getOriginalItemJson()));
+            previous.put(field.id(), new Previous(prior, row.getId() != null, row.getVoiceTurn(), row.getOriginalItemJson(),
+                    visit.reminders().get(field.id())));
+            visit.remind(field.id(), null);
             if (row.getId() == null) {
                 row.setVisitId(id);
                 row.setItemId(field.id());
@@ -191,6 +194,9 @@ public class VoiceChecklist {
             if (row == null || !turn.token().equals(row.getVoiceTurn())) {
                 skipped.add(label);
                 return;
+            }
+            if (prior.reminder() != null && !visit.reminders().containsKey(key)) {
+                visit.remind(key, prior.reminder());
             }
             if (prior.locked()) {
                 row.setOriginalItemJson(prior.original());

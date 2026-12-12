@@ -8,7 +8,10 @@ import de.pitpath.sitevisit.checklist.ChecklistModels.IndexedItem;
 import de.pitpath.sitevisit.checklist.ChecklistModels.ValidationIssue;
 import de.pitpath.sitevisit.entities.ItemOverrideEntity;
 import de.pitpath.sitevisit.entities.VisitEntity;
+import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.enums.RunStatus;
+import de.pitpath.sitevisit.requests.ItemReminder;
+import de.pitpath.sitevisit.repositories.VisitPhotoRepository;
 import de.pitpath.sitevisit.exceptions.types.BadRequestException;
 import de.pitpath.sitevisit.exceptions.types.ConflictException;
 import de.pitpath.sitevisit.exceptions.types.ResourceNotFoundException;
@@ -34,6 +37,27 @@ public class VisitOverrideService {
     private final VisitChecklistState state;
     private final PipelineRunRepository runs;
     private final VisitChecklistService checklistView;
+    private final VisitPhotoRepository photos;
+
+    @Transactional
+    public VisitChecklistResponse remind(UUID id, String itemId, ItemReminder reminder) {
+        VisitEntity visit = visits.lock(id);
+        var template = templates.read(templates.get(visit.getChecklistTemplateId()));
+        var indexed = engine.indexById(template).get(itemId);
+        if (indexed == null || !indexed.item().isFillable()) {
+            throw new ResourceNotFoundException("Fillable checklist item not found");
+        }
+        if (reminder != null) {
+            if (reminder.reason() == ItemReminder.Reason.CHECK_PHOTO && reminder.photo() == null) {
+                throw new BadRequestException("Choose a photo to check");
+            }
+            if (reminder.photo() != null && photos.findByVisitIdAndFilename(id, reminder.photo()).isEmpty()) {
+                throw new BadRequestException("Choose a photo from this visit");
+            }
+        }
+        visit.remind(itemId, reminder);
+        return checklistView.checklist(visit);
+    }
 
     @Transactional
     public VisitChecklistResponse override(UUID id, String itemId, ItemOverrideRequest request) {
@@ -60,6 +84,7 @@ public class VisitOverrideService {
         entry.setEvidenceJson(value.evidence() == null ? null : json.write(value.evidence()));
         entry.setNote(value.note());
         overrides.saveAndFlush(entry);
+        if (value.status() == FillStatus.FILLED) visit.remind(itemId, null);
         FilledChecklist updated = state.apply(checklist, json.filled(visit.getFilledChecklistJson()), state.locked(id));
         visit.setFilledChecklistJson(json.write(updated));
         visits.save(visit);

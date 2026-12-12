@@ -193,6 +193,30 @@ class SiteVisitApiIT {
     }
 
     @Test
+    void remindersStayOpenWithoutLockingAndClearWithTheAnswer() throws Exception {
+        var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"title\":\"Follow-up visit\"}")).andExpect(status().isCreated()).andReturn());
+        String path = API + "/visits/" + visit.path("id").asText();
+        String field = path + "/items/" + PROPERTY;
+        String note = field + "/reminder";
+        var before = body(mvc.perform(get(path + "/checklist/export")).andReturn());
+        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"ASK_CUSTOMER\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.lockedOverrides").isEmpty());
+        mvc.perform(get(path + "/checklist"))
+                .andExpect(jsonPath("$.fieldReminders['" + PROPERTY + "'].reason").value("ASK_CUSTOMER"));
+        assertThat(body(mvc.perform(get(path + "/checklist/export")).andReturn())).isEqualTo(before);
+        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"reason\":\"CHECK_PHOTO\",\"photo\":\"outside.jpg\"}")).andExpect(status().isBadRequest());
+        mvc.perform(delete(note)).andExpect(status().isOk()).andExpect(jsonPath("$.fieldReminders").isEmpty());
+        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"NO_ACCESS\"}"))
+                .andExpect(status().isOk());
+        mvc.perform(patch(field).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"status\":\"filled\",\"value\":\"Single-family house\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.fieldReminders").isEmpty());
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
     void whatsappDraftUsesOnlySelectedOpenQuestionsAndNeverRepeatsAnAnsweredRequest() throws Exception {
         var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
                 .content("""

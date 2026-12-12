@@ -2,6 +2,9 @@ package de.pitpath.sitevisit.entities;
 
 import de.pitpath.sitevisit.entities.base.BaseEntity;
 import de.pitpath.sitevisit.requests.VisitDetails;
+import de.pitpath.sitevisit.requests.ItemReminder;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import jakarta.persistence.Column;
@@ -45,6 +48,22 @@ public class VisitEntity extends BaseEntity {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(columnDefinition = "jsonb")
     private VisitDetails details;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "field_reminders", columnDefinition = "jsonb")
+    private Map<String, ItemReminder> fieldReminders;
+
+    public Map<String, ItemReminder> reminders() {
+        return fieldReminders == null ? Map.of() : Map.copyOf(fieldReminders);
+    }
+
+    public void remind(String field, ItemReminder reminder) {
+        if (fieldReminders == null && reminder == null) return;
+        var next = new LinkedHashMap<>(reminders());
+        if (reminder == null) next.remove(field);
+        else next.put(field, reminder);
+        fieldReminders = next;
+    }
 
     @Column(name = "latest_run_id")
     private UUID latestRunId;

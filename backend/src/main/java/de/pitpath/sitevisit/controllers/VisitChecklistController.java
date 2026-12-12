@@ -5,6 +5,7 @@ import de.pitpath.sitevisit.constants.AppUrls;
 import de.pitpath.sitevisit.pipeline.PipelineModels.FollowUpDraft;
 import de.pitpath.sitevisit.requests.FollowUpRequest;
 import de.pitpath.sitevisit.requests.ItemOverrideRequest;
+import de.pitpath.sitevisit.requests.ItemReminder;
 import de.pitpath.sitevisit.responses.VisitChecklistResponse;
 import de.pitpath.sitevisit.services.VisitChecklistService;
 import de.pitpath.sitevisit.services.VisitOverrideService;
@@ -43,6 +44,19 @@ public class VisitChecklistController {
     @Operation(summary = "Export the filled checklist in visualizer format")
     public FilledChecklist export(@PathVariable UUID visitId) {
         return checklist.exportChecklist(visitId);
+    }
+
+    @PutMapping("/items/{itemId}/reminder")
+    @Operation(summary = "Mark a field for follow-up without locking or answering it")
+    public VisitChecklistResponse remind(@PathVariable UUID visitId, @PathVariable String itemId,
+                                         @Valid @RequestBody ItemReminder reminder) {
+        return answers.remind(visitId, itemId, reminder);
+    }
+
+    @DeleteMapping("/items/{itemId}/reminder")
+    @Operation(summary = "Clear a follow-up without changing the answer")
+    public VisitChecklistResponse clearReminder(@PathVariable UUID visitId, @PathVariable String itemId) {
+        return answers.remind(visitId, itemId, null);
     }
 
     @PatchMapping("/items/{itemId}")
