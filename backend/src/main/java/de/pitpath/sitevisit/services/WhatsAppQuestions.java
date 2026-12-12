@@ -10,6 +10,10 @@ import de.pitpath.sitevisit.exceptions.types.BadRequestException;
 import de.pitpath.sitevisit.exceptions.types.ConflictException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -22,6 +26,7 @@ public class WhatsAppQuestions {
 
     public record Question(String id, String label, @JsonIgnore String english, @JsonIgnore String german) {
         public String text(boolean de) { return de ? german : english; }
+        public boolean concernsAuthorization() { return label.startsWith("Power of attorney"); }
     }
 
     /** These links are for the installer. Their labels and IDs never become questions. */
@@ -37,7 +42,7 @@ public class WhatsAppQuestions {
                 if (ids.contains(question.id())) selected.add(question);
             }
             if (selected.size() != ids.size() || (requestVisitTime && siteChecks.isEmpty())) {
-            throw new ConflictException("The selected questions have changed. Check your selection and try again.");
+                throw new ConflictException("The selected questions have changed. Check your selection and try again.");
             }
             if (requestVisitTime) selected.add(VISIT_TIME);
             return selected;
@@ -78,9 +83,9 @@ public class WhatsAppQuestions {
             new Topic("Meter number", "Meter number",
                     "Could you send me your electricity meter number?",
                     "Könnten Sie mir Ihre Stromzählernummer schicken?"),
-            new Topic("Photo or file of the power of attorney", "Power of attorney",
-                    "Could you send me a copy of the signed power of attorney?",
-                    "Könnten Sie mir eine Kopie der unterschriebenen Vollmacht schicken?"),
+            new Topic("Photo or file of the power of attorney", "Power of attorney · check status",
+                    "Have you already signed the power of attorney, or should we send it to you to sign?",
+                    "Haben Sie die Vollmacht bereits unterschrieben oder dürfen wir sie Ihnen zur Unterschrift zusenden?"),
             new Topic("When should the project be carried out?", "Preferred timing",
                     "When would you like the installation to take place?",
                     "Wann würde Ihnen die Installation am besten passen?"),
@@ -119,6 +124,39 @@ public class WhatsAppQuestions {
                     "Is there anything else you’d like us to consider?", "Haben Sie noch weitere Wünsche für die Planung?"));
 
     public Options available(Checklist checklist, FilledChecklist filled) {
+        return available(checklist, filled, List.of());
+    }
+
+    // Resolve the intent locally. The text service must never see the source
+    // material, and absence of an attachment is not evidence of a signature.
+    private static final Pattern UNSIGNED = Pattern.compile(
+            "\\b(?:nicht|nie|keine?|not|never|yet to|haven['’]t|hasn['’]t|didn['’]t)\\b.{0,50}\\b(?:unterschr\\w*|unterzeich\\w*|sign(?:ed)?)\\b"
+            + "|\\b(?:unsigned|unsigniert|unterschrift fehlt|noch zu unterschreiben|signature pending)\\b");
+    private static final Pattern SIGNED = Pattern.compile(
+            "\\b(?:bereits|schon|wurde|habe ich|ist) (?:unterschrieben|unterzeichnet)\\b"
+            + "|\\b(?:already|have|has been|was|is) signed\\b");
+
+    private static Topic authorization(Topic fallback, FilledChecklist filled, List<String> transcript) {
+        var statements = Stream.concat(transcript.stream(),
+                Stream.concat(filled.flags() == null ? Stream.empty() : filled.flags().stream().map(f -> f.text()),
+                        filled.items().values().stream().map(a -> a.note())))
+                .filter(Objects::nonNull).flatMap(line -> Stream.of(line.split("(?<=[.!?])|\\n")))
+                .filter(line -> !line.stripTrailing().endsWith("?"))
+                .map(line -> line.toLowerCase(Locale.ROOT).replaceAll("\\s+", " "))
+                .filter(line -> line.contains("vollmacht") || line.contains("power of attorney"))
+                .toList();
+        boolean absent = statements.stream().anyMatch(line -> UNSIGNED.matcher(line).find());
+        boolean present = statements.stream().anyMatch(line -> !UNSIGNED.matcher(line).find() && SIGNED.matcher(line).find());
+        if (absent == present) return fallback;
+        if (absent) return new Topic(fallback.title(), "Power of attorney · offer to send",
+                "May we send you the power of attorney to sign?",
+                "Dürfen wir Ihnen die Vollmacht zur Unterschrift zusenden?");
+        return new Topic(fallback.title(), "Power of attorney · request copy",
+                "Could you send me a copy of the signed power of attorney?",
+                "Könnten Sie mir eine Kopie der unterschriebenen Vollmacht schicken?");
+    }
+
+    public Options available(Checklist checklist, FilledChecklist filled, List<String> transcript) {
         var hidden = engine.hiddenItemIds(checklist, filled);
         var items = engine.indexAllItems(checklist).stream()
                 .filter(i -> i.item().isFillable() && !hidden.contains(i.item().id())).toList();
@@ -129,9 +167,11 @@ public class WhatsAppQuestions {
             // The same birth date can appear in both trades. Ask once, and never ask again if known.
             if (fields.stream().anyMatch(id -> filled.items().containsKey(id)
                     && filled.items().get(id).status() == FillStatus.FILLED)) continue;
+            Topic intent = topic.title().equals("Photo or file of the power of attorney")
+                    ? authorization(topic, filled, transcript) : topic;
             fields.stream().filter(id -> !filled.items().containsKey(id)
                     || filled.items().get(id).status() != FillStatus.NOT_APPLICABLE).findFirst()
-                    .ifPresent(id -> result.add(new Question(id, topic.label(), topic.en(), topic.de())));
+                    .ifPresent(id -> result.add(new Question(id, intent.label(), intent.en(), intent.de())));
         }
         var checks = new ArrayList<SiteCheck>();
         for (var index : items) {
