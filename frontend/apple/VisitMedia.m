@@ -367,6 +367,7 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
 
 - (void)pickDocument {
     self.mode = @"picking";
+    self.captureField = @"";
     NSArray *types = @[UTTypeImage, UTTypePDF, UTTypeText, UTTypeJSON, UTTypeAudio, UTTypeMPEG4Movie, [UTType typeWithFilenameExtension:@"webm"]];
 #if TARGET_OS_IOS
     UIViewController *vc = [self presenter];
@@ -387,8 +388,61 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     }];
 #endif
 }
+// Floor plans are attached as files, never imported as visit photos.
+- (void)attachFloorPlan:(NSURL *)url {
+    if (!url) {
+        [self idle:@""];
+        return;
+    }
+    self.mode = @"saving";
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        BOOL scoped = [url startAccessingSecurityScopedResource];
+        NSNumber *size = nil;
+        [url getResourceValue:&size forKey:NSURLFileSizeKey error:NULL];
+        NSURL *copy = [[NSURL fileURLWithPath:NSTemporaryDirectory()] URLByAppendingPathComponent:NSUUID.UUID.UUIDString];
+        BOOL large = size.longLongValue > 15 * 1024 * 1024;
+        BOOL ok = !large && [NSFileManager.defaultManager copyItemAtURL:url toURL:copy error:NULL];
+        if (scoped) [url stopAccessingSecurityScopedResource];
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (ok) {
+                self.temporaryAttachment = copy;
+                self.attachment = @{@"name":url.lastPathComponent, @"preview":copy.path, @"photo":@"", @"kind":@"floorplan"};
+            }
+            [self idle:ok ? @"" : large ? @"Choose a floor plan under 15 MB." : @"Unable to read this file."];
+        });
+    });
+}
+
+- (void)pickFloorPlan {
+    self.mode = @"picking";
+    self.captureField = @"floorplan";
+    NSArray *types = @[UTTypeSVG, UTTypePNG, UTTypeJPEG];
+#if TARGET_OS_IOS
+    UIViewController *vc = [self presenter];
+    if (!vc) {
+        [self idle:@"Files could not open."];
+        return;
+    }
+    UIDocumentPickerViewController *picker = [[UIDocumentPickerViewController alloc]
+        initForOpeningContentTypes:types asCopy:YES];
+    picker.delegate = self;
+    [vc presentViewController:picker animated:YES completion:nil];
+    picker.presentationController.delegate = self;
+#else
+    NSOpenPanel *panel = NSOpenPanel.openPanel;
+    panel.allowedContentTypes = types;
+    [panel beginWithCompletionHandler:^(NSModalResponse result) {
+        [self attachFloorPlan:result == NSModalResponseOK ? panel.URL : nil];
+    }];
+#endif
+}
 #if TARGET_OS_IOS
 - (void)documentPicker:(UIDocumentPickerViewController *)controller didPickDocumentsAtURLs:(NSArray<NSURL *> *)urls {
+    if ([self.captureField isEqual:@"floorplan"]) {
+        self.captureField = @"";
+        [self attachFloorPlan:urls.firstObject];
+        return;
+    }
     [self attachDocument:urls.firstObject];
 }
 - (void)documentPickerWasCancelled:(UIDocumentPickerViewController *)controller {
@@ -512,6 +566,7 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     if ([action isEqual:@"transcribe"] && [[self.clips valueForKey:@"id"] containsObject:item])
         [self transcribe:item];
     if ([action isEqual:@"document"]) [self pickDocument];
+    if ([action isEqual:@"floorplan"]) [self pickFloorPlan];
     if ([action isEqual:@"consume"]) {
         self.attachment = nil;
         if (self.temporaryAttachment)

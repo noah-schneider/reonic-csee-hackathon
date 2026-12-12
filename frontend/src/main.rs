@@ -10,6 +10,7 @@ mod customer_reported;
 mod departure;
 mod field_input;
 mod find;
+mod floor_plan;
 mod follow_up;
 mod gallery;
 mod gestures;
@@ -131,6 +132,7 @@ struct Landing {
     photo_focus: FocusHandle,
     strip_scroll: ScrollHandle,
     pane_scroll: [ScrollHandle; 4],
+    floor_plan: floor_plan::FloorPlanState,
 }
 
 fn label(text: impl Into<SharedString>, size: f32, color: u32) -> Div {
@@ -283,6 +285,7 @@ impl Landing {
             photo_focus: cx.focus_handle().tab_stop(true),
             strip_scroll: ScrollHandle::new(),
             pane_scroll: Default::default(),
+            floor_plan: Default::default(),
         };
         view.load_visit(media::preferred_visit(), cx);
         cx.observe_window_activation(window, |this, window, cx| {
@@ -1137,12 +1140,14 @@ impl Render for Landing {
             .when_some(self.enlarged.as_ref(), |s, viewer| {
                 s.child(self.viewer(viewer, window, cx))
             })
+            .children(self.floor_plan_viewer(window, cx))
             .into_any_element()
     }
 }
 
 fn run() {
     gpui_platform::application()
+        .with_assets(floor_plan::SvgFonts)
         .with_quit_mode(gpui::QuitMode::LastWindowClosed)
         .run(|cx: &mut App| {
             cx.text_system()

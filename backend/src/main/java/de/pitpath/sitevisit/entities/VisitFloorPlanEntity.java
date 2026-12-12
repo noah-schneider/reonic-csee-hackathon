@@ -1,0 +1,43 @@
+package de.pitpath.sitevisit.entities;
+
+import de.pitpath.sitevisit.entities.base.BaseEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import java.util.UUID;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+/** A floor plan or sketch attached to a visit. Never part of the photo analysis. */
+@Getter
+@Setter
+@NoArgsConstructor
+@Entity
+@Table(name = "visit_floor_plans")
+public class VisitFloorPlanEntity extends BaseEntity {
+
+    @Column(name = "visit_id", nullable = false)
+    private UUID visitId;
+
+    @Column(name = "filename", nullable = false)
+    private String filename;
+
+    @Column(name = "content_type", nullable = false, length = 128)
+    private String contentType;
+
+    @Column(name = "size_bytes", nullable = false)
+    private long sizeBytes;
+
+    @Column(name = "sha256", nullable = false, length = 64)
+    private String sha256;
+
+    @Column(name = "storage_key", nullable = false, length = 512)
+    private String storageKey;
+
+    @Column(name = "width")
+    private Integer width;
+
+    @Column(name = "height")
+    private Integer height;
+}

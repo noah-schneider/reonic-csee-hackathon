@@ -37,6 +37,28 @@ to limit it to those visits. It checks the date, title and transcript before
 updating metadata. It skips unimported visits and cases without appointment
 metadata, preserves existing scheduling values and leaves pipeline runs and media alone.
 
+### Floor plans
+
+A visit can hold any number of uploaded floor plans or sketches. They live in their own table (`visit_floor_plans`, migration V8), so photo analysis, checklist runs and the photo list never see them. There is no measurement or 3D processing.
+
+| Method | Path | Result |
+| --- | --- | --- |
+| `GET` | `/api/v1/visits/{visitId}/floor-plans` | Plans of the visit, oldest first. 404 if the visit does not exist. |
+| `POST` | `/api/v1/visits/{visitId}/floor-plans` | Multipart field `file`. 201 with the plan. |
+| `GET` | `/api/v1/visits/{visitId}/floor-plans/{planId}/content` | The original bytes with `Content-Type` `image/svg+xml`, `image/png` or `image/jpeg`. Supports `ETag` / `If-None-Match`. |
+| `DELETE` | `/api/v1/visits/{visitId}/floor-plans/{planId}` | 204. Removes the row and the stored file. |
+
+Each plan returns `id`, `filename`, `contentType`, `sizeBytes`, `sha256`, `width`, `height`, `contentUrl` and `createdAt`. `width` and `height` are pixels for PNG and JPEG and the SVG's own size (from `width`/`height`, else the `viewBox`). Either can be `null` for an SVG without a usable size.
+
+Uploads are limited to 15 MB, and PNG and JPEG images to 8192 pixels per side. The type is detected from the bytes, not from the filename or the multipart content type. SVGs must have an `<svg>` root and no DOCTYPE, `<script>`, `on*` attributes or `javascript:` links. Otherwise the API returns 400 with a message the app shows as is. Uploading the same bytes again to the same visit returns the existing plan. The content endpoint sends `X-Content-Type-Options: nosniff` and a sandboxed `Content-Security-Policy`, so opening an SVG directly in a browser runs no script. Deleting a visit deletes its plans.
+
+For a handover document or export, call the list endpoint and fetch each `contentUrl` relative to the API origin. SVGs can be embedded unchanged. Use `width`/`height` for layout.
+
+```sh
+curl -F file=@../docs/samples/floorplan-sample.svg http://127.0.0.1:8080/api/v1/visits/$VISIT/floor-plans
+curl http://127.0.0.1:8080/api/v1/visits/$VISIT/floor-plans
+```
+
 ## Coolify production
 
 Use the Dockerfile build pack on branch `main` with repository root

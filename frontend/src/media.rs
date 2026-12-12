@@ -16,6 +16,9 @@ pub struct Attachment {
     pub name: String,
     pub preview: String,
     pub photo: String,
+    /// "floorplan" for a floor plan upload, otherwise a visit source.
+    #[serde(default)]
+    pub kind: String,
 }
 impl Media {
     pub fn can_save(&self) -> bool {

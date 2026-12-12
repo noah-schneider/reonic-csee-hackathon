@@ -338,6 +338,7 @@ impl Landing {
                         .child(self.photo_strip(true, 4., false, cx)),
                 )
             })
+            .child(self.floor_plan_section(cx))
             .children(
                 self.visit
                     .documents
