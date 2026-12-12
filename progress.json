@@ -49,12 +49,12 @@
     {
       "name": "End-to-end demo",
       "confidence": 0.68,
-      "note": "With nine photos already uploaded, submitting the case 02 transcript in the app automatically completed 26/26 required tasks from cache. Uncached uploads saved but could not be analyzed on the cache-only API. Docker scored and validated 55/55 visits. Matched 333/394 key checks and 1,224/1,364 applicable answers. Of 140 mismatches, 76 were filled, 34 needed review, 11 flagged a conflict and 19 were missing."
+      "note": "With nine photos already uploaded, submitting the case 02 transcript in the app automatically completed 26/26 required tasks from cache. Uncached uploads saved but could not be analyzed on the cache-only API. Docker scored and validated 55/55 visits. Matched 333/394 key checks and 1,224/1,364 applicable answers. Of 140 mismatches, 76 were filled, 34 needed review, 11 flagged a conflict and 19 were missing. On integrate/features (all five feature branches merged), a fresh-database run covered the visit overview, floor plans, offers, the WhatsApp survey from draft to answers received, and the handover link and PDF. The checklist was seeded from expected.json because the pipeline had no cache entry for this version."
     },
     {
       "name": "Planner handover and paperwork",
       "confidence": 0.5,
-      "note": "Share link, HTML and 3–4 page A4 PDF rendered for all 5 local visits; 20 backend tests cover assembly, token revocation and never-guessed grid fields. Promises are found by keyword rules. Without photo OCR the meter readings stay at Check. Paperwork rules as of 12 Dec 2026 need a final check."
+      "note": "Share link, HTML and A4 PDF rendered for all 5 local visits. On integrate/features the handover now shows real floor plans (SVG and PNG, also in the PDF), offers the customer wants with a rough total, and only the KfW funding total. Tests check that the income band and survey answers never reach the JSON, page or PDF. One end-to-end visit on a fresh database showed all three sections. The customer-reported marker shares its 16-item list with the app. Promises are found by keyword rules. Paperwork rules as of 12 Dec 2026 need a final check."
     }
   ],
   "items": {
