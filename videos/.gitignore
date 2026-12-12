@@ -1,0 +1,10 @@
+# Publish only the share copy of One More Look, its captions and credits.
+/*
+!/.gitignore
+!/site-visit/
+/site-visit/*
+!/site-visit/renders/
+/site-visit/renders/*
+!/site-visit/renders/One-More-Look-Share.mp4
+!/site-visit/renders/One-More-Look-Share.srt
+!/site-visit/renders/One-More-Look-Share.md
