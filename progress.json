@@ -101,12 +101,12 @@
     "c492d8da-7a50-4054-b0ee-6a3420847abf": {
       "label": "PV: Building and scaffolding › More information about the building",
       "confidence": 0.34,
-      "note": "Matched 15/17 applicable checks. Two filled notes differed. There were 21 extra answers and two additional requests for review. A voice integration test saved and undid a quoted roof access route together with a separate scaffolding answer."
+      "note": "Matched 15/17 applicable checks. Two filled notes differed. There were 21 extra answers and two additional requests for review. A voice integration test saved and undid a quoted roof access route together with a separate scaffolding answer. 16 adds an optional obstacle clue for human review, tested with a stub only."
     },
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "label": "PV: Roof planning › Photos of the roof surfaces",
       "confidence": 0.68,
-      "note": "Matched 28/40 applicable checks. Six filled photo sets differed and six went to review. Visit 48 asked for confirmation of an extra roof face."
+      "note": "Matched 28/40 applicable checks. Six filled photo sets differed and six went to review. Visit 48 asked for confirmation of an extra roof face. 16 adds an optional roof shape clue for human review, tested with a stub only."
     },
     "faf31360-166e-49e0-b2e1-0448c2138fc5": {
       "label": "PV: Roof planning › Roof pitch",
@@ -116,7 +116,7 @@
     "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b": {
       "label": "PV: Roof planning › Tile type",
       "confidence": 0.68,
-      "note": "Matched 29/33 applicable checks. Two conflicts and two review requests differed. Five additional fields went to review and one was filled."
+      "note": "Matched 29/33 applicable checks. Two conflicts and two review requests differed. Five additional fields went to review and one was filled. 16 adds an optional covering clue for human review, tested with a stub only."
     },
     "8386b490-4831-4fd2-b8b1-2b2029872d15": {
       "label": "PV: Roof planning › Photo of a roof tile",
@@ -246,7 +246,7 @@
     "95a7efc3-2acd-4307-a42a-d973f618f6bc": {
       "label": "PV system › Property type",
       "confidence": 0.74,
-      "note": "Matched 38/40 applicable checks. Visits 32 and 40 left property type missing. Visit 40 previously matched. Both new original checks matched. The one repeated field was incorrectly excluded on the replacement view."
+      "note": "Matched 38/40 applicable checks. Visits 32 and 40 left property type missing. Visit 40 previously matched. Both new original checks matched. The one repeated field was incorrectly excluded on the replacement view. 16 adds an optional building clue for human review, tested with a stub only."
     },
     "bbb6898c-dffd-44d9-8e06-a42e5643d9de": {
       "label": "PV system › Meters need merging?",

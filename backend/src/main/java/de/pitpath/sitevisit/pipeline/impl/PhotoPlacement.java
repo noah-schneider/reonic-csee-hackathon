@@ -264,9 +264,44 @@ final class PhotoPlacement {
                     confirmed.add(defect);
                 }
             }
-            checks.put(photo.filename(), new SeriesCheck(List.copyOf(defects), List.copyOf(confirmed)));
+            var stats = photo.pixelStats();
+            boolean clearView = defects.isEmpty() && photo.usable() && !photo.distractor()
+                    && photo.duplicateOf() == null && (stats == null
+                    || !stats.likelyBlurry() && !stats.likelyDark() && !stats.exactDuplicate());
+            List<ProjectHint> hints = clearView ? projectHints(result.path("project_hints"), i) : List.of();
+            checks.put(photo.filename(), new SeriesCheck(List.copyOf(defects), List.copyOf(confirmed), hints));
         }
         return Map.copyOf(checks);
+    }
+
+    private static final Pattern MEASUREMENT = Pattern.compile(
+            "(?iu)°|%|\\d\\s*(?:degrees?|grad|percent|prozent|mm|cm|m²?|meters?|metres?|feet|ft)\\b");
+
+    // Optional suggestions must never discard a valid placement or a quality result.
+    private static List<ProjectHint> projectHints(JsonNode candidates, int index) {
+        if (!candidates.isArray()) return List.of();
+        var hints = new EnumMap<ProjectFeature, ProjectHint>(ProjectFeature.class);
+        var ambiguous = EnumSet.noneOf(ProjectFeature.class);
+        for (var candidate : candidates) {
+            var source = candidate.path("photo");
+            if (!source.isIntegralNumber() || !source.canConvertToInt() || source.intValue() != index) continue;
+            var kind = Arrays.stream(ProjectFeature.values())
+                    .filter(k -> k.name().equals(candidate.path("kind").textValue())).findFirst().orElse(null);
+            var value = shortLabel(candidate.path("value"), 60);
+            var clue = shortLabel(candidate.path("clue"), 160);
+            if (kind == null || value.isEmpty() || clue.isEmpty() || value.equalsIgnoreCase(clue)
+                    || MEASUREMENT.matcher(value).find() || MEASUREMENT.matcher(clue).find()) continue;
+            var previous = hints.putIfAbsent(kind, new ProjectHint(kind, value, clue));
+            if (previous != null && !previous.value().equalsIgnoreCase(value)) ambiguous.add(kind);
+        }
+        ambiguous.forEach(hints::remove);
+        return List.copyOf(hints.values());
+    }
+
+    private static String shortLabel(JsonNode field, int limit) {
+        if (!field.isTextual()) return "";
+        String text = field.textValue().strip();
+        return text.length() <= limit && text.chars().noneMatch(Character::isISOControl) ? text : "";
     }
 
     private static boolean contradicted(PhotoObservation photo, String check) {

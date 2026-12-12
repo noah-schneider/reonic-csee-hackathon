@@ -425,6 +425,41 @@ class PhotoPlacementTest {
         }
     }
 
+    @Test
+    void project16KeepsPhotoCluesSeparateFromAnswersAndFiltersUnsafeGuesses() throws Exception {
+        var garage = new PhotoObservation("garage.png", "g", true, null, false, null, List.of(),
+                "roof", List.of(), "Garage", List.of("Parallel raised seams"), List.of(), List.of(), false, .91, null);
+        var placement = new PhotoPlacement(List.of(), List.of(garage, view("blur.jpg", true, null, ""),
+                view("unusable.jpg", false, null, "")));
+        var result = json.readTree("""
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[1],"angle_views":[],
+                 "project_hints":[
+                   {"photo":0,"kind":"COVERING","value":"Sheet metal","clue":"Parallel raised seams across the roof."},
+                   {"photo":0,"kind":"BUILDING","value":"Garage","clue":"A wide sectional door fills the front."},
+                   {"photo":0,"kind":"ROOF_SHAPE","value":"Flat roof","clue":"A single continuous roof plane."},
+                   {"photo":0,"kind":"OBSTACLE","value":"Vent","clue":"Pipe projecting through the surface."},
+                   {"photo":0,"kind":"OBSTACLE","value":"Tree","clue":"Branches over the roof."},
+                   {"photo":0,"kind":"ROOF_SHAPE","value":"2°","clue":"Perspective"},
+                   {"photo":0,"kind":"ROOF_SHAPE","value":"Low roof","clue":"Slope is 2 percent or 2 degrees."},
+                   {"photo":0,"kind":"UNKNOWN","value":"House","clue":"Wall"},
+                   {"photo":0,"kind":"COVERING","value":"Tile","clue":""},
+                   {"photo":1,"kind":"COVERING","value":"Shingles","clue":"Overlapping tabs."},
+                   {"photo":2,"kind":"COVERING","value":"Tiles","clue":"Orange ridges."},
+                   {"photo":3,"kind":"COVERING","value":"Tiles","clue":"Orange ridges."},
+                   {"photo":"0","kind":"COVERING","value":"Tiles","clue":"Orange ridges."}
+                 ]}
+                """);
+        var checks = placement.checks(result);
+        assertThat(checks).containsOnlyKeys("garage.png", "blur.jpg", "unusable.jpg");
+        assertThat(checks.get("garage.png").hints()).extracting(ProjectHint::kind)
+                .containsExactlyInAnyOrder(ProjectFeature.COVERING, ProjectFeature.BUILDING, ProjectFeature.ROOF_SHAPE);
+        assertThat(checks.get("blur.jpg").issues()).containsExactly("blur");
+        assertThat(checks.get("blur.jpg").hints()).isEmpty();
+        assertThat(checks.get("unusable.jpg").hints()).isEmpty();
+        assertThat(placement.apply(result, Map.of())).isEmpty();
+        assertThat(json.readValue("{\"issues\":[],\"confirmed\":[]}", SeriesCheck.class).hints()).isEmpty();
+    }
+
     private List<ChecklistItem> matching(String title) {
         return fields.stream().filter(item -> item.title() != null && item.title().startsWith(title)).toList();
     }

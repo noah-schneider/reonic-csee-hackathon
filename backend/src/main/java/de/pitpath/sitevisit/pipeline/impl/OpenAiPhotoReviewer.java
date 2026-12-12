@@ -79,6 +79,17 @@ class OpenAiPhotoReviewer {
               intended subject of each shot, not adjacent objects. For angle_views
               return distinct useful views of the same important subject (overview and close-up count), or []
               when unsupported or a critical subject has only failed attempts. Do not count unrelated views.
+            - In project_hints suggest only clearly visible features relevant to this installation. Return []
+            if none. For each distinct feature choose the single best matching zero-based photo index.
+            BUILDING = structure in focus (e.g. garage). Do not infer the registered property type.
+            ROOF_SHAPE = visible roof form. Never estimate an angle, slope, area or dimension from perspective.
+            COVERING = likely roof material even if the checklist only has Other. Parallel raised seams may
+            suggest sheet metal. They cannot establish its precise material, fixing method or suitability.
+            OBSTACLE = specific visible obstruction at the site, e.g. a vent in the proposed roof area.
+            Ignore adjacent buildings and hidden construction. Give a short noun phrase in value (max 60
+            characters) and a concrete visual clue in clue (max 160 characters), both in English. Do not
+            include advice, measurements or confidence claims. The installer will check each suggestion.
+            At most one hint per kind per photo. These suggestions never decide an answer or a photo slot.
             """;
     private static final Map<String, Object> INDICES = JsonSchemaBuilder.array(JsonSchemaBuilder.integer());
     private static final Map<String, Object> SCHEMA = JsonSchemaBuilder.obj()
@@ -88,7 +99,13 @@ class OpenAiPhotoReviewer {
                     .prop("review", INDICES).prop("supporting", INDICES).build()))
             .prop("glare", INDICES).prop("exposure", INDICES).prop("obstruction", INDICES)
             .prop("clear_glare", INDICES).prop("clear_exposure", INDICES).prop("clear_obstruction", INDICES)
-            .prop("blur", INDICES).prop("angle_views", INDICES).build();
+            .prop("blur", INDICES).prop("angle_views", INDICES)
+            .prop("project_hints", JsonSchemaBuilder.array(JsonSchemaBuilder.obj()
+                    .prop("photo", JsonSchemaBuilder.integer())
+                    .prop("kind", JsonSchemaBuilder.strEnum(Arrays.stream(ProjectFeature.values())
+                            .map(Enum::name).toArray(String[]::new)))
+                    .prop("value", JsonSchemaBuilder.str()).prop("clue", JsonSchemaBuilder.str()).build()))
+            .build();
 
     private final OpenAiClient client;
     private final OpenAiProperties properties;
@@ -126,7 +143,7 @@ class OpenAiPhotoReviewer {
                     context.transcript(), context.extraDocuments()));
             var result = client.visionJson(properties.visionModel(), INSTRUCTIONS, prompt, previews, "high",
                     "photo_placement", SCHEMA, properties.visionEffort(), trace, "stage5-photo-review",
-                    cache.computeKey("photo-review-v5", properties.visionModel(), INSTRUCTIONS, prompt));
+                    cache.computeKey("photo-review-v6", properties.visionModel(), INSTRUCTIONS, prompt));
             var answers = placement.apply(result, proposed.items());
             context.audit().recordSeries(placement.checks(result));
             return answers;
