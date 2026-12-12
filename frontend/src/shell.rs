@@ -360,7 +360,7 @@ impl Render for Landing {
             .bg(rgb(WHITE))
             .font_family("Geist")
             .text_color(rgb(INK))
-            .child(self.header(phone, width, cx).flex_shrink_0())
+            .child(self.header(phone, width, content_width, cx).flex_shrink_0())
             .child(
                 div()
                     .w_full()
@@ -454,13 +454,23 @@ impl Render for Landing {
                                         .restrict_scroll_to_axis()
                                         .mb(dock_space)
                                         .flex_shrink_0()
-                                        .child(self.gallery(
-                                            gallery_width,
-                                            gallery_height,
-                                            false,
-                                            window,
-                                            cx,
-                                        )),
+                                        // Marking happens in place, inside the photo column.
+                                        .child(match &self.gallery.editor {
+                                            Some(editor) => self.mark_panel(
+                                                editor,
+                                                gallery_width,
+                                                gallery_height,
+                                                20.,
+                                                cx,
+                                            ),
+                                            None => self.gallery(
+                                                gallery_width,
+                                                gallery_height,
+                                                false,
+                                                window,
+                                                cx,
+                                            ),
+                                        }),
                                 )
                             }),
                     ),
@@ -579,7 +589,7 @@ impl Render for Landing {
             .when_some(self.gallery.enlarged.as_ref(), |s, viewer| {
                 s.child(self.viewer(viewer, window, cx))
             })
-            .when_some(self.gallery.editor.as_ref(), |s, editor| {
+            .when_some(self.gallery.editor.as_ref().filter(|_| !sidebar), |s, editor| {
                 s.child(self.mark_editor(editor, window, cx))
             })
             .into_any_element()

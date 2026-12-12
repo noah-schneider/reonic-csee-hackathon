@@ -31,6 +31,12 @@ pub(super) struct Review {
     replacement: Option<String>,
 }
 
+impl Review {
+    pub(super) fn photo_id(&self) -> &str {
+        &self.id
+    }
+}
+
 impl Usage {
     fn accepts(&self, photo: &Photo, other: &Photo) -> bool {
         !other.id.is_empty()
@@ -97,6 +103,8 @@ impl Landing {
             .and_then(|k| self.visit.redirect(k));
         self.gallery.enlarged = None;
         self.gallery.comparison = None;
+        self.gallery.removal = None;
+        self.gallery.hovered_mark = None;
         let ix = selected
             .and_then(|k| self.visit.redirect(&k))
             .and_then(|k| self.visit.photos.iter().position(|p| p.key == k))
@@ -109,32 +117,54 @@ impl Landing {
         cx.notify();
     }
 
+    /// The deletion under review: in the comparison view or in a source popup.
+    fn removal_mut(&mut self) -> Option<&mut Review> {
+        if self.gallery.removal.is_some() {
+            self.gallery.removal.as_mut()
+        } else {
+            self.nav.source.as_mut().and_then(|p| p.removal.as_mut())
+        }
+    }
+
     pub(super) fn removal_failed(&mut self, photo: &str, error: String) {
-        if let Some(popup) = &mut self.nav.source
-            && let Some(review) = &mut popup.removal
+        if let Some(popup) = &mut self.nav.source {
+            popup.scroll.set_offset(Default::default());
+        }
+        if let Some(review) = self.removal_mut()
             && review.id == photo
         {
             review.result = Some(Err(error));
             review.replacement = None;
-            popup.scroll.set_offset(Default::default());
         }
     }
 
-    fn review_links(&mut self, id: &str, cx: &mut Context<Self>) {
+    /// Start reviewing a deletion. `replacement` preselects the photo that keeps the links,
+    /// e.g. the original of a duplicate.
+    pub(super) fn review_links(
+        &mut self,
+        id: &str,
+        in_gallery: bool,
+        replacement: Option<String>,
+        cx: &mut Context<Self>,
+    ) {
         if !self.can_save() || self.failed() {
             return;
         }
-        let Some(popup) = &mut self.nav.source else {
-            return;
-        };
         let request = Arc::new(());
-        popup.scroll.set_offset(Default::default());
-        popup.removal = Some(Review {
+        let review = Review {
             request: request.clone(),
             id: id.into(),
             result: None,
-            replacement: None,
-        });
+            replacement,
+        };
+        if in_gallery {
+            self.gallery.removal = Some(review);
+        } else if let Some(popup) = &mut self.nav.source {
+            popup.scroll.set_offset(Default::default());
+            popup.removal = Some(review);
+        } else {
+            return;
+        }
         let photo = id.to_owned();
         let visit = self.visit.id.clone();
         cx.notify();
@@ -142,8 +172,7 @@ impl Landing {
             let result = api::photo_usage(&visit, &photo).await;
             let _ = entity.update(cx, |this, cx| {
                 if this.visit.id == visit
-                    && let Some(popup) = &mut this.nav.source
-                    && let Some(review) = &mut popup.removal
+                    && let Some(review) = this.removal_mut()
                     && Arc::ptr_eq(&request, &review.request)
                 {
                     review.result = Some(result);
@@ -199,12 +228,14 @@ impl Landing {
                 "Review links before deleting the visit photo",
             )
             .child(label("Delete from visit", 14., DELETE))
-            .on_click(cx.listener(move |this, _, _, cx| this.review_links(&id, cx))),
+            .on_click(cx.listener(move |this, _, _, cx| this.review_links(&id, false, None, cx))),
         )
     }
 
     fn cancel_removal(&mut self, cx: &mut Context<Self>) {
-        if let Some(popup) = &mut self.nav.source {
+        if self.gallery.removal.take().is_some() {
+            cx.notify();
+        } else if let Some(popup) = &mut self.nav.source {
             popup.removal = None;
             popup.scroll.set_offset(Default::default());
             cx.notify();
@@ -254,7 +285,10 @@ impl Landing {
         let id = photo.id.clone();
         let retry = button("check-again", "Check photo links again")
             .child(label("Check again", 14., 0x2350c8))
-            .on_click(cx.listener(move |this, _, _, cx| this.review_links(&id, cx)));
+            .on_click(cx.listener(move |this, _, _, cx| {
+                let in_gallery = this.gallery.removal.is_some();
+                this.review_links(&id, in_gallery, None, cx)
+            }));
         let usage = match &review.result {
             None => {
                 return body
@@ -364,9 +398,7 @@ impl Landing {
                     )
                     .when(selected, |s| s.child(label("Selected", 13., 0x2350c8)))
                     .on_click(cx.listener(move |this, _, _, cx| {
-                        if let Some(review) =
-                            this.nav.source.as_mut().and_then(|p| p.removal.as_mut())
-                        {
+                        if let Some(review) = this.removal_mut() {
                             review.replacement = Some(id.clone());
                             cx.notify();
                         }

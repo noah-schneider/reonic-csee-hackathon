@@ -173,6 +173,7 @@ impl Step {
         let photo = self.photo.as_deref().and_then(available);
         app.gallery.selected = photo.unwrap_or_else(|| app.visit.lead_photo());
         app.gallery.comparison = self.comparison.filter(|p| p.available(&app.visit));
+        app.gallery.removal = None;
         app.gallery.editor = self.mark.filter(|e| e.current(&app.visit));
         app.gallery.enlarged = self.viewer.filter(|_| photo.is_some());
         app.nav.find = self.find;

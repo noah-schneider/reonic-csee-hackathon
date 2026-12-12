@@ -66,7 +66,14 @@ impl Landing {
             )
     }
 
-    pub(super) fn header(&self, phone: bool, width: f32, cx: &mut Context<Self>) -> Div {
+    /// `column` is the width of the bordered content column; the header shares its edges.
+    pub(super) fn header(
+        &self,
+        phone: bool,
+        width: f32,
+        column: f32,
+        cx: &mut Context<Self>,
+    ) -> Div {
         let gutter = if width < 360. {
             10.
         } else if phone {
@@ -95,18 +102,21 @@ impl Landing {
         } else {
             format!("{} · {}", self.visit.date, appointment.time_label())
         };
+        let framed = width > column;
         div()
             .w_full()
             .flex()
             .justify_center()
-            .bg(rgb(WHITE))
+            .bg(rgb(if framed { crate::PAPER } else { WHITE }))
             .border_b_1()
             .border_color(rgb(LINE))
-            .px(px(gutter))
             .child(
                 div()
-                    .w_full()
-                    .max_w(px(1440.))
+                    .w(px(column))
+                    .max_w(px(column))
+                    .px(px(gutter))
+                    .bg(rgb(WHITE))
+                    .when(framed, |s| s.border_x_1().border_color(rgb(LINE)))
                     .min_h(px(if phone { 66. } else { 72. }))
                     .py_2()
                     .flex()

@@ -28,6 +28,10 @@ pub(super) struct GalleryState {
     pub reference: Option<String>,
     pub editor: Option<crate::marks::Editor>,
     pub comparison: Option<crate::compare::Pair>,
+    /// Deleting a photo from the comparison view, outside any checklist source.
+    pub removal: Option<crate::photo_removal::Review>,
+    /// The mark whose comment is hovered, keyed by photo id.
+    pub hovered_mark: Option<(String, usize)>,
     pub enlarged: Option<Viewer>,
     pub notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     pub checks_open: bool,
@@ -332,7 +336,16 @@ impl Landing {
         );
         let inset = if compact { 16. } else { 20. };
         let main_image = photo
-            .marked_image(width, height, "visit-photo")
+            .marked_image(
+                width,
+                height,
+                "visit-photo",
+                self.gallery
+                    .hovered_mark
+                    .as_ref()
+                    .filter(|(id, _)| id == &photo.id)
+                    .map(|(_, i)| *i),
+            )
             .left(self.nav.swipe.offset(Surface::Photo, window, cx).x);
         let page_control = |next: bool| {
             let (id, name, arrow, step) = if next {
@@ -451,6 +464,14 @@ impl Landing {
                                     )),
                             )
                             .on_click(cx.listener(|this, _, win, cx| this.enlarge_photo(win, cx))),
+                    )
+                    .children(
+                        self.mark_action(
+                            photo,
+                            self.can_save() && self.media.mode == "idle",
+                            cx,
+                        )
+                        .map(|pen| pen.absolute().bottom_3().left_3()),
                     ),
             )
             .child(
@@ -644,6 +665,7 @@ impl Landing {
                                 f32::from(width) * zoom,
                                 f32::from(height) * zoom,
                                 "zoom-image",
+                                None,
                             )
                             .left(offset.x)
                             .top(offset.y),

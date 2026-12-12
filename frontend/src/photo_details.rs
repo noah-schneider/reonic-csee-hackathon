@@ -55,7 +55,6 @@ impl Landing {
                     .gap_1()
                     .pt_1()
                     .child(input.clone())
-                    .children(self.mark_action(photo, enabled, cx))
                     .child(
                         div()
                             .flex()
@@ -150,7 +149,6 @@ impl Landing {
                                 })),
                         )
                     })
-                    .children(self.mark_action(photo, enabled, cx))
                     .when(self.connection.saving, |s| {
                         s.child(label("Saving…", 14., MUTED))
                     }),

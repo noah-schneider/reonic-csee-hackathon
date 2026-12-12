@@ -1,7 +1,7 @@
 //! A freehand stroke and a sequence of deliberate taps share one polygon.
 //! Keep samples in image space, using display pixels only for hit testing.
-use super::{Area, Corner, Frame, INK, pin};
-use gpui::{Div, PathBuilder, canvas, div, point, prelude::*, px, rgb, rgba};
+use super::{Area, Corner, Frame, INK, fill, pin};
+use gpui::{Div, PathBuilder, canvas, div, point, prelude::*, px, rgb};
 use serde::{Deserialize, Serialize};
 
 const MAX_POINTS: usize = 256;
@@ -34,6 +34,8 @@ impl Frame {
         number: usize,
         editing: bool,
         drawing: bool,
+        color: u32,
+        highlighted: bool,
     ) -> Div {
         let coords: Vec<_> = vertices.iter().map(|&v| self.position(v)).collect();
         let mut layer = div().absolute().inset_0();
@@ -43,7 +45,7 @@ impl Frame {
         if !editing {
             let left = x.clamp(self.left, (self.left + self.w - 20.).max(self.left));
             let top = y.clamp(self.top, (self.top + self.h - 20.).max(self.top));
-            layer = layer.child(pin(number).absolute().top(px(top)).left(px(left)));
+            layer = layer.child(pin(number, color).absolute().top(px(top)).left(px(left)));
         } else if !drawing {
             // Precise corner handles without hundreds of dots on a curved stroke.
             for &(x, y) in coords
@@ -59,7 +61,7 @@ impl Frame {
                         .rounded_full()
                         .border_2()
                         .border_color(rgb(INK))
-                        .bg(rgb(0xffcd38)),
+                        .bg(rgb(color)),
                 );
             }
         }
@@ -81,12 +83,12 @@ impl Frame {
                     }
                     builder.build()
                 };
-                if closed && let Ok(fill) = build(PathBuilder::fill()) {
-                    win.paint_path(fill, rgba(0xffd24b20));
+                if closed && let Ok(area) = build(PathBuilder::fill()) {
+                    win.paint_path(area, fill(color, highlighted));
                 }
-                for (thickness, color) in [(4., INK), (2., 0xffcd38)] {
+                for (thickness, stroke) in [(4., INK), (2., color)] {
                     if let Ok(line) = build(PathBuilder::stroke(px(thickness))) {
-                        win.paint_path(line, rgb(color));
+                        win.paint_path(line, rgb(stroke));
                     }
                 }
             },
@@ -438,6 +440,7 @@ mod tests {
             area: d.area().unwrap(),
             points: d.points.clone(),
             comment: "Garage".into(),
+            color: Some("#2563eb".into()),
         };
         let raw = serde_json::to_string(&mark).unwrap();
         assert_eq!(

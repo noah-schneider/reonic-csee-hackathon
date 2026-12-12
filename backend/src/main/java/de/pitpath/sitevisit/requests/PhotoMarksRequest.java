@@ -18,7 +18,8 @@ public record PhotoMarksRequest(@NotNull @PositiveOrZero Long expectedVersion,
     @JsonInclude(JsonInclude.Include.NON_NULL)
     public record Mark(@NotNull Double x, @NotNull Double y, @NotNull Double width, @NotNull Double height,
                        @NotBlank @Size(max = 500) String comment,
-                       @Size(min = 3, max = 256) List<@NotNull @Valid Vertex> points) {
+                       @Size(min = 3, max = 256) List<@NotNull @Valid Vertex> points,
+                       @Pattern(regexp = "#[0-9a-fA-F]{6}") String color) {
         private static final double EPSILON = 1e-7;
 
         public boolean withinPhoto() {
