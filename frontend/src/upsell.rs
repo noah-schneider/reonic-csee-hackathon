@@ -426,15 +426,7 @@ impl Landing {
         for (n, (index, offer)) in active.iter().enumerate() {
             list = list.child(self.offer_row(*index, offer, n > 0, inline, cx));
         }
-        let mut section = div()
-            .flex()
-            .flex_col()
-            .child(
-                label("Only you see this list.", 13., MUTED)
-                    .line_height(px(18.))
-                    .pb_1(),
-            )
-            .child(list);
+        let mut section = div().flex().flex_col().child(list);
         if !dismissed.is_empty() {
             let open = state.show_dismissed;
             section = section.child(
