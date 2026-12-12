@@ -86,101 +86,6 @@ impl Landing {
                 }))
     }
 
-    fn first_capture(&self) -> bool {
-        !self.has_results()
-            && !self.analysing()
-            && self.visit.photos.is_empty()
-            && self.visit.segments.is_empty()
-            && self.visit.documents.is_empty()
-            && self.media.clips.is_empty()
-    }
-
-    pub(super) fn analysis_banner(&self, always: bool) -> Option<Div> {
-        if self.first_capture()
-            || (!always
-                && !self.analysing()
-                && matches!(self.analysis, Analysis::Idle)
-                && self.has_results())
-        {
-            return None;
-        }
-        let count = self.visit.photos.len();
-        let mut received = vec![];
-        if count > 0 {
-            received.push(format!(
-                "{count} photo{}",
-                if count == 1 { "" } else { "s" }
-            ));
-        }
-        if !self.visit.segments.is_empty() {
-            received.push("1 conversation".to_string());
-        }
-        let files = self.visit.documents.len();
-        if files > 0 {
-            received.push(format!("{files} file{}", if files == 1 { "" } else { "s" }));
-        }
-        let title = if received.is_empty() {
-            "Visit materials".into()
-        } else {
-            format!("{} received", received.join(" · "))
-        };
-        let last = self
-            .visit
-            .analysed_at
-            .as_ref()
-            .map(|time| format!("Last analysis · {time}"));
-        let detail = match &self.analysis {
-            Analysis::Running { .. } | Analysis::Syncing if self.visit.cached_only => {
-                "Saved. Checking for previous analysis…".into()
-            }
-            Analysis::Running { percent, .. } if *percent > 0 => {
-                format!("Analysing · {percent}% · You can keep adding files.")
-            }
-            Analysis::Running { .. } | Analysis::Syncing => {
-                "Updating the checklist. You can keep adding files.".into()
-            }
-            Analysis::Failed if self.visit.cached_only => {
-                "Saved. Live analysis is off. Review the checklist manually.".into()
-            }
-            Analysis::Failed => {
-                "Analysis failed. Files and answers are saved. Review the checklist manually."
-                    .into()
-            }
-            Analysis::Idle => last.clone().unwrap_or_else(|| {
-                if self.has_results() {
-                    "Checklist ready for review.".into()
-                } else {
-                    "No analysis yet. You can complete fields manually.".into()
-                }
-            }),
-        };
-        let color = if !self.visit.cached_only && matches!(self.analysis, Analysis::Failed) {
-            0x9b390b
-        } else {
-            MUTED
-        };
-        Some(
-            div()
-                .flex()
-                .flex_col()
-                .gap_1()
-                .my_2()
-                .p_3()
-                .rounded_lg()
-                .bg(rgb(TINT))
-                .child(
-                    label(title, 14., INK)
-                        .line_height(px(19.))
-                        .font_weight(FontWeight::SEMIBOLD),
-                )
-                .child(label(detail, 14., color).line_height(px(19.)))
-                .when_some(
-                    last.filter(|_| !matches!(self.analysis, Analysis::Idle)),
-                    |s, last| s.child(label(last, 13., MUTED)),
-                ),
-        )
-    }
-
     pub(super) fn update_status(&self) -> Option<String> {
         if self.connection.reconnecting {
             return Some("Reconnecting…".into());
@@ -333,18 +238,7 @@ impl Landing {
     }
 
     pub(super) fn visit_overview(&self, cx: &mut Context<Self>) -> Div {
-        let appointment = self.appointment_for(&self.visit.id);
         let wide = self.nav.wide;
-        let show_progress =
-            self.has_results() || (wide && self.visit.items.iter().any(|i| i.missing_required > 0));
-        let detail = |symbol: &'static [u8], value: Div| {
-            div()
-                .flex()
-                .items_center()
-                .gap_3()
-                .when(wide, |s| s.child(icon(symbol, 17., MUTED)))
-                .child(value.flex_1().min_w_0().line_height(px(22.)))
-        };
         let link = |id: &'static str, name: &'static str, value: String, color: u32| {
             button(id, format!("{name}, {value}"))
                 .w_full()
@@ -370,18 +264,6 @@ impl Landing {
             && !self.talk.open
             && !self.failed()
             && self.can_save();
-        let (conversation, conversation_color) = if self.media.mode == "recording" {
-            ("Recording…".into(), MUTED)
-        } else if !self.visit.segments.is_empty() {
-            ("View summary".into(), crate::ACTION)
-        } else if !self.media.clips.is_empty() {
-            (
-                crate::checklist::plural(self.media.clips.len(), "voice note", "voice notes"),
-                crate::ACTION,
-            )
-        } else {
-            ("No summary yet".into(), MUTED)
-        };
         let priority_flags = self.priority_flags();
         let regular: Vec<_> = self
             .visit
@@ -394,7 +276,6 @@ impl Landing {
             .flex_col()
             .when(wide, |s| s.px_5())
             .when(!wide, |s| s.px_4().py_2())
-            .children(self.analysis_banner(true))
             .children(self.priority_link(true, cx))
             .when(!priority_flags.is_empty(), |s| {
                 s.child(
@@ -442,83 +323,16 @@ impl Landing {
                         )),
                 )
             })
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .when(wide, |s| s.gap_2().min_h(px(56.)))
-                    .when(!wide, |s| s.justify_between().min_h(px(44.)))
-                    .child(
-                        heading("appointment-title", "Appointment", 2, 17.)
-                            .when(wide, |s| s.flex_1()),
-                    )
-                    .children(self.visit_action(cx))
-                    .when(self.can_save(), |s| {
-                        s.child(
-                            button("edit-visit", "Edit appointment")
-                                .min_w(px(44.))
-                                .justify_center()
-                                .rounded_md()
-                                .hover(|s| s.bg(rgb(TINT)))
-                                .child(label("Edit", 15., crate::ACTION))
-                                .on_click(
-                                    cx.listener(|this, _, win, cx| this.edit_appointment(win, cx)),
-                                ),
-                        )
-                    }),
-            )
-            .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .when(wide, |s| s.gap_3().pt_2().pb_5())
-                    .when(!wide, |s| s.gap_1().pb_4())
-                    .child(detail(
-                        include_bytes!("../assets/icons/calendar-days.svg"),
-                        label(
-                            format!("{} · {}", self.visit.date, appointment.time_label()),
-                            16.,
-                            INK,
-                        ),
-                    ))
-                    .child(detail(
-                        include_bytes!("../assets/icons/map-pin.svg"),
-                        label(
-                            if appointment.address.trim().is_empty() {
-                                appointment.header_address()
-                            } else {
-                                appointment.address
-                            },
-                            15.,
-                            if wide { INK } else { MUTED },
-                        ),
-                    )),
-            )
-            .child(
-                div().border_y_1().border_color(rgb(LINE)).child(
-                    link(
-                        "visit-checklist",
-                        "Checklist",
-                        if show_progress {
-                            crate::departure::progress(&self.visit.items)
-                        } else {
-                            "View fields".into()
-                        },
-                        if show_progress {
-                            crate::VALUE
-                        } else {
-                            crate::ACTION
-                        },
-                    )
-                    .on_click(cx.listener(move |this, _, win, cx| {
-                        if show_progress {
-                            this.show_departure(win, cx);
-                        } else {
-                            this.show_sections(win, cx);
-                        }
-                    })),
-                ),
-            )
+            .when_some(self.visit_action(cx), |s, action| {
+                s.child(
+                    div()
+                        .flex()
+                        .justify_end()
+                        .border_b_1()
+                        .border_color(rgb(LINE))
+                        .child(action),
+                )
+            })
             .when(
                 (self.questions_ready() && self.visit.has_follow_up())
                     || self.follow_up.draft.is_some(),
@@ -573,18 +387,102 @@ impl Landing {
                         }),
                 )
             })
+            .children(self.visit_files(cx))
+            .when(!regular.is_empty(), |s| {
+                s.child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap_3()
+                        .py_4()
+                        .child(heading("visit-notes", "Visit notes", 2, 17.))
+                        .children(regular.iter().enumerate().map(|(i, n)| {
+                            self.linked_text(("visit-note", i), &n.text, 15., INK, cx)
+                                .line_height(px(22.))
+                        })),
+                )
+            })
+    }
+    fn visit_files(&self, cx: &mut Context<Self>) -> Option<Div> {
+        let has_conversation = self.media.mode == "recording"
+            || !self.visit.segments.is_empty()
+            || !self.media.clips.is_empty();
+        if !has_conversation && self.visit.documents.is_empty() {
+            return None;
+        }
+        let (conversation, conversation_color) = if self.media.mode == "recording" {
+            ("Recording…".into(), MUTED)
+        } else if !self.visit.segments.is_empty() {
+            ("View summary".into(), crate::ACTION)
+        } else if !self.media.clips.is_empty() {
+            (
+                crate::checklist::plural(self.media.clips.len(), "voice note", "voice notes"),
+                crate::ACTION,
+            )
+        } else {
+            ("No summary yet".into(), MUTED)
+        };
+        let expanded = self.nav.visit_files_expanded || self.open_document.is_some();
+        let panel = div()
+            .flex()
+            .flex_col()
+            .border_b_1()
+            .border_color(rgb(LINE))
             .child(
-                div().border_b_1().border_color(rgb(LINE)).child(
-                    link(
-                        "visit-conversation",
-                        "Conversation",
-                        conversation,
-                        conversation_color,
+                button("visit-files", "Conversation & files")
+                    .aria_expanded(expanded)
+                    .w_full()
+                    .min_h(px(52.))
+                    .gap_2()
+                    .rounded_md()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(
+                        label("Conversation & files", 16., INK)
+                            .font_weight(FontWeight::MEDIUM)
+                            .flex_1(),
                     )
-                    .on_click(cx.listener(|this, _, win, cx| this.open_conversation(win, cx))),
+                    .child(icon(
+                        if expanded {
+                            include_bytes!("../assets/icons/chevron-up.svg")
+                        } else {
+                            include_bytes!("../assets/icons/chevron-down.svg")
+                        },
+                        16.,
+                        MUTED,
+                    ))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        this.nav.visit_files_expanded = !expanded;
+                        if expanded {
+                            this.open_document = None;
+                            this.document_anchor = None;
+                        }
+                        cx.notify();
+                    })),
+            );
+        if !expanded {
+            return Some(panel);
+        }
+        let panel = panel.when(has_conversation, |s| {
+            s.child(
+                div().border_t_1().border_color(rgb(LINE)).child(
+                    button("visit-conversation", "Open conversation summary")
+                        .w_full()
+                        .gap_2()
+                        .rounded_md()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(label("Conversation", 15., INK).flex_1().min_w_0())
+                        .child(label(conversation, 14., conversation_color))
+                        .child(icon(
+                            include_bytes!("../assets/icons/chevron-right.svg"),
+                            16.,
+                            MUTED,
+                        ))
+                        .on_click(cx.listener(|this, _, win, cx| this.open_conversation(win, cx))),
                 ),
             )
-            .children(
+        });
+        Some(
+            panel.children(
                 self.visit
                     .documents
                     .iter()
@@ -626,7 +524,7 @@ impl Landing {
                             .when(open, |s| s.anchor_scroll(self.document_anchor.clone()))
                             .flex()
                             .flex_col()
-                            .border_b_1()
+                            .border_t_1()
                             .border_color(rgb(LINE))
                             .child(
                                 button(("document", index), name.clone())
@@ -678,21 +576,8 @@ impl Landing {
                                 )
                             })
                     }),
-            )
-            .when(!regular.is_empty(), |s| {
-                s.child(
-                    div()
-                        .flex()
-                        .flex_col()
-                        .gap_3()
-                        .py_4()
-                        .child(heading("visit-notes", "Visit notes", 2, 17.))
-                        .children(regular.iter().enumerate().map(|(i, n)| {
-                            self.linked_text(("visit-note", i), &n.text, 15., INK, cx)
-                                .line_height(px(22.))
-                        })),
-                )
-            })
+            ),
+        )
     }
 }
 

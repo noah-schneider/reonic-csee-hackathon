@@ -241,11 +241,7 @@ pub struct Reminder {
 
 impl Reminder {
     pub fn label(&self) -> &'static str {
-        match self.reason.as_str() {
-            "NO_ACCESS" => "Still open · No access on site",
-            "ASK_CUSTOMER" => "Still open · Ask customer",
-            _ => "Still open · Check new photo",
-        }
+        "Check new photo"
     }
 }
 
@@ -361,7 +357,6 @@ pub struct Visit {
     pub site_checks: Vec<(usize, String)>,
     pub run: Option<crate::api::Run>,
     pub analysis_id: Option<String>,
-    pub analysed_at: Option<String>,
     pub items: Vec<Item>,
     pub notes: Vec<Flag>,
 }
@@ -480,7 +475,10 @@ impl Visit {
         // A reminder does not lock or change an extracted answer. Keep it
         // actionable if an analysis finishes before the installer returns.
         for item in &mut self.items {
-            item.reminder = checklist.reminders.remove(&item.id);
+            item.reminder = checklist
+                .reminders
+                .remove(&item.id)
+                .filter(|reminder| reminder.reason == "CHECK_PHOTO");
             if let Some(reminder) = &item.reminder {
                 if item.status != Status::Conflict {
                     item.status = Status::NeedsHuman;

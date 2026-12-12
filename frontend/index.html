@@ -11,6 +11,13 @@
       body:has(canvas) #status:not(.error) { display: none; }
       #status.error { background: white; border: 1px solid #e4e4e7; border-radius: 12px; padding: 20px; margin: auto; max-width: 420px; }
       #retry { cursor: pointer; margin-top: 16px; font: inherit; background: #193ca5; color: white; padding: 11px 22px; border: 0; border-radius: 8px; }
+      .visit-camera { width: min(640px, 90vw); padding: 0; border: 0; border-radius: 12px; background: white; }
+      .visit-camera::backdrop { background: #1b1d2099; }
+      .visit-camera video { display: block; width: 100%; max-height: 70vh; background: #1b1d20; }
+      .visit-camera div { display: flex; justify-content: space-between; padding: 12px; }
+      .visit-camera button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; font: 500 15px Geist, system-ui, sans-serif; background: #f1f5fd; color: #2350c8; cursor: pointer; }
+      .visit-camera button:last-child { background: #1b1d20; color: white; }
+      .visit-camera button:disabled { opacity: .5; cursor: default; }
     </style>
   </head>
   <body>

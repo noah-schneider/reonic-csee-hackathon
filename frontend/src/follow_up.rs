@@ -558,14 +558,11 @@ impl Landing {
                 .when(has_checks, |s| s.child(self.site_checks(cx)));
         }
         if !ready {
-            return page
-                .child(name)
-                .child(label(
-                    "Customer questions will appear after analysis.",
-                    15.,
-                    MUTED,
-                ))
-                .children(self.analysis_banner(false));
+            return page.child(name).child(label(
+                "Customer questions will appear after analysis.",
+                15.,
+                MUTED,
+            ));
         }
         if !self.visit.has_follow_up() {
             return page.child(name).child(label(

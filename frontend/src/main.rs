@@ -263,6 +263,7 @@ impl Landing {
         if pane != Pane::Photos {
             self.gallery.reference = None;
         }
+        self.nav.upload_open = false;
         self.nav.pane = pane;
         cx.notify();
     }

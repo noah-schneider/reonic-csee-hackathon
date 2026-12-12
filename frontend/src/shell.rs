@@ -28,6 +28,8 @@ pub(super) struct Navigation {
     pub wide: bool,
     pub source: Option<source_popup::SourcePopup>,
     pub find: Option<find::Find>,
+    pub visit_files_expanded: bool,
+    pub upload_open: bool,
     pub scroll: [ScrollHandle; 4],
 }
 
@@ -41,7 +43,8 @@ impl Landing {
             } else {
                 window.focus_prev(cx);
             }
-            if !(self.schedule.open
+            if !(self.nav.upload_open
+                || self.schedule.open
                 || self.nav.source.is_some()
                 || self.gallery.enlarged.is_some()
                 || self.gallery.comparison.is_some()
@@ -78,9 +81,20 @@ impl Render for Landing {
                 self.remember_step(false);
             }
             let content = if self.talk.open {
-                self.voice_view(width, height, cx)
+                div()
+                    .id("voice-page")
+                    .size_full()
+                    .overflow_y_scroll()
+                    .child(
+                        div()
+                            .w_full()
+                            .flex()
+                            .justify_center()
+                            .child(self.voice_view(width, height, cx)),
+                    )
+                    .into_any_element()
             } else {
-                self.day_view(width, cx)
+                self.day_view(width, cx).into_any_element()
             };
             let available = height - f32::from(keyboard_inset(window) - safe.bottom);
             return div()
@@ -108,17 +122,7 @@ impl Render for Landing {
                 .on_action(
                     cx.listener(|this, _: &FocusPrevious, win, cx| this.move_focus(false, win, cx)),
                 )
-                .child(
-                    div()
-                        .id(if self.talk.open {
-                            "voice-page"
-                        } else {
-                            "day-page"
-                        })
-                        .size_full()
-                        .overflow_y_scroll()
-                        .child(div().w_full().flex().justify_center().child(content)),
-                )
+                .child(content)
                 .when(self.schedule.open, |s| {
                     s.child(self.calendar_popover(width, available, safe.top, cx))
                 })
@@ -188,7 +192,7 @@ impl Render for Landing {
             work_width
         };
         // Leave space wherever the floating toolbar would cover the work column.
-        let capture_visible = self.talk.open
+        let show_controls = self.talk.open
             || media::SUPPORTED
                 && (matches!(
                     self.media.mode.as_str(),
@@ -197,11 +201,13 @@ impl Render for Landing {
                     && !self.follow_up.open
                     && !(self.nav.pane == Pane::Checklist
                         && self.checklist_state.review.is_some())));
+        let rail_capture = rail && !self.day.has_overview && !self.talk.open && show_controls;
+        let capture_visible = show_controls && !rail_capture;
         let dock_space = if self.talk.open && keyboard_open {
             keyboard_inset(window) - safe.bottom + px(60.)
         } else if keyboard_open {
             keyboard_inset(window) - safe.bottom
-                + if self.media.mode == "recording" {
+                + if self.media.mode == "recording" && !rail_capture {
                     px(62.)
                 } else {
                     px(0.)
@@ -331,7 +337,7 @@ impl Render for Landing {
             .track_focus(&self.focus.root)
             .key_context("SiteVisits")
             .on_action(cx.listener(|this, _: &FindInVisit, window, cx| {
-                if this.gallery.editor.is_none() {
+                if !this.nav.upload_open && this.gallery.editor.is_none() {
                     this.start_find(window, cx)
                 }
             }))
@@ -374,7 +380,7 @@ impl Render for Landing {
                             .when(width > content_width, |s| {
                                 s.border_x_1().border_color(rgb(LINE))
                             })
-                            .when(rail, |s| s.child(self.navigation(true, cx)))
+                            .when(rail, |s| s.child(self.visit_rail(rail_capture, cx)))
                             .when(split, |s| {
                                 s.child(
                                     self.directory_panel(directory_width, cx)
@@ -446,7 +452,7 @@ impl Render for Landing {
                                         .border_color(rgb(LINE))
                                         .overflow_y_scroll()
                                         .restrict_scroll_to_axis()
-                                        .when(media::SUPPORTED, |s| s.mb(px(80.)))
+                                        .mb(dock_space)
                                         .flex_shrink_0()
                                         .child(self.gallery(
                                             gallery_width,
@@ -464,6 +470,7 @@ impl Render for Landing {
                     || capture_visible
                     || self.failed()
                     || self.connection.transfer.is_some()
+                    || !self.media.message.is_empty()
                     || self.checklist_state.completed.is_some())
                     && (!keyboard_open || self.media.mode == "recording" || self.talk.open),
                 |s| {
@@ -515,7 +522,7 @@ impl Render for Landing {
                                         .child(if self.talk.open {
                                             self.call_bar(cx)
                                         } else {
-                                            self.capture_bar(cx)
+                                            self.capture_bar(false, cx)
                                         }),
                                 )
                             })
@@ -536,6 +543,25 @@ impl Render for Landing {
                     )
                 },
             )
+            .when(self.nav.upload_open, |s| {
+                let left = if rail_capture {
+                    (width - content_width) / 2. + 94.
+                } else {
+                    (width + (width - 16.).min(396.)) / 2. - 176.
+                };
+                let offset = if rail_capture {
+                    12.
+                } else if rail {
+                    76.
+                } else {
+                    124.
+                };
+                s.child(self.upload_menu(
+                    safe.left + px(left.max(4.)),
+                    safe.bottom + px(offset),
+                    cx,
+                ))
+            })
             .when(self.schedule.open, |s| {
                 let available = height - f32::from(keyboard_inset(window) - safe.bottom);
                 s.child(self.calendar_popover(width, available, safe.top, cx))

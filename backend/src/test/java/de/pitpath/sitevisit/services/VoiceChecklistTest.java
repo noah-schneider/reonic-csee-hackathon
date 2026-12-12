@@ -22,6 +22,7 @@ class VoiceChecklistTest {
     @Autowired VoiceChecklist voice;
     @Autowired VisitService visits;
     @Autowired VisitOverrideService edits;
+    @Autowired VisitPhotoService photos;
     @Autowired VisitChecklistService read;
     @Autowired ObjectMapper mapper;
     private UUID id;
@@ -202,18 +203,23 @@ class VoiceChecklistTest {
         assertThat(result.undo()).isNull();
         assertThat(VoiceChecklist.containsQuote("yesterday","yes")).isFalse();
     }
-    @Test void voiceSavesResolveRemindersAndUndoDoesNotReplaceNewerOnes() {
-        var ask = new ItemReminder(ItemReminder.Reason.ASK_CUSTOMER, null);
-        var later = new ItemReminder(ItemReminder.Reason.NO_ACCESS, null);
-        edits.remind(id, energy, ask);
-        edits.remind(id, competing, ask);
+    @Test void voiceSavesResolvePhotoChecksAndUndoDoesNotReplaceNewerOnes() throws Exception {
+        var png = new java.io.ByteArrayOutputStream();
+        javax.imageio.ImageIO.write(
+                new java.awt.image.BufferedImage(24, 24, java.awt.image.BufferedImage.TYPE_INT_RGB), "png", png);
+        photos.uploadPhoto(id, "first.png", "image/png", png.toByteArray(), false);
+        photos.uploadPhoto(id, "later.png", "image/png", png.toByteArray(), false);
+        var first = new ItemReminder(ItemReminder.CHECK_PHOTO, "first.png");
+        var later = new ItemReminder(ItemReminder.CHECK_PHOTO, "later.png");
+        edits.remind(id, energy, first);
+        edits.remind(id, competing, first);
         var turn = voice.save(id, List.of(new Edit(energy, List.of("Yes"), "Yes"),
                 new Edit(competing, List.of("No"), "no other offer")),
                 Set.of(), Map.of(), "Yes, no other offer.");
         assertThat(read.checklist(id).fieldReminders()).isEmpty();
         edits.remind(id, competing, later);
         voice.undo(turn.undo());
-        assertThat(read.checklist(id).fieldReminders()).containsEntry(energy, ask).containsEntry(competing, later);
+        assertThat(read.checklist(id).fieldReminders()).containsEntry(energy, first).containsEntry(competing, later);
     }
     @Test void undoWholeUtteranceWithoutRollingBackATeammate() {
         var turn=voice.save(id,List.of(new Edit(energy,List.of("Yes"),"Yes"),new Edit(competing,List.of("No"),"no other offer")),

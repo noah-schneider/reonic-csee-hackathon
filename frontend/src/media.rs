@@ -67,6 +67,17 @@ pub const SUPPORTED: bool = cfg!(any(target_vendor = "apple", target_family = "w
 /// Apple builds can also show a local transcript in the recordings list.
 pub const TRANSCRIBES: bool = cfg!(target_vendor = "apple");
 
+pub fn supports_camera_capture() -> bool {
+    #[cfg(target_family = "wasm")]
+    {
+        platform::supports_camera_capture()
+    }
+    #[cfg(not(target_family = "wasm"))]
+    {
+        cfg!(target_os = "ios")
+    }
+}
+
 #[cfg(target_vendor = "apple")]
 mod platform {
     use std::ffi::{CStr, CString, c_char};
@@ -121,6 +132,8 @@ mod platform {
         pub fn snapshot() -> String;
         #[wasm_bindgen(js_name=photoBytes)]
         pub fn preview(id: &str) -> Vec<u8>;
+        #[wasm_bindgen(js_name=supportsCameraCapture)]
+        pub fn supports_camera_capture() -> bool;
     }
 }
 #[cfg(not(any(target_vendor = "apple", target_family = "wasm")))]

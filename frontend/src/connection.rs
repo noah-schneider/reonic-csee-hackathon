@@ -748,6 +748,7 @@ impl Landing {
                 self.visit = visit;
                 self.open_document = None;
                 self.document_anchor = None;
+                self.nav.visit_files_expanded = false;
                 self.restore_draft(cx);
                 self.gallery = crate::gallery::GalleryState {
                     selected: self.visit.lead_photo(),
@@ -941,11 +942,7 @@ impl Landing {
             && (reminder || !self.visit.has_suggestions(item))
             && !(old.status == crate::visit::Status::Filled
                 && matches!(item.control, crate::visit::AnswerControl::Checkboxes(_)))
-            && (!crate::review::needs_review(item)
-                || item
-                    .reminder
-                    .as_ref()
-                    .is_some_and(|r| r.reason != "CHECK_PHOTO"))
+            && !crate::review::needs_review(item)
         {
             self.finish_review(cx);
         }

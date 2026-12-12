@@ -48,10 +48,10 @@ public class VisitOverrideService {
             throw new ResourceNotFoundException("Fillable checklist item not found");
         }
         if (reminder != null) {
-            if (reminder.reason() == ItemReminder.Reason.CHECK_PHOTO && reminder.photo() == null) {
+            if (!reminder.checksPhoto()) {
                 throw new BadRequestException("Choose a photo to check");
             }
-            if (reminder.photo() != null && photos.findByVisitIdAndFilename(id, reminder.photo()).isEmpty()) {
+            if (photos.findByVisitIdAndFilename(id, reminder.photo()).isEmpty()) {
                 throw new BadRequestException("Choose a photo from this visit");
             }
         }

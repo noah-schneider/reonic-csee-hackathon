@@ -26,7 +26,7 @@ impl Issue {
     fn title(self) -> &'static str {
         match self {
             Self::Failed => "Retry",
-            Self::Duplicate => "Copy",
+            Self::Duplicate => "Duplicate",
             Self::Dark => "Dark",
             Self::Blur => "Blur",
             Self::Glare => "Glare",
@@ -237,23 +237,14 @@ impl Photo {
                 .left(px(2.))
                 .rounded_sm()
                 .bg(rgb(0xfff1d7))
-                .flex()
-                .items_center()
-                .gap(px(2.))
                 .px(px(3.))
                 .py(px(2.))
-                .child(icon(
-                    include_bytes!("../assets/icons/alert.svg"),
-                    12.,
-                    CAUTION,
-                ))
-                .when(!small, |s| {
-                    s.child(
-                        label(name, 11., CAUTION)
-                            .line_height(px(13.))
-                            .font_weight(FontWeight::SEMIBOLD),
-                    )
-                }),
+                .child(
+                    label(name, if small { 10. } else { 11. }, CAUTION)
+                        .whitespace_nowrap()
+                        .line_height(px(13.))
+                        .font_weight(FontWeight::SEMIBOLD),
+                ),
         )
     }
 }

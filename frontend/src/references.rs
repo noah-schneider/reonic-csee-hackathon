@@ -162,6 +162,7 @@ impl Landing {
                     return;
                 };
                 self.follow_up.open = false;
+                self.nav.visit_files_expanded = true;
                 self.open_document = Some(index);
                 win.focus(&self.focus.root, cx);
                 self.set_pane(Pane::Visit, cx);

@@ -92,7 +92,7 @@ impl Landing {
         Some(
             button(
                 SharedString::from(format!("photo-{slot}-{key}")),
-                format!("Open {slot}, {}", photo.file),
+                photo.with_check_label(format!("Open {slot}, {}", photo.file)),
             )
             .flex_shrink_0()
             .rounded_lg()
@@ -219,7 +219,7 @@ impl Landing {
                                     .rounded_md()
                                     .object_fit(ObjectFit::Cover),
                             )
-                            .children(item.photo_badge(false))
+                            .children(item.photo_badge(compact))
                             .on_click(cx.listener(move |this, _, window, cx| {
                                 window.focus(&this.focus.photo, cx);
                                 this.select_photo(index, cx);

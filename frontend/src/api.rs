@@ -243,8 +243,6 @@ pub struct Run {
     pub id: String,
     pub status: String,
     pub progress_percent: u8,
-    #[serde(default)]
-    pub completed_at: Option<String>,
 }
 
 impl Run {
@@ -330,9 +328,6 @@ pub async fn load(id: &str, mut images: BTreeMap<String, Arc<Image>>) -> Result<
     let completed = runs.iter().find(|r| r.status == "COMPLETED");
     let mut visit = Visit {
         analysis_id: completed.map(|r| r.id.clone()),
-        analysed_at: completed
-            .and_then(|r| r.completed_at.as_deref())
-            .map(crate::visit::operator_date),
         id: choice.id,
         homeowner: choice.client,
         date: choice.date,

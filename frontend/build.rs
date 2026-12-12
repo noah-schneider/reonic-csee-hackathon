@@ -56,6 +56,7 @@ fn main() {
     if os == "ios" {
         println!("cargo:rustc-link-lib=framework=PhotosUI");
     } else {
+        println!("cargo:rustc-link-lib=framework=Quartz");
         let plist =
             std::path::PathBuf::from(env::var_os("OUT_DIR").unwrap()).join("DesktopInfo.plist");
         std::fs::copy("apple/DesktopInfo.plist", &plist).expect("desktop application metadata");

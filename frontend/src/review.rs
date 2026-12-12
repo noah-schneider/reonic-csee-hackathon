@@ -22,7 +22,6 @@ pub(super) struct Review {
     pub editing_answer: bool,
     pub editor: Option<crate::project_details::Editor>,
     evidence_open: bool,
-    reasons_open: bool,
     pub scroll: ScrollHandle,
     pub selected: Vec<String>,
     answer: ScrollAnchor,
@@ -39,7 +38,6 @@ impl Review {
             editing_answer: false,
             editor: None,
             evidence_open: false,
-            reasons_open: false,
             answer: ScrollAnchor::for_handle(scroll.clone()),
             scroll,
             selected: Self::initial_choices(item),
@@ -67,7 +65,6 @@ impl Review {
     pub fn reset_choice(&mut self, item: &Item) {
         self.selected = Self::initial_choices(item);
         self.editing_answer = false;
-        self.reasons_open = false;
         self.evidence_open = false;
     }
 
@@ -485,75 +482,32 @@ impl Landing {
             )
     }
 
-    pub(super) fn reminder_actions(&self, item: &Item, cx: &mut Context<Self>) -> Div {
+    pub(super) fn photo_reminder(&self, item: &Item, cx: &mut Context<Self>) -> Option<Div> {
+        let reminder = item.reminder.as_ref().filter(|_| self.can_save())?;
         let field = item.id.clone();
-        let row = div().flex().flex_col().py_2().gap_1();
-        if let Some(reminder) = item.reminder.as_ref() {
-            return row.child(
-                div()
-                    .flex()
-                    .items_center()
-                    .gap_2()
-                    .child(
-                        label(reminder.label(), 14., crate::ATTENTION)
-                            .line_height(px(19.))
-                            .flex_1()
-                            .min_w_0(),
-                    )
-                    .child(
-                        button("clear-reminder", "Remove reminder")
-                            .px_2()
-                            .child(label("Remove", 14., crate::VALUE))
-                            .on_click(cx.listener(move |this, _, win, cx| {
-                                this.close_source(win, cx);
-                                this.remind(field.clone(), None, cx)
-                            })),
-                    ),
-            );
-        }
-        let mark = |id: &'static str, text: &'static str, reason: &'static str| {
-            let field = item.id.clone();
-            button(id, format!("Keep open · {text}"))
-                .justify_center()
-                .flex_1()
-                .rounded_md()
-                .hover(|s| s.bg(rgb(TINT)))
-                .child(label(text, 14., crate::ACTION))
-                .on_click(cx.listener(move |this, _, win, cx| {
-                    this.close_source(win, cx);
-                    this.remind(
-                        field.clone(),
-                        Some(crate::visit::Reminder {
-                            reason: reason.into(),
-                            photo: None,
-                        }),
-                        cx,
-                    )
-                }))
-        };
-        let reasons = || {
+        Some(
             div()
                 .flex()
-                .gap_1()
-                .child(mark("customer-later", "Ask customer", "ASK_CUSTOMER"))
-                .child(mark("no-access", "No access", "NO_ACCESS"))
-        };
-        if self.nav.source.is_none()
-            && let Some(review) = &self.checklist_state.review
-        {
-            return div()
+                .items_center()
+                .gap_2()
+                .border_t_1()
+                .border_color(rgb(LINE))
                 .child(
-                    drawer_button("review-reasons", "Keep open", None, review.reasons_open)
-                        .on_click(cx.listener(|this, _, _, cx| {
-                            if let Some(review) = &mut this.checklist_state.review {
-                                review.reasons_open = !review.reasons_open;
-                                cx.notify();
-                            }
-                        })),
+                    label(reminder.label(), 14., crate::ATTENTION)
+                        .line_height(px(19.))
+                        .flex_1()
+                        .min_w_0(),
                 )
-                .when(review.reasons_open, |s| s.child(reasons().pb_2()));
-        }
-        row.child(label("Keep open", 13., MUTED)).child(reasons())
+                .child(
+                    button("clear-reminder", "Remove photo check")
+                        .px_2()
+                        .child(label("Remove", 14., crate::VALUE))
+                        .on_click(cx.listener(move |this, _, win, cx| {
+                            this.close_source(win, cx);
+                            this.remind(field.clone(), None, cx)
+                        })),
+                ),
+        )
     }
 
     pub(super) fn review_evidence(&self, review: &Review, cx: &mut Context<Self>) -> Option<Div> {
@@ -758,18 +712,7 @@ impl Landing {
         if !review.groups_photo_details(item) || review.evidence_open || review.editor.is_some() {
             content = content.children(self.field_details(review, cx));
         }
-        content = content.when(
-            self.can_save()
-                && crate::departure::outstanding(item)
-                && (!photos || item.reminder.is_some()),
-            |s| {
-                s.child(
-                    self.reminder_actions(item, cx)
-                        .border_t_1()
-                        .border_color(rgb(LINE)),
-                )
-            },
-        );
+        content = content.children(self.photo_reminder(item, cx));
         // While correcting a photo description, its own editor owns the keyboard.
         (content, decision.filter(|_| review.editor.is_none()))
     }
@@ -853,7 +796,7 @@ mod tests {
         item.values = vec![options[0].clone()];
         let mut review = Review::new(index, item);
         assert_eq!(item.proposed_option(), Some(options[0].as_str()));
-        assert!(!review.evidence_open && !review.reasons_open);
+        assert!(!review.evidence_open);
         assert!(review.choice(item).is_none());
         review.choose(item, &options[0]);
         review.choose(item, &options[1]);

@@ -66,6 +66,7 @@ struct Step {
     photo_origin: Pane,
     photo: Option<String>,
     reference: Option<String>,
+    visit_files_expanded: bool,
     document: Option<String>,
     document_anchor: Option<gpui::ScrollAnchor>,
     viewer: Option<Viewer>,
@@ -97,6 +98,7 @@ impl Step {
                 .get(app.gallery.selected)
                 .map(|p| p.key.clone()),
             reference: app.gallery.reference.clone(),
+            visit_files_expanded: app.nav.visit_files_expanded,
             document: app
                 .open_document
                 .and_then(|i| app.visit.documents.get(i))
@@ -160,6 +162,7 @@ impl Step {
         app.gallery.origin = self.photo_origin;
         let available = |key: &str| app.visit.photos.iter().position(|p| p.key == key);
         app.gallery.reference = self.reference.filter(|key| available(key).is_some());
+        app.nav.visit_files_expanded = self.visit_files_expanded;
         app.open_document = self.document.and_then(|name| {
             app.visit
                 .documents

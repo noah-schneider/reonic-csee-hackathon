@@ -363,11 +363,7 @@ impl Landing {
             .on_click(cx.listener(move |this, _, window, cx| this.show_segment(seg, window, cx)))
         };
 
-        let mut body = div()
-            .flex()
-            .flex_col()
-            .children(self.analysis_banner(false))
-            .child(self.assistant_links(cx));
+        let mut body = div().flex().flex_col().child(self.assistant_links(cx));
         if discussed.is_empty() && unresolved.is_empty() {
             body = body.child(label(
                 if segments > 0 {
@@ -375,7 +371,7 @@ impl Landing {
                 } else if self.analysing() {
                     "The transcript will appear here when it is ready."
                 } else {
-                    "Record the conversation or import a transcript to review it here."
+                    "Record the conversation or upload a transcript to review it here."
                 },
                 14.,
                 MUTED,

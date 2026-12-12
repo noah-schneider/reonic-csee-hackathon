@@ -206,13 +206,6 @@ impl Landing {
                 ).child(manage);
         }
         let item = &self.visit.items[index];
-        let add = if item.capture_title.is_some() {
-            "Add detail photo"
-        } else if cfg!(target_os = "ios") {
-            "Camera or photo library"
-        } else {
-            "Add from device"
-        };
         div()
             .flex()
             .flex_col()
@@ -233,29 +226,7 @@ impl Landing {
                     },
                 )
             })
-            .when(crate::media::SUPPORTED, |s| {
-                s.child(
-                    button("capture-photo", add)
-                        .rounded_full()
-                        .justify_center()
-                        .gap_2()
-                        .bg(rgb(INK))
-                        .child(crate::icon(
-                            include_bytes!("../assets/icons/camera.svg"),
-                            18.,
-                            WHITE,
-                        ))
-                        .child(label(add, 15., WHITE).font_weight(FontWeight::MEDIUM))
-                        .on_click(cx.listener(move |this, _, win, cx| {
-                            this.close_source(win, cx);
-                            this.media_action("photos", &field, cx);
-                        })),
-                )
-            })
-            .when(
-                crate::departure::outstanding(item) && self.can_save(),
-                |s| s.child(self.reminder_actions(item, cx)),
-            )
+            .children(self.photo_reminder(item, cx))
             .when(!self.visit.photos.is_empty(), |s| {
                 s.child(
                     label("From this visit", 15., INK)
@@ -306,6 +277,49 @@ impl Landing {
                     }))
                     .children((group.len()..3).map(|_| div().flex_1()))
             }))
+    }
+
+    fn slot_capture_bar(&self, field: &str, cx: &mut Context<Self>) -> Div {
+        let capture_button = |action: &'static str, title, symbol, primary| {
+            let field = field.to_owned();
+            let color = if primary { WHITE } else { INK };
+            button(action, title)
+                .flex_1()
+                .justify_center()
+                .gap_2()
+                .min_h(px(48.))
+                .rounded_full()
+                .bg(rgb(if primary { INK } else { crate::NEUTRAL }))
+                .child(crate::icon(symbol, 18., color))
+                .child(label(title, 14., color).font_weight(FontWeight::MEDIUM))
+                .on_click(cx.listener(move |this, _, win, cx| {
+                    this.close_source(win, cx);
+                    this.media_action(action, &field, cx);
+                }))
+        };
+        let camera = crate::media::supports_camera_capture();
+        div()
+            .flex()
+            .flex_shrink_0()
+            .gap_2()
+            .px_4()
+            .py_3()
+            .border_t_1()
+            .border_color(rgb(LINE))
+            .when(camera, |s| {
+                s.child(capture_button(
+                    "camera",
+                    "Camera",
+                    include_bytes!("../assets/icons/camera.svg"),
+                    true,
+                ))
+            })
+            .child(capture_button(
+                "photo-library",
+                "Photo library",
+                include_bytes!("../assets/icons/photos.svg"),
+                !camera,
+            ))
     }
 
     /// Reuse the same answer, evidence and edit history whether it appears
@@ -469,6 +483,14 @@ impl Landing {
         let sheet = width < px(600.) || keyboard > px(0.);
 
         let picking = popup.slot.is_some();
+        let choosing_photo = crate::media::SUPPORTED
+            && picking
+            && !self.visit.photos.iter().any(|photo| {
+                popup
+                    .selected_photo
+                    .as_ref()
+                    .is_some_and(|key| *key == photo.key)
+            });
         let content = div()
             .id("source-scroll")
             .track_scroll(&popup.scroll)
@@ -573,7 +595,15 @@ impl Landing {
                             ),
                     ),
             )
-            .child(content);
+            .child(content)
+            .when(choosing_photo, |s| {
+                s.children(
+                    popup
+                        .slot
+                        .as_deref()
+                        .map(|field| self.slot_capture_bar(field, cx)),
+                )
+            });
         let surface = if sheet {
             panel
                 .absolute()

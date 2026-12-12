@@ -167,6 +167,79 @@ impl AppointmentEditor {
     }
 }
 
+pub(super) fn agenda_details(
+    visit: &crate::visit::VisitChoice,
+    selected: bool,
+    expanded: bool,
+) -> Div {
+    let a = &visit.appointment;
+    let location = if !expanded && a.address.is_empty() {
+        visit.scope.label().to_owned()
+    } else if expanded {
+        if a.address.is_empty() {
+            "Address pending".to_owned()
+        } else {
+            a.address.clone()
+        }
+    } else {
+        a.header_address()
+    };
+    div()
+        .flex()
+        .gap_3()
+        .min_w_0()
+        .when(!expanded, |s| s.flex_1())
+        .child(
+            div()
+                .w(px(54.))
+                .flex_shrink_0()
+                .flex()
+                .flex_col()
+                .gap_1()
+                .child(
+                    label(
+                        if a.start.is_empty() {
+                            "Pending".to_owned()
+                        } else {
+                            a.start.clone()
+                        },
+                        14.,
+                        if selected { BLUE } else { INK },
+                    )
+                    .font_weight(FontWeight::SEMIBOLD),
+                )
+                .when(!a.end.is_empty(), |s| {
+                    s.child(label(a.end.clone(), 13., MUTED))
+                }),
+        )
+        .child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .gap_1()
+                .border_l_2()
+                .border_color(rgb(if selected { BLUE } else { LINE }))
+                .pl_3()
+                .child(
+                    label(visit.client.clone(), if expanded { 21. } else { 16. }, INK)
+                        .font_weight(FontWeight::SEMIBOLD),
+                )
+                .child(
+                    label(
+                        location,
+                        if expanded { 15. } else { 13. },
+                        if expanded { INK } else { MUTED },
+                    )
+                    .line_height(px(if expanded { 21. } else { 18. })),
+                )
+                .when(expanded, |s| {
+                    s.child(label(visit.scope.label(), 14., MUTED))
+                }),
+        )
+}
+
 impl Landing {
     pub(crate) fn appointment_for(&self, id: &str) -> Appointment {
         self.schedule
@@ -686,14 +759,8 @@ impl Landing {
                     .font_weight(FontWeight::MEDIUM),
             );
             for (index, visit) in visits {
-                let appointment = self.appointment_for(&visit.id);
                 let selected = !self.day.visible && visit.id == self.visit.id;
                 let visit_id = visit.id.clone();
-                let location = if appointment.address.is_empty() {
-                    visit.scope.label().to_owned()
-                } else {
-                    appointment.address
-                };
                 list = list.child(
                     div()
                         .id(("agenda-visit", index))
@@ -715,46 +782,10 @@ impl Landing {
                         .gap_3()
                         .when(selected, |s| s.bg(rgb(TINT)))
                         .hover(|s| s.bg(rgb(TINT)))
-                        .child(
-                            div()
-                                .w(px(60.))
-                                .flex_shrink_0()
-                                .flex()
-                                .flex_col()
-                                .child(label(
-                                    if appointment.start.is_empty() {
-                                        "Pending".into()
-                                    } else {
-                                        appointment.start
-                                    },
-                                    12.,
-                                    if selected { INK } else { MUTED },
-                                ))
-                                .when(!appointment.end.is_empty(), |s| {
-                                    s.child(label(appointment.end, 12., MUTED))
-                                }),
-                        )
-                        .child(div().w(px(2.)).h(px(28.)).bg(rgb(if selected {
-                            BLUE
-                        } else {
-                            LINE
-                        })))
-                        .child(
-                            div()
-                                .flex_1()
-                                .min_w_0()
-                                .flex()
-                                .flex_col()
-                                .gap(px(2.))
-                                .child(
-                                    label(visit.client.clone(), 15., INK)
-                                        .font_weight(FontWeight::SEMIBOLD),
-                                )
-                                .child(label(location, 12., MUTED).line_height(px(16.)))
-                                .when(self.day.visible && self.schedule.recent == visit.id, |s| {
-                                    s.child(label("Last opened", 12., MUTED))
-                                }),
-                        )
+                        .child(agenda_details(visit, selected, false))
+                        .when(self.day.visible && self.schedule.recent == visit.id, |s| {
+                            s.child(label("Last opened", 12., MUTED))
+                        })
                         .when(selected, |s| {
                             s.child(icon(include_bytes!("../assets/icons/check.svg"), 16., BLUE))
                         })

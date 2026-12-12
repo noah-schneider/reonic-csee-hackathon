@@ -195,14 +195,6 @@ impl Landing {
         self.checklist_page(Page::Index, win, cx);
     }
 
-    pub(super) fn show_departure(&mut self, win: &mut Window, cx: &mut Context<Self>) {
-        self.checklist_page(
-            Page::Departure(crate::departure::Departure::new(&self.visit.items)),
-            win,
-            cx,
-        );
-    }
-
     fn reveal_field(&mut self, index: usize, win: &mut Window, cx: &mut Context<Self>) {
         let anchor = ScrollAnchor::for_handle(self.nav.scroll[Pane::Checklist as usize].clone());
         self.checklist_state.target = Some((index, anchor.clone()));
@@ -339,7 +331,6 @@ impl Landing {
     pub(super) fn section_index(&self, phone: bool, cx: &mut Context<Self>) -> Div {
         let mut list = div().flex().flex_col();
         let inline = self.inline_tasks();
-        list = list.children(self.analysis_banner(false));
         // In the desktop split the active departure pane already shows decisions.
         let in_departure = !phone
             && matches!(self.checklist_state.page, Page::Departure(_))

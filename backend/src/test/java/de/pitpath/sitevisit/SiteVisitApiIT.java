@@ -250,25 +250,41 @@ class SiteVisitApiIT {
     }
 
     @Test
-    void remindersStayOpenWithoutLockingAndClearWithTheAnswer() throws Exception {
-        var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"title\":\"Follow-up visit\"}")).andExpect(status().isCreated()).andReturn());
-        String path = API + "/visits/" + visit.path("id").asText();
+    void onlyPhotoChecksAreAcceptedAndTheyClearWithTheAnswer(
+            @Autowired de.pitpath.sitevisit.repositories.VisitRepository visits) throws Exception {
+        String path = newPhotoVisit();
+        attachPhoto(path, "cabinet.png", "Cabinet.png", image());
         String field = path + "/items/" + PROPERTY;
         String note = field + "/reminder";
         var before = body(mvc.perform(get(path + "/checklist/export")).andReturn());
-        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"ASK_CUSTOMER\"}"))
-                .andExpect(status().isOk()).andExpect(jsonPath("$.lockedOverrides").isEmpty());
-        mvc.perform(get(path + "/checklist"))
-                .andExpect(jsonPath("$.fieldReminders['" + PROPERTY + "'].reason").value("ASK_CUSTOMER"));
-        assertThat(body(mvc.perform(get(path + "/checklist/export")).andReturn())).isEqualTo(before);
+        for (String retired : java.util.List.of("ASK_CUSTOMER", "NO_ACCESS")) {
+            mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON)
+                    .content("""
+                            {"reason":"%s"}
+                            """.formatted(retired))).andExpect(status().isBadRequest());
+        }
+        var stored = visits.require(java.util.UUID.fromString(path.substring(path.lastIndexOf('/') + 1)));
+        stored.setFieldReminders(Map.of(PROPERTY, new de.pitpath.sitevisit.requests.ItemReminder("NO_ACCESS", null)));
+        visits.saveAndFlush(stored);
+        mvc.perform(get(path + "/checklist")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.fieldReminders").isEmpty());
         mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON)
-                .content("{\"reason\":\"CHECK_PHOTO\",\"photo\":\"outside.jpg\"}")).andExpect(status().isBadRequest());
+                .content("""
+                        {"reason":"CHECK_PHOTO","photo":"outside.jpg"}
+                        """)).andExpect(status().isBadRequest());
+        String check = """
+                {"reason":"CHECK_PHOTO","photo":"cabinet.png"}
+                """;
+        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON).content(check))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.lockedOverrides").isEmpty())
+                .andExpect(jsonPath("$.fieldReminders['" + PROPERTY + "'].photo").value("cabinet.png"));
+        assertThat(body(mvc.perform(get(path + "/checklist/export")).andReturn())).isEqualTo(before);
         mvc.perform(delete(note)).andExpect(status().isOk()).andExpect(jsonPath("$.fieldReminders").isEmpty());
-        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON).content("{\"reason\":\"NO_ACCESS\"}"))
-                .andExpect(status().isOk());
+        mvc.perform(put(note).contentType(MediaType.APPLICATION_JSON).content(check)).andExpect(status().isOk());
         mvc.perform(patch(field).contentType(MediaType.APPLICATION_JSON)
-                .content("{\"status\":\"filled\",\"value\":\"Single-family house\"}"))
+                .content("""
+                        {"status":"filled","value":"Single-family house"}
+                        """))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.fieldReminders").isEmpty());
         mvc.perform(delete(path)).andExpect(status().isNoContent());
     }

@@ -186,6 +186,10 @@ fn stop_page_momentum(win: &Window, cx: &mut Context<Landing>) {
 
 impl Landing {
     pub(super) fn go_back(&mut self, win: &mut Window, cx: &mut Context<Self>) {
+        if self.nav.upload_open {
+            self.close_upload(win, cx);
+            return;
+        }
         if crate::keyboard_inset(win) > win.insets().safe_area.bottom {
             win.dismiss_virtual_keyboard();
             win.focus(&self.focus.root, cx);

@@ -17,5 +17,9 @@
             </intent-filter>
         </activity>
         <service android:name=".VoiceService" android:foregroundServiceType="microphone|mediaPlayback" android:exported="false"/>
+        <provider android:name=".VisitsActivity$CameraFiles" android:authorities="${applicationId}.camera"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/camera_files"/>
+        </provider>
     </application>
 </manifest>

@@ -82,12 +82,17 @@ public class VisitEntity extends BaseEntity {
     }
 
     public Map<String, ItemReminder> reminders() {
-        return fieldReminders == null ? Map.of() : Map.copyOf(fieldReminders);
+        if (fieldReminders == null) return Map.of();
+        var photoChecks = new LinkedHashMap<String, ItemReminder>();
+        fieldReminders.forEach((field, reminder) -> {
+            if (reminder != null && reminder.checksPhoto()) photoChecks.put(field, reminder);
+        });
+        return Map.copyOf(photoChecks);
     }
 
     public void remind(String field, ItemReminder reminder) {
         if (fieldReminders == null && reminder == null) return;
-        var next = new LinkedHashMap<>(reminders());
+        var next = new LinkedHashMap<>(fieldReminders == null ? Map.<String, ItemReminder>of() : fieldReminders);
         if (reminder == null) next.remove(field);
         else next.put(field, reminder);
         fieldReminders = next;

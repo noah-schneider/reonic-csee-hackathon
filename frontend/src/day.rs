@@ -11,7 +11,6 @@ struct Route {
     active: String,
     previous: String,
     date: String,
-    skipped: Vec<String>,
     departed: Vec<String>,
     selected: String,
     destination: String,
@@ -22,7 +21,10 @@ struct Route {
 pub(super) struct Day {
     route: Route,
     pub has_overview: bool,
+    browser: bool,
     pub visible: bool,
+    timeline: ScrollHandle,
+    history_count: Option<usize>,
     remaining: Option<usize>,
     count: Option<gpui::Task<()>>,
     counted: Option<(String, Option<String>)>,
@@ -30,6 +32,11 @@ pub(super) struct Day {
 
 fn date_of(v: &VisitChoice) -> Option<Date> {
     Date::strptime("%d %b %Y", &v.date).ok()
+}
+
+fn stop_order(v: &VisitChoice) -> impl Ord + '_ {
+    let date = date_of(v);
+    (date.is_none(), date, attendance::time_order(v))
 }
 
 impl Day {
@@ -43,6 +50,7 @@ impl Day {
         }
         let mut day = Self {
             has_overview: navigation::uses_day_overview(),
+            browser: cfg!(target_family = "wasm"),
             route,
             ..Default::default()
         };
@@ -51,9 +59,9 @@ impl Day {
     }
     fn rollover(&mut self, date: String) {
         if self.route.date != date {
+            self.history_count = None;
             self.route.date = date;
             self.route.selected.clear();
-            self.route.skipped.clear();
             self.route.departed.clear();
             self.route.destination.clear();
             self.route.address.clear();
@@ -87,6 +95,14 @@ impl Day {
                     .find(|v| v.id == recent && !v.appointment.attendance.inactive())
             })
             .or_else(|| {
+                if self.browser {
+                    // Browsing a checklist never starts the visit or changes attendance.
+                    return self
+                        .upcoming(choices)
+                        .first()
+                        .copied()
+                        .or_else(|| self.earlier(choices).last().copied());
+                }
                 // A shared workstation has no implicit customer. Resume a known
                 // visit above, otherwise let the operator choose between visits.
                 let mut available = choices
@@ -102,40 +118,46 @@ impl Day {
             talk::action("day", &saved);
         }
     }
+    fn earlier<'a>(&self, choices: &'a [VisitChoice]) -> Vec<&'a VisitChoice> {
+        let today = self.route.date.parse::<Date>().ok();
+        let mut earlier: Vec<_> = choices
+            .iter()
+            .filter(|v| {
+                !v.appointment.attendance.inactive()
+                    && v.id != self.route.active
+                    && (v.appointment.attendance == Attendance::Attended
+                        || self.route.departed.contains(&v.id)
+                        || v.id == self.route.previous
+                        || date_of(v).is_some_and(|date| Some(date) < today))
+            })
+            .collect();
+        earlier.sort_by_key(|v| stop_order(v));
+        earlier
+    }
+
     fn upcoming<'a>(&self, choices: &'a [VisitChoice]) -> Vec<&'a VisitChoice> {
         let today = self.route.date.parse::<Date>().ok();
         let mut visits: Vec<_> = choices
             .iter()
             .filter(|v| {
                 v.appointment.attendance == Attendance::Planned
-                    && !self.route.skipped.contains(&v.id)
                     && !self.route.departed.contains(&v.id)
                     && v.id != self.route.active
                     && v.id != self.route.previous
                     && date_of(v).is_none_or(|date| Some(date) >= today)
             })
             .collect();
-        visits.sort_by_key(|v| {
-            (
-                v.id != self.route.selected,
-                date_of(v).is_none(),
-                date_of(v),
-                v.appointment.start.is_empty(),
-                &v.appointment.start,
-            )
-        });
+        visits.sort_by_key(|v| stop_order(v));
         visits
     }
 
-    fn ambiguous(&self, visits: &[&VisitChoice]) -> bool {
-        let Some(first) = visits.first() else {
-            return false;
-        };
-        if first.id == self.route.selected {
-            return false;
+    fn destination<'a>(&self, visits: &[&'a VisitChoice]) -> Option<&'a VisitChoice> {
+        if let Some(selected) = visits.iter().find(|v| v.id == self.route.selected) {
+            return Some(*selected);
         }
+        let first = *visits.first()?;
         let a = &first.appointment;
-        date_of(first).is_none()
+        let ambiguous = date_of(first).is_none()
             || a.start.is_empty()
             || a.end.is_empty()
             || visits.iter().skip(1).any(|v| {
@@ -143,15 +165,13 @@ impl Day {
                     && (v.appointment.start.is_empty()
                         || v.appointment.end.is_empty()
                         || v.appointment.start < a.end && v.appointment.end > a.start)
-            })
+            });
+        (!ambiguous).then_some(first)
     }
 
     pub fn next_id(&self, choices: &[VisitChoice]) -> String {
-        let list = self.upcoming(choices);
-        if self.ambiguous(&list) {
-            return String::new();
-        }
-        list.first().map_or_else(String::new, |v| v.id.clone())
+        self.destination(&self.upcoming(choices))
+            .map_or_else(String::new, |v| v.id.clone())
     }
     pub fn date(&self) -> &str {
         &self.route.date
@@ -251,7 +271,6 @@ impl Landing {
         }
         self.day.route.selected.clear();
         self.day.route.active = id.to_owned();
-        self.day.route.skipped.retain(|v| v != id);
         self.day.persist();
         self.day.visible = false;
         if id == self.visit.id {
@@ -279,47 +298,27 @@ impl Landing {
         if self.talk.open {
             self.stop_talk(cx);
         }
+        self.day.history_count = None;
         self.day.visible = self.day.has_overview;
         self.day.persist();
     }
 
     pub(super) fn visit_action(&self, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
-        let planned = self.appointment_for(&self.visit.id).attendance == Attendance::Planned;
-        let active = self.day.active() == self.visit.id && planned;
-        let start = !self.day.has_overview
-            && self.nav.pane == Pane::Visit
-            && planned
-            && self.day.active().is_empty();
-        let title = if active {
-            "Finish visit"
-        } else if start {
-            "Start visit"
-        } else if self.day.has_overview {
-            "Back to day"
-        } else {
+        if self.day.active() != self.visit.id
+            || self.appointment_for(&self.visit.id).attendance != Attendance::Planned
+        {
             return None;
-        };
-        let id = self.visit.id.clone();
+        }
         let enabled = self.can_save() && self.media.mode == "idle" && !self.failed();
         Some(
-            text_button("leave-visit", title)
-                .when(start, |s| s.bg(rgb(0xe5ebfc)).px_3().min_h(px(34.)))
+            text_button("leave-visit", "Finish visit")
                 .when(!enabled, |s| {
                     s.opacity(0.45).cursor_default().tab_stop(false)
                 })
                 .when(enabled, |s| {
-                    s.on_click(cx.listener(move |this, _, win, cx| {
+                    s.on_click(cx.listener(|this, _, win, cx| {
                         win.dismiss_virtual_keyboard();
-                        if active {
-                            this.finish_visit(cx);
-                        } else if start {
-                            this.start_visit(&id, cx);
-                        } else {
-                            if this.talk.open {
-                                this.stop_talk(cx);
-                            }
-                            this.go_home(cx);
-                        }
+                        this.finish_visit(cx);
                     }))
                 }),
         )
@@ -332,6 +331,7 @@ impl Landing {
             return;
         }
         if self.can_save() && self.media.mode == "idle" && !self.failed() {
+            self.day.history_count = None;
             self.day.visible = self.day.has_overview;
             self.refresh_day(cx);
             self.sync_visits(cx);
@@ -365,50 +365,12 @@ impl Landing {
         } else {
             "Start visit"
         };
-        let today = date_of(v).is_some_and(|d| d.to_string() == self.day.date());
-        let when = if today {
-            v.appointment.time_label()
-        } else {
-            format!("{} · {}", v.date, v.appointment.time_label())
-        };
         let address = v.appointment.address.clone();
-        let skip = id.clone();
         div()
             .flex()
             .flex_col()
-            .gap_2()
-            .py_2()
-            .child(
-                div()
-                    .flex()
-                    .items_center()
-                    .justify_between()
-                    .child(label(when, 16., LINK).font_weight(FontWeight::SEMIBOLD))
-                    .when(!active, |s| {
-                        s.child(text_button("skip-stop", "Skip").on_click(cx.listener(
-                            move |this, _, _, cx| {
-                                this.day.route.skipped.push(skip.clone());
-                                this.day.route.selected.clear();
-                                this.refresh_day(cx);
-                                cx.notify();
-                            },
-                        )))
-                    }),
-            )
-            .child(heading("next-customer", v.client.clone(), 1, 32.))
-            .child(label(v.scope.label(), 16., MUTED))
-            .child(
-                label(
-                    if address.is_empty() {
-                        "Address pending".to_owned()
-                    } else {
-                        address.clone()
-                    },
-                    17.,
-                    INK,
-                )
-                .line_height(px(23.)),
-            )
+            .py_3()
+            .child(schedule::agenda_details(v, true, true))
             .child(
                 div()
                     .flex()
@@ -431,8 +393,8 @@ impl Landing {
             )
     }
 
-    pub(super) fn day_view(&self, width: f32, cx: &mut Context<Self>) -> Div {
-        let list = self.day.upcoming(&self.schedule.choices);
+    pub(super) fn day_view(&mut self, width: f32, cx: &mut Context<Self>) -> Div {
+        let mut list = self.day.upcoming(&self.schedule.choices);
         let previous = self
             .schedule
             .choices
@@ -443,15 +405,13 @@ impl Landing {
             .choices
             .iter()
             .find(|v| v.id == self.day.route.active);
-        let ambiguous = self.day.ambiguous(&list);
-        let first = active.or_else(|| list.first().copied().filter(|_| !ambiguous));
-        let done = previous.is_some()
-            && active.is_none()
-            && first.is_none_or(|v| date_of(v).is_none_or(|d| d.to_string() != self.day.date()));
-        let date = self
-            .day
-            .date()
-            .parse::<Date>()
+        let first = active.or_else(|| self.day.destination(&list));
+        if let Some(current) = active {
+            list.push(current);
+            list.sort_by_key(|v| stop_order(v));
+        }
+        let today = self.day.date().parse::<Date>().ok();
+        let date = today
             .map(|d| d.strftime("%A, %-d %B").to_string())
             .unwrap_or_default();
         let header = div()
@@ -482,13 +442,103 @@ impl Landing {
                     .child(label("Appointments", 15., INK).font_weight(FontWeight::MEDIUM))
                     .on_click(cx.listener(|this, _, win, cx| this.open_agenda(win, cx))),
             );
-        let mut page = div()
-            .flex()
-            .flex_col()
-            .w_full()
-            .max_w(px(680.))
-            .px(px(if width < 600. { 20. } else { 32. }))
-            .pb_8()
+        let column = || {
+            div()
+                .flex()
+                .flex_col()
+                .w_full()
+                .max_w(px(680.))
+                .px(px(if width < 600. { 20. } else { 32. }))
+        };
+        const ROW: f32 = 68.;
+        const PEEK: f32 = ROW / 2.;
+        let earlier = self.day.earlier(&self.schedule.choices);
+        let has_peek = earlier.len() > 1;
+        // Anchor once per opening, never on a repaint while the operator scrolls.
+        if self.day.history_count != Some(earlier.len()) {
+            self.day.history_count = Some(earlier.len());
+            let hidden = (earlier.len() as f32 * ROW - ROW - PEEK).max(0.);
+            self.day
+                .timeline
+                .set_offset(gpui::point(px(0.), -px(hidden)));
+        }
+        let mut history = column();
+        for v in earlier {
+            let id = v.id.clone();
+            let date = date_of(v);
+            let start = if v.appointment.start.is_empty() {
+                "Pending"
+            } else {
+                &v.appointment.start
+            };
+            let (top, bottom) = if date == today {
+                (start.to_owned(), v.appointment.end.clone())
+            } else {
+                (
+                    date.map(|d| d.strftime("%-d %b").to_string())
+                        .unwrap_or_else(|| "No date".into()),
+                    start.to_owned(),
+                )
+            };
+            history = history.child(
+                div()
+                    .h(px(ROW))
+                    .flex_shrink_0()
+                    .border_t_1()
+                    .border_color(rgb(LINE))
+                    .child(
+                        button(
+                            SharedString::from(format!("past-stop-{id}")),
+                            format!("Open checklist for {}, {} {}", v.client, v.date, start),
+                        )
+                        .w_full()
+                        .h_full()
+                        .gap_3()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(
+                            div()
+                                .w(px(54.))
+                                .flex_shrink_0()
+                                .flex()
+                                .flex_col()
+                                .gap_1()
+                                .child(label(top, 14., MUTED).font_weight(FontWeight::MEDIUM))
+                                .child(label(bottom, 13., MUTED)),
+                        )
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w_0()
+                                .flex()
+                                .flex_col()
+                                .gap_1()
+                                .border_l_2()
+                                .border_color(rgb(LINE))
+                                .pl_3()
+                                .child(
+                                    label(v.client.clone(), 16., MUTED)
+                                        .font_weight(FontWeight::MEDIUM)
+                                        .truncate(),
+                                )
+                                .child(
+                                    label(v.appointment.header_address(), 13., MUTED).truncate(),
+                                ),
+                        )
+                        .child(icon(
+                            include_bytes!("../assets/icons/chevron-right.svg"),
+                            18.,
+                            MUTED,
+                        ))
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.switch_visit(&id, cx);
+                            this.set_pane(Pane::Checklist, cx);
+                        })),
+                    ),
+            );
+        }
+        let top = column()
+            .flex_shrink_0()
+            .when(has_peek, |s| s.border_b_1().border_color(rgb(LINE)))
             .child(header)
             .child(
                 div()
@@ -505,7 +555,50 @@ impl Landing {
                     .child(text_button("day-new", "+ New appointment").on_click(
                         cx.listener(|this, _, win, cx| this.appointment_form(true, win, cx)),
                     )),
-            )
+            );
+        let layout = |page: Div, footer: Option<Div>| {
+            div()
+                .size_full()
+                .flex()
+                .flex_col()
+                .items_center()
+                .child(top)
+                .child(
+                    div()
+                        .relative()
+                        .w_full()
+                        .flex_1()
+                        .min_h_0()
+                        .child(
+                            div()
+                                .id("day-page")
+                                .size_full()
+                                .overflow_y_scroll()
+                                .track_scroll(&self.day.timeline)
+                                .child(div().w_full().flex().justify_center().child(history))
+                                .child(
+                                    div()
+                                        .w_full()
+                                        .min_h(gpui::relative(1.))
+                                        .flex()
+                                        .justify_center()
+                                        .child(page),
+                                ),
+                        )
+                        .when(self.day.timeline.offset().y < px(0.), |s| {
+                            s.child(div().absolute().top_0().w_full().h(px(12.)).bg(
+                                gpui::linear_gradient(
+                                    180.,
+                                    gpui::linear_color_stop(rgb(WHITE), 0.),
+                                    gpui::linear_color_stop(rgba(0xffffff00), 1.),
+                                ),
+                            ))
+                        }),
+                )
+                .children(footer)
+        };
+        let mut page = column()
+            .pb_2()
             .when(self.connection.link_missing, |s| {
                 s.child(
                     label(
@@ -521,8 +614,8 @@ impl Landing {
             page =
                 page.child(label("Offline · Showing the last known address", 14., 0x855307).pt_2());
             if self.schedule.choices.is_empty() {
-                return page
-                    .child(
+                return layout(
+                    page.child(
                         heading("cached-stop", self.day.route.destination.clone(), 1, 26.).mt_5(),
                     )
                     .child(label(self.day.route.address.clone(), 16., INK).py_3())
@@ -530,10 +623,11 @@ impl Landing {
                         div()
                             .flex()
                             .child(self.drive_button(self.day.route.address.clone(), cx)),
-                    );
+                    ),
+                    None,
+                );
             }
         }
-        let previous_id = self.day.previous().to_owned();
         let subtitle = if let Some(v) = active {
             format!("Review the visit with {}", v.client)
         } else {
@@ -547,160 +641,105 @@ impl Landing {
                 None => "Ask about your next appointment".into(),
             }
         };
-        let talk = div()
-            .flex()
-            .flex_col()
-            .py_4()
-            .gap_1()
-            .child(
-                button("talk-home", "Talk to the AI assistant")
-                    .w_full()
-                    .rounded_xl()
-                    .bg(rgb(TINT))
-                    .hover(|s| s.bg(rgb(0xe8efff)))
-                    .p_2()
-                    .gap_2()
-                    .child(avatar::assistant(
-                        if width < 360. { 60. } else { 76. },
-                        Default::default(),
-                    ))
-                    .child(
-                        div()
-                            .flex()
-                            .flex_col()
-                            .flex_1()
-                            .min_w_0()
-                            .gap_1()
-                            .child(
-                                label(
-                                    "Talk to AI assistant",
-                                    if width < 360. { 16. } else { 18. },
-                                    INK,
-                                )
-                                .font_weight(FontWeight::SEMIBOLD),
+        let talk = column().flex_shrink_0().py_3().gap_1().child(
+            button("talk-home", "Talk to the AI assistant")
+                .w_full()
+                .rounded_xl()
+                .bg(rgb(TINT))
+                .hover(|s| s.bg(rgb(0xe8efff)))
+                .p_2()
+                .gap_2()
+                .child(avatar::assistant(
+                    if width < 360. { 60. } else { 76. },
+                    Default::default(),
+                ))
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .flex_1()
+                        .min_w_0()
+                        .gap_1()
+                        .child(
+                            label(
+                                "Talk to AI assistant",
+                                if width < 360. { 16. } else { 18. },
+                                INK,
                             )
-                            .child(label(subtitle, 14., MUTED).line_height(px(19.))),
-                    )
-                    .child(icon(include_bytes!("../assets/icons/mic.svg"), 22., LINK))
-                    .pr_4()
-                    .on_click(cx.listener(|this, _, win, cx| this.start_talk(false, win, cx))),
-            )
-            .when_some(previous, |s, v| {
-                s.child(
-                    button("last-visit", "Open previous checklist")
-                        .w_full()
-                        .rounded_md()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .justify_between()
-                        .px_1()
-                        .child(label(format!("Previous visit · {}", v.client), 15., INK).flex_1())
-                        .child(icon(
-                            include_bytes!("../assets/icons/chevron-right.svg"),
-                            17.,
-                            MUTED,
-                        ))
-                        .on_click(cx.listener(move |this, _, _, cx| {
-                            this.switch_visit(&previous_id, cx);
-                            this.set_pane(Pane::Checklist, cx);
-                        })),
+                            .font_weight(FontWeight::SEMIBOLD),
+                        )
+                        .child(label(subtitle, 14., MUTED).line_height(px(19.))),
                 )
-            });
-        let mut body = div().flex().flex_col();
-        if let Some(v) = first {
-            body = body.child(self.stop_block(v, cx));
-        } else {
-            let title = if ambiguous {
-                "Choose your next stop"
-            } else if done {
+                .child(icon(include_bytes!("../assets/icons/mic.svg"), 22., LINK))
+                .pr_4()
+                .on_click(cx.listener(|this, _, win, cx| this.start_talk(false, win, cx))),
+        );
+        if list.is_empty() {
+            let title = if previous.is_some() {
                 "Visits finished for today"
             } else {
                 "No upcoming visits"
             };
-            body = body.child(heading("day-status", title, 1, 25.).py_4());
-        }
-        if done && !ambiguous {
-            page = page.child(talk).child(body);
-        } else {
-            page = page.child(body).child(talk);
-        }
-        let others: Vec<_> = list
-            .iter()
-            .filter(|v| first.is_none_or(|f| f.id != v.id))
-            .collect();
-        if !others.is_empty() {
-            page = page.child(
-                heading(
-                    "later",
-                    if ambiguous {
-                        "Select a visit"
-                    } else {
-                        "Other appointments"
-                    },
-                    2,
-                    17.,
-                )
-                .pt_3()
-                .pb_2(),
+            return layout(
+                page.child(heading("day-status", title, 1, 25.).py_4()),
+                Some(talk),
             );
-            for v in others.into_iter().take(6) {
-                let id = v.id.clone();
-                let when = if date_of(v).is_some_and(|d| d.to_string() == self.day.date()) {
-                    v.appointment.time_label()
-                } else {
-                    format!("{} · {}", v.date, v.appointment.time_label())
-                };
-                page = page.child(
-                    div().border_t_1().border_color(rgb(LINE)).child(
-                        button(
-                            gpui::SharedString::from(format!("choose-stop-{id}")),
-                            format!("Choose {}", v.client),
-                        )
-                        .w_full()
-                        .py_3()
-                        .gap_2()
-                        .hover(|s| s.bg(rgb(TINT)))
-                        .child(
-                            div()
-                                .flex_1()
-                                .min_w_0()
-                                .flex()
-                                .flex_col()
-                                .gap_1()
-                                .child(label(when, 14., MUTED))
-                                .child(
-                                    label(v.client.clone(), 16., INK)
-                                        .font_weight(FontWeight::MEDIUM),
-                                ),
-                        )
-                        .child(icon(
-                            include_bytes!("../assets/icons/chevron-right.svg"),
-                            18.,
-                            MUTED,
-                        ))
-                        .on_click(cx.listener(move |this, _, _, cx| {
-                            if !this.day.route.active.is_empty() {
-                                this.switch_visit(&id, cx);
-                                return;
-                            }
-                            this.day.route.selected = id.clone();
-                            this.refresh_day(cx);
-                            cx.notify();
-                        })),
-                    ),
-                );
-            }
         }
-        page.when(!self.day.route.skipped.is_empty(), |s| {
-            s.child(
-                text_button("reset-stops", "Show skipped stops")
-                    .self_start()
-                    .on_click(cx.listener(|this, _, _, cx| {
-                        this.day.route.skipped.clear();
+        if first.is_none() {
+            page = page.child(heading("day-status", "Choose your next stop", 1, 22.).py_2());
+        }
+        let mut last_date = None;
+        for v in list {
+            let day = date_of(v);
+            if last_date != Some(day) {
+                if day != today || last_date.is_some() {
+                    let title = day
+                        .map(|d| d.strftime("%A, %-d %B %Y").to_string())
+                        .unwrap_or_else(|| "Unscheduled".into());
+                    page = page.child(label(title, 15., MUTED).pt_4().pb_2());
+                }
+                last_date = Some(day);
+            }
+            let row = div().border_t_1().border_color(rgb(LINE));
+            if first.is_some_and(|f| f.id == v.id) {
+                page = page.child(row.child(self.stop_block(v, cx)));
+                continue;
+            }
+            let id = v.id.clone();
+            page = page.child(
+                row.child(
+                    button(
+                        gpui::SharedString::from(format!("choose-stop-{id}")),
+                        format!(
+                            "{} {}, {}",
+                            if active.is_some() { "Open" } else { "Choose" },
+                            v.client,
+                            v.appointment.time_label()
+                        ),
+                    )
+                    .w_full()
+                    .py_3()
+                    .gap_2()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(schedule::agenda_details(v, false, false))
+                    .child(icon(
+                        include_bytes!("../assets/icons/chevron-right.svg"),
+                        18.,
+                        MUTED,
+                    ))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        if !this.day.route.active.is_empty() {
+                            this.switch_visit(&id, cx);
+                            return;
+                        }
+                        this.day.route.selected = id.clone();
                         this.refresh_day(cx);
                         cx.notify();
                     })),
-            )
-        })
+                ),
+            );
+        }
+        layout(page, Some(talk))
     }
 }
 
@@ -720,6 +759,43 @@ mod tests {
                 ..Default::default()
             },
         }
+    }
+
+    #[test]
+    fn browser_opens_next_or_latest_past_visit_without_a_picker() {
+        let mut day = Day {
+            browser: true,
+            ..Default::default()
+        };
+        day.rollover("2026-12-05".into());
+        let mut choices = [
+            stop("late", "15:00", "16:00"),
+            stop("early", "09:00", "10:00"),
+            stop("cancelled", "08:00", "09:00"),
+        ];
+        choices[2].appointment.attendance = Attendance::Cancelled;
+        assert_eq!(
+            day.visit_to_open(&choices, "", String::new).unwrap().id,
+            "early"
+        );
+        assert_eq!(
+            day.visit_to_open(&choices, "", || "late".into())
+                .unwrap()
+                .id,
+            "late"
+        );
+        assert!(
+            day.visit_to_open(&choices, "missing", String::new)
+                .is_none()
+        );
+        day.rollover("2026-12-06".into());
+        assert_eq!(
+            day.visit_to_open(&choices, "", || "deleted".into())
+                .unwrap()
+                .id,
+            "late"
+        );
+        assert!(day.active().is_empty());
     }
 
     #[test]
@@ -803,6 +879,57 @@ mod tests {
     }
 
     #[test]
+    fn choosing_a_destination_does_not_reorder_the_calendar() {
+        let mut day = Day::default();
+        day.rollover("2026-12-05".into());
+        let mut choices = [
+            stop("tomorrow", "07:00", "08:00"),
+            stop("afternoon", "15:00", "16:00"),
+            stop("untimed", "", ""),
+            stop("morning", "09:00", "10:00"),
+            stop("undated", "", ""),
+        ];
+        choices[0].date = "6 Dec 2026".into();
+        choices[4].date.clear();
+        day.route.selected = "afternoon".into();
+        assert_eq!(day.next_id(&choices), "afternoon");
+        assert_eq!(
+            day.upcoming(&choices)
+                .iter()
+                .map(|v| v.id.as_str())
+                .collect::<Vec<_>>(),
+            ["morning", "afternoon", "untimed", "tomorrow", "undated"]
+        );
+    }
+
+    #[test]
+    fn earlier_visits_are_ordered_and_never_duplicate_upcoming_or_active_stops() {
+        let mut day = Day::default();
+        day.rollover("2026-12-05".into());
+        let mut choices = [
+            stop("last", "10:00", "11:00"),
+            stop("active", "11:00", "12:00"),
+            stop("first", "08:00", "09:00"),
+            stop("due", "13:00", "14:00"),
+            stop("yesterday", "15:00", "16:00"),
+            stop("cancelled", "07:00", "08:00"),
+        ];
+        day.route.previous = "last".into();
+        day.route.active = "active".into();
+        choices[2].appointment.attendance = Attendance::Attended;
+        choices[4].date = "4 Dec 2026".into();
+        choices[5].appointment.attendance = Attendance::Cancelled;
+        assert_eq!(
+            day.earlier(&choices)
+                .iter()
+                .map(|v| v.id.as_str())
+                .collect::<Vec<_>>(),
+            ["yesterday", "first", "last"]
+        );
+        assert_eq!(day.next_id(&choices), "due");
+    }
+
+    #[test]
     fn only_planned_stops_are_upcoming() {
         let mut day = Day::default();
         day.rollover("2026-12-05".into());
@@ -821,7 +948,7 @@ mod tests {
     }
 
     #[test]
-    fn restoring_skipped_visits_never_reopens_a_departed_visit() {
+    fn departed_visits_stay_out_of_the_day_and_overdue_stops_remain() {
         let mut day = Day::default();
         day.rollover("2026-12-05".into());
         let choices = [
@@ -831,9 +958,6 @@ mod tests {
         ];
         assert_eq!(day.next_id(&choices), "past");
         day.route.departed.push("past".into());
-        day.route.skipped.push("due".into());
-        assert_eq!(day.next_id(&choices), "later");
-        day.route.skipped.clear();
         assert_eq!(day.next_id(&choices), "due");
         day.route.active = "due".into();
         assert_eq!(day.next_id(&choices), "later");

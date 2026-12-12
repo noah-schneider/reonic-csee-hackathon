@@ -25,7 +25,7 @@ impl Attendance {
 pub(super) enum Group {
     Upcoming(Date),
     Undated,
-    Unconfirmed(Reverse<Date>),
+    Past(Reverse<Date>),
     History(Reverse<Option<Date>>),
     Inactive(Reverse<Option<Date>>),
 }
@@ -36,7 +36,7 @@ impl Group {
             Attendance::Attended => Self::History(Reverse(date)),
             Attendance::Missed | Attendance::Cancelled => Self::Inactive(Reverse(date)),
             Attendance::Planned => match date {
-                Some(day) if Some(day) < today => Self::Unconfirmed(Reverse(day)),
+                Some(day) if Some(day) < today => Self::Past(Reverse(day)),
                 Some(day) => Self::Upcoming(day),
                 None => Self::Undated,
             },
@@ -47,13 +47,22 @@ impl Group {
         let (prefix, date) = match self {
             Self::Upcoming(d) => ("Upcoming", Some(d)),
             Self::Undated => return "Unscheduled".into(),
-            Self::Unconfirmed(Reverse(d)) => ("Past · unconfirmed", Some(d)),
+            Self::Past(Reverse(d)) => ("Past", Some(d)),
             Self::History(Reverse(d)) => ("History · attended", d),
             Self::Inactive(Reverse(d)) => ("Cancelled or missed", d),
         };
         date.map(|d| format!("{prefix} · {}", d.strftime("%a, %-d %b %Y")))
             .unwrap_or_else(|| prefix.to_owned())
     }
+}
+
+pub(super) fn time_order(v: &visit::VisitChoice) -> (bool, &str, &str, &str) {
+    (
+        v.appointment.start.is_empty(),
+        &v.appointment.start,
+        &v.client,
+        &v.id,
+    )
 }
 
 type Groups<'a> = BTreeMap<Group, Vec<(usize, &'a visit::VisitChoice)>>;
@@ -84,19 +93,8 @@ pub(super) fn group_visits(
             .or_default()
             .push((index, choice));
     }
-    for (key, visits) in &mut groups {
-        visits.sort_by(|(_, a), (_, b)| {
-            let time = |v: &visit::VisitChoice| v.appointment.start.is_empty();
-            let cmp = a.appointment.start.cmp(&b.appointment.start);
-            time(a)
-                .cmp(&time(b))
-                .then(if matches!(key, Group::Upcoming(_) | Group::Undated) {
-                    cmp
-                } else {
-                    cmp.reverse()
-                })
-                .then_with(|| a.client.cmp(&b.client))
-        });
+    for visits in groups.values_mut() {
+        visits.sort_by_key(|(_, v)| time_order(v));
     }
     (groups, inactive)
 }
@@ -124,6 +122,7 @@ mod tests {
         let choices = vec![
             sample("late", "15 Dec 2026", "08:00", Planned),
             sample("attended", "9 Dec 2026", "10:00", Attended),
+            sample("later past", "8 Dec 2026", "16:00", Planned),
             sample("open", "8 Dec 2026", "11:00", Planned),
             sample("am", "12 Dec 2026", "09:00", Planned),
             sample("pm", "12 Dec 2026", "14:00", Planned),
@@ -142,9 +141,25 @@ mod tests {
             .collect::<Vec<_>>();
         assert_eq!(
             names,
-            ["am", "pm", "no time", "late", "plan", "open", "attended"]
+            [
+                "am",
+                "pm",
+                "no time",
+                "late",
+                "plan",
+                "open",
+                "later past",
+                "attended"
+            ]
         );
-        assert!(groups.keys().any(|g| matches!(g, Group::Unconfirmed(_))));
+        assert_eq!(
+            groups
+                .keys()
+                .find(|g| matches!(g, Group::Past(_)))
+                .unwrap()
+                .title(),
+            "Past · Tue, 8 Dec 2026"
+        );
         assert_eq!(
             group_visits(&choices, today, true, |_| true)
                 .0

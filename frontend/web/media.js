@@ -75,12 +75,77 @@ function uniqueID() {
       Array.from(crypto.getRandomValues(new Uint32Array(4)), x => x.toString(16).padStart(8, '0'))
           .join('');
 }
-function pickPhotos(field) {
+export function supportsCameraCapture() {
+  const {userAgent = '', maxTouchPoints = 0} = globalThis.navigator || {};
+  return !!globalThis.ReonicVoice || /iPhone|iPad|Android/.test(userAgent) ||
+      (/Macintosh/.test(userAgent) && maxTouchPoints > 1);
+}
+async function takeWebcamPhoto(field) {
+  if (!navigator.mediaDevices?.getUserMedia)
+    return idle('Camera unavailable. Choose Upload → Gallery.');
+  state.mode = 'picking';
+  const dialog = document.createElement('dialog');
+  dialog.setAttribute('aria-label', 'Camera');
+  dialog.innerHTML = `
+    <video autoplay muted playsinline></video>
+    <div><button type="button">Cancel</button><button type="button" disabled>Take photo</button></div>`;
+  dialog.className = 'visit-camera';
+  const video = dialog.querySelector('video');
+  const [cancel, capture] = dialog.querySelectorAll('button');
+  let stream;
+  const stop = () => {
+    stream?.getTracks().forEach(track => track.stop());
+    video.srcObject = null;
+    dialog.remove();
+    window.removeEventListener('pagehide', close);
+  };
+  const close = () => { stop(); idle(); };
+  cancel.onclick = close;
+  dialog.oncancel = close;
+  dialog.onkeydown = event => event.stopPropagation();
+  window.addEventListener('pagehide', close);
+  document.body.append(dialog);
+  try {
+    dialog.showModal();
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false, video: {width: {ideal: 1920}, height: {ideal: 1080}}
+    });
+    if (!dialog.isConnected) return stop();
+    video.srcObject = stream;
+    await video.play();
+  } catch (error) {
+    if (!dialog.isConnected) return;
+    stop();
+    return idle(error.name === 'NotAllowedError' ?
+      'Allow camera access or choose Upload → Gallery.' : 'Camera unavailable. Choose Upload → Gallery.');
+  }
+  capture.disabled = false;
+  capture.onclick = async () => {
+    state.mode = 'saving';
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0);
+      stop();
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.96));
+      if (!blob) throw new Error('Empty image');
+      await importPhoto(new File([blob], 'IMG_' + Date.now() + '.jpg', {type: 'image/jpeg'}), field);
+      await reload();
+      idle();
+    } catch {
+      stop();
+      idle('The photo could not be saved. Take it again.');
+    }
+  };
+}
+function pickPhotos(field, camera = false) {
   state.mode = 'picking';
   const input = document.createElement('input');
   input.type = 'file';
-  input.multiple = !field;
+  input.multiple = !camera && !field;
   input.accept = 'image/*';
+  if (camera) input.capture = 'environment';
   input.oncancel = () => idle();
   input.onchange = async () => {
     const failed = [];
@@ -120,7 +185,7 @@ function pickDocument() {
     const file = input.files[0];
     if (!file) return idle();
     state.mode = 'saving';
-    if (file.type.startsWith('image/')) return idle('Use Add photos to attach images.');
+    if (file.type.startsWith('image/')) return idle('Choose Upload → Gallery to add photos.');
     attach(file, file.name).catch(() => idle('Unable to read this file.'));
   };
   state.mode = 'picking';
@@ -240,7 +305,9 @@ export function mediaAction(action, target, item) {
       return;
     }
     if (target !== visit) return;
-    if (action === 'photos') pickPhotos(item);
+    if (action === 'camera' && !supportsCameraCapture()) return takeWebcamPhoto(item);
+    if (action === 'photos' || action === 'photo-library' || action === 'camera')
+      pickPhotos(item, action === 'camera');
     if (action === 'document') pickDocument();
     if (action === 'consume') {
       previews.delete(state.attachment?.preview);

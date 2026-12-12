@@ -12,12 +12,12 @@ function replace(t, key, value) {
   });
 }
 
-test('desktop opens the workspace, touch devices and Android keep the day overview', t => {
+test('browsers open a visit even on touchscreens, Android app keeps the day overview', t => {
   let touch = false;
   replace(t, 'matchMedia', query => ({matches: touch && query === '(pointer: coarse)'}));
   assert.equal(usesDayOverview(), false);
   touch = true;
-  assert.equal(usesDayOverview(), true);
+  assert.equal(usesDayOverview(), false);
   touch = false;
   replace(t, 'ReonicVoice', {});
   assert.equal(usesDayOverview(), true);

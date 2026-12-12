@@ -8,7 +8,7 @@ const entry = position => ({ ...history.state, reonicStep: { session, position }
 
 // Choose once at launch so resizing a desktop window never changes the current visit.
 export function usesDayOverview() {
-  return !!globalThis.ReonicVoice || !!globalThis.matchMedia?.('(pointer: coarse)').matches;
+  return !!globalThis.ReonicVoice;
 }
 
 export function bindSteps(onStep) {

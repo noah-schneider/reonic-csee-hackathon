@@ -90,7 +90,7 @@ impl Landing {
         } else {
             div().id("brand").flex().items_center()
         };
-        let time = if phone {
+        let time = if phone || cfg!(target_family = "wasm") || !self.day.has_overview {
             appointment.time_label()
         } else {
             format!("{} · {}", self.visit.date, appointment.time_label())
@@ -321,6 +321,24 @@ impl Landing {
                 icon(symbol, 21., if current { ACTION } else { MUTED }).into_any_element(),
             )
         };
+        let visit = destination(
+            Pane::Visit,
+            "visit",
+            "Visit",
+            include_bytes!("../assets/icons/calendar-days.svg"),
+        );
+        let checklist = destination(
+            Pane::Checklist,
+            "checklist",
+            "Checklist",
+            include_bytes!("../assets/icons/clipboard-list.svg"),
+        );
+        let assistant = control(
+            self.talk_button(cx),
+            "AI assistant",
+            self.talk.open,
+            avatar::assistant(32., Default::default()).into_any_element(),
+        );
         div()
             .id("visit-destinations")
             .role(Role::Navigation)
@@ -328,36 +346,102 @@ impl Landing {
             .flex()
             .flex_shrink_0()
             .gap_1()
-            .when(rail, |s| {
-                s.flex_col()
-                    .w(px(90.))
-                    .py_3()
-                    .px_1()
-                    .border_r_1()
-                    .border_color(rgb(LINE))
-            })
+            .when(rail, |s| s.flex_col().w_full())
             .when(!rail, |s| s.w_full().p_1())
-            .child(destination(
-                Pane::Visit,
-                "visit",
-                "Visit",
-                include_bytes!("../assets/icons/calendar-days.svg"),
-            ))
-            .child(control(
-                self.talk_button(cx),
-                "AI assistant",
-                self.talk.open,
-                avatar::assistant(32., Default::default()).into_any_element(),
-            ))
-            .child(destination(
-                Pane::Checklist,
-                "checklist",
-                "Checklist",
-                include_bytes!("../assets/icons/clipboard-list.svg"),
-            ))
+            .children(if self.day.has_overview {
+                [visit, assistant, checklist]
+            } else {
+                [visit, checklist, assistant]
+            })
     }
 
-    pub(super) fn capture_bar(&self, cx: &mut Context<Self>) -> Div {
+    pub(super) fn visit_rail(&self, capture: bool, cx: &mut Context<Self>) -> Stateful<Div> {
+        div()
+            .id("visit-rail")
+            .flex()
+            .flex_col()
+            .flex_shrink_0()
+            .w(px(90.))
+            .py_3()
+            .px_1()
+            .border_r_1()
+            .border_color(rgb(LINE))
+            .overflow_y_scroll()
+            .child(self.navigation(true, cx))
+            .when(capture, |s| {
+                s.child(div().flex_1().min_h(px(8.)))
+                    .child(self.capture_bar(true, cx))
+            })
+    }
+
+    pub(super) fn close_upload(&mut self, win: &mut Window, cx: &mut Context<Self>) {
+        self.nav.upload_open = false;
+        win.focus(&self.focus.root, cx);
+        cx.notify();
+    }
+
+    pub(super) fn upload_menu(
+        &self,
+        left: gpui::Pixels,
+        bottom: gpui::Pixels,
+        cx: &mut Context<Self>,
+    ) -> Div {
+        let choice = |action: &'static str, title: &'static str, symbol: &'static [u8]| {
+            button(action, title)
+                .w_full()
+                .rounded_md()
+                .px_3()
+                .gap_3()
+                .hover(|s| s.bg(rgb(TINT)))
+                .child(icon(symbol, 19., MUTED))
+                .child(label(title, 15., INK).font_weight(FontWeight::MEDIUM))
+                .on_click(cx.listener(move |this, _, win, cx| {
+                    this.close_upload(win, cx);
+                    this.media_action(action, "", cx);
+                }))
+        };
+        div()
+            .absolute()
+            .inset_0()
+            .child(
+                div()
+                    .id("dismiss-upload")
+                    .absolute()
+                    .inset_0()
+                    .occlude()
+                    .on_click(cx.listener(|this, _, win, cx| this.close_upload(win, cx))),
+            )
+            .child(
+                div()
+                    .id("upload-menu")
+                    .role(Role::Dialog)
+                    .aria_label("Upload")
+                    .track_focus(&self.focus.modal)
+                    .occlude()
+                    .absolute()
+                    .left(left)
+                    .bottom(bottom)
+                    .w(px(176.))
+                    .p_1()
+                    .rounded_lg()
+                    .shadow_md()
+                    .border_1()
+                    .border_color(rgb(LINE))
+                    .bg(rgb(WHITE))
+                    .child(choice(
+                        "photo-library",
+                        "Gallery",
+                        include_bytes!("../assets/icons/photos.svg"),
+                    ))
+                    .child(choice(
+                        "document",
+                        "Files",
+                        include_bytes!("../assets/icons/files.svg"),
+                    )),
+            )
+    }
+
+    pub(super) fn capture_bar(&self, rail: bool, cx: &mut Context<Self>) -> Div {
         let mode = self.media.mode.as_str();
         let recording = mode == "recording";
         let stopping = recording || mode == "playing";
@@ -369,22 +453,33 @@ impl Landing {
                     symbol: &'static [u8],
                     enabled: bool,
                     color| {
+            let color = if rail && color == INK { MUTED } else { color };
             button(id, title)
-                .flex_1()
                 .min_w_0()
-                .h(px(48.))
-                .gap(px(6.))
                 .justify_center()
-                .rounded_full()
-                .child(icon(symbol, 19., color))
+                .when(rail, |s| {
+                    s.w_full().flex_col().h(px(62.)).gap_1().rounded_lg()
+                })
+                .when(!rail, |s| s.flex_1().h(px(48.)).gap(px(6.)).rounded_full())
+                .child(icon(symbol, if rail { 21. } else { 19. }, color))
                 .child(
-                    label(name, 14., color)
+                    label(name, if rail { 12. } else { 14. }, color)
                         .font_weight(FontWeight::MEDIUM)
                         .whitespace_nowrap(),
                 )
                 .when(enabled, |s| {
                     s.hover(|s| s.bg(rgb(TINT)))
-                        .on_click(cx.listener(move |this, _, _, cx| {
+                        .when(action == "upload", |s| {
+                            s.aria_expanded(self.nav.upload_open)
+                        })
+                        .on_click(cx.listener(move |this, _, win, cx| {
+                            if action == "upload" {
+                                win.dismiss_virtual_keyboard();
+                                this.nav.upload_open = true;
+                                win.focus(&this.focus.modal, cx);
+                                cx.notify();
+                                return;
+                            }
                             let context = this
                                 .visit
                                 .photos
@@ -409,19 +504,25 @@ impl Landing {
             .items_center()
             .w_full()
             .gap_1()
-            .px_1()
-            .py(px(2.))
+            .when(rail, |s| {
+                s.flex_col()
+                    .flex_shrink_0()
+                    .border_t_1()
+                    .border_color(rgb(LINE))
+                    .pt_2()
+            })
+            .when(!rail, |s| s.px_1().py(px(2.)))
             .when(self.nav.pane != Pane::Checklist, |s| {
                 s.child(tool(
-                    "add-photos",
-                    "photos",
-                    "Add photos",
-                    "Photos".into(),
-                    include_bytes!("../assets/icons/photos.svg"),
+                    "take-photo",
+                    "camera",
+                    "Camera",
+                    "Camera".into(),
+                    include_bytes!("../assets/icons/camera.svg"),
                     ready,
                     INK,
                 ))
-                .child(rule())
+                .when(!rail, |s| s.child(rule()))
             })
             .child(tool(
                 "record-audio",
@@ -448,12 +549,12 @@ impl Landing {
                 ready || stopping,
                 if recording { 0xa81d12 } else { INK },
             ))
-            .child(rule())
+            .when(!rail, |s| s.child(rule()))
             .child(tool(
                 "upload-source",
-                "document",
-                "Import a transcript, audio or document",
-                "Import".into(),
+                "upload",
+                "Upload",
+                "Upload".into(),
                 include_bytes!("../assets/icons/upload.svg"),
                 ready,
                 INK,

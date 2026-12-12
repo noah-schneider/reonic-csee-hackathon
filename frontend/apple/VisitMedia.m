@@ -8,6 +8,7 @@
 #import <UIKit/UIKit.h>
 #else
 #import <AppKit/AppKit.h>
+#import <Quartz/Quartz.h>
 #endif
 
 @interface VisitMedia : NSObject <AVAudioRecorderDelegate, AVAudioPlayerDelegate
@@ -203,6 +204,11 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
 }
 #if TARGET_OS_IOS
 - (void)takePhoto {
+    if (![UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypeCamera]) {
+        [self idle:@"Camera unavailable. Use Photo library."];
+        return;
+    }
+    self.mode = @"picking";
     [AVCaptureDevice requestAccessForMediaType:AVMediaTypeVideo completionHandler:^(BOOL granted) {
         dispatch_async(dispatch_get_main_queue(), ^{
             UIViewController *vc = [self presenter];
@@ -261,6 +267,42 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     sheet.popoverPresentationController.sourceRect = CGRectMake(CGRectGetMidX(vc.view.bounds), CGRectGetMaxY(vc.view.bounds) - 72, 1, 1);
     [vc presentViewController:sheet animated:YES completion:nil];
     sheet.presentationController.delegate = self;
+}
+#else
+- (void)takePhoto {
+    self.mode = @"picking";
+    [AVCaptureDevice requestAccessForMediaType:AVMediaTypeVideo completionHandler:^(BOOL granted) {
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (!granted || ![AVCaptureDevice defaultDeviceWithMediaType:AVMediaTypeVideo]) {
+                [self idle:@"Camera unavailable. Choose Upload → Gallery."];
+                return;
+            }
+            IKPictureTaker *picker = IKPictureTaker.pictureTaker;
+            [picker setInputImage:nil];
+            [picker setMirroring:NO];
+            [picker setValue:@NO forKey:IKPictureTakerAllowsFileChoosingKey];
+            [picker setValue:@NO forKey:IKPictureTakerShowRecentPictureKey];
+            [picker setValue:@NO forKey:IKPictureTakerUpdateRecentPictureKey];
+            [picker setValue:@NO forKey:IKPictureTakerAllowsEditingKey];
+            [picker setValue:@"Take a photo for this visit" forKey:IKPictureTakerInformationalTextKey];
+            [picker beginPictureTakerWithDelegate:self
+                didEndSelector:@selector(cameraDidEnd:returnCode:contextInfo:) contextInfo:NULL];
+        });
+    }];
+}
+- (void)cameraDidEnd:(IKPictureTaker *)picker returnCode:(NSInteger)result contextInfo:(void *)context {
+    if (result != NSModalResponseOK || !picker.outputImage) {
+        [self idle:@""];
+        return;
+    }
+    NSBitmapImageRep *image = [NSBitmapImageRep imageRepWithData:picker.outputImage.TIFFRepresentation];
+    NSData *bytes = [image representationUsingType:NSBitmapImageFileTypeJPEG properties:@{NSImageCompressionFactor: @0.96}];
+    NSURL *url = [[NSURL fileURLWithPath:NSTemporaryDirectory()] URLByAppendingPathComponent:
+        [[self uniqueID] stringByAppendingPathExtension:@"jpg"]];
+    BOOL ok = [bytes writeToURL:url atomically:YES] && [self importPhoto:url name:url.lastPathComponent folder:self.folder];
+    [NSFileManager.defaultManager removeItemAtURL:url error:NULL];
+    [self reload];
+    [self idle:ok ? @"" : @"The photo could not be saved. Take it again."];
 }
 #endif
 - (void)pick {
@@ -501,13 +543,13 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     }
     if (![visit isEqual:self.visit])
         return;
-    if ([action isEqual:@"photos"]) {
+    if ([action isEqual:@"photos"] || [action isEqual:@"photo-library"] || [action isEqual:@"camera"]) {
         self.captureField = item;
+        if ([action isEqual:@"camera"]) [self takePhoto];
 #if TARGET_OS_IOS
-        [self chooseCameraOrLibrary];
-#else
-        [self pick];
+        else if ([action isEqual:@"photos"]) [self chooseCameraOrLibrary];
 #endif
+        else [self pick];
     }
     if ([action isEqual:@"transcribe"] && [[self.clips valueForKey:@"id"] containsObject:item])
         [self transcribe:item];
