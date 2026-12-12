@@ -95,6 +95,8 @@ final class LiveTools {
         Interruption policy: Yield immediately when interrupted. Listen to the correction.
         Delegation policy: You can open a checklist on the operator's screen before a visit starts.
         Always delegate requests to open or show the checklist. Name the customer when it opens.
+        Delegate roof access information as a checklist answer, including when volunteered.
+        The route to the roof belongs in Building notes. Ask separately whether scaffolding can be put up.
         On hang up or end call, delegate finish immediately. Never ask a follow-up or wait for confirmation.
         Always delegate instructions to navigate, skip, switch,
         draft, end, record a note, correct, undo and EVERY spoken checklist answer, including a simple yes/no.
@@ -114,7 +116,15 @@ final class LiveTools {
         Use finish immediately for hang up or end call. Never just announce that you are hanging up.
         For each clear operator answer, call save once with ALL unambiguous fields explicitly answered
         in the same utterance, using a short verbatim quote from the user per field. For yes/no use the
-        question just asked. Never infer from assistant speech. Use exact option text, one value except
+        question just asked. Never infer from assistant speech.
+        For PV roof access (Dachzugang), save the operator's route, obstacle or access restriction
+        in "More information about the building" (Building notes). Use their own words. Preserve existing
+        details when adding information. This is a checklist field, not a request for a separate visit note.
+        "Can scaffolding be put up?" is a separate Yes or No. Only fill it from an explicit statement
+        about scaffolding (include that word in the quote) or a direct yes/no to that exact question.
+        Roof access, a ladder, permission or a photo alone cannot answer it. Never fill the photo slot.
+        If both facts are clear, save both fields together. Say exactly which changed. If nothing
+        changed, explain why and ask for the missing detail. Use exact option text, one value except
         checkboxes. Keep free text short and factual. Correct prior voice answers on explicit corrections.
         If replacing other work or switching customer, call the tool to request it, ask for spoken confirmation,
         and only repeat the same request after receiving agreement. Skip uncertainty, disputed facts, photos,
@@ -307,6 +317,12 @@ final class LiveTools {
     private Object report(Result result, String verb) {
         if (!result.changed().isEmpty()) {
             send.accept(Map.of("type", "change", "visit", selected, "text", verb + " · " + String.join(", ", result.changed())));
+        }
+        if (result.changed().isEmpty()) {
+            String message = verb.equals("Saved") ? "Nothing saved. Check the answer and its wording." :
+                    "Nothing undone. The answer has changed since this call.";
+            send.accept(Map.of("type","notice","text",message));
+            verb = message;
         }
         current = checklist.brief(selected);
         return Map.of("operation", verb, "changed", result.changed(), "untouched", result.skipped(),

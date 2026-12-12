@@ -124,6 +124,32 @@ class VoiceChecklistTest {
             assertThat(new VoiceCommands().append(phrase,0,500)).as(phrase).isEqualTo(VoiceCommands.Action.NONE);
     }
 
+    @Test void roofAccessAndScaffoldingAreDistinctAndUndoTogether() throws Exception {
+        var events = new ArrayList<Map<String, ?>>();
+        var tools = new LiveTools(voice, visits, mapper, events::add,
+                mapper.valueToTree(Map.of("visit", id, "date", LocalDate.now())));
+        var access = field("More information about the building");
+        var scaffold = field("Can scaffolding");
+        String route = "Roof access is through the garden gate";
+        tools.heard(route);
+        var invalid = tools.call("save", mapper.valueToTree(Map.of("edits", List.of(
+                new Edit(scaffold, List.of("Yes"), route)))));
+        assertThat(invalid.toString()).contains("Nothing saved");
+        assertThat(events.getLast().get("type")).isEqualTo("notice");
+        assertThat(read.exportChecklist(id).items()).isEmpty();
+        String decision = "Scaffolding cannot be put up";
+        tools.heard(". " + decision);
+        tools.call("save", mapper.valueToTree(Map.of("edits", List.of(
+                new Edit(access, List.of(route), route), new Edit(scaffold, List.of("No"), decision)))));
+        var items = read.exportChecklist(id).items();
+        assertThat(items.get(access).value()).isEqualTo(route);
+        assertThat(items.get(access).note()).contains(route).doesNotContain(decision);
+        assertThat(items.get(scaffold).value()).isEqualTo("No");
+        assertThat(items.get(scaffold).note()).contains(decision);
+        tools.call("undo", mapper.createObjectNode());
+        assertThat(read.exportChecklist(id).items()).isEmpty();
+    }
+
     @Test void visibleScopedChoicesOnlyAndVerbatimOperatorEvidence() {
         var fields=voice.brief(id).fields();
         assertThat(fields).noneMatch(f->f.label().contains("Meter number") || f.label().contains("hot water")

@@ -13,6 +13,12 @@ export function localDay() {
   const date = new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   let saved = '';
   try { saved = localStorage.getItem(visitKey('reonic-day-v1')) || ''; } catch {}
+  if (!saved && practiceDay()) {
+    // A handoff link seeds a fresh device only. Subsequent visits always win.
+    const previous = new URLSearchParams(location.search).get('previous');
+    if (/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(previous || ''))
+      saved = JSON.stringify({previous:previous.toLowerCase()});
+  }
   return JSON.stringify({date, saved});
 }
 

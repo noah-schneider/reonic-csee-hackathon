@@ -91,7 +91,7 @@
     "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13": {
       "label": "PV: Building and scaffolding › Can scaffolding be put up?",
       "confidence": 0.8,
-      "note": "Matched 31/32 applicable answers. On the 20 revisited cases, explicit access decisions recovered from 2/14 to 13/14. Permission alone cannot establish technical feasibility."
+      "note": "Matched 31/32 applicable answers. On the 20 revisited cases, explicit access decisions recovered from 2/14 to 13/14. Permission alone cannot establish technical feasibility. Voice tests save an explicit scaffolding decision and reject an access route alone."
     },
     "b3d365c5-3e1b-44f1-a790-d3f8cb089a81": {
       "label": "PV: Building and scaffolding › Scaffolding area",
@@ -101,7 +101,7 @@
     "c492d8da-7a50-4054-b0ee-6a3420847abf": {
       "label": "PV: Building and scaffolding › More information about the building",
       "confidence": 0.34,
-      "note": "Matched 14/17 applicable checks across 55 visits. Where the reference was missing, 23 filled."
+      "note": "Matched 14/17 applicable checks across 55 visits. Where the reference was missing, 23 filled. A voice integration test saved and undid a quoted roof access route together with a separate scaffolding answer."
     },
     "1aa2942f-cf3c-4dbc-bd41-354d75390a11": {
       "label": "PV: Roof planning › Photos of the roof surfaces",

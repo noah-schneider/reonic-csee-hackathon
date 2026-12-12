@@ -43,10 +43,11 @@ public class VoiceChecklist {
     public record Result(Turn undo, List<String> changed, List<String> skipped) {}
 
     // New template fields must be reviewed before a driver is asked to answer them from memory.
+    private static final String SCAFFOLDING = "Can scaffolding be put up?";
     private static final Set<String> SPOKEN_FIELDS = Set.of(
             "Desired system size in kWp", "Does the customer want smart energy management?",
             "When should the project be carried out?", "Competing offer received?", "Other customer wishes",
-            "Is the building listed (heritage protection)?", "Ownership", "More information about the building",
+            "Is the building listed (heritage protection)?", "Ownership", SCAFFOLDING, "More information about the building",
             "How is hot water supplied?", "Is there a solar thermal system?", "More information about the hot water",
             "Anything else noticeable", "More information about the outdoor area",
             "Existing PV system (incl. balcony solar)", "Meter location", "Property type");
@@ -98,6 +99,14 @@ public class VoiceChecklist {
     }
 
     private static Object value(Field field, Edit edit) {
+        // A route onto the roof does not establish that a scaffold will fit.
+        // Accept an explicit statement or a direct answer to the scaffolding question.
+        if (SCAFFOLDING.equals(field.label())) {
+            String quote = normalize(edit.quote()).strip();
+            if (!quote.matches(".*\\b(?:scaffold\\w*|gerüst\\p{L}*|geruest\\w*)\\b.*")
+                    && !quote.matches("yes|no|ja|nein|yes we can|no we can t|ja das geht|nein das geht nicht"))
+                return null;
+        }
         List<String> values = edit.values();
         if (values == null || values.isEmpty() || values.stream().anyMatch(s -> s == null || s.isBlank() || s.length() > 1200)) return null;
         if ("Checkbox".equals(field.type())) return field.options().containsAll(values) ? values.stream().distinct().toList() : null;
