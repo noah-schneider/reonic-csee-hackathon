@@ -8,6 +8,7 @@ import de.pitpath.sitevisit.exceptions.types.ResourceNotFoundException;
 import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoInput;
 import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoObservation;
 import de.pitpath.sitevisit.pipeline.PipelineModels.PixelStats;
+import de.pitpath.sitevisit.pipeline.PipelineModels.SeriesCheck;
 import de.pitpath.sitevisit.pipeline.PipelineOrchestrator;
 import de.pitpath.sitevisit.pipeline.spi.PhotoPreProcessor;
 import de.pitpath.sitevisit.repositories.VisitPhotoRepository;
@@ -128,7 +129,7 @@ public class VisitPhotoService {
 
     private VisitPhotoResponse photoResponse(VisitPhotoEntity photo) {
         return VisitPhotoResponse.from(photo, json.read(photo.getObservationJson(), PhotoObservation.class),
-                json.read(photo.getQualityJson(), PixelStats.class));
+                json.read(photo.getQualityJson(), PixelStats.class), json.read(photo.getSeriesCheckJson(), SeriesCheck.class));
     }
 
     public record PhotoContent(String sha256, String contentType, String key) {}

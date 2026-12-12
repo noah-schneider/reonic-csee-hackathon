@@ -118,6 +118,12 @@ public class VisitPipelineData {
                 photoReferences.resolve(source);
             }
         }
+        // Publish only the winning run. A superseded comparison must not alter another series.
+        var checks = output.imageResult().seriesChecks();
+        for (var photo : photos.findByVisitIdOrderByFilenameAsc(visitId)) {
+            var check = checks.get(photo.getFilename());
+            photo.setSeriesCheckJson(check == null ? null : json.write(check));
+        }
         FilledChecklist filled = state.apply(checklist, output.filledChecklist(), state.locked(visitId));
         String filledJson = json.write(filled);
         run.setImageArtifactsJson(json.write(output.imageResult()));

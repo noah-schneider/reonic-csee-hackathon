@@ -101,10 +101,23 @@ public final class PipelineModels {
             Consumer<PipelineStageEvent> progressListener
     ) {}
 
+    /** Per-photo findings from comparison of the full series. An unlisted criterion is unknown. */
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    public record SeriesCheck(List<String> issues, List<String> confirmed) {}
+
     public record ImageAnalysisResult(
             List<PhotoObservation> observations,
-            Map<String, String> strategyMetadata
-    ) {}
+            Map<String, String> strategyMetadata,
+            @JsonInclude(JsonInclude.Include.NON_EMPTY) Map<String, SeriesCheck> seriesChecks
+    ) {
+        public ImageAnalysisResult(List<PhotoObservation> observations, Map<String, String> strategyMetadata) {
+            this(observations, strategyMetadata, Map.of());
+        }
+
+        public ImageAnalysisResult {
+            seriesChecks = seriesChecks == null ? Map.of() : Map.copyOf(seriesChecks);
+        }
+    }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     public record TextClaim(

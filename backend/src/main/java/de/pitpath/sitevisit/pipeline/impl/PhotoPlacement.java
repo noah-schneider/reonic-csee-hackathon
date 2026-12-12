@@ -237,30 +237,97 @@ final class PhotoPlacement {
         return !registers.isEmpty() && !numbers.isEmpty() && reading ? Assessment.DOCUMENTED : Assessment.RETAKE;
     }
 
-    private FilledItem quality(ChecklistItem item, JsonNode result) {
-        Set<Integer> damaged = new LinkedHashSet<>();
-        List<String> problems = new ArrayList<>();
-        List<String> checked = new ArrayList<>();
+    /** Both the checklist and the per-file badges use the same validated decisions. */
+    Map<String, SeriesCheck> checks(JsonNode result) {
+        var issues = new LinkedHashMap<String, Set<Integer>>();
+        var clear = new LinkedHashMap<String, Set<Integer>>();
         for (String defect : List.of("blur", "glare", "exposure", "obstruction")) {
-            var affected = IndexSelection.read(result, defect, photos.size());
-            damaged.addAll(affected);
-            if (!affected.isEmpty()) {
-                String files = String.join(", ", affected.stream().map(i -> photos.get(i).filename()).toList());
-                problems.add("Check " + defect + " in " + files + ".");
+            issues.put(defect, IndexSelection.read(result, defect, photos.size()));
+            if (!defect.equals("blur") && result.has("clear_" + defect)) {
+                clear.put(defect, IndexSelection.read(result, "clear_" + defect, photos.size()));
             }
+        }
+        var checks = new LinkedHashMap<String, SeriesCheck>();
+        for (int i = 0; i < photos.size(); i++) {
+            var photo = photos.get(i);
+            var defects = new ArrayList<String>();
+            var confirmed = new ArrayList<String>();
+            for (var entry : issues.entrySet()) {
+                String defect = entry.getKey();
+                if (entry.getValue().contains(i)) {
+                    defects.add(defect);
+                } else if (clear.getOrDefault(defect, Set.of()).contains(i)
+                        && !contradicted(photo, defect)) {
+                    confirmed.add(defect);
+                }
+            }
+            checks.put(photo.filename(), new SeriesCheck(List.copyOf(defects), List.copyOf(confirmed)));
+        }
+        return Map.copyOf(checks);
+    }
+
+    private static boolean contradicted(PhotoObservation photo, String check) {
+        if (check.equals("exposure") && photo.pixelStats() != null && photo.pixelStats().likelyDark()) return true;
+        if (photo.qualityDefects() == null) return false;
+        // A contradictory close-up leaves the criterion open even if the overview looked clear.
+        return photo.qualityDefects().stream().map(s -> s.toLowerCase(Locale.ROOT)).anyMatch(text -> switch (check) {
+            case "glare" -> text.contains("glare") || text.contains("reflection");
+            case "exposure" -> text.contains("dark") || text.contains("expos") || text.contains("dim light");
+            case "obstruction" -> text.contains("obstruct") || text.contains("finger")
+                    || text.contains("occlud") || text.contains("blocked");
+            default -> false;
+        });
+    }
+
+    private FilledItem quality(ChecklistItem item, JsonNode result) {
+        var checks = checks(result);
+        var problems = new ArrayList<String>();
+        var checked = new ArrayList<String>();
+        boolean pending = false;
+        for (String defect : List.of("blur", "glare", "exposure", "obstruction")) {
+            var files = photos.stream().map(PhotoObservation::filename)
+                    .filter(file -> checks.get(file).issues().contains(defect)).toList();
+            if (!files.isEmpty()) problems.add("Check " + defect + " in " + String.join(", ", files) + ".");
         }
         for (ChecklistPart part : item.safeParts()) {
             String check = QUALITY_OPTIONS.get(part.displayLabel());
-            var indices = IndexSelection.read(result, check, photos.size());
-            boolean pass = "angle_views".equals(check)
-                    ? indices.stream().filter(i -> !damaged.contains(i) && photos.get(i).usable())
-                            .map(i -> viewGroup(photos.get(i))).distinct().count() >= 2
-                    : indices.isEmpty();
-            if (pass) checked.add(part.id());
+            if ("angle_views".equals(check)) {
+                var indices = IndexSelection.read(result, check, photos.size());
+                var views = indices.stream().map(photos::get)
+                        .filter(p -> p.usable() && p.duplicateOf() == null && !p.distractor())
+                        .filter(p -> checks.get(p.filename()).issues().isEmpty())
+                        .filter(p -> p.pixelStats() == null || (!p.pixelStats().likelyDark()
+                                && !p.pixelStats().likelyBlurry() && !p.pixelStats().exactDuplicate())).toList();
+                if (independentViews(views)) {
+                    checked.add(part.id());
+                } else {
+                    if (views.size() == indices.size() || indices.size() < 2) pending = true;
+                    problems.add("Check for a second clear view of the same subject.");
+                }
+            } else if (!checks.isEmpty() && checks.values().stream().allMatch(c -> c.confirmed().contains(check))) {
+                checked.add(part.id());
+            } else if (checks.values().stream().noneMatch(c -> c.issues().contains(check))) {
+                pending = true;
+            }
         }
+        if (pending && problems.isEmpty()) problems.add("Confirm the remaining photo checks on site.");
         var citations = photos.stream().map(p -> Evidence.photo(p.filename())).toList();
-        String note = problems.isEmpty() ? null : String.join(" ", problems);
-        return new FilledItem(checked, FillStatus.FILLED, null, citations, note);
+        return new FilledItem(checked, pending ? FillStatus.NEEDS_HUMAN : FillStatus.FILLED,
+                null, citations, problems.isEmpty() ? null : String.join(" ", problems));
+    }
+
+    private boolean independentViews(List<PhotoObservation> views) {
+        for (int i = 0; i < views.size(); i++) {
+            var a = views.get(i);
+            for (var b : views.subList(i + 1, views.size())) {
+                if (viewGroup(a).equals(viewGroup(b)) || a.sha256() != null && a.sha256().equals(b.sha256())) continue;
+                if (a.subjectCategory() != null && !"other".equalsIgnoreCase(a.subjectCategory())
+                        && a.subjectCategory().equals(b.subjectCategory())) return true;
+                if (a.candidatePartIds() != null && b.candidatePartIds() != null
+                        && !Collections.disjoint(a.candidatePartIds(), b.candidatePartIds())) return true;
+            }
+        }
+        return false;
     }
 
     // Similar displays may carry different readings without providing a different camera angle.

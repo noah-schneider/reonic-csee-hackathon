@@ -134,6 +134,12 @@ class SiteVisitApiIT {
         JsonNode listed = body(mvc.perform(get(path + "/photos")).andExpect(status().isOk()).andReturn());
         assertThat(listed.get(0).path("observation").path("summary").asText()).isEqualTo("Visit photo");
         String initialAnalyzedAt = listed.get(0).path("analyzedAt").asText();
+        assertThat(listed.get(0).path("seriesCheck").path("issues").get(0).asText()).isEqualTo("glare");
+        String photoCheck = "148134d0-069e-402e-8098-3799af32c279";
+        String exposure = "35835be6-be60-4433-9ec5-3ddcecf98151";
+        mvc.perform(patch(path + "/items/" + photoCheck).contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsBytes(Map.of("value", List.of(exposure), "status", "filled"))))
+                .andExpect(status().isOk());
 
         mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", "new.png", "image/png", image)))
                 .andExpect(status().isCreated());
@@ -159,7 +165,8 @@ class SiteVisitApiIT {
                     {"value":"Semi-detached house","status":"filled","note":"Confirmed on site"}
                     """)).andExpect(status().isOk())
                     .andExpect(jsonPath("$.lockedOverrides['" + PROPERTY + "'].locked").value(true))
-                    .andExpect(jsonPath("$.completion.filledItems").value(1));
+                    .andExpect(jsonPath("$.lockedOverrides['" + photoCheck + "'].locked").value(true))
+                    .andExpect(jsonPath("$.completion.filledItems").value(2));
         } finally {
             stages.resume.countDown();
         }
@@ -171,6 +178,9 @@ class SiteVisitApiIT {
                 .andExpect(jsonPath("$[0].analyzedAt").value(initialAnalyzedAt))
                 .andExpect(jsonPath("$[1].observation.filename").value("new.png"))
                 .andExpect(jsonPath("$[3].observation.filename").value("wall.png"));
+        mvc.perform(get(path + "/checklist/export")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items['" + photoCheck + "'].value[0]").value(exposure));
+        mvc.perform(delete(path + "/items/" + photoCheck)).andExpect(status().isOk());
         assertThat(stages.analyzed.get()).isEqualTo(4);
         assertThat(stages.synthesized.get()).isEqualTo(2);
         assertThat(stages.transcriptions.get()).isEqualTo(1);
@@ -447,6 +457,7 @@ class SiteVisitApiIT {
         assertThat(saved.get(0)).isEqualTo(batch.get(0));
         assertThat(saved.get(1).path("quality").isObject()).isTrue();
         assertThat(saved.get(2)).isEqualTo(batch.get(2));
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
     }
 
     private String newPhotoVisit() throws Exception {
@@ -551,6 +562,7 @@ class SiteVisitApiIT {
             when(stub.synthesize(any())).thenAnswer(invocation -> {
                 stages.synthesized.incrementAndGet();
                 SynthesisContext context = invocation.getArgument(0);
+                context.audit().recordSeries(Map.of("cabinet.png", new SeriesCheck(List.of("glare"), List.of("exposure"))));
                 assertThat(context.extraDocuments()).extracting(ExtraDocument::filename)
                         .containsExactly("extra/email.txt", "extra/memo.wav");
                 assertThat(context.extraDocuments()).extracting(ExtraDocument::text)

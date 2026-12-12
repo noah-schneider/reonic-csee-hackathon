@@ -100,7 +100,8 @@ public class PipelineExecution {
         try {
             DeterministicVerifier.Result verified = verifier.verify(candidate, context, photos, strategies.synthesis, span);
             tracer.finishSpan(span, verified.report(), "DEFAULT", null, Map.of());
-            return new PipelineExecutionOutput(verified.checklist(), imageResult, textResult, verified.report(),
+            return new PipelineExecutionOutput(verified.checklist(), context.audit().reviewed(imageResult),
+                    textResult, verified.report(),
                     trace.traceId(), candidate, context.evidence());
         } catch (RuntimeException e) {
             tracer.finishSpan(span, null, "ERROR", e.getClass().getSimpleName(), Map.of());

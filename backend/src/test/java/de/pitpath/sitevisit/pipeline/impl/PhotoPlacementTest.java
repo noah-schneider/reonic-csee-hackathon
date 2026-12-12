@@ -328,9 +328,58 @@ class PhotoPlacementTest {
                 "meter", List.of(), "Display", List.of(), List.of(), List.of(), false, .99, stats);
         var placement = new PhotoPlacement(List.of(field), List.of(view("first", true, true, "1.8.0"), similar));
         var answer = placement.apply(json.readTree("""
-                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0,1]}
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0,1],
+                 "clear_glare":[0,1],"clear_exposure":[0,1],"clear_obstruction":[0,1]}
                 """), Map.of()).get(field.id());
         assertThat((List<?>) answer.value()).hasSize(3);
+    }
+
+    @Test
+    void quality01RequiresPositiveEvidenceAndMoreThanOneUsefulPerspective() throws Exception {
+        var checks = matching("Photo quality check");
+        var one = new PhotoPlacement(checks, List.of(view("one.jpg", true, null, "")));
+        var result = json.readTree("""
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0],
+                 "clear_glare":[0],"clear_exposure":[0],"clear_obstruction":[]}
+                """);
+        for (var field : checks) {
+            var answer = one.apply(result, Map.of()).get(field.id());
+            assertThat(answer.status()).isEqualTo(FillStatus.NEEDS_HUMAN);
+            assertThat(answer.value()).isEqualTo(List.of(field.safeParts().get(0).id(), field.safeParts().get(1).id()));
+            assertThat(answer.evidence()).containsExactly(Evidence.photo("one.jpg"));
+        }
+        var absent = json.readTree("""
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[]}
+                """);
+        assertThat(one.apply(absent, Map.of()).get(checks.getFirst().id()).value()).isEqualTo(List.of());
+    }
+
+    @Test
+    void quality01RejectsContradictionsAndUnrelatedOrIdenticalViews() throws Exception {
+        var field = matching("Photo quality check").getFirst();
+        var first = view("one.jpg", true, true, "");
+        var result = json.readTree("""
+                {"placements":[],"glare":[1],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0,1],
+                 "clear_glare":[0,1],"clear_exposure":[0,1],"clear_obstruction":[0]}
+                """);
+        var conflict = new PhotoPlacement(List.of(field), List.of(first, view("copy.jpg", true, true, "")));
+        assertThat(conflict.checks(result).get("one.jpg").issues()).isEmpty();
+        assertThat(conflict.checks(result).get("copy.jpg").issues()).containsExactly("glare");
+        assertThat(conflict.checks(result).get("copy.jpg").confirmed()).containsExactly("exposure");
+        assertThat(conflict.apply(result, Map.of()).get(field.id()).value()).isEqualTo(List.of(field.safeParts().get(1).id()));
+        var clear = json.readTree("""
+                {"placements":[],"glare":[],"exposure":[],"obstruction":[],"blur":[],"angle_views":[0,1],
+                 "clear_glare":[0,1],"clear_exposure":[0,1],"clear_obstruction":[0,1]}
+                """);
+        for (String subject : List.of("roof", "meter", "duplicate")) {
+            var other = new PhotoObservation("two.jpg", "duplicate".equals(subject) ? "a" : "b",
+                    true, true, false, null, List.of(), "roof".equals(subject) ? "roof" : "meter",
+                    List.of(), "Site", List.of(), List.of(), List.of(), false, .99, null);
+            var pair = new PhotoPlacement(List.of(field), List.of(first, other));
+            var answer = pair.apply(clear, Map.of()).get(field.id());
+            assertThat((List<?>) answer.value()).hasSize("meter".equals(subject) ? 4 : 3);
+            assertThat(answer.status()).isEqualTo("meter".equals(subject) ? FillStatus.FILLED : FillStatus.NEEDS_HUMAN);
+        }
     }
 
     @Test

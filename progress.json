@@ -14,7 +14,7 @@
     {
       "name": "Sort photos into image slots",
       "confidence": 0.66,
-      "note": "Matched 296/331 placements with 20 extras. Of 292 confirmed placements, 274 matched. Photo quality matched on 37/55 visits. Image-field matches fell to 225/278 when four retake requests were classified as missing. On new visits, 25/25 absent views stayed missing and 3/3 expected retakes were requested. Exact positive attachment checks matched 11/13."
+      "note": "Matched 296/331 placements with 20 extras. Of 292 confirmed placements, 274 matched. Photo quality matched on 37/55 visits before the explicit positive confirmation change. Per-file comparisons now publish separately from reusable observations. Image-field matches fell to 225/278 when four retake requests were classified as missing. On new visits, 25/25 absent views stayed missing and 3/3 expected retakes were requested. Exact positive attachment checks matched 11/13."
     },
     {
       "name": "Evidence for every answer",
@@ -281,7 +281,7 @@
     "148134d0-069e-402e-8098-3799af32c279": {
       "label": "PV system › Photo quality check",
       "confidence": 0.63,
-      "note": "Of 55 visits, 40 had an applicable PV photo-quality check and 26 matched. Eight option checks passed incorrectly and eight were withheld. Check glare, exposure and obstruction independently."
+      "note": "Of 55 visits, 40 had an applicable PV photo-quality check and 26 matched. Eight option checks passed incorrectly and eight were withheld. The new series review requires explicit per-photo confirmation. Unit tests cover absent and conflicting checks and independent angles. No new live benchmark yet."
     },
     "6e3005da-1499-4a57-91de-79d6f15719b5": {
       "label": "Heat pump › Customer's date of birth",
@@ -326,7 +326,7 @@
     "025b3032-678d-4113-828c-ac733e37f1cf": {
       "label": "Heat pump › Photo quality check",
       "confidence": 0.65,
-      "note": "Matched 21/31 applicable checks. Five option checks passed incorrectly and six were withheld. Five of the withheld checks concerned obstruction."
+      "note": "Matched 21/31 applicable checks. Five option checks passed incorrectly and six were withheld. Five of the withheld checks concerned obstruction. New tests keep unconfirmed criteria open on both trades and preserve an operator correction through a rerun. No new live benchmark yet."
     }
   }
 }
