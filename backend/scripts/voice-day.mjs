@@ -59,8 +59,11 @@ if (between) {
     'Can scaffolding be put up?', 'More information about the building']);
   for (const block of checklist.blocks) for (const segment of block.segments) for (const item of segment.items) {
     const answer = answers[item.id];
-    if (item.type === 'Signature' || open.has(item.title) || answer?.status !== 'filled') continue;
-    await request('/items/'+item.id, 'PATCH', {value:answer.value, status:'filled', evidence:answer.evidence});
+    if (item.type === 'Signature' || open.has(item.title)) continue;
+    const excluded = segment.name === 'PV system' && answer?.status === 'not_applicable';
+    if (!excluded && answer?.status !== 'filled') continue;
+    const {value, status, evidence} = answer;
+    await request('/items/'+item.id, 'PATCH', {value, status, evidence});
   }
   const count = await request('/voice-count');
   console.log(count, 'voice questions remaining');
