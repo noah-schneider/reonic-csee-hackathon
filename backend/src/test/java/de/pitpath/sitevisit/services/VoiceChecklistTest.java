@@ -124,6 +124,22 @@ class VoiceChecklistTest {
             assertThat(new VoiceCommands().append(phrase,0,500)).as(phrase).isEqualTo(VoiceCommands.Action.NONE);
     }
 
+    @Test void debriefPromptsStayBoundToOpenUnskippedFields() throws Exception {
+        var tools = new LiveTools(voice, visits, mapper, e -> {},
+                mapper.valueToTree(Map.of("visit", id, "date", LocalDate.now())));
+        var empty = mapper.createObjectNode();
+        var questions = mapper.valueToTree(tools.call("work", empty)).path("questions");
+        for (var field : questions) assertThat(field.path("question").asText()).endsWith("?");
+        assertThat(questions.findValuesAsText("question"))
+                .contains("Can scaffolding be put up?", "Anything else to note about the building?")
+                .noneMatch(q -> q.toLowerCase(Locale.ROOT).contains("roof access"));
+        tools.call("skip", empty.put("id",field("Can scaffolding")));
+        edits.override(id,energy,new ItemOverrideRequest("Yes",FillStatus.FILLED,null,"confirmed"));
+        var refreshed = mapper.valueToTree(tools.call("work", empty));
+        assertThat(refreshed.path("questions").findValuesAsText("id")).doesNotContain(energy,field("Can scaffolding"));
+        assertThat(refreshed.path("answered").get(0).path("question").asText("")).isEmpty();
+    }
+
     @Test void roofAccessAndScaffoldingAreDistinctAndUndoTogether() throws Exception {
         var events = new ArrayList<Map<String, ?>>();
         var tools = new LiveTools(voice, visits, mapper, events::add,
