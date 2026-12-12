@@ -37,6 +37,20 @@ to limit it to those visits. It checks the date, title and transcript before
 updating metadata. It skips unimported visits and cases without appointment
 metadata, preserves existing scheduling values and leaves pipeline runs and media alone.
 
+### Additional offers
+
+`GET /visits/{id}/upsells` suggests extra products for the consultant only. Suggestions are rule-based: [`upsell-rules.json`](src/main/resources/upsell/upsell-rules.json) names facts over checklist answers, notes, quotes, flags and photo findings, and each offer lists the facts it requires, excludes and is supported by. No model is called. The server recomputes the list from the current checklist on every request. Every suggestion cites evidence (a photo or a transcript quote), except the paperwork service, which is always offered for PV and heat pump projects. Offers are ranked by how strongly the evidence supports them, weighted by the logarithm of the price midpoint (monthly fees count for 24 months). Services rank last.
+
+The response carries `asOf`, `placeholder` and a `priceNote`. Prices are placeholder guide prices. One-off ranges (`oneOff`) and monthly fees (`monthly`) are separate. `summary.oneOff` adds the one-off ranges of the offers marked interested, `summary.monthly` lists their monthly fees, and `summary.text` holds a preliminary German and English text to copy for the customer.
+
+`PATCH /visits/{id}/upsells` stores what the consultant did with one offer: `{"offerId":"battery","mentioned":true,"interested":"yes"}`. `interested` is `yes`, `no` or `unset`. `dismissed: true` hides an offer until it is restored. Omitted fields keep their value. An unknown `offerId` returns 400. Offers the consultant acted on stay listed with `suggested: false` when the checklist no longer supports them.
+
+`UpsellEvalTest` scores the rules against hand-labelled expectations for 23 test visits in [`upsell-labels.json`](../test-suite/upsell-labels.json) (13 used for tuning, 10 labelled after the rules were frozen). It reads each case's reference checklist and photo descriptions, writes per-offer precision and recall to `target/upsell-eval.json`, and fails below 0.9. To score saved pipeline output instead, point it at a folder of `case-NN.filled.json` and optional `case-NN.photos.json` files:
+
+```sh
+mvn -q test -Dtest=UpsellEvalTest -Dupsell.fills=/path/to/fills   # writes target/upsell-eval-replay.json
+```
+
 ## Coolify production
 
 Use the Dockerfile build pack on branch `main` with repository root
@@ -506,4 +520,4 @@ mvn spring-boot:run
 
 - OpenAPI / Swagger UI: `http://localhost:8080/swagger-ui.html`
 - Health endpoint: `http://localhost:8080/actuator/health`
-- Main endpoints: `/api/v1/checklists`, `/api/v1/visits`, `/api/v1/visits/{id}/photos`, `/api/v1/visits/{id}/runs`, `/api/v1/visits/{id}/runs/{runId}/events` (SSE), `/api/v1/visits/{id}/checklist`, `/api/v1/visits/{id}/checklist/export`, `/api/v1/eval/run`.
+- Main endpoints: `/api/v1/checklists`, `/api/v1/visits`, `/api/v1/visits/{id}/photos`, `/api/v1/visits/{id}/runs`, `/api/v1/visits/{id}/runs/{runId}/events` (SSE), `/api/v1/visits/{id}/checklist`, `/api/v1/visits/{id}/checklist/export`, `/api/v1/visits/{id}/upsells`, `/api/v1/eval/run`.

@@ -17,6 +17,7 @@ mod photo_details;
 mod review;
 mod schedule;
 mod source_popup;
+mod upsell;
 mod visit;
 mod visit_overview;
 
@@ -112,6 +113,7 @@ struct Landing {
     connection: connection::Connection,
     analysis: visit_overview::Analysis,
     follow_up: follow_up::FollowUp,
+    upsells: upsell::Upsells,
     open_document: Option<usize>,
     photo_notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     photo_checks_open: bool,
@@ -257,6 +259,7 @@ impl Landing {
             connection: Default::default(),
             analysis: Default::default(),
             follow_up: Default::default(),
+            upsells: Default::default(),
             open_document: None,
             photo_notes: Default::default(),
             photo_checks_open: false,

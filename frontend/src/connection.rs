@@ -555,6 +555,7 @@ impl Landing {
             if matches!(
                 self.checklist_state.page,
                 crate::checklist_navigation::Page::Departure(_)
+                    | crate::checklist_navigation::Page::Offers
             ) {
                 self.checklist_state.review = None;
                 return;
