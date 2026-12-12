@@ -67,6 +67,25 @@ test('no audio before ready, distinct speech levels, silent mute and no automati
   assert.deepEqual(snapshot().events,[]);
 });
 
+test('opening a checklist keeps the call active until a spoken hang-up ends it',async t=>{
+  const mic=audio(t);
+  start();
+  await tick();
+  const ws=mic.ws();
+  ws.onopen();
+  ws.onmessage({data:'{"type":"ready"}'});
+  ws.onmessage({data:'{"type":"checklist","visit":"first"}'});
+  const open=snapshot();
+  assert.equal(open.state,'listening');
+  assert.deepEqual(open.events,[{type:'checklist',visit:'first'}]);
+  assert.equal(mic.track.stop.mock.callCount(),0);
+  ws.onmessage({data:'{"type":"end"}'});
+  ws.onclose();
+  assert.equal(mic.track.stop.mock.callCount(),1);
+  assert.equal(snapshot().state,'ended');
+  assert.equal(ws.readyState,3);
+});
+
 test('ending during the permission prompt releases a late microphone grant',async t=>{
   const pending=Promise.withResolvers();
   const mic=audio(t,pending.promise);

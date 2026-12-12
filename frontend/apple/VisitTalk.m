@@ -20,6 +20,9 @@
 @property(nonatomic) NSUInteger pending;
 @property(nonatomic) NSUInteger generation;
 @property(nonatomic) BOOL tapped;
+@property(nonatomic) NSTimeInterval lastRecovery;
+@property(nonatomic) NSUInteger recoveries;
+- (BOOL)startEngine;
 @end
 
 static void directions(NSString *address) {
@@ -45,6 +48,8 @@ static void directions(NSString *address) {
     if ((self = [super init])) {
         _state = @"idle";
         _events = [NSMutableArray new];
+        [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(audioChanged:)
+            name:AVAudioEngineConfigurationChangeNotification object:nil];
 #if TARGET_OS_IOS
         [NSNotificationCenter.defaultCenter addObserver:self selector:@selector(interrupt:)
             name:AVAudioSessionInterruptionNotification object:nil];
@@ -59,13 +64,7 @@ static void directions(NSString *address) {
 }
 #endif
 
-- (void)finish:(NSString *)error {
-    self.generation++;
-    if (error) [self.events addObject:@{@"type":@"error",@"text":error}];
-    self.state = error ? @"error" : @"ended";
-    NSURLSessionWebSocketTask *ws = self.socket;
-    self.socket = nil;
-    [ws cancelWithCloseCode:NSURLSessionWebSocketCloseCodeNormalClosure reason:nil];
+- (void)stopEngine {
     if (self.tapped) [self.engine.inputNode removeTapOnBus:0];
     self.tapped = NO;
     [self.speaker stop];
@@ -73,7 +72,35 @@ static void directions(NSString *address) {
     self.speaker = nil;
     self.engine = nil;
     self.level = self.outputLevel = 0;
-    self.pending = self.queued = 0;
+    self.queued = 0;
+}
+
+// AVAudioEngine stops when iOS changes the hardware format, including just
+// after activating the simulator microphone. Rebuild the tap and converter
+// using the new format, but only within this still-connected call.
+- (void)audioChanged:(NSNotification *)note {
+    AVAudioEngine *engine = note.object;
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 150 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
+        if (engine != self.engine || !self.socket || engine.running) return;
+        NSTimeInterval now = NSProcessInfo.processInfo.systemUptime;
+        if (now - self.lastRecovery > 5) self.recoveries = 0;
+        self.lastRecovery = now;
+        self.generation++;
+        [self stopEngine];
+        if (++self.recoveries > 2 || ![self startEngine])
+            [self finish:@"Audio changed. Check your microphone and restart the call."];
+    });
+}
+
+- (void)finish:(NSString *)error {
+    self.generation++;
+    if (error) [self.events addObject:@{@"type":@"error",@"text":error}];
+    self.state = error ? @"error" : @"ended";
+    NSURLSessionWebSocketTask *ws = self.socket;
+    self.socket = nil;
+    [ws cancelWithCloseCode:NSURLSessionWebSocketCloseCodeNormalClosure reason:nil];
+    [self stopEngine];
+    self.pending = self.recoveries = 0;
 #if TARGET_OS_IOS
     if (ws) [AVAudioSession.sharedInstance setActive:NO
         withOptions:AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation error:nil];
@@ -126,7 +153,8 @@ static void directions(NSString *address) {
 #else
     AVAudioSessionCategoryOptions bluetooth = AVAudioSessionCategoryOptionAllowBluetooth;
 #endif
-    if (![session setCategory:AVAudioSessionCategoryPlayAndRecord mode:AVAudioSessionModeVoiceChat
+    AVAudioSessionMode mode = TARGET_OS_SIMULATOR ? AVAudioSessionModeDefault : AVAudioSessionModeVoiceChat;
+    if (![session setCategory:AVAudioSessionCategoryPlayAndRecord mode:mode
             options:(bluetooth | AVAudioSessionCategoryOptionDefaultToSpeaker |
                      AVAudioSessionCategoryOptionMixWithOthers) error:nil] ||
         ![session setActive:YES error:nil]) return NO;
@@ -134,7 +162,9 @@ static void directions(NSString *address) {
     self.engine = [AVAudioEngine new];
     AVAudioInputNode *input = self.engine.inputNode;
     if (![input outputFormatForBus:0].channelCount) return NO;
+#if !TARGET_OS_SIMULATOR
     [input setVoiceProcessingEnabled:YES error:nil];
+#endif
     AVAudioFormat *source = [input outputFormatForBus:0];
     if (source.sampleRate <= 0 || !source.channelCount) return NO;
     self.output = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:24000 channels:1];
@@ -153,6 +183,7 @@ static void directions(NSString *address) {
     AVAudioConverter *converter = [[AVAudioConverter alloc] initFromFormat:source toFormat:pcm];
     if (!converter) return NO;
     NSURLSessionWebSocketTask *ws = self.socket;
+    NSUInteger generation = self.generation;
     AVAudioNodeTapBlock capture = ^(AVAudioPCMBuffer *buffer, __unused AVAudioTime *when) {
         AVAudioFrameCount frames = (AVAudioFrameCount)ceil(buffer.frameLength * 24000.0 / source.sampleRate) + 32;
         AVAudioPCMBuffer *out = [[AVAudioPCMBuffer alloc] initWithPCMFormat:pcm frameCapacity:frames];
@@ -166,7 +197,7 @@ static void directions(NSString *address) {
         if (!out.frameLength) return;
         NSData *bytes = [NSData dataWithBytes:out.int16ChannelData[0] length:out.frameLength*2];
         dispatch_async(dispatch_get_main_queue(), ^{
-            if (self.socket != ws) return;
+            if (self.socket != ws || generation != self.generation) return;
             BOOL muted = [self.state isEqual:@"muted"];
             if (!muted) {
                 float sum = 0;
@@ -261,7 +292,7 @@ static VisitTalk *sharedTalk(void) {
 void reonic_talk_action(const char *command,const char *payload) {
     NSString *cmd = @(command), *data = @(payload);
     VisitTalk *talk = sharedTalk();
-    if ([cmd isEqual:@"day"]) [NSUserDefaults.standardUserDefaults setObject:data forKey:@"reonic-day-v1"];
+    if ([cmd isEqual:@"day"]) [NSUserDefaults.standardUserDefaults setObject:data forKey:@"reonic-day-v1" REONIC_VISIT_SUFFIX];
     else if ([cmd isEqual:@"directions"]) directions(data);
     else if ([cmd isEqual:@"start"]) [talk start:data];
     else if ([cmd isEqual:@"stop"]) [talk finish:nil];
@@ -280,7 +311,7 @@ char *reonic_talk_snapshot(bool day) {
         formatter.locale = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
         formatter.dateFormat = @"yyyy-MM-dd";
         data = @{@"date":[formatter stringFromDate:NSDate.date],
-                 @"saved":[NSUserDefaults.standardUserDefaults stringForKey:@"reonic-day-v1"] ?: @""};
+                 @"saved":[NSUserDefaults.standardUserDefaults stringForKey:@"reonic-day-v1" REONIC_VISIT_SUFFIX] ?: @""};
     } else {
         VisitTalk *talk = sharedTalk();
         data = @{@"state":talk.state,@"level":@(talk.level),@"output":@(talk.outputLevel),@"events":[talk.events copy]};

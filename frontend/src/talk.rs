@@ -154,7 +154,7 @@ impl Landing {
         let data = serde_json::json!({
             "type":"start", "url":api::voice_url(), "date":self.day.date(),
             "visit":id, "next":next, "inVisit":in_visit || !self.day.active().is_empty(),
-            "resume":resume, "editing":editing, "check":pending
+            "resume":resume, "editing":editing, "check":pending, "practiceDay":api::PRACTICE_DAY
         });
         action("start", &data.to_string());
         self.talk = Talk {

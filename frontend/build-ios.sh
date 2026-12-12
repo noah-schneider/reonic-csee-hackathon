@@ -3,6 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 
 output="${CARGO_TARGET_DIR:-target}"
+export VISIT_API_URL="${VISIT_API_URL:-https://reonic-api.pitpath.net/api/v1}"
 case "${1:-device}" in
     simulator)
         target=aarch64-apple-ios-sim
@@ -10,7 +11,6 @@ case "${1:-device}" in
         ;;
     device)
         target=aarch64-apple-ios
-        export VISIT_API_URL="${VISIT_API_URL:-https://reonic-api.pitpath.net/api/v1}"
         if [ -n "${IOS_PROFILE:-}" ] && [ -n "${IOS_SIGNING_IDENTITY:-}" ]; then
             app="$output/$target/Payload/SiteVisitCopilot.app"
         else

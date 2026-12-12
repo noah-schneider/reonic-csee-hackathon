@@ -154,6 +154,13 @@ impl Landing {
             r.active.clear();
             self.day.visible = true;
         }
+        if !r.previous.is_empty() && !self.schedule.choices.iter().any(|v| v.id == r.previous) {
+            // A removed appointment must never prevent the next call from starting.
+            r.previous.clear();
+            self.day.remaining = None;
+            self.day.counted = None;
+            self.day.count = None;
+        }
         let id = self.day.next_id(&self.schedule.choices);
         let next = self.schedule.choices.iter().find(|v| v.id == id);
         self.day.route.address = next

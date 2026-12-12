@@ -19,8 +19,23 @@ fn base_url() -> String {
     base.trim_end_matches('/').to_owned()
 }
 
+// The web bridge reads ?day from the current URL. Apple builds can pin that
+// same isolated schedule without changing the API base used for individual visits.
+pub(super) const PRACTICE_DAY: &str = match option_env!("REONIC_PRACTICE_DAY") {
+    Some(day) => day,
+    None => "",
+};
+
+fn visit_path(path: &str, day: &str) -> String {
+    if path.is_empty() && !day.is_empty() {
+        format!("/visits/days/{day}")
+    } else {
+        format!("/visits{path}")
+    }
+}
+
 fn endpoint(path: &str) -> String {
-    format!("{}/visits{path}", base_url())
+    format!("{}{}", base_url(), visit_path(path, PRACTICE_DAY))
 }
 
 pub fn voice_url() -> String {
@@ -503,6 +518,16 @@ pub async fn upload_source(id: &str, upload: &Upload) -> Result<Source> {
 mod tests {
     use super::*;
     use crate::visit::{Evidence, Status};
+
+    #[test]
+    fn only_list_and_create_use_the_day_collection() {
+        assert_eq!(visit_path("", ""), "/visits");
+        assert_eq!(visit_path("", "day-id"), "/visits/days/day-id");
+        assert_eq!(
+            visit_path("/id/checklist", "day-id"),
+            "/visits/id/checklist"
+        );
+    }
 
     #[test]
     fn multi_slot_answers_keep_both_views_and_mark_incomplete_work() {

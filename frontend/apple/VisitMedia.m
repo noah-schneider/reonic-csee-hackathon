@@ -495,7 +495,7 @@ void reonic_transcribe(NSURL *audio, NSURL *sidecar, void (^done)(void));
     self.message = @"";
     if ([action isEqual:@"load"]) {
         self.visit = visit;
-        [NSUserDefaults.standardUserDefaults setObject:visit forKey:@"reonic-current-visit"];
+        [NSUserDefaults.standardUserDefaults setObject:visit forKey:@"reonic-current-visit" REONIC_VISIT_SUFFIX];
         [self reload];
         return;
     }
@@ -598,5 +598,5 @@ void reonic_media_free(char *value) { free(value); }
 
 char *reonic_preferred_visit(void) {
     return strdup(
-        ([NSUserDefaults.standardUserDefaults stringForKey:@"reonic-current-visit"] ?: @"").UTF8String);
+        ([NSUserDefaults.standardUserDefaults stringForKey:@"reonic-current-visit" REONIC_VISIT_SUFFIX] ?: @"").UTF8String);
 }
