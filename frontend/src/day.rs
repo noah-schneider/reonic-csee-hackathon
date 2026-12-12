@@ -1,5 +1,6 @@
 //! Device-local route. Browsing a customer is independent of starting or leaving a visit.
 use super::*;
+use crate::attendance::Attendance;
 use jiff::civil::Date;
 use serde::{Deserialize, Serialize};
 use visit::VisitChoice;
@@ -70,7 +71,8 @@ impl Day {
         let mut visits: Vec<_> = choices
             .iter()
             .filter(|v| {
-                !self.route.skipped.contains(&v.id)
+                v.appointment.attendance == Attendance::Planned
+                    && !self.route.skipped.contains(&v.id)
                     && !self.route.departed.contains(&v.id)
                     && v.id != self.route.active
                     && v.id != self.route.previous
@@ -145,11 +147,23 @@ impl Landing {
             return;
         }
         let r = &mut self.day.route;
-        if !r.active.is_empty() && !self.schedule.choices.iter().any(|v| v.id == r.active) {
+        if !r.active.is_empty()
+            && !self
+                .schedule
+                .choices
+                .iter()
+                .any(|v| v.id == r.active && v.appointment.attendance == Attendance::Planned)
+        {
             r.active.clear();
             self.day.visible = true;
         }
-        if !r.previous.is_empty() && !self.schedule.choices.iter().any(|v| v.id == r.previous) {
+        if !r.previous.is_empty()
+            && !self
+                .schedule
+                .choices
+                .iter()
+                .any(|v| v.id == r.previous && !v.appointment.attendance.inactive())
+        {
             // A removed appointment must never prevent the next call from starting.
             r.previous.clear();
             self.day.remaining = None;
@@ -209,13 +223,50 @@ impl Landing {
         }
     }
 
+    pub(super) fn record_attendance(
+        &mut self,
+        choice: &VisitChoice,
+        leave: bool,
+        cx: &mut Context<Self>,
+    ) {
+        let r = &mut self.day.route;
+        let id = &choice.id;
+        let status = choice.appointment.attendance;
+        if r.selected == *id {
+            r.selected.clear();
+        }
+        if status != Attendance::Planned && r.active == *id {
+            r.active.clear();
+        }
+        if status == Attendance::Planned {
+            r.departed.retain(|v| v != id);
+            r.skipped.retain(|v| v != id);
+        }
+        if r.previous == *id && status != Attendance::Attended {
+            r.previous.clear();
+        }
+        if leave && status == Attendance::Attended {
+            r.previous = id.clone();
+            if !r.departed.contains(id) {
+                r.departed.push(id.clone());
+            }
+            self.day.remaining = None;
+            self.day.counted = None;
+            if self.talk.open {
+                self.stop_talk(cx);
+            }
+            self.day.visible = true;
+        }
+        self.day.persist();
+    }
+
     pub(super) fn leave_button(&self, cx: &mut Context<Self>) -> Stateful<Div> {
-        let browsing = !self.day.route.active.is_empty() && self.day.route.active != self.visit.id;
-        let left = self.day.previous() == self.visit.id && self.day.route.active.is_empty();
-        let title = if browsing || left {
-            "Back to day"
+        let active = self.day.route.active == self.visit.id
+            && self.appointment_for(&self.visit.id).attendance == Attendance::Planned;
+        let title = if active {
+            "Finish visit"
         } else {
-            "Leave visit"
+            "Back to day"
         };
         let enabled = self.can_save() && self.media.mode == "idle" && !self.failed();
         text_button("leave-visit", title)
@@ -225,28 +276,18 @@ impl Landing {
             .when(enabled, |s| {
                 s.on_click(cx.listener(move |this, _, win, cx| {
                     win.dismiss_virtual_keyboard();
-                    if !browsing && !left {
-                        let r = &mut this.day.route;
-                        r.previous = this.visit.id.clone();
-                        r.active.clear();
-                        r.selected.clear();
-                        if !r.departed.contains(&r.previous) {
-                            r.departed.push(r.previous.clone());
+                    if active {
+                        this.save_attendance(Attendance::Planned, Attendance::Attended, true, cx);
+                    } else {
+                        if this.talk.open {
+                            this.stop_talk(cx);
                         }
-                        this.day.remaining = None;
-                        this.day.counted = None;
+                        this.go_home(cx);
                     }
-                    if this.talk.open {
-                        this.stop_talk(cx);
-                    }
-                    this.day.visible = true;
-                    this.day.persist();
-                    this.refresh_day(cx);
-                    this.sync_visits(cx);
-                    cx.notify();
                 }))
             })
     }
+
     pub(super) fn go_home(&mut self, cx: &mut Context<Self>) {
         if self.talk.open {
             self.talk.compact = false;
@@ -657,6 +698,24 @@ mod tests {
         assert_eq!(day.next_id(&choices), "");
         day.route.selected = "second".into();
         assert_eq!(day.next_id(&choices), "second");
+    }
+
+    #[test]
+    fn only_planned_stops_are_upcoming() {
+        let mut day = Day::default();
+        day.rollover("2026-12-05".into());
+        let mut choices = [
+            stop("first", "09:00", "10:00"),
+            stop("later", "13:00", "14:00"),
+        ];
+        for status in [
+            Attendance::Cancelled,
+            Attendance::Missed,
+            Attendance::Attended,
+        ] {
+            choices[0].appointment.attendance = status;
+            assert_eq!(day.next_id(&choices), "later");
+        }
     }
 
     #[test]

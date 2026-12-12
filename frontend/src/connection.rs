@@ -1,5 +1,6 @@
 //! Only replace the visible visit after a successful read. Never acknowledge
 //! an edit until the API returns its updated checklist.
+use crate::attendance::Attendance;
 use crate::{
     Completed, INK, Landing, MUTED, Pane, WHITE, api, button, checklist, label, media,
     schedule::Appointment,
@@ -33,6 +34,7 @@ enum Operation {
     Edit(String, Option<serde_json::Value>, Option<Reminder>),
     Remind(String, Option<Reminder>),
     Schedule(Appointment),
+    Attendance(Attendance, Attendance, bool),
     Photos(Vec<media::ImportedPhoto>),
     Source(std::sync::Arc<api::Upload>),
 }
@@ -43,6 +45,7 @@ enum Response {
     Edited(String, Checklist),
     Reminded(String, Checklist),
     Scheduled(VisitChoice),
+    Attendance(VisitChoice, bool),
     Source(api::Source),
     Empty,
     Created(String),
@@ -55,6 +58,7 @@ impl Operation {
             Self::Edit(..) => "Answer not saved.",
             Self::Remind(..) => "Reminder not saved.",
             Self::Schedule(_) | Self::Create(_) => "Appointment not saved.",
+            Self::Attendance(..) => "Status not saved.",
             Self::Source(_) => "File not saved.",
             Self::Photos(_) => "Photo saved on this device only.",
         }
@@ -286,6 +290,18 @@ impl Landing {
         self.connect(Operation::Source(std::sync::Arc::new(upload)), cx);
     }
 
+    pub(super) fn save_attendance(
+        &mut self,
+        previous: Attendance,
+        status: Attendance,
+        leave: bool,
+        cx: &mut Context<Self>,
+    ) {
+        if self.can_save() && !self.failed() {
+            self.connect(Operation::Attendance(previous, status, leave), cx);
+        }
+    }
+
     pub(super) fn save_schedule(&mut self, appointment: Appointment, cx: &mut Context<Self>) {
         self.connect(Operation::Schedule(appointment), cx);
     }
@@ -448,6 +464,10 @@ impl Landing {
                         Ok(Response::Source(api::upload_source(&id, file).await?))
                     }
                     Operation::Create(new) => Ok(Response::Created(api::create(new).await?)),
+                    Operation::Attendance(previous, status, leave) => Ok(Response::Attendance(
+                        api::attendance(&id, *previous, *status).await?,
+                        *leave,
+                    )),
                     Operation::Schedule(appointment) => Ok(Response::Scheduled(
                         api::schedule(&id, appointment.clone()).await?,
                     )),
@@ -527,7 +547,9 @@ impl Landing {
                     }
                     Err(error) => {
                         eprintln!("{} {error}", op.error());
-                        if matches!(op, Operation::Source(_)) && error.len() <= 110 {
+                        if matches!(op, Operation::Source(_) | Operation::Attendance(..))
+                            && error.len() <= 110
+                        {
                             this.connection.detail = Some(error);
                         }
                         this.connection.retry = Some(op);
@@ -559,6 +581,7 @@ impl Landing {
             Response::Opened(choices, visit) => {
                 self.connection.empty = false;
                 self.schedule.editor = None;
+                self.schedule.change_status = None;
                 self.schedule.choices = choices;
                 self.visit = visit;
                 self.open_document = None;
@@ -592,6 +615,15 @@ impl Landing {
                     self.gallery.notes.remove(file);
                 }
                 self.analysis = crate::visit_overview::Analysis::Syncing;
+            }
+            Response::Attendance(visit, leave) => {
+                self.schedule.change_status = None;
+                self.record_attendance(&visit, leave, cx);
+                if let Some(selected) = self.schedule.choices.iter_mut().find(|v| v.id == visit.id)
+                {
+                    *selected = visit;
+                }
+                self.refresh_day(cx);
             }
             Response::Scheduled(visit) => {
                 if self.visit.id == visit.id {
@@ -735,18 +767,22 @@ impl Landing {
                     )
                     .min_w_0(),
                 )
-                .when(matches!(op, Operation::Source(_)), |s| {
-                    s.child(
-                        button("cancel-file", "Dismiss")
-                            .px_2()
-                            .child(label("Dismiss", 14., WHITE))
-                            .on_click(cx.listener(|this, _, _, cx| {
-                                this.connection.retry = None;
-                                this.watch_schedule(cx);
-                                cx.notify();
-                            })),
-                    )
-                })
+                .when(
+                    matches!(op, Operation::Source(_) | Operation::Attendance(..)),
+                    |s| {
+                        s.child(
+                            button("cancel-file", "Dismiss")
+                                .px_2()
+                                .child(label("Dismiss", 14., WHITE))
+                                .on_click(cx.listener(|this, _, _, cx| {
+                                    this.connection.retry = None;
+                                    this.schedule.change_status = None;
+                                    this.sync_visits(cx);
+                                    cx.notify();
+                                })),
+                        )
+                    },
+                )
                 .child(
                     button("retry-visit", "Try again")
                         .px_2()

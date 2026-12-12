@@ -1,5 +1,5 @@
+use crate::attendance::{Attendance, group_visits};
 use crate::date_picker::parse as visit_date;
-use std::collections::BTreeMap;
 
 use crate::field_input::{FieldInput, Submit};
 use gpui::{
@@ -16,11 +16,15 @@ pub(super) struct Schedule {
     pub search: Option<Entity<FieldInput>>,
     pub editor: Option<AppointmentEditor>,
     recent: String,
+    show_inactive: bool,
+    pub change_status: Option<(Attendance, Attendance)>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 pub struct Appointment {
     pub date: Option<String>,
+    #[serde(default)]
+    pub attendance: Attendance,
     pub site_address: Option<crate::address::Address>,
     pub start: String,
     pub end: String,
@@ -280,6 +284,7 @@ impl Landing {
         } else {
             window.focus(&self.focus.modal, cx);
         }
+        self.schedule.show_inactive = false;
         self.schedule.recent = crate::media::preferred_visit();
         self.schedule.search = Some(input);
         self.schedule.open = true;
@@ -595,22 +600,18 @@ impl Landing {
     }
 
     fn agenda(&self, cx: &mut Context<Self>) -> Div {
-        let mut days = BTreeMap::new();
         let query = self
             .schedule
             .search
             .as_ref()
             .map(|s| s.read(cx).text())
             .unwrap_or_default();
-        for (index, choice) in self.schedule.choices.iter().enumerate() {
-            if !matches_customer(choice, query) {
-                continue;
-            }
-            let day = jiff::civil::Date::strptime("%d %b %Y", &choice.date).ok();
-            days.entry(day)
-                .or_insert_with(Vec::new)
-                .push((index, choice));
-        }
+        let (days, inactive) = group_visits(
+            &self.schedule.choices,
+            self.day.date().parse().ok(),
+            self.schedule.show_inactive,
+            |choice| matches_customer(choice, query),
+        );
         let mut list =
             div()
                 .p_3()
@@ -636,27 +637,27 @@ impl Landing {
                         ),
                 )
                 .children(self.schedule.search.clone())
-                .when(days.is_empty(), |s| {
+                .when(days.is_empty() && inactive == 0, |s| {
                     s.child(label("No visits match this search.", 14., MUTED).p_3())
                 });
-        for (day, mut visits) in days.into_iter().rev() {
-            visits.sort_by_key(|(_, visit)| self.appointment_for(&visit.id).start);
+        for (day, visits) in days {
             list = list.child(
-                label(
-                    day.map(|d| d.strftime("%a, %-d %b %Y").to_string())
-                        .unwrap_or_else(|| "Unscheduled".into()),
-                    12.,
-                    MUTED,
-                )
-                .px_2()
-                .pt_2()
-                .font_weight(FontWeight::MEDIUM),
+                label(day.title(), 12., MUTED)
+                    .px_2()
+                    .pt_2()
+                    .font_weight(FontWeight::MEDIUM),
             );
             for (index, visit) in visits {
                 let appointment = self.appointment_for(&visit.id);
                 let selected = !self.day.visible && visit.id == self.visit.id;
                 let visit_id = visit.id.clone();
-                let location = if appointment.address.is_empty() {
+                let location = if appointment.attendance.inactive() {
+                    format!(
+                        "{} · {}",
+                        appointment.attendance.label(),
+                        appointment.header_address()
+                    )
+                } else if appointment.address.is_empty() {
                     visit.scope.label().to_owned()
                 } else {
                     appointment.address
@@ -731,6 +732,25 @@ impl Landing {
                         })),
                 );
             }
+        }
+        if inactive > 0 {
+            let action = if self.schedule.show_inactive {
+                "Hide"
+            } else {
+                "Show"
+            };
+            let caption = format!("{action} cancelled or missed ({inactive})");
+            list = list.child(
+                button("inactive-appointments", caption.clone())
+                    .aria_expanded(self.schedule.show_inactive)
+                    .px_2()
+                    .rounded_md()
+                    .child(label(caption, 14., BLUE))
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.schedule.show_inactive = !this.schedule.show_inactive;
+                        cx.notify();
+                    })),
+            );
         }
         list.when(
             !self.day.visible && self.can_save() && query.is_empty(),

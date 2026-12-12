@@ -116,6 +116,8 @@ struct Details {
 #[serde(rename_all = "camelCase")]
 struct Summary {
     id: String,
+    #[serde(default, skip_serializing)]
+    attendance: crate::attendance::Attendance,
     #[serde(skip_serializing)]
     updated_at: Option<String>,
     title: String,
@@ -148,6 +150,7 @@ impl Summary {
                 .unwrap_or_else(|| "Unscheduled".into()),
             appointment: Appointment {
                 date: self.visit_date.clone(),
+                attendance: self.attendance,
                 site_address: details.and_then(|d| d.site_address.clone()),
                 start: details.and_then(|d| d.start.clone()).unwrap_or_default(),
                 end: details.and_then(|d| d.end.clone()).unwrap_or_default(),
@@ -343,6 +346,16 @@ pub async fn create(new: &crate::schedule::NewVisit) -> Result<String> {
     });
     let summary: Summary = json("POST", "", Some(body)).await?;
     Ok(summary.id)
+}
+
+pub async fn attendance(
+    id: &str,
+    previous: crate::attendance::Attendance,
+    attendance: crate::attendance::Attendance,
+) -> Result<VisitChoice> {
+    let body = json!({"previous":previous,"attendance":attendance});
+    let summary: Summary = json("PUT", &format!("/{id}/attendance"), Some(body)).await?;
+    Ok(summary.choice())
 }
 
 pub async fn schedule(id: &str, appointment: Appointment) -> Result<VisitChoice> {

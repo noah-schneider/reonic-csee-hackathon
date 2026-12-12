@@ -271,11 +271,7 @@ impl Landing {
 
     pub(super) fn departure_view(&self, page: &Departure, cx: &mut Context<Self>) -> Div {
         let items = &self.visit.items;
-        let mut list = div()
-            .flex()
-            .flex_col()
-            .child(self.leave_button(cx))
-            .children(self.priority_link(cx));
+        let mut list = div().flex().flex_col().children(self.priority_link(cx));
         let decisions = &self.visit.decisions();
         let featured = items
             .iter()
@@ -390,7 +386,7 @@ impl Landing {
                     .on_click(cx.listener(|this, _, win, cx| this.show_open_fields(win, cx))),
             );
         }
-        list
+        list.child(div().flex().justify_center().child(self.leave_button(cx)))
     }
 
     fn departure_photo(&self, index: usize, cx: &mut Context<Self>) -> Div {

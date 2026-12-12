@@ -3,6 +3,7 @@
 mod address;
 mod api;
 mod assistant;
+mod attendance;
 mod avatar;
 mod bars;
 mod checklist;
@@ -264,6 +265,9 @@ impl Landing {
         self.nav.source = None;
         self.checklist_state.completed = None;
         self.nav.find = None;
+        if pane != Pane::Visit {
+            self.schedule.change_status = None;
+        }
         self.nav.pane = pane;
         cx.notify();
     }
