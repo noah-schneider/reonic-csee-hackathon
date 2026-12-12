@@ -445,7 +445,10 @@ impl Landing {
                 .py_1(),
             );
         }
-        Some(section.child(self.offer_summary(data)))
+        // The range only appears once the customer is interested in something.
+        Some(section.when(data.summary.interested_count > 0, |s| {
+            s.child(self.offer_summary(data))
+        }))
     }
 
     fn offer_row(
@@ -696,16 +699,6 @@ impl Landing {
                     )
                     .child(label("(preliminary)", 13., MUTED).line_height(px(20.))),
             );
-        if summary.interested_count == 0 {
-            return frame.child(
-                label(
-                    "Mark offers the customer is interested in to see a range.",
-                    13.,
-                    MUTED,
-                )
-                .line_height(px(18.)),
-            );
-        }
         // Name on the left, amount on the right, so ranges line up for reading them out.
         let row = |name: String, value: String, strong: bool| {
             div()
