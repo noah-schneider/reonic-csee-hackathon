@@ -8,6 +8,7 @@ mod checklist;
 mod checklist_fields;
 mod checklist_navigation;
 mod connection;
+mod date_picker;
 mod day;
 mod departure;
 mod drafts;

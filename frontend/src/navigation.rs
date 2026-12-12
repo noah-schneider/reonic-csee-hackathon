@@ -24,6 +24,8 @@ fn change_step(_: &str, _: usize) {}
 
 #[derive(PartialEq, Debug, Clone, Copy)]
 enum Screen {
+    Day,
+    PickDate,
     Root(Pane),
     Departure,
     Section,
@@ -51,6 +53,7 @@ struct Step {
     viewer: Option<Viewer>,
     find: Option<Find>,
     popup: Option<SourcePopup>,
+    day: bool,
     calendar: bool,
     agenda_search: Option<Entity<FieldInput>>,
     appointment: Option<AppointmentEditor>,
@@ -72,6 +75,7 @@ impl Step {
             viewer: app.gallery.enlarged.clone(),
             find: app.nav.find.clone(),
             popup: app.nav.source.clone(),
+            day: app.day.visible,
             calendar: app.schedule.open,
             agenda_search: app.schedule.search.clone(),
             appointment: app.schedule.editor.clone(),
@@ -126,6 +130,7 @@ impl Step {
         app.nav.source = self
             .popup
             .filter(|p| p.selected_photo.is_none_or(|i| i < app.visit.photos.len()));
+        app.day.visible = self.day;
         app.schedule.open = self.calendar;
         app.schedule.search = self.agenda_search;
         app.schedule.editor = self.appointment;
@@ -174,7 +179,7 @@ fn transition(
     if target == current {
         return Transition::Stay;
     }
-    if matches!(target, Screen::Root(_)) {
+    if matches!(target, Screen::Root(_) | Screen::Day) {
         return if cursor == 0 {
             Transition::Stay
         } else {
@@ -213,6 +218,17 @@ impl History {
 
 impl Landing {
     fn screen(&self, split: bool) -> Screen {
+        if self
+            .schedule
+            .editor
+            .as_ref()
+            .is_some_and(|e| e.month.is_some())
+        {
+            return Screen::PickDate;
+        }
+        if self.day.visible && !self.schedule.open {
+            return Screen::Day;
+        }
         if self.gallery.enlarged.is_some() {
             return Screen::Viewer;
         }

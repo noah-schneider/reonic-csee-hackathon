@@ -52,6 +52,22 @@ class VoiceChecklistTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test void appointmentPlanning10IsReadOnlyEvenWithExplicitSpokenConfirmation() throws Exception {
+        var start = mapper.valueToTree(Map.of("next", id, "date", LocalDate.now()));
+        var tools = new LiveTools(voice, visits, mapper, e -> {}, start);
+        var before = visits.list(null);
+        var registered = mapper.valueToTree(tools.session("test", "test", false))
+                .at("/delegation/responses/tools").findValuesAsText("name");
+        assertThat(registered).contains("schedule", "brief_next", "open_checklist")
+                .doesNotContain("create_appointment", "create_visit");
+        var args = mapper.createObjectNode().put("customerName", "Taylor")
+                .put("visitDate", LocalDate.now().plusDays(1).toString()).put("confirmed", true);
+        tools.heard("Schedule a new appointment for Taylor tomorrow. Yes, confirm.");
+        assertThat(tools.call("schedule", args).toString()).contains("Alex").doesNotContain("Taylor");
+        assertThat(tools.call("create_appointment", args)).isEqualTo("Unknown action");
+        assertThat(visits.list(null)).isEqualTo(before);
+    }
+
     @Test void checklistBeforeFirstVisitUsesTheSelectedStopWithoutStartingAVisit() throws Exception {
         var events = new ArrayList<Map<String, ?>>();
         var start = mapper.valueToTree(Map.of("next", id, "date", LocalDate.now()));

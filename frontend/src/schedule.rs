@@ -1,3 +1,4 @@
+use crate::date_picker::parse as visit_date;
 use std::collections::BTreeMap;
 
 use crate::field_input::{FieldInput, Submit};
@@ -18,6 +19,7 @@ pub(super) struct Schedule {
 
 #[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
 pub struct Appointment {
+    pub date: Option<String>,
     pub start: String,
     pub end: String,
     pub address: String,
@@ -88,6 +90,7 @@ impl Appointment {
             start,
             end,
             address: address.trim().to_owned(),
+            ..Default::default()
         })
     }
 }
@@ -103,16 +106,7 @@ pub struct NewVisit {
 #[derive(Clone)]
 struct NewFields {
     client: Entity<FieldInput>,
-    date: Entity<FieldInput>,
-    scope: Scope,
-}
-
-fn visit_date(input: &str) -> Option<jiff::civil::Date> {
-    let value = input.trim();
-    value
-        .parse()
-        .ok()
-        .or_else(|| jiff::civil::Date::strptime("%d.%m.%Y", value).ok())
+    scope: Option<Scope>,
 }
 
 fn matches_customer(choice: &crate::visit::VisitChoice, query: &str) -> bool {
@@ -135,20 +129,23 @@ fn matches_customer(choice: &crate::visit::VisitChoice, query: &str) -> bool {
 
 #[derive(Clone)]
 pub struct AppointmentEditor {
+    pub(super) date: Entity<FieldInput>,
+    pub(super) month: Option<jiff::civil::Date>,
     new: Option<NewFields>,
     start: Entity<FieldInput>,
     end: Entity<FieldInput>,
     address: Entity<FieldInput>,
-    error: Option<&'static str>,
+    pub(super) error: Option<&'static str>,
 }
 
 impl AppointmentEditor {
     pub(super) fn untouched(&self, cx: &gpui::App) -> bool {
         self.new.as_ref().is_some_and(|new| {
-            new.scope == Scope::Both
+            new.scope.is_none()
+                && self.month.is_none()
                 && [
                     &new.client,
-                    &new.date,
+                    &self.date,
                     &self.start,
                     &self.end,
                     &self.address,
@@ -201,7 +198,20 @@ impl Landing {
         };
         let menu_width = (width - 2. * margin).min(392.);
         let panel = div()
-            .id("calendar-panel")
+            .id(
+                if self
+                    .schedule
+                    .editor
+                    .as_ref()
+                    .is_some_and(|e| e.month.is_some())
+                {
+                    "pick-date-panel"
+                } else if self.schedule.editor.is_some() {
+                    "edit-appointment-panel"
+                } else {
+                    "calendar-panel"
+                },
+            )
             .when(self.schedule.editor.is_none(), |s| {
                 s.on_back_gesture(cx.listener(Self::edge_back))
             })
@@ -237,7 +247,18 @@ impl Landing {
                     .absolute()
                     .inset_0()
                     .occlude()
-                    .on_click(cx.listener(|this, _, win, cx| this.close_calendar(win, cx))),
+                    .on_click(cx.listener(|this, _, win, cx| {
+                        if this
+                            .schedule
+                            .editor
+                            .as_ref()
+                            .is_some_and(|e| e.month.is_some())
+                        {
+                            this.pick_date(None, win, cx);
+                        } else {
+                            this.close_calendar(win, cx);
+                        }
+                    })),
             )
             .child(panel)
     }
@@ -275,9 +296,15 @@ impl Landing {
         };
         let new = create.then(|| NewFields {
             client: cx.new(|cx| FieldInput::new("Customer name", "Full name", String::new(), cx)),
-            date: cx.new(|cx| FieldInput::new("Appointment date", "DD.MM.YYYY", String::new(), cx)),
-            scope: Scope::Both,
+            scope: None,
         });
+        let formatted = appointment
+            .date
+            .as_deref()
+            .and_then(visit_date)
+            .map(|d| d.strftime("%d.%m.%Y").to_string())
+            .unwrap_or_default();
+        let date = cx.new(|cx| FieldInput::new("Appointment date", "DD.MM.YYYY", formatted, cx));
         let start = cx.new(|cx| FieldInput::new("Start time", "HH:MM", appointment.start, cx));
         let end = cx.new(|cx| FieldInput::new("End time", "HH:MM", appointment.end, cx));
         let address = cx.new(|cx| {
@@ -310,21 +337,23 @@ impl Landing {
                 window.focus(&fields.client.focus_handle(cx), cx);
             }
             cx.subscribe_in(&fields.client, window, |this, _, _: &Submit, win, cx| {
-                if let Some(new) = this.schedule.editor.as_ref().and_then(|e| e.new.as_ref()) {
-                    win.focus(&new.date.focus_handle(cx), cx);
-                }
-            })
-            .detach();
-            cx.subscribe_in(&fields.date, window, |this, _, _: &Submit, win, cx| {
-                if let Some(editor) = &this.schedule.editor {
-                    win.focus(&editor.start.focus_handle(cx), cx);
+                if let Some(editor) = this.schedule.editor.as_ref() {
+                    win.focus(&editor.date.focus_handle(cx), cx);
                 }
             })
             .detach();
         } else {
-            window.focus(&start.focus_handle(cx), cx);
+            window.focus(&self.focus.modal, cx);
         }
+        cx.subscribe_in(&date, window, |this, _, _: &Submit, win, cx| {
+            if let Some(editor) = &this.schedule.editor {
+                win.focus(&editor.start.focus_handle(cx), cx);
+            }
+        })
+        .detach();
         self.schedule.editor = Some(AppointmentEditor {
+            date,
+            month: None,
             new,
             start,
             end,
@@ -348,24 +377,31 @@ impl Landing {
                 editor.error = Some("Enter a shorter address.");
                 cx.notify();
             }
-            Ok(appointment) => {
+            Ok(mut appointment) => {
+                let input = editor.date.read(cx).text().trim();
+                let date = visit_date(input);
+                if (editor.new.is_some() || !input.is_empty()) && date.is_none() {
+                    editor.error = Some("Enter a valid date, e.g. 24.12.2026.");
+                    cx.notify();
+                    return;
+                }
+                appointment.date = date.map(|d| d.to_string());
                 if let Some(new) = &editor.new {
                     let client = new.client.read(cx).text().trim().to_owned();
-                    let date = visit_date(new.date.read(cx).text());
                     if client.is_empty() || client.chars().count() > 255 {
                         editor.error = Some("Enter a customer name (up to 255 characters).");
                         cx.notify();
                         return;
                     }
-                    let Some(date) = date else {
-                        editor.error = Some("Enter a valid date, e.g. 24.12.2026.");
+                    let Some(scope) = new.scope else {
+                        editor.error = Some("Choose solar, heat pump or both.");
                         cx.notify();
                         return;
                     };
                     let values = NewVisit {
                         client,
-                        date: date.to_string(),
-                        scope: new.scope,
+                        date: appointment.date.clone().unwrap_or_default(),
+                        scope,
                         appointment,
                     };
                     self.create_visit(values, cx);
@@ -393,6 +429,9 @@ impl Landing {
         compact: bool,
         cx: &mut Context<Self>,
     ) -> Div {
+        if let Some(month) = editor.month {
+            return self.calendar_grid(month, visit_date(editor.date.read(cx).text()), cx);
+        }
         let first = self.connection.empty;
         let field = |name, control: Entity<FieldInput>| {
             div()
@@ -437,6 +476,7 @@ impl Landing {
                     s.child(label("New appointment", 18., INK).font_weight(FontWeight::SEMIBOLD))
                 })
                 .child(field("Customer", new.client.clone()))
+                .child(label("Work to be done", 13., MUTED))
                 .child(
                     div()
                         .flex()
@@ -450,7 +490,7 @@ impl Landing {
                         })
                         .children(Scope::CHOICES.into_iter().enumerate().map(|(i, key)| {
                             let name = key.choice_label();
-                            let selected = new.scope == key;
+                            let selected = new.scope == Some(key);
                             button(("scope", i), name)
                                 .flex_1()
                                 .justify_center()
@@ -460,23 +500,45 @@ impl Landing {
                                 .hover(|s| s.bg(rgb(TINT)))
                                 .child(label(name, 14., if selected { BLUE } else { INK }))
                                 .on_click(cx.listener(move |this, _, _, cx| {
-                                    if let Some(n) =
-                                        this.schedule.editor.as_mut().and_then(|e| e.new.as_mut())
+                                    if let Some(editor) = this.schedule.editor.as_mut()
+                                        && let Some(n) = editor.new.as_mut()
                                     {
-                                        n.scope = key;
+                                        n.scope = Some(key);
+                                        editor.error = None;
                                         cx.notify();
                                     }
                                 }))
                         })),
                 )
-                .child(field("Date", new.date.clone()))
             })
             .when(editor.new.is_none(), |s| {
                 s.child(
                     label(self.visit.homeowner.clone(), 17., INK).font_weight(FontWeight::SEMIBOLD),
                 )
-                .child(label(self.visit.date.clone(), 13., MUTED))
             })
+            .child(
+                div()
+                    .flex()
+                    .gap_2()
+                    .items_end()
+                    .child(field("Date", editor.date.clone()))
+                    .child(
+                        button("pick-date", "Open date picker")
+                            .rounded_lg()
+                            .bg(rgb(TINT))
+                            .w(px(48.))
+                            .min_h(px(48.))
+                            .justify_center()
+                            .child(icon(
+                                include_bytes!("../assets/icons/calendar-days.svg"),
+                                20.,
+                                INK,
+                            ))
+                            .on_click(
+                                cx.listener(|this, _, win, cx| this.open_date_picker(win, cx)),
+                            ),
+                    ),
+            )
             .child(
                 div()
                     .w_full()

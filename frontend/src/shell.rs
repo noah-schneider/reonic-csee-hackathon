@@ -69,6 +69,9 @@ impl Render for Landing {
                 && (!self.visit.id.is_empty()
                     || (self.connection.reconnecting && self.day.cached())))
         {
+            if !self.talk.open {
+                self.remember_step(false);
+            }
             let content = if self.talk.open {
                 self.voice_view(width, height, cx)
             } else {
@@ -91,7 +94,7 @@ impl Render for Landing {
                     if this.talk.open {
                         this.stop_talk(cx);
                     } else if this.schedule.open {
-                        this.close_calendar(win, cx);
+                        this.go_back(win, cx);
                     }
                 }))
                 .on_action(
@@ -120,6 +123,9 @@ impl Render for Landing {
             let available = height - f32::from(keyboard_inset(window) - safe.bottom);
             if self.connection.empty && !self.connection.loading && self.schedule.editor.is_none() {
                 self.appointment_form(true, window, cx);
+            }
+            if self.connection.empty && !self.connection.loading {
+                self.remember_step(false);
             }
             return div()
                 .id("first-visit-page")

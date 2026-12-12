@@ -50,3 +50,9 @@ iOS builds, including the simulator, default to the hosted API. To use the isola
 Native iOS uses a voice audio session and background audio mode. Android uses a foreground service with an End action. Verify Maps prompts, Bluetooth, lock, a phone call interruption and recovery on real hardware before relying on them. iOS requests the [default navigation app](https://developer.apple.com/documentation/MapKit/preparing-your-app-to-be-the-default-navigation-app) when available and falls back to Maps.
 
 Voice is open to everyone who can reach the API for this hackathon. There is no pairing or operator authentication. The server defaults to `VOICE_MODEL=gpt-live-1.1`, `VOICE_DELEGATE=gpt-6-luna`, `VOICE_MAX_CALLS=12` concurrent calls per instance and `VOICE_MAX_SECONDS=900` per call. Anyone with access can spend the project's voice budget and make visit edits. Limit exposure or disable voice with `VOICE_MAX_CALLS=0` when testing ends. See [latency and cost](https://developers.openai.com/api/docs/guides/voice-latency-cost).
+
+## 10 · Scheduling by voice
+
+The assistant can read the day, describe a stop and open its checklist. The schedule tool only lists visits. In the integration test a spoken booking request, including confirmation, leaves the schedule unchanged. Use **Appointments → New appointment** to create a visit.
+
+For a future booking flow, collect the customer, date, work type, time window and address in a draft. Ask only for missing or ambiguous details, read the absolute local date and show any overlapping appointments. Show a short summary with **Edit**, **Cancel** and **Confirm appointment**. Editing invalidates an earlier confirmation. Cancel and call termination discard the draft. Only an explicit confirmation may create the visit. Use one server-side idempotency key per confirmed draft, scoped to the schedule, so repeated speech and retries return the same appointment.
