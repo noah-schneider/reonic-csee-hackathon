@@ -52,4 +52,7 @@ public class VisitPhotoEntity extends BaseEntity {
 
     @Column(name = "analyzed_at")
     private Instant analyzedAt;
+
+    @Column(name = "quality_accepted_at")
+    private Instant qualityAcceptedAt;
 }
