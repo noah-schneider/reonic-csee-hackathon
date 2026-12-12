@@ -75,6 +75,7 @@ impl Landing {
         cx: &mut Context<Self>,
     ) {
         let close_focus = cx.focus_handle().tab_stop(true);
+        self.checklist_state.help_for = None;
         self.nav.source = Some(SourcePopup {
             index,
             editing: false,
@@ -92,6 +93,7 @@ impl Landing {
 
     pub(super) fn close_source(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(popup) = self.nav.source.take() {
+            self.checklist_state.help_for = None;
             window.focus(popup.trigger.as_ref().unwrap_or(&self.focus.root), cx);
             cx.notify();
         }
@@ -312,6 +314,9 @@ impl Landing {
                     && item.status == Status::Filled,
                 |s| s.child(label(value, 16., INK).line_height(px(22.)).pb_2()),
             )
+            .when(!picking && !popup.editing, |s| {
+                s.children(self.field_help(item, true, cx))
+            })
             .when_some(choices, |s, options| {
                 s.child(self.choice_controls(popup.index, item, options, cx).mb_2())
             })
@@ -373,15 +378,44 @@ impl Landing {
                 && self.can_save(),
             |s| {
                 let field = item.id.clone();
+                let previous = item.recorded_values().join(" · ");
+                let (detail, action) = match item.initial_status() {
+                    Status::Missing | Status::NotApplicable => {
+                        ("No previous answer".to_owned(), "Remove my answer")
+                    }
+                    Status::Conflict => (
+                        "The original sources disagree".to_owned(),
+                        "Reopen conflict",
+                    ),
+                    Status::NeedsHuman => (
+                        "The original answer needs review".to_owned(),
+                        "Reopen review",
+                    ),
+                    Status::Filled if previous.is_empty() => {
+                        ("No options selected".into(), "Restore original selection")
+                    }
+                    Status::Filled => (previous, "Restore original answer"),
+                };
                 s.child(
-                    button("restore-answer", "Restore visit answer")
-                        .self_start()
-                        .px_2()
-                        .child(label("Restore visit answer", 14., BLUE))
-                        .on_click(cx.listener(move |this, _, win, cx| {
-                            this.close_source(win, cx);
-                            this.save_text_answer(&field, "", cx);
-                        })),
+                    div()
+                        .flex()
+                        .flex_col()
+                        .items_start()
+                        .pt_3()
+                        .border_t_1()
+                        .border_color(rgb(LINE))
+                        .child(label("Before your edit", 13., MUTED))
+                        .child(label(detail, 15., INK).line_height(px(21.)).pt_1())
+                        .child(
+                            button("restore-answer", action)
+                                .rounded_md()
+                                .hover(|s| s.bg(rgb(TINT)))
+                                .child(label(action, 14., 0x2350c8))
+                                .on_click(cx.listener(move |this, _, win, cx| {
+                                    this.close_source(win, cx);
+                                    this.save_text_answer(&field, "", cx);
+                                })),
+                        ),
                 )
             },
         );

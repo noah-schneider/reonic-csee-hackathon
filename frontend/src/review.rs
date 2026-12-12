@@ -48,7 +48,9 @@ impl Review {
     }
 
     fn choice(&self, item: &Item) -> Option<String> {
-        if self.selected.is_empty() {
+        // Clearing every suggestion is a deliberate correction. An initially
+        // empty review still needs a decision before it can be saved.
+        if self.selected.is_empty() && item.values.is_empty() {
             return None;
         }
         match item.control {
@@ -81,6 +83,7 @@ impl Landing {
             .flat_map(|(_, files)| files.iter().map(String::as_str))
             .chain(photo_sources(item))
             .find_map(|file| self.visit.photos.iter().position(|photo| photo.key == file));
+        self.checklist_state.help_for = None;
         let mut review = Review::new(index, item);
         review.origin = self.nav.pane;
         self.checklist_state.review = Some(review);
@@ -281,6 +284,7 @@ impl Landing {
             .gap_2()
             .py_4()
             .child(crate::heading("review-question", title.to_owned(), 2, 18.).line_height(px(24.)))
+            .children(self.field_help(item, false, cx))
             .when(item.capture_title.is_some(), |s| s.child(label(
                 "The overview is on file. Show the seam profile for the mounting check.", 15., MUTED).line_height(px(21.))))
             .when_some(item.note.as_ref().filter(|_| item.capture_title.is_none()), |s, note| {
@@ -471,7 +475,15 @@ mod tests {
         assert_eq!(payload["value"], serde_json::json!(&options[..2]));
         review.choose(item, &options[1]);
         review.choose(item, &options[0]);
-        assert!(review.choice(item).is_none());
+        let cleared = crate::api::answer(item, &review.choice(item).unwrap())
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            cleared,
+            serde_json::json!({"status":"missing","value":null})
+        );
         assert_eq!(item.values, options[1..2]);
+        item.values.clear();
+        assert!(Review::new(index, item).choice(item).is_none());
     }
 }

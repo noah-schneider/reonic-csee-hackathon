@@ -192,6 +192,10 @@ impl Landing {
             cx.notify();
             return;
         }
+        if self.checklist_state.help_for.take().is_some() {
+            cx.notify();
+            return;
+        }
         if self.previous_step(win, cx) {
             return;
         }

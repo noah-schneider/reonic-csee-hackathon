@@ -2,7 +2,7 @@
 use gpui::{Context, Div, FontWeight, Role, Stateful, Toggled, div, prelude::*, px, rgb};
 
 use crate::checklist::{answer, source_count};
-use crate::visit::{AnswerControl, Item, Status};
+use crate::visit::{AnswerControl, Evidence, Item, Status};
 use crate::{BLUE, INK, LINE, Landing, MUTED, TINT, WHITE, button, icon, label};
 
 pub(super) fn detail_title(item: &Item) -> &str {
@@ -84,7 +84,65 @@ fn option_label(title: &str, value: &str) -> String {
     }
 }
 
+#[derive(Debug, PartialEq)]
+enum Destination {
+    Photo(String),
+    Conversation(usize),
+    Document,
+    History,
+    Sources,
+}
+
+impl Destination {
+    fn for_item(item: &Item) -> Self {
+        if item.entered_at.is_some() {
+            return Self::History;
+        }
+        if source_count(item) == 1 {
+            if let Some(file) = crate::checklist::photo_sources(item).first() {
+                return Self::Photo((*file).to_owned());
+            }
+            if let Some(Evidence::Transcript { segment, .. }) = item
+                .evidence
+                .iter()
+                .find(|e| matches!(e, Evidence::Transcript { .. }))
+            {
+                return segment.map_or(Self::Document, Self::Conversation);
+            }
+        }
+        Self::Sources
+    }
+    fn label(&self) -> &'static str {
+        match self {
+            Self::Photo(_) => "Open photo",
+            Self::Conversation(_) => "Open transcript",
+            Self::Document => "View quote",
+            Self::History => "Answer history",
+            Self::Sources => "View sources",
+        }
+    }
+}
+
 impl Landing {
+    fn inspect_source(
+        &mut self,
+        index: usize,
+        title: String,
+        event: &gpui::ClickEvent,
+        win: &mut gpui::Window,
+        cx: &mut Context<Self>,
+    ) {
+        match Destination::for_item(&self.visit.items[index]) {
+            Destination::Photo(file) if self.visit.photos.iter().any(|p| p.key == file) => {
+                self.open_photo_file(&file, win, cx)
+            }
+            Destination::Conversation(n) if n < self.visit.segments.len() => {
+                self.show_segment(n, win, cx)
+            }
+            _ => self.open_source(index, title, event, win, cx),
+        }
+    }
+
     pub(super) fn typed_checklist_row(
         &self,
         index: usize,
@@ -131,6 +189,7 @@ impl Landing {
                             s.child(self.source_link(index, cx))
                         }),
                 )
+                .children(self.field_help(item, false, cx))
                 .child(self.choice_controls(index, item, options, cx));
         }
         // Notes are one tappable answer. Keep the text full width and the
@@ -167,12 +226,13 @@ impl Landing {
 
     pub(super) fn source_link(&self, index: usize, cx: &mut Context<Self>) -> Stateful<Div> {
         let title = detail_title(&self.visit.items[index]).to_owned();
-        button("answer-sources", format!("Sources for {title}"))
+        let action = Destination::for_item(&self.visit.items[index]).label();
+        button("answer-sources", format!("{action} for {title}"))
             .rounded_md()
             .hover(|s| s.bg(rgb(TINT)))
-            .child(label("View evidence", 14., 0x2350c8))
+            .child(label(action, 14., 0x2350c8))
             .on_click(cx.listener(move |this, event, win, cx| {
-                this.open_source(index, title.clone(), event, win, cx)
+                this.inspect_source(index, title.clone(), event, win, cx)
             }))
     }
 
@@ -216,16 +276,17 @@ impl Landing {
             if show_label {
                 let name = if show_sources {
                     let name = slot.title.clone();
-                    button("photo-evidence", format!("Evidence for {name}"))
+                    let action = Destination::for_item(item).label();
+                    button("photo-evidence", format!("{action} for {name}"))
                         .flex_col()
                         .items_start()
                         .justify_center()
                         .rounded_md()
                         .hover(|s| s.bg(rgb(TINT)))
                         .child(heading)
-                        .child(label("View evidence", 13., 0x2350c8).line_height(px(19.)))
+                        .child(label(action, 13., 0x2350c8).line_height(px(19.)))
                         .on_click(cx.listener(move |this, ev, win, cx| {
-                            this.open_source(index, name.clone(), ev, win, cx)
+                            this.inspect_source(index, name.clone(), ev, win, cx)
                         }))
                         .into_any_element()
                 } else {
@@ -453,5 +514,35 @@ impl Landing {
                             })
                     }),
             )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn destinations_12_are_specific_and_never_implicitly_restore_a_value() {
+        let mut v = crate::visit::Visit::load(0);
+        let mut item = v.items.remove(0);
+        item.photos.clear();
+        item.evidence = vec![Evidence::Photo {
+            file: "roof.jpg".into(),
+        }];
+        assert_eq!(
+            Destination::for_item(&item),
+            Destination::Photo("roof.jpg".into())
+        );
+        item.evidence.push(Evidence::Transcript {
+            file: None,
+            segment: Some(2),
+            quote: "Max".into(),
+        });
+        assert_eq!(Destination::for_item(&item), Destination::Sources);
+        item.evidence.remove(0);
+        assert_eq!(Destination::for_item(&item), Destination::Conversation(2));
+        item.entered_at = Some("Today".into());
+        let before = item.values.clone();
+        assert_eq!(Destination::for_item(&item), Destination::History);
+        assert_eq!(item.values, before);
     }
 }

@@ -25,6 +25,7 @@ pub(super) struct Completed {
 
 #[derive(Default)]
 pub struct ChecklistState {
+    pub(super) help_for: Option<(String, bool)>,
     pub(super) inputs: std::collections::HashMap<String, Entity<FieldInput>>,
     pub(super) completed: Option<Completed>,
     pub(super) page: Page,
@@ -409,7 +410,7 @@ impl Landing {
                 .font_weight(FontWeight::MEDIUM)
                 .line_height(px(22.)),
         );
-        row.when_some(
+        row.children(self.field_help(item, false, cx)).when_some(
             self.checklist_state.inputs.get(&item.id).cloned(),
             |s, input| s.child(self.entry(&item.id, input, cx)),
         )

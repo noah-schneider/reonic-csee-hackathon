@@ -226,6 +226,7 @@ impl Landing {
     pub(super) fn checklist_page(&mut self, page: Page, win: &mut Window, cx: &mut Context<Self>) {
         self.checklist_state.review = None;
         self.checklist_state.page = page;
+        self.checklist_state.help_for = None;
         self.checklist_state.target = None;
         self.nav.scroll[Pane::Checklist as usize] = gpui::ScrollHandle::new();
         win.focus(&self.focus.root, cx);

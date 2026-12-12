@@ -14,6 +14,7 @@ mod date_picker;
 mod day;
 mod departure;
 mod drafts;
+mod field_help;
 mod field_input;
 mod find;
 mod follow_up;
@@ -264,6 +265,7 @@ impl Landing {
             self.gallery.origin = self.nav.pane;
         }
         self.nav.source = None;
+        self.checklist_state.help_for = None;
         self.checklist_state.completed = None;
         self.nav.find = None;
         if pane != Pane::Visit {
