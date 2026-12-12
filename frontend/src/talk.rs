@@ -79,6 +79,8 @@ struct Snapshot {
 #[derive(Default)]
 pub(super) struct Talk {
     pub open: bool,
+    pub compact: bool,
+    from_visit: bool,
     status: String,
     caption: String,
     speaker: String,
@@ -112,18 +114,25 @@ impl Landing {
             .when(!enabled, |s| s.opacity(0.45).tab_stop(false))
     }
     pub(super) fn start_talk(&mut self, in_visit: bool, win: &mut Window, cx: &mut Context<Self>) {
+        if self.talk.open && self.talk.compact {
+            self.talk.compact = false;
+            cx.notify();
+            return;
+        }
         if self.media.mode != "idle" || !self.can_save() {
             return;
         }
         self.day.update_date();
         let id = if in_visit {
             &self.visit.id
+        } else if !self.day.active().is_empty() {
+            self.day.active()
         } else {
             self.day.previous()
         };
         let next = self.day.next_id(&self.schedule.choices);
         let resume = self.talk.open && self.talk.status == "error";
-        let editing = if resume && self.talk.editing == next {
+        let editing = if id.is_empty() || (resume && self.talk.editing == next) {
             next.clone()
         } else {
             id.to_owned()
@@ -144,12 +153,13 @@ impl Landing {
         win.focus(&self.focus.root, cx);
         let data = serde_json::json!({
             "type":"start", "url":api::voice_url(), "date":self.day.date(),
-            "visit":id, "next":next, "inVisit":in_visit,
+            "visit":id, "next":next, "inVisit":in_visit || !self.day.active().is_empty(),
             "resume":resume, "editing":editing, "check":pending
         });
         action("start", &data.to_string());
         self.talk = Talk {
             open: true,
+            from_visit: in_visit,
             status: "connecting".into(),
             began: Some(Instant::now()),
             customer,
@@ -201,10 +211,14 @@ impl Landing {
                                 this.sync_visits(cx);
                             }
                             "notice" | "error" => this.talk.notice = text,
+                            "checklist" => this.open_talk_checklist(&val("visit"), cx),
                             "customer" => {
                                 this.talk.customer = val("customer");
                                 this.talk.editing = val("visit");
                                 this.talk.notice.clear();
+                                if this.talk.compact {
+                                    this.open_talk_checklist(&val("visit"), cx);
+                                }
                             }
                             "draft" => this.talk.draft = Some((val("visit"), text)),
                             _ => {}
@@ -212,6 +226,7 @@ impl Landing {
                     }
                     let stopped = matches!(this.talk.status.as_str(), "ended" | "error");
                     if stopped {
+                        this.talk.compact = false;
                         if !this.talk.pending.is_empty() {
                             this.talk.status = "error".into();
                             this.talk.notice =
@@ -235,10 +250,98 @@ impl Landing {
         }));
         cx.notify();
     }
+    fn open_talk_checklist(&mut self, id: &str, cx: &mut Context<Self>) {
+        // Looking at the checklist never starts a visit or changes the departure history.
+        if id.is_empty()
+            || id != self.talk.editing
+            || !self.schedule.choices.iter().any(|v| v.id == id)
+        {
+            return;
+        }
+        if self.talk.compact && self.visit.id == id && self.nav.pane == Pane::Checklist {
+            return;
+        }
+        if self.connection.loading
+            || self.connection.saving
+            || self.failed()
+            || self.media.mode != "idle"
+        {
+            self.talk.notice = "Finish the current change before opening the checklist.".into();
+            return;
+        }
+        self.talk.compact = true;
+        self.switch_visit(id, cx);
+        self.set_pane(Pane::Checklist, cx);
+    }
+
+    pub(super) fn call_bar(&self, cx: &mut Context<Self>) -> Div {
+        let t = &self.talk;
+        let muted = t.status == "muted";
+        let mic = if muted { "Unmute" } else { "Mute" };
+        let status = if muted {
+            "Muted"
+        } else if t.output > 0.035 {
+            "Speaking"
+        } else {
+            "Listening"
+        };
+        let moving = !muted && !cx.reduce_motion();
+        div()
+            .flex()
+            .items_center()
+            .w_full()
+            .p_1()
+            .gap_1()
+            .child(
+                button("return-voice", "Return to voice assistant")
+                    .rounded_full()
+                    .flex_1()
+                    .min_w_0()
+                    .gap_1()
+                    .px_1()
+                    .hover(|s| s.bg(rgb(TINT)))
+                    .child(avatar::assistant(
+                        40.,
+                        avatar::Pose {
+                            resting: muted,
+                            voice: if moving { t.output } else { 0. },
+                            listening: if moving { t.level } else { 0. },
+                            ..Default::default()
+                        },
+                    ))
+                    .child(label(status, 14., INK).font_weight(FontWeight::MEDIUM))
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.talk.compact = false;
+                        cx.notify();
+                    })),
+            )
+            .child(
+                button("call-mute", mic)
+                    .rounded_full()
+                    .min_w(px(70.))
+                    .justify_center()
+                    .bg(rgb(TINT))
+                    .hover(|s| s.bg(rgb(LINE)))
+                    .child(label(mic, 14., INK))
+                    .on_click(cx.listener(|_, _, _, _| action("mute", ""))),
+            )
+            .child(
+                button("call-end", "End voice call")
+                    .rounded_full()
+                    .min_w(px(66.))
+                    .justify_center()
+                    .bg(rgb(0xc42936))
+                    .hover(|s| s.opacity(0.9))
+                    .child(label("End", 14., WHITE).font_weight(FontWeight::MEDIUM))
+                    .on_click(cx.listener(|this, _, _, cx| this.stop_talk(cx))),
+            )
+    }
+
     pub(super) fn stop_talk(&mut self, cx: &mut Context<Self>) {
         action("stop", "");
         self.talk.watch = None;
         self.talk.open = false;
+        self.talk.compact = false;
         self.talk.caption.clear();
         self.sync_visits(cx);
         cx.notify();
@@ -381,7 +484,7 @@ impl Landing {
                                 .bg(rgb(TINT))
                                 .child(label("Restart", 16., INK))
                                 .on_click(cx.listener(|this, _, win, cx| {
-                                    this.start_talk(!this.day.visible, win, cx)
+                                    this.start_talk(this.talk.from_visit, win, cx)
                                 })),
                         )
                     })
@@ -397,6 +500,21 @@ impl Landing {
                             .on_click(cx.listener(|this, _, _, cx| this.stop_talk(cx))),
                     ),
             )
+            .when(ready && !t.editing.is_empty(), |s| {
+                let id = t.editing.clone();
+                s.child(
+                    button("open-voice-checklist", "Open checklist")
+                        .rounded_lg()
+                        .px_4()
+                        .hover(|s| s.bg(rgb(TINT)))
+                        .child(
+                            label("Open checklist", 16., 0x2350c8).font_weight(FontWeight::MEDIUM),
+                        )
+                        .on_click(
+                            cx.listener(move |this, _, _, cx| this.open_talk_checklist(&id, cx)),
+                        ),
+                )
+            })
             .when_some(t.directions.clone(), |s, address| {
                 s.child(
                     div()
