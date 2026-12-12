@@ -1,6 +1,7 @@
 package de.pitpath.sitevisit.responses;
 
 import de.pitpath.sitevisit.checklist.ChecklistModels.*;
+import de.pitpath.sitevisit.checklist.PhotoDetail;
 import de.pitpath.sitevisit.services.WhatsAppQuestions.Question;
 import de.pitpath.sitevisit.services.WhatsAppQuestions.SiteCheck;
 import de.pitpath.sitevisit.requests.ItemReminder;
@@ -17,6 +18,7 @@ public record VisitChecklistResponse(
         Map<String, ItemReminder> fieldReminders,
         Set<String> hiddenItemIds,
         List<VisitPhotoResponse> photos,
+        List<PhotoDetail> photoDetails,
         Map<String, String> retiredPhotoLinks,
         List<ChecklistFlag> flags,
         CompletionStats completion,

@@ -3,6 +3,7 @@ package de.pitpath.sitevisit.services;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import de.pitpath.sitevisit.checklist.ChecklistEngine;
+import de.pitpath.sitevisit.checklist.PhotoDetail;
 import de.pitpath.sitevisit.checklist.ChecklistModels.*;
 import de.pitpath.sitevisit.entities.*;
 import de.pitpath.sitevisit.entities.base.BaseEntity;
@@ -62,11 +63,12 @@ public class PhotoRemovalService {
             target = plan.photos().stream().filter(p -> p.getId().equals(replacementId)).findFirst()
                     .orElseThrow(() -> new ResourceNotFoundException("Replacement photo not found in this visit"));
             if (preview.identicalOnly() && !target.getSha256().equals(old.getSha256())) {
-                throw new ConflictException("Marks need an identical photo. Both photos have been kept.");
+                throw new ConflictException("Marks and confirmed details require an identical copy. Both photos have been kept.");
             }
         } else if (!preview.references().isEmpty()) {
             throw new ConflictException("This photo is still in use. Choose a replacement or cancel.");
         }
+        transferDetails(visit, old, target);
         String next = target == null ? "" : target.getFilename();
         if (target != null) {
             transferMarks(old, target);
@@ -125,6 +127,15 @@ public class PhotoRemovalService {
         visit.reminders().forEach((field, reminder) -> {
             if (key.equals(reminder.photo())) uses.add(new Usage("Reminder", title(fields, field)));
         });
+        boolean verified = false;
+        for (var detail : visit.detailReviews()) {
+            if (detail.state() != PhotoDetail.State.CONFIRMED) continue;
+            boolean cited = detail.photoId().equals(photoId);
+            verified |= cited;
+            if (links.mentions(detail.value()) || cited) {
+                uses.add(new Usage("Confirmed photo detail", detail.value()));
+            }
+        }
         if (links.mentions(visit.getNotes())) uses.add(new Usage("Note", "Appointment notes"));
         for (var flag : filled.flags()) {
             if (links.mentions(flag.text())) uses.add(new Usage("Visit note", flag.text()));
@@ -170,7 +181,7 @@ public class PhotoRemovalService {
         var refs = uses.stream().sorted(Comparator.comparing(Usage::kind).thenComparing(Usage::label)).toList();
         var token = images.sha256(json.write(List.of(photoId, versions, refs)).getBytes(StandardCharsets.UTF_8));
         return new Plan(photo, all, documents, edits, fields, links.used,
-                new PhotoUsageResponse(token, refs, !marks(photo).isEmpty(), blocked));
+                new PhotoUsageResponse(token, refs, verified || !marks(photo).isEmpty(), blocked));
     }
 
     private static void track(Map<String,String> versions, BaseEntity row) {
@@ -233,6 +244,30 @@ public class PhotoRemovalService {
     private List<Mark> marks(VisitPhotoEntity photo) {
         var marks = json.read(photo.getMarksJson(), Mark[].class);
         return marks == null ? List.of() : List.of(marks);
+    }
+
+    /** Unconfirmed suggestions belong only to their source image. Keep an
+     * installer's verified facts on an identical copy and detect disagreements. */
+    private void transferDetails(VisitEntity visit, VisitPhotoEntity old, VisitPhotoEntity target) {
+        var original = visit.detailReviews();
+        if (original.stream().noneMatch(d -> d.photoId().equals(old.getId()))) return;
+        var kept = new ArrayList<>(original);
+        kept.removeIf(detail -> detail.photoId().equals(old.getId()));
+        if (target != null && target.getSha256().equals(old.getSha256())) {
+            for (var source : original) {
+                if (!source.photoId().equals(old.getId())) continue;
+                var existing = kept.stream().filter(d -> d.photoId().equals(target.getId())
+                        && d.kind() == source.kind()).findFirst();
+                if (existing.isEmpty()) {
+                    kept.add(source.movedTo(target.getId()));
+                } else if (source.state() == PhotoDetail.State.CONFIRMED
+                        && (existing.get().state() != source.state() || !existing.get().value().equals(source.value())
+                        || !existing.get().itemId().equals(source.itemId()))) {
+                    throw new ConflictException("The photos have different reviewed details. Both have been kept.");
+                }
+            }
+        }
+        visit.setPhotoDetailReviews(kept);
     }
 
     private void transferMarks(VisitPhotoEntity source, VisitPhotoEntity target) {

@@ -3,6 +3,8 @@ package de.pitpath.sitevisit.entities;
 import de.pitpath.sitevisit.entities.base.BaseEntity;
 import de.pitpath.sitevisit.requests.VisitDetails;
 import de.pitpath.sitevisit.requests.ItemReminder;
+import de.pitpath.sitevisit.checklist.PhotoDetail;
+import java.util.List;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -59,6 +61,15 @@ public class VisitEntity extends BaseEntity {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "field_reminders", columnDefinition = "jsonb")
     private Map<String, ItemReminder> fieldReminders;
+
+    // Only operator decisions live here. Suggestions belong to the photo analysis.
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "photo_detail_reviews", columnDefinition = "jsonb")
+    private List<PhotoDetail> photoDetailReviews;
+
+    public List<PhotoDetail> detailReviews() {
+        return photoDetailReviews == null ? List.of() : List.copyOf(photoDetailReviews);
+    }
 
     // Keys keep an offline client from re-uploading a removed photo. A non-empty
     // value also resolves historical citations without rewriting a person's words.

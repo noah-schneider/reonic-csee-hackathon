@@ -460,6 +460,102 @@ class SiteVisitApiIT {
     }
 
     @Test
+    void project16DetailsStaySeparateFromLockedAnswersSurviveRerunsAndTransferWithAnIdenticalPhoto(
+            @Autowired de.pitpath.sitevisit.repositories.VisitPhotoRepository photos) throws Exception {
+        String path = newPhotoVisit();
+        String id = attachPhoto(path, "garage.png", "Garage.png", image());
+        String route = path + "/photos/" + id;
+        String field = "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b";
+        mvc.perform(patch(path + "/items/" + field).contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                        {"status":"filled","value":"Other"}
+                        """)).andExpect(status().isOk());
+        var input = photos.findById(java.util.UUID.fromString(id)).orElseThrow();
+        var hints = new SeriesCheck(List.of(), List.of(), List.of(
+                new ProjectHint(ProjectFeature.COVERING, "Sheet metal", "Parallel raised seams"),
+                new ProjectHint(ProjectFeature.BUILDING, "Garage", "Wide sectional door"),
+                new ProjectHint(ProjectFeature.ROOF_SHAPE, "Single plane", "One continuous surface"),
+                new ProjectHint(ProjectFeature.OBSTACLE, "Vent", "Pipe on the roof")));
+        input.setSeriesCheckJson(json.writeValueAsString(hints));
+        photos.saveAndFlush(input);
+        var before = body(mvc.perform(get(path + "/checklist")).andExpect(status().isOk()).andReturn());
+        var shown = before.path("photoDetails");
+        assertThat(shown.size()).isEqualTo(4);
+        assertThat(shown.get(0).path("itemId").asText()).isEqualTo(field);
+        assertThat(shown.get(1).path("itemId").asText()).isEqualTo(PROPERTY);
+        assertThat(shown.get(2).path("itemId").asText()).isEqualTo("1aa2942f-cf3c-4dbc-bd41-354d75390a11");
+        assertThat(shown.get(3).path("itemId").asText()).isEqualTo("c492d8da-7a50-4054-b0ee-6a3420847abf");
+        String proposal = shown.get(0).path("version").asText();
+        String confirm = json.writeValueAsString(Map.of("expectedVersion", proposal, "action", "CONFIRM"));
+        String detail = "/details/COVERING";
+        mvc.perform(put(newPhotoVisit() + "/photos/" + id + detail).contentType(MediaType.APPLICATION_JSON)
+                .content(confirm)).andExpect(status().isNotFound());
+        mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(Map.of("expectedVersion", proposal, "action", "CONFIRM", "value", "  "))))
+                .andExpect(status().isBadRequest());
+        var confirmed = body(mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON)
+                .content(confirm)).andExpect(status().isOk()).andExpect(jsonPath("$.photoDetails[0].state")
+                .value("CONFIRMED")).andReturn());
+        var version = confirmed.path("photoDetails").get(0).path("version").asText();
+        String edited = json.writeValueAsString(Map.of("expectedVersion", version, "action", "CONFIRM",
+                "value", "Standing seam zinc"));
+        mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON).content(edited)).andExpect(status().isOk());
+        mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON).content(edited)).andExpect(status().isOk());
+        mvc.perform(put(route + detail).contentType(MediaType.APPLICATION_JSON).content(confirm)).andExpect(status().isConflict());
+        mvc.perform(put(route + "/details/BUILDING").contentType(MediaType.APPLICATION_JSON)
+                .content(json.writeValueAsString(Map.of("expectedVersion", shown.get(1).path("version").asText(),
+                        "action", "DISMISS")))).andExpect(status().isOk());
+        // Publishing a new series replaces model outputs only.
+        input = photos.findById(java.util.UUID.fromString(id)).orElseThrow();
+        input.setSeriesCheckJson(null);
+        photos.saveAndFlush(input);
+        var after = body(mvc.perform(get(path + "/checklist")).andExpect(status().isOk()).andReturn());
+        assertThat(after.path("items")).isEqualTo(before.path("items"));
+        assertThat(after.path("lockedOverrides")).isEqualTo(before.path("lockedOverrides"));
+        assertThat(after.path("photoDetails").size()).isEqualTo(2);
+        assertThat(after.path("photoDetails").get(0).path("value").asText()).isEqualTo("Standing seam zinc");
+        assertThat(after.path("photoDetails").get(1).path("state").asText()).isEqualTo("DISMISSED");
+        String other = attachPhoto(path, "other.png", "Other.png", java.util.Arrays.copyOf(image(), image().length + 1));
+        String copy = attachPhoto(path, "copy.png", "Copy.png", image());
+        var preview = usage(route);
+        assertThat(preview.path("references").toString()).contains("Standing seam zinc").doesNotContain("Garage");
+        assertThat(preview.path("identicalOnly").asBoolean()).isTrue();
+        String token = preview.path("version").asText();
+        mvc.perform(delete(route).param("version", token).param("replacementId", other)).andExpect(status().isConflict());
+        mvc.perform(delete(route).param("version", token).param("replacementId", copy))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.photoDetails[0].photoId").value(copy))
+                .andExpect(jsonPath("$.photoDetails[0].value").value("Standing seam zinc"));
+    }
+
+    @Test
+    void project16ConflictingDecisionsBlockReplacementBeforeAnyLinksMove(
+            @Autowired de.pitpath.sitevisit.repositories.VisitPhotoRepository photos) throws Exception {
+        String path = newPhotoVisit();
+        String a = attachPhoto(path, "A.png", "First.png", image());
+        String b = attachPhoto(path, "B.png", "Second.png", image());
+        for (String id : List.of(a, b)) {
+            var photo = photos.findById(java.util.UUID.fromString(id)).orElseThrow();
+            photo.setSeriesCheckJson(json.writeValueAsString(new SeriesCheck(List.of(), List.of(),
+                    List.of(new ProjectHint(ProjectFeature.COVERING, "Metal", "Seams")))));
+            photos.saveAndFlush(photo);
+            var view = body(mvc.perform(get(path + "/checklist")).andReturn());
+            var detail = view.path("photoDetails").get(id.equals(a) ? 0 : 1);
+            String change = json.writeValueAsString(Map.of("expectedVersion", detail.path("version").asText(),
+                    "action", "CONFIRM", "value", id.equals(a) ? "Zinc" : "Steel"));
+            mvc.perform(put(path + "/photos/" + id + "/details/COVERING").contentType(MediaType.APPLICATION_JSON)
+                    .content(change)).andExpect(status().isOk());
+        }
+        String route = path + "/photos/" + b;
+        var before = usage(route);
+        mvc.perform(delete(route).param("version", before.path("version").asText()).param("replacementId", a))
+                .andExpect(status().isConflict());
+        assertThat(usage(route)).isEqualTo(before);
+        mvc.perform(get(path + "/checklist")).andExpect(jsonPath("$.photos.length()").value(2))
+                .andExpect(jsonPath("$.photoDetails[0].value").value("Zinc"))
+                .andExpect(jsonPath("$.photoDetails[1].value").value("Steel"));
+    }
+
+    @Test
     void photoMarks05AreScopedEditableVersionedAndDoNotTouchTheOriginal() throws Exception {
         String path = newPhotoVisit();
         byte[] bytes = image();

@@ -6,6 +6,8 @@ import de.pitpath.sitevisit.pipeline.PipelineModels.FollowUpDraft;
 import de.pitpath.sitevisit.requests.FollowUpRequest;
 import de.pitpath.sitevisit.requests.ItemOverrideRequest;
 import de.pitpath.sitevisit.requests.ItemReminder;
+import de.pitpath.sitevisit.requests.PhotoDetailRequest;
+import de.pitpath.sitevisit.pipeline.PipelineModels.ProjectFeature;
 import de.pitpath.sitevisit.responses.VisitChecklistResponse;
 import de.pitpath.sitevisit.services.VisitChecklistService;
 import de.pitpath.sitevisit.services.VisitOverrideService;
@@ -44,6 +46,14 @@ public class VisitChecklistController {
     @Operation(summary = "Export the filled checklist in visualizer format")
     public FilledChecklist export(@PathVariable UUID visitId) {
         return checklist.exportChecklist(visitId);
+    }
+
+    @PutMapping("/photos/{photoId}/details/{kind}")
+    @Operation(summary = "Confirm, correct or dismiss a photo detail without changing checklist answers")
+    public VisitChecklistResponse reviewDetail(@PathVariable UUID visitId, @PathVariable UUID photoId,
+                                               @PathVariable ProjectFeature kind,
+                                               @Valid @RequestBody PhotoDetailRequest request) {
+        return checklist.reviewDetail(visitId, photoId, kind, request);
     }
 
     @PutMapping("/items/{itemId}/reminder")
