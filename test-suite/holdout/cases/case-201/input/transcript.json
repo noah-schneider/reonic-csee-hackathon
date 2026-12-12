@@ -1,0 +1,75 @@
+{
+  "meetingName": "Site visit in Bamberg",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.1,
+      "text": "Thanks for letting me in through the yard. Can we do the electrical side first?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 10.8,
+      "text": "Please. The kids come home in twenty minutes. We want an offer for a heat pump and the PV with a battery together."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 22.7,
+      "text": "Is the little extension part of the same supply?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 30.1,
+      "text": "Yes, one meter, all ours. We live here, we bought the place last winter."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 55.3,
+      "text": "I'll take the front of it with the cupboard open. Can you look up the electricity meter number for the network application while I'm doing that?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 67.8,
+      "text": "It's on my phone somewhere. Give me a sec."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 74.2,
+      "text": "Take your time. Here's a bit of light."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 80.9,
+      "text": "Right, 1KFM57280364. I've got it from the annual statement. That's the one serving us now."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 119.1,
+      "text": "And what did you settle on with the network adviser for the reduced charges?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 126.4,
+      "text": "The first module, Module 1. I don't want them working it out by consumption."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 135.2,
+      "text": "How do you want the controller connected for the application?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 141.4,
+      "text": "Stick with the relay contact, that's agreed. Jürgen's putting the cable in next week."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 148.0,
+      "text": "Could we use the driveway for the scaffolding?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 154.4,
+      "text": "Leave that open until I've checked with my wife. She's expecting a skip."
+    }
+  ]
+}

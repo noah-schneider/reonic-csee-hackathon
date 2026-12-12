@@ -1,0 +1,84 @@
+{
+  "id": "case-217",
+  "category": "holdout",
+  "language": "de",
+  "trades": "p",
+  "registration": "single",
+  "visit_date": "2026-08-06",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "303e6ca1-269a-4c8b-a0d2-3cf55b167453"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97"
+      },
+      {
+        "item_id": "f2e029d6-2700-460b-b79b-1c1789c52e39",
+        "title": "Ownership",
+        "group": "gap",
+        "field": "ownership",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+        "title": "Photo of a roof tile",
+        "group": "view",
+        "field": "tile_ph",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "9e6950c6-70b7-4121-acb7-f4a348826585",
+        "title": "When should the project be carried out?",
+        "group": "control",
+        "field": "timeline",
+        "trade": "p",
+        "status": "filled",
+        "value": "01f71abe-0b92-4e40-ba72-73718b31accf"
+      },
+      {
+        "item_id": "c72e7218-9c14-4299-84a9-f85a80aee8dc",
+        "title": "Meter change needed?",
+        "group": "pending",
+        "field": "meter_change",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "0c08e347-ba0f-481b-875a-622e45450818",
+        "title": "Existing PV system (incl. balcony solar)",
+        "group": "dispute",
+        "field": "existing_pv",
+        "trade": "p",
+        "status": "conflict",
+        "value": "3ce3e0ff-d955-4e79-ab40-d9734e8a7678"
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

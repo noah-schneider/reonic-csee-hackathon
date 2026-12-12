@@ -46,7 +46,10 @@ class OpenAiClaimReconciler {
     VisitEvidence reconcile(SynthesisContext context, TraceContext trace) {
         VisitEvidence facts = VisitEvidence.collect(context);
         int size = facts.claims().size();
-        if (size < 2) return facts;
+        // VisitEvidence.permits rejects every pair with the same citation.
+        if (size < 2 || facts.claims().stream().allMatch(c -> c.source().equals(facts.claims().getFirst().source()))) {
+            return facts;
+        }
         try {
             String input = mapper.writeValueAsString(facts.claims());
             var result = client.chatJson(properties.textModel(), RULES, input, "claim_reconciliation", SCHEMA,

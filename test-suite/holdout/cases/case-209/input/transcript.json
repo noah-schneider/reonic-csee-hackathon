@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Fulda",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.3,
+      "text": "What would you like the new system to cover?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.0,
+      "text": "Heating and domestic hot water, please. It's just the heat pump we're getting priced, no work on the roof."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 17.4,
+      "text": "I've photographed the plumbing in this blue cellar room. Does this room serve your house alone?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 24.3,
+      "text": "Yes, everything here is connected up to our taps. The filter gets changed every April."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 78.9,
+      "text": "Is there a cylinder for storing hot tap water?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 82.9,
+      "text": "No, we don't have any domestic hot water storage tank in the house. That tall thing in the cellar is for the radiators."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 92.3,
+      "text": "No solar water heating either?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 97.8,
+      "text": "Correct, no solar thermal system."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 137.2,
+      "text": "How about a separate electricity meter for the heat pump?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 144.8,
+      "text": "That question's still open. Let's wait for the supplier's advice before we apply for anything."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 152.7,
+      "text": "Did you agree a reduced grid charge option and the controller interface?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 159.6,
+      "text": "Yes, the flat-rate Module 1 and a relay contact. My sister handled it with the installer."
+    }
+  ]
+}

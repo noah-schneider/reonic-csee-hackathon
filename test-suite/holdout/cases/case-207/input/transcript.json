@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Ulm",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.5,
+      "text": "Ich sehe die alte Gastherme im Flur. Was möchten Sie dafür haben?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.4,
+      "text": "Eine Luft-Wasser-Wärmepumpe. Bitte nur die Heizung anbieten und das Warmwasser mit einplanen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 12.5,
+      "text": "Wie machen Sie das warme Wasser bisher?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 17.8,
+      "text": "Über einen Warmwasserspeicher, der steht oben hinter dem Bad. Keine Solarkollektoren für Warmwasser."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 58.4,
+      "text": "Ich mach hier gleich das Foto vom Zähler. Gehört die Nummer auf dem Zettel daneben dazu?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 66.0,
+      "text": "Die 1EBZ68415972 da oben? Die gehört zum Haus von meinem Vater in Neu-Ulm. Die Abrechnungen landen beide bei mir."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 75.2,
+      "text": "Dann verwende ich hier das Gerät vor uns. Was ist mit den Netzentgelten?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 83.3,
+      "text": "Unser Versorger hat uns Modul 2 angeboten und das haben wir angenommen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 126.8,
+      "text": "Und wie soll die Steuerbox angeschlossen werden?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 133.1,
+      "text": "Über Relaiskontakt. Das steht so im Auftrag."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 136.7,
+      "text": "Wo kommt die Außeneinheit hin?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 141.0,
+      "text": "Wir schauen uns erst beide Gartenbereiche an. Ich muss wissen, wo die Kinder mit dem Fußball spielen können."
+    }
+  ]
+}

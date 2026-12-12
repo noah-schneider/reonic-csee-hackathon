@@ -63,6 +63,39 @@ class OpenAiEvidenceReviewerTest {
     }
 
     @Test
+    void auditsCitedDeferralsWithoutTurningUnrelatedAnswersOrProcessingFailuresIntoMissingFields() throws Exception {
+        var client = mock(OpenAiClient.class);
+        var mapper = new ObjectMapper();
+        var reviewer = new OpenAiEvidenceReviewer(client, mock(OpenAiProperties.class),
+                mock(AiResponseCache.class), mapper, new ChecklistEngine());
+        var template = mapper.readValue("""
+                {"blocks":[{"segments":[{"items":[
+                    {"type":"Freetext","title":"Plan","id":"plan"},
+                    {"type":"Freetext","title":"Cost","id":"cost"},
+                    {"type":"Freetext","title":"Date","id":"date"}]}]}]}
+                """, Checklist.class);
+        var trace = TraceContext.noop();
+        var ctx = new SynthesisContext(template, new ImageAnalysisResult(List.of(), Map.of()), null, null,
+                List.of(), Map.of(), Map.of(), List.of(), false, trace, null);
+        var quote = Evidence.transcript(0, "Replace the windows.");
+        var fill = new FilledChecklist(Map.of(
+                "plan", new FilledItem("Replace the windows.", FillStatus.FILLED, .9, List.of(quote), null),
+                "cost", new FilledItem(null, FillStatus.NEEDS_HUMAN, null, List.of(quote), "Check price."),
+                "date", new FilledItem(null, FillStatus.NEEDS_HUMAN, null, List.of(), "Invalid response.")), List.of());
+        when(client.chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any())).thenAnswer(call -> {
+            var input = mapper.readTree((String) call.getArgument(2));
+            assertThat(input.path("answers")).hasSize(2);
+            assertThat(input.at("/answers/1/citations/0/quote").asText()).isEqualTo(quote.quote());
+            return mapper.readTree("""
+                    {"supported_answers":[0],"absent_evidence":[0,1],"confirmed_conflicts":[],"supported_options":[],"retained_flags":[]}
+                    """);
+        });
+        var result = reviewer.review(fill, Map.of(), ctx, trace);
+        assertThat(result.absentEvidence()).containsExactly("cost");
+        assertThat(result.supportedItems()).containsExactly("plan");
+    }
+
+    @Test
     void judgesEachOriginalWithoutBorrowingEvidenceOrAuthorizingAResolution() throws Exception {
         var client = mock(OpenAiClient.class);
         var mapper = new ObjectMapper();

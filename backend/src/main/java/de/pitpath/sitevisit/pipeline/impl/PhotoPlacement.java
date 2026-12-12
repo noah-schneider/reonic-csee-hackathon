@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import de.pitpath.sitevisit.ai.IndexSelection;
 import de.pitpath.sitevisit.checklist.ChecklistModels.*;
 import de.pitpath.sitevisit.enums.FillStatus;
+import de.pitpath.sitevisit.pipeline.MeterIdentifier;
 import de.pitpath.sitevisit.pipeline.PipelineModels.*;
 import java.util.*;
 import java.util.regex.Pattern;
@@ -14,8 +15,6 @@ final class PhotoPlacement {
     private static final Pattern NAMEPLATE = Pattern.compile("(?iu)\\b(?:name[ -]?plate|rating plate|typenschild)\\b");
     private static final Pattern FOOTING = Pattern.compile(
             "(?iu)\\b(?:scaffolding (?:area|access|footing)|gerüst(?:stellfläche|fläche|bereich|standort))\\b");
-    private static final Pattern SERIAL_FIELD = Pattern.compile(
-            "\\b(?:meter (?:number|serial|id|no)|(?:zähler|zaehler|mess)[ -]?(?:nummer|nr))\\b");
     private static final Pattern ENERGY_FIELD = Pattern.compile("\\b(?:energy|reading|zählerstand)\\b");
     private static final Pattern ENERGY_VALUE = Pattern.compile(
             "(?i)[+-]?(?:\\d{1,3}(?:['’]\\d{3})+(?:[.,]\\d+)?|\\d+(?:[.,\\h]\\d+)*)\\h*(kwh)?");
@@ -157,15 +156,10 @@ final class PhotoPlacement {
                 answers.put(item.id(), new FilledItem(values.isEmpty() ? null : values,
                         pending.isEmpty() ? FillStatus.FILLED : FillStatus.NEEDS_HUMAN,
                         null, List.copyOf(citations), note));
-            } else if (!citations.isEmpty()) {
-                var draft = drafts.get(item.id());
-                var status = draft != null && draft.status() == FillStatus.NEEDS_HUMAN
-                        ? FillStatus.NEEDS_HUMAN : FillStatus.MISSING;
-                answers.put(item.id(), new FilledItem(null, status, null, List.copyOf(citations),
-                        "The photos provide context. The requested view is still missing."));
-            } else if (drafts.containsKey(item.id()) && drafts.get(item.id()).value() instanceof Map<?, ?> prior && !prior.isEmpty()) {
-                answers.put(item.id(), new FilledItem(null, FillStatus.NEEDS_HUMAN, null,
-                        drafts.get(item.id()).evidence(), "No matching view was verified. Check the original photos."));
+            } else if (!citations.isEmpty() || drafts.containsKey(item.id())) {
+                // Only an attempted view can require a retake. Context alone leaves the slot open.
+                answers.put(item.id(), new FilledItem(null, FillStatus.MISSING, null, List.copyOf(citations),
+                        "The requested view is missing."));
             }
         }
         return answers;
@@ -223,7 +217,7 @@ final class PhotoPlacement {
             if (!r.legible() || r.value() == null || r.value().isBlank()) continue;
             String field = Objects.toString(r.field(), "").toLowerCase(Locale.ROOT).replace('_', ' ');
             String value = r.value().strip();
-            if (SERIAL_FIELD.matcher(field).find()) {
+            if (MeterIdentifier.isField(field)) {
                 if (value.matches("[\\p{L}\\d /-]+") && value.chars().anyMatch(Character::isDigit)) {
                     numbers.add(value.replace(" ", "").toUpperCase(Locale.ROOT));
                 }

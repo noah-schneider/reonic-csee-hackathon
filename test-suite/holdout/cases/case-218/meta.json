@@ -1,0 +1,93 @@
+{
+  "id": "case-218",
+  "category": "holdout",
+  "language": "en",
+  "trades": "ph",
+  "registration": "shared",
+  "visit_date": "2026-08-16",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "38985898-169d-44b2-8b58-20e571e8765e"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97"
+      },
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "9e12a18f-4a87-439c-832d-68523f0de05f"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "7443579d-68df-4ac1-8c02-c115758950b0"
+      },
+      {
+        "item_id": "9e18fc3f-02f8-4064-bc94-9179ee9393de",
+        "title": "Meter cabinet replacement",
+        "group": "gap",
+        "field": "cab_replace",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287",
+        "title": "Photo of the service connection box",
+        "group": "view",
+        "field": "hak_ph",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "95a7efc3-2acd-4307-a42a-d973f618f6bc",
+        "title": "Property type",
+        "group": "control",
+        "field": "property",
+        "trade": "p",
+        "status": "filled",
+        "value": "5472fc6a-2c0f-441e-8319-a7ab6582d7f6"
+      },
+      {
+        "item_id": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+        "title": "Can scaffolding be put up?",
+        "group": "pending",
+        "field": "scaffold",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

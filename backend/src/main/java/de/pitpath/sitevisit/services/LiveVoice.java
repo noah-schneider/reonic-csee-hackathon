@@ -99,6 +99,8 @@ public class LiveVoice extends AbstractWebSocketHandler implements WebSocketConf
         LiveTools tools;
         Map<String, Object> initial;
         final StringBuilder buffer = new StringBuilder();
+        final VoiceCommands commands = new VoiceCommands();
+        private ScheduledFuture<?> command;
         final Set<String> completed = new HashSet<>();
         final Map<String,List<Map<String, Object>>> outputs = new HashMap<>();
         final CompletableFuture<Void> finalized = new CompletableFuture<>();
@@ -151,6 +153,7 @@ public class LiveVoice extends AbstractWebSocketHandler implements WebSocketConf
             ended = true;
             ready = false;
             active.remove(peer.getId());
+            if (command != null) command.cancel(false);
             if (remote != null && !remote.isOutputClosed()) {
                 var socket = remote;
                 try {
@@ -192,6 +195,21 @@ public class LiveVoice extends AbstractWebSocketHandler implements WebSocketConf
             return null;
         }
 
+        private synchronized void hear(JsonNode event, String delta) {
+            if (ended || muted) return;
+            tools.heard(delta);
+            var action = commands.append(delta, event.path("start_ms").asLong(), event.path("end_ms").asLong());
+            if (command != null) command.cancel(false);
+            if (action == VoiceCommands.Action.NONE) return;
+            // Wait briefly for a continuation such as "stop asking about the roof".
+            // Explicit controls must not depend on a model deciding to call a function.
+            UUID visit = tools.editing();
+            command = clock.schedule(() -> {
+                if (action == VoiceCommands.Action.END) end("end", "");
+                else if (visit != null) send(Map.of("type","checklist","visit",visit));
+            }, 550, TimeUnit.MILLISECONDS);
+        }
+
         void receive(JsonNode event) throws Exception {
             switch (event.path("type").asText()) {
                 case "session.started" -> {
@@ -205,7 +223,7 @@ public class LiveVoice extends AbstractWebSocketHandler implements WebSocketConf
                     String delta = event.path("delta").asText();
                     if (delta.isEmpty()) return;
                     boolean user = event.path("type").asText().contains("input");
-                    if (user) tools.heard(delta);
+                    if (user) hear(event, delta);
                     if (!delta.isBlank()) activity = System.nanoTime();
                     send(Map.of("type", user ? "user" : "assistant","text", delta));
                 }

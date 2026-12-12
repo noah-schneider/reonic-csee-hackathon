@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Lüneburg",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 2.1,
+      "text": "Shall we have a look at the kitchen first?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 7.5,
+      "text": "Yes. We'd like a quote just for the heat pump. We won't be getting solar panels."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 17.5,
+      "text": "How is the hot water arranged in here?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 23.4,
+      "text": "There's a little instant electric water heater under the sink. I'll take the bottles out so you can get your camera in."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 82.9,
+      "text": "Thank you, got it. What's the note about a cylinder on your fridge?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 90.8,
+      "text": "Oh, that's for the flat I let in Hamburg. We've never had a tank at this house, just this instantaneous heater."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 99.9,
+      "text": "Have you decided whether to request a separate heat pump meter?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 106.7,
+      "text": "Yes, don't apply for a meter. We'll keep the one we've got."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 164.1,
+      "text": "And for the grid fee discount?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 167.5,
+      "text": "We're taking Module 1. The installer will connect the control box digitally using EEBUS."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 176.2,
+      "text": "I'll send the paperwork before the weekend."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 179.4,
+      "text": "Fine, but hold on to the kitchen picture for the plumber, will you?"
+    }
+  ]
+}

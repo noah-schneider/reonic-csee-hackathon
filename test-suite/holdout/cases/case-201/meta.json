@@ -1,0 +1,137 @@
+{
+  "id": "case-201",
+  "category": "holdout",
+  "language": "en",
+  "trades": "ph",
+  "registration": "shared",
+  "visit_date": "2026-01-22",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "38985898-169d-44b2-8b58-20e571e8765e"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97"
+      },
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "9e12a18f-4a87-439c-832d-68523f0de05f"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "7443579d-68df-4ac1-8c02-c115758950b0"
+      },
+      {
+        "item_id": "adf45a2f-3f33-4c4f-a737-c1ea25e40034",
+        "title": "Meter cabinet number",
+        "group": "gap",
+        "field": "cab_no",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "2dd18f63-5bfd-474b-81d0-f7a8f4ebc287",
+        "title": "Photo of the service connection box",
+        "group": "view",
+        "field": "hak_ph",
+        "trade": "p",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "f2e029d6-2700-460b-b79b-1c1789c52e39",
+        "title": "Ownership",
+        "group": "control",
+        "field": "ownership",
+        "trade": "p",
+        "status": "filled",
+        "value": "bb8e651a-8ac4-492d-8c14-71aaee98c515"
+      },
+      {
+        "item_id": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+        "title": "Can scaffolding be put up?",
+        "group": "pending",
+        "field": "scaffold",
+        "trade": "p",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "group": "dispute",
+        "field": "meter_no",
+        "trade": "p",
+        "status": "conflict",
+        "value": "1KFM57283064"
+      },
+      {
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "group": "dispute",
+        "field": "meter_no",
+        "trade": "h",
+        "status": "conflict",
+        "value": "1KFM57283064"
+      },
+      {
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "attachment",
+        "field": "m180",
+        "trade": "p",
+        "status": "filled",
+        "value": {
+          "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f": [
+            "WhatsApp_Image_2026-01-22_at_15.16.59.jpg"
+          ]
+        }
+      },
+      {
+        "item_id": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "attachment",
+        "field": "m180",
+        "trade": "h",
+        "status": "filled",
+        "value": {
+          "c2cc9f8f-e808-45d9-aae5-762d7e284408": [
+            "WhatsApp_Image_2026-01-22_at_15.16.59.jpg"
+          ]
+        }
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

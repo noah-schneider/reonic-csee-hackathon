@@ -95,6 +95,50 @@ class DeterministicVerifierTest {
     }
 
     @Test
+    void comparesShortIdentifierRepliesOnlyWhenTheSourceResolvesTheSubject() throws Exception {
+        var template = conditionalChecklist();
+        var photo = new PhotoObservation("meter.jpg", "a", true, true, false, null, List.of(), "meter",
+                List.of("close"), "Meter", List.of(), List.of(new OcrReading("Meter serial above dial", "AB123456", true, .99)),
+                List.of(), false, .99, null);
+        var answer = new FilledItem("AB123456", FillStatus.FILLED, .9, List.of(Evidence.photo("meter.jpg")), null);
+        var fill = new FilledChecklist(Map.of("gate", citedGate(), "slot",
+                filled(Map.of("close", List.of("meter.jpg"))), "meter", answer), List.of());
+        var reply = "It says AB456789.";
+        var transcript = new TranscriptDocument("Visit", List.of(new TranscriptSegment(0, "Owner", reply),
+                new TranscriptSegment(2, "Installer", "Yes, there is a meter.")));
+        for (String topic : List.of("Existing meter identifier", "Meter cabinet number", "Customer number")) {
+            for (boolean withdrawn : List.of(false, true)) {
+                var claim = new TextClaim(topic, "AB456789", "Owner", "transcript", 0, null,
+                        reply, withdrawn, false, false);
+                var ctx = new SynthesisContext(template, new ImageAnalysisResult(List.of(photo), Map.of()),
+                        new TextExtractionResult(List.of(), Map.of(), List.of(claim), List.of(), Map.of()), transcript,
+                        List.of(), Map.of(), Map.of(), List.of(), false, trace, null);
+                var result = verifier.verify(fill, ctx, List.of(PHOTO), synthesizer, trace).checklist().items().get("meter");
+                boolean dispute = !withdrawn && topic.equals("Existing meter identifier");
+                assertThat(result.status()).isEqualTo(dispute ? FillStatus.CONFLICT : FillStatus.FILLED);
+                assertThat(result.value()).isEqualTo("AB123456");
+                if (dispute) assertThat(result.evidence()).contains(Evidence.transcript(0, reply));
+            }
+        }
+    }
+
+    @Test
+    void requiresAnExplicitAbsenceDecisionBeforeClosingAManualReview() throws Exception {
+        var ctx = context(conditionalChecklist(), Map.of(), false);
+        var pending = new FilledItem(null, FillStatus.NEEDS_HUMAN, null,
+                List.of(Evidence.transcript(0, "I have the bill.")), "Is a meter documented?");
+        var fill = new FilledChecklist(Map.of("gate", pending), List.of());
+        for (boolean absent : List.of(false, true)) {
+            var review = new ChecklistSynthesizer.EvidenceReview(Set.of(), Set.of(), Set.of(),
+                    Map.of(), Set.of(), absent ? Set.of("gate") : Set.of());
+            when(synthesizer.review(any(), anyMap(), any(), any())).thenReturn(Optional.of(review));
+            var gate = verifier.verify(fill, ctx, List.of(), synthesizer, trace).checklist().items().get("gate");
+            assertThat(gate.status()).isEqualTo(absent ? FillStatus.MISSING : FillStatus.NEEDS_HUMAN);
+            assertThat(gate.evidence()).isEqualTo(pending.evidence());
+        }
+    }
+
+    @Test
     void aConflictLosingItsOnlyQuoteCannotRemainConfirmed() throws Exception {
         var proposed = new FilledItem("yes", FillStatus.CONFLICT, null, List.of(
                 Evidence.photo("meter.jpg"), Evidence.transcript(1, "Nothing is installed.")), "Disagreement");

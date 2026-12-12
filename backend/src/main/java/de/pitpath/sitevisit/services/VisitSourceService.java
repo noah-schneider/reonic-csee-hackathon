@@ -8,6 +8,7 @@ import de.pitpath.sitevisit.exceptions.types.ConflictException;
 import de.pitpath.sitevisit.exceptions.types.ResourceNotFoundException;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
 import de.pitpath.sitevisit.pipeline.PipelineOrchestrator;
+import de.pitpath.sitevisit.pipeline.PipelineExecution;
 import de.pitpath.sitevisit.repositories.VisitPhotoRepository;
 import de.pitpath.sitevisit.repositories.VisitRepository;
 import de.pitpath.sitevisit.repositories.VisitSourceRepository;
@@ -30,6 +31,7 @@ public class VisitSourceService {
     private final VisitJson json;
     private final PhotoReferences photoReferences;
     private final PipelineOrchestrator pipeline;
+    private final PipelineExecution execution;
 
     @Transactional
     public VisitSourceResponse appendTranscript(UUID id, TranscriptDocument incoming, boolean updateChecklist) {
@@ -89,7 +91,7 @@ public class VisitSourceService {
         files.store(key, bytes, type);
         audio.setStorageKey(key);
         if (immediate && audio.getExtractedText() == null) {
-            audio.setExtractedText(pipeline.transcribeVoiceNote(id, bytes, filename, type));
+            audio.setExtractedText(execution.transcribeVoiceNote(id, bytes, filename, type));
         }
         if (updateChecklist) pipeline.queueAfterUpload(visit);
         photoReferences.resolve(audio);

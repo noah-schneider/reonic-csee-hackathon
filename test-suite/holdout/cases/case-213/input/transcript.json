@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Passau",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 2.2,
+      "text": "Where should we start?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 6.6,
+      "text": "Mind your head under the stairs. That's where our domestic hot water cylinder is. The blue one, three hundred litres. Can you use it with the new heat pump?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 21.7,
+      "text": "I'll get a photo of it and check. Is rooftop solar still part of the order?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 28.9,
+      "text": "Yes, solar electricity with storage and the heat pump. We want them planned together."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 75.2,
+      "text": "Have you got solar collectors for the hot water already?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 80.4,
+      "text": "No solar thermal, it's heated by the old boiler. Just the cylinder for our taps."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 88.5,
+      "text": "The form about lower grid fees, did you decide?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 95.3,
+      "text": "We've opted for Module 2. Let's use the relay connection into the control box. Same arrangements for everything going in here."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 147.5,
+      "text": "Did you discuss changing the meter too?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 151.5,
+      "text": "They said we should leave that decision open till we have the full electrical plan."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 161.0,
+      "text": "Shall I put down your work number for deliveries?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 165.4,
+      "text": "Use my mobile, I don't work in that office on Fridays any more."
+    }
+  ]
+}

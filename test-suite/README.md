@@ -51,6 +51,13 @@ are unchanged.
   outdoor unit location). Cases 04, 16, 18 and 20 deliberately do not: they probe single-angle, unusable
   or missing photos.
 
+## Frozen generalization check
+
+The [December holdout](holdout/README.md) has its own manifest, 24 new visits
+and 193 preselected checks. It is separate from the 55 full checklists and the
+golden set. Do not regenerate or tune against it. [Compare the saved runs](../backend/eval/README.md#frozen-holdout)
+to see which answers changed.
+
 ## Paired decisions and physical facts
 
 `contrast.py` creates eight isolated pairs of visits in a new directory. Each
@@ -78,7 +85,7 @@ mkdir "$out/results"
     -e APP_TEST_SUITE_DIR=/contrast -e EVAL_GRADER_MODEL=off \
     -e LANGFUSE_ENABLED=false eval --label=contrast --output-dir=/results
 )
-node backend/scripts/audit-eval.mjs "$out/results" "$out/suite" > "$out/audit.json"
+node backend/eval/cli.mjs audit "$out/results" "$out/suite" > "$out/audit.json"
 ```
 
 Each visit has one target. Check the target's status and exact value in
@@ -119,7 +126,7 @@ adjudication.
 
 ## Blind review of uncertain answers
 
-[Run the Docker evaluation and source review](../backend/README.md#full-suite-claim-and-abstention-report)
+[Run the Docker evaluation and source review](../backend/eval/README.md#full-suite-claim-and-abstention-report)
 to examine all fields marked disputed or requiring review on either side,
 plus unexpected fills on missing fields. The set of questions is
 selected locally after inference. The reader sees their wording, numbered

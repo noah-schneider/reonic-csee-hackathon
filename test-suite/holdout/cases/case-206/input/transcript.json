@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Hildesheim",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 0.8,
+      "text": "Wo sollen die Solarmodule am besten hin?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 6.3,
+      "text": "Auf die Südseite vom Haus, nicht auf den Anbau. Ich möchte auch einen Stromspeicher. Die Heizung lassen wir in Ruhe."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 16.6,
+      "text": "Können wir für die Montage hier auf dem Hof ein Gerüst stellen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 22.0,
+      "text": "Ja, das erlaube ich Ihnen. Das Rad stelle ich dann rein."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 85.9,
+      "text": "Und die reduzierte Netzgebühr für den Speicher?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 92.4,
+      "text": "Wir nehmen Modul 1, diese Pauschale. Der Elektriker hat den Relaiskontakt zur Steuerbox fest eingeplant."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 101.3,
+      "text": "Hier im Flur komme ich gut ans Zählerfeld, einen Moment für das Foto."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 109.0,
+      "text": "Haben Sie eigentlich die Rechnung bekommen, die ich geschickt hatte?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 139.5,
+      "text": "Noch nicht. Welche Nummer soll ich für den Stromzähler übernehmen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 146.1,
+      "text": "Die aktuelle ist 1HAG20675931. Ich lese direkt am Gerät ab."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 153.9,
+      "text": "Dann haben wir's. Brauchen Sie die Unterlagen auf Papier?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 158.4,
+      "text": "Lieber per Mail, die Post kommt bei uns immer erst nachmittags."
+    }
+  ]
+}

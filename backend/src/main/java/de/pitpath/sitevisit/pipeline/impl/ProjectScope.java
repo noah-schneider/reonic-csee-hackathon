@@ -7,9 +7,13 @@ import de.pitpath.sitevisit.ai.IndexSelection;
 import de.pitpath.sitevisit.ai.JsonSchemaBuilder;
 import de.pitpath.sitevisit.ai.OpenAiClient;
 import de.pitpath.sitevisit.checklist.ChecklistModels.ChecklistBlock;
+import de.pitpath.sitevisit.checklist.Trade;
 import de.pitpath.sitevisit.config.OpenAiProperties;
 import de.pitpath.sitevisit.observability.TraceContext;
-import de.pitpath.sitevisit.pipeline.PipelineModels.*;
+import de.pitpath.sitevisit.pipeline.PipelineModels.BlockScopeDecision;
+import de.pitpath.sitevisit.pipeline.PipelineModels.ExtraDocument;
+import de.pitpath.sitevisit.pipeline.PipelineModels.SynthesisContext;
+import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
 import java.util.*;
 import java.util.regex.Pattern;
 import lombok.RequiredArgsConstructor;
@@ -38,37 +42,17 @@ class ProjectScope {
     private final AiResponseCache cache;
     private final ObjectMapper mapper;
 
-    enum Trade {
-        PV, HEAT_PUMP;
+    private static final Pattern BLOCK_HEADING = Pattern.compile(
+            "(?i)block\\h+(\\d{1,9})\\h*:\\h*(.+?)(?:\\h+\\(segments:.*\\))?");
 
-        private static final Pattern BLOCK_HEADING = Pattern.compile(
-                "(?i)block\\h+(\\d{1,9})\\h*:\\h*(.+?)(?:\\h+\\(segments:.*\\))?");
-
-        // Extraction can echo the numbered heading shown in the prompt. Never use an
-        // index alone to exclude a trade, especially when registration headings repeat.
-        static Trade fromDecision(String name, List<ChecklistBlock> blocks) {
-            var heading = BLOCK_HEADING.matcher(Objects.toString(name, "").strip());
-            if (!heading.matches()) return from(name);
-            int index = Integer.parseInt(heading.group(1));
-            Trade trade = from(heading.group(2));
-            return index < blocks.size() && trade == of(blocks.get(index)) ? trade : null;
-        }
-
-        static Trade from(String name) {
-            return switch (Objects.toString(name, "").strip().toLowerCase(Locale.ROOT)) {
-                case "pv", "pv system", "photovoltaics", "photovoltaik", "pv-anlage" -> PV;
-                case "heat pump", "heat pump system", "wärmepumpe" -> HEAT_PUMP;
-                default -> null;
-            };
-        }
-
-        static Trade of(ChecklistBlock block) {
-            Trade planning = from(block.name());
-            if (planning != null) return planning;
-            // Registration blocks can have identical headings. Use their single trade segment.
-            if (block.segments() == null || block.segments().size() != 1) return null;
-            return from(block.segments().getFirst().name());
-        }
+    // Extraction can echo the numbered heading shown in the prompt. Never use an
+    // index alone to exclude a trade, especially when registration headings repeat.
+    private static Trade fromDecision(String name, List<ChecklistBlock> blocks) {
+        var heading = BLOCK_HEADING.matcher(Objects.toString(name, "").strip());
+        if (!heading.matches()) return Trade.from(name);
+        int index = Integer.parseInt(heading.group(1));
+        Trade trade = Trade.from(heading.group(2));
+        return index < blocks.size() && trade == Trade.of(blocks.get(index)) ? trade : null;
     }
 
     Set<Trade> excluded(SynthesisContext context, TraceContext trace) {
@@ -78,7 +62,7 @@ class ProjectScope {
         Set<Trade> excluded = EnumSet.noneOf(Trade.class);
         Set<Trade> uncertain = EnumSet.noneOf(Trade.class);
         for (BlockScopeDecision decision : decisions) {
-            Trade trade = Trade.fromDecision(decision.blockName(), context.checklist().blocks());
+            Trade trade = fromDecision(decision.blockName(), context.checklist().blocks());
             if (trade == null) continue;
             if ("in_scope".equals(decision.scope())) active.add(trade);
             else if ("out_of_scope".equals(decision.scope())) excluded.add(trade);

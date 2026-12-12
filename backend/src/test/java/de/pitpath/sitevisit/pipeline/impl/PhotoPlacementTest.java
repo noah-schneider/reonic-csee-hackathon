@@ -274,6 +274,13 @@ class PhotoPlacementTest {
         assertThat(missing.status()).isEqualTo(FillStatus.MISSING);
         assertThat(missing.value()).isNull();
         assertThat(missing.evidence()).containsExactly(Evidence.photo("hallway.jpg"));
+        var pending = Map.of(field.id(), new FilledItem(null, FillStatus.NEEDS_HUMAN, null,
+                List.of(Evidence.photo("hallway.jpg")), "Possibly in the hallway"));
+        for (String decision : List.of(context, context.replace("[1]", "[]"))) {
+            var absent = placement.apply(json.readTree(decision), pending).get(field.id());
+            assertThat(absent.status()).isEqualTo(FillStatus.MISSING);
+            assertThat(absent.value()).isNull();
+        }
 
         var both = context.replaceFirst("\\[\\]", "[0]");
         var complete = placement.apply(json.readTree(both), draft).get(field.id());

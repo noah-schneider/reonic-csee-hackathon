@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Erfurt",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 1.4,
+      "text": "Das Tor geht nach innen auf, richtig?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 4.8,
+      "text": "Ja. Ich hätte die Wärmepumpe gern links dahinter, statt unserer alten Gasheizung. Photovoltaik ist hier kein Thema."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 13.4,
+      "text": "Was steht auf der anderen Seite der Hecke?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 19.9,
+      "text": "Die Hauswand der Nachbarin, vom geplanten Standort bis zur Wand sind es acht Meter, haben wir gestern gemessen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 90.6,
+      "text": "Wir brauchen noch die Daten für die Anmeldung. Welches Modul nehmen wir für den Rabatt auf die Netzentgelte?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 99.5,
+      "text": "Das erste, also Modul 1, und für die Steuerbox ist die digitale EEBUS-Verbindung fest."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 106.9,
+      "text": "Darf ich den Stromzähler hier unten aufnehmen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 111.6,
+      "text": "Klar. Nur den Schieber für das Licht oben lassen, sonst stehen wir im Dunkeln."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 159.7,
+      "text": "Wie lautet laut Ihrem Kundenportal die Nummer des aktuellen Stromzählers?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 165.5,
+      "text": "1EMH70351824. Die steht da direkt unter der Adresse."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 172.4,
+      "text": "Kommt noch ein neuer Zählerantrag dazu?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 178.7,
+      "text": "Ich weiß es noch nicht. Bitte erst klären, was der Anbieter dazu sagt."
+    }
+  ]
+}

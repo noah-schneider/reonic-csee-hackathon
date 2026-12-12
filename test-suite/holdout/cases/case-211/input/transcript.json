@@ -1,0 +1,65 @@
+{
+  "meetingName": "Ortstermin Landshut",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 0.8,
+      "text": "Sie wollen also vom Gas weg?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 4.1,
+      "text": "Ja, eine Wärmepumpe für das Reihenhaus, Warmwasser soll sie auch machen. Lassen Sie das Dach ganz aus dem Angebot."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 13.2,
+      "text": "Ich halte die beiden Anschlüsse da hinten mit der Kamera fest. Ist der Raum nur für dieses Haus?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 21.9,
+      "text": "Ja. Warmwasser für die Küche kommt aus dem großen Speicher hier rechts, der ist in Betrieb."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 81.0,
+      "text": "Und ein elektrischer Durchlauferhitzer für das Bad, wäre der auch hier im Raum?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 87.8,
+      "text": "So was gibt es bei uns nicht. Nirgendwo ein Durchlauferhitzer. Der weiße Kasten regelt nur die Heizung."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 95.6,
+      "text": "Okay. Soll ich den zusätzlichen Wärmepumpenzähler beantragen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 100.6,
+      "text": "Ja, bitte beantragen. Wir haben uns für den zweiten Zähler entschieden."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 133.4,
+      "text": "Haben Sie die Ermäßigung schon besprochen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 136.1,
+      "text": "Ja, für uns ist Modul 2 fest. Für die Steuerbox hat der Monteur EEBUS, also digital, eingetragen."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 145.1,
+      "text": "Passt der Montag für das Aufmaß draußen?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 151.9,
+      "text": "Erst ab drei. Der Hund kennt Sie ja noch nicht."
+    }
+  ]
+}

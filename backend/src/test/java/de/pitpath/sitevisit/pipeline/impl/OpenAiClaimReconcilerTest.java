@@ -85,6 +85,18 @@ class OpenAiClaimReconcilerTest {
     }
 
     @Test
+    void skipsComparisonWhenMultipleFactsShareOnePhotoCitation() throws Exception {
+        var ctx = visit();
+        var onlyPhoto = new SynthesisContext(ctx.checklist(), ctx.imageResult(),
+                new TextExtractionResult(List.of(), Map.of(), List.of(), List.of(), Map.of()),
+                null, List.of(), Map.of(), Map.of(), List.of(), false, trace, null);
+        var evidence = reconciler.reconcile(onlyPhoto, trace);
+        assertThat(evidence.claims()).hasSize(2);
+        assertThat(evidence.comparisons()).isEmpty();
+        verifyNoInteractions(client);
+    }
+
+    @Test
     void malformedLinkCannotCreateAnUnbackedClaim() throws Exception {
         when(client.chatJson(any(), any(), any(), any(), any(), any(), any(), any(), any())).thenReturn(json.readTree("""
                 {"links":[{"first":0,"second":6,"relation":"CONTRADICTION","reason":"Bad index"}]}

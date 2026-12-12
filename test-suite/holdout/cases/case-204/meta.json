@@ -1,0 +1,128 @@
+{
+  "id": "case-204",
+  "category": "holdout",
+  "language": "en",
+  "trades": "ph",
+  "registration": "split",
+  "visit_date": "2026-02-27",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "p",
+        "status": "filled",
+        "value": "303e6ca1-269a-4c8b-a0d2-3cf55b167453"
+      },
+      {
+        "item_id": "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "p",
+        "status": "filled",
+        "value": "f5fbe32f-b053-41ca-9b65-2ae73c2d4a97"
+      },
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "9e12a18f-4a87-439c-832d-68523f0de05f"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "73415cdb-b550-4a6c-b08d-eb00c9551c05"
+      },
+      {
+        "item_id": "c72e7218-9c14-4299-84a9-f85a80aee8dc",
+        "title": "Meter change needed?",
+        "group": "gap",
+        "field": "meter_change",
+        "trade": "p",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "7715652d-e2de-475b-9653-781ce74620f3",
+        "title": "Location of the new heat pump's indoor unit",
+        "group": "view",
+        "field": "indoor_ph",
+        "trade": "h",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "b9ff8b42-c19f-4c29-977e-0a5eaaf41984",
+        "title": "Competing offer received?",
+        "group": "control",
+        "field": "competitor",
+        "trade": "p",
+        "status": "filled",
+        "value": "8955ab23-434a-4b0c-a7dd-402f6f300529"
+      },
+      {
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "group": "dispute",
+        "field": "meter_no",
+        "trade": "p",
+        "status": "conflict",
+        "value": "1LOG58402716"
+      },
+      {
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "group": "dispute",
+        "field": "meter_no",
+        "trade": "h",
+        "status": "conflict",
+        "value": "1LOG58402716"
+      },
+      {
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "attachment",
+        "field": "m180",
+        "trade": "p",
+        "status": "filled",
+        "value": {
+          "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f": [
+            "PXL_20260227_135451071.jpg"
+          ]
+        }
+      },
+      {
+        "item_id": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "group": "attachment",
+        "field": "m180",
+        "trade": "h",
+        "status": "filled",
+        "value": {
+          "c2cc9f8f-e808-45d9-aae5-762d7e284408": [
+            "PXL_20260227_135451071.jpg"
+          ]
+        }
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

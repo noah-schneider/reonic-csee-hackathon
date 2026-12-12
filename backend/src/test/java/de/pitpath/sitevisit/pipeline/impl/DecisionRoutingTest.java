@@ -1,13 +1,19 @@
 package de.pitpath.sitevisit.pipeline.impl;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import de.pitpath.sitevisit.ai.*;
+import de.pitpath.sitevisit.ai.AiResponseCache;
+import de.pitpath.sitevisit.ai.OpenAiClient;
 import de.pitpath.sitevisit.checklist.ChecklistEngine;
-import de.pitpath.sitevisit.checklist.ChecklistModels.*;
+import de.pitpath.sitevisit.checklist.ChecklistModels.Checklist;
+import de.pitpath.sitevisit.checklist.ChecklistModels.Evidence;
+import de.pitpath.sitevisit.checklist.ChecklistModels.FilledItem;
+import de.pitpath.sitevisit.checklist.Trade;
 import de.pitpath.sitevisit.config.OpenAiProperties;
 import de.pitpath.sitevisit.enums.FillStatus;
 import de.pitpath.sitevisit.observability.TraceContext;
-import de.pitpath.sitevisit.pipeline.PipelineModels.*;
+import de.pitpath.sitevisit.pipeline.PipelineModels.ImageAnalysisResult;
+import de.pitpath.sitevisit.pipeline.PipelineModels.SynthesisContext;
+import de.pitpath.sitevisit.pipeline.PipelineModels.TextExtractionResult;
 import de.pitpath.sitevisit.pipeline.VisitEvidence;
 import java.util.*;
 import org.junit.jupiter.api.Test;
@@ -34,7 +40,7 @@ class DecisionRoutingTest {
                     {"routes":[{"field":0,"statements":[1]}]}
                     """);
         });
-        var routes = router.route(context, Set.of(ProjectScope.Trade.PV), trace);
+        var routes = router.route(context, Set.of(Trade.PV), trace);
         assertThat(routes).containsOnlyKeys("plan");
         assertThat(routes.get("plan")).containsExactly(context.evidence().claims().get(2));
     }
@@ -47,7 +53,7 @@ class DecisionRoutingTest {
                     .thenReturn(json.readTree("""
                             {"routes":[{"field":0,"statements":[0]},{"field":0,"statements":[%s]}]}
                             """.formatted(invalid)));
-            assertThat(router.route(context, Set.of(ProjectScope.Trade.PV), trace)).isEmpty();
+            assertThat(router.route(context, Set.of(Trade.PV), trace)).isEmpty();
             assertThat(context.audit().notes(Map.of())).anyMatch(n -> n.startsWith("Decision routing failed."));
         }
     }
@@ -60,7 +66,7 @@ class DecisionRoutingTest {
                     {"routes":[{"field":0,"statements":[1,2]},{"field":1,"statements":[1]},
                                {"field":0,"statements":[2]}]}
                     """));
-        var routes = router.route(context, Set.of(ProjectScope.Trade.PV), trace);
+        var routes = router.route(context, Set.of(Trade.PV), trace);
         var claim = context.evidence().claims().get(3);
         assertThat(routes).containsOnlyKeys("plan");
         assertThat(routes.get("plan")).containsExactly(claim);

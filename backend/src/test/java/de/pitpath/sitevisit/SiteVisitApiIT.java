@@ -142,6 +142,9 @@ class SiteVisitApiIT {
         String latest;
         try {
             assertThat(stages.newPhotoStarted.await(5, TimeUnit.SECONDS)).isTrue();
+            // The text read can finish before the paused photo. Publication still needs both.
+            assertThat(stages.textWhilePaused.await(2, TimeUnit.SECONDS)).isTrue();
+            assertThat(stages.synthesized.get()).isEqualTo(1);
             mvc.perform(post(path + "/runs").contentType(MediaType.APPLICATION_JSON).content("{}"))
                     .andExpect(status().isConflict()).andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_PROBLEM_JSON));
             for (String name : List.of("roof.png", "wall.png")) {
@@ -387,6 +390,7 @@ class SiteVisitApiIT {
         final AtomicInteger synthesized = new AtomicInteger();
         final AtomicInteger transcriptions = new AtomicInteger();
         final CountDownLatch newPhotoStarted = new CountDownLatch(1);
+        final CountDownLatch textWhilePaused = new CountDownLatch(1);
         final CountDownLatch resume = new CountDownLatch(1);
         volatile boolean pauseNewPhoto;
     }
@@ -419,11 +423,13 @@ class SiteVisitApiIT {
         }
 
         @Bean
-        TextClaimExtractor fixtureText() {
+        TextClaimExtractor fixtureText(StageStubs stages) {
             TextClaimExtractor stub = mock(TextClaimExtractor.class);
             when(stub.strategyName()).thenReturn("fixture");
-            when(stub.extract(any(), any(), anyList(), any())).thenReturn(
-                    new TextExtractionResult(List.of(), Map.of(), List.of(), List.of(), Map.of()));
+            when(stub.extract(any(), any(), anyList(), any())).thenAnswer(call -> {
+                if (stages.pauseNewPhoto) stages.textWhilePaused.countDown();
+                return new TextExtractionResult(List.of(), Map.of(), List.of(), List.of(), Map.of());
+            });
             return stub;
         }
 

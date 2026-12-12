@@ -1,0 +1,196 @@
+{
+  "cases": [
+    {
+      "id": "case-201",
+      "category": "holdout",
+      "language": "en",
+      "trades": "ph",
+      "registration": "shared",
+      "visit_date": "2026-01-22"
+    },
+    {
+      "id": "case-202",
+      "category": "holdout",
+      "language": "de",
+      "trades": "p",
+      "registration": "single",
+      "visit_date": "2026-02-07"
+    },
+    {
+      "id": "case-203",
+      "category": "holdout",
+      "language": "de",
+      "trades": "h",
+      "registration": "single",
+      "visit_date": "2026-02-16"
+    },
+    {
+      "id": "case-204",
+      "category": "holdout",
+      "language": "en",
+      "trades": "ph",
+      "registration": "split",
+      "visit_date": "2026-02-27"
+    },
+    {
+      "id": "case-205",
+      "category": "holdout",
+      "language": "en",
+      "trades": "ph",
+      "registration": "limited",
+      "visit_date": "2026-03-10"
+    },
+    {
+      "id": "case-206",
+      "category": "holdout",
+      "language": "de",
+      "trades": "p",
+      "registration": "single",
+      "visit_date": "2026-03-25"
+    },
+    {
+      "id": "case-207",
+      "category": "holdout",
+      "language": "de",
+      "trades": "h",
+      "registration": "single",
+      "visit_date": "2026-04-06"
+    },
+    {
+      "id": "case-208",
+      "category": "holdout",
+      "language": "en",
+      "trades": "ph",
+      "registration": "shared",
+      "visit_date": "2026-04-17"
+    },
+    {
+      "id": "case-209",
+      "category": "holdout",
+      "language": "en",
+      "trades": "h",
+      "registration": "single",
+      "visit_date": "2026-04-25"
+    },
+    {
+      "id": "case-210",
+      "category": "holdout",
+      "language": "de",
+      "trades": "ph",
+      "registration": "shared",
+      "visit_date": "2026-05-14"
+    },
+    {
+      "id": "case-211",
+      "category": "holdout",
+      "language": "de",
+      "trades": "h",
+      "registration": "single",
+      "visit_date": "2026-05-21"
+    },
+    {
+      "id": "case-212",
+      "category": "holdout",
+      "language": "en",
+      "trades": "ph",
+      "registration": "limited",
+      "visit_date": "2026-06-03"
+    },
+    {
+      "id": "case-213",
+      "category": "holdout",
+      "language": "en",
+      "trades": "ph",
+      "registration": "shared",
+      "visit_date": "2026-06-20"
+    },
+    {
+      "id": "case-214",
+      "category": "holdout",
+      "language": "de",
+      "trades": "h",
+      "registration": "pending",
+      "visit_date": "2026-06-25"
+    },
+    {
+      "id": "case-215",
+      "category": "holdout",
+      "language": "de",
+      "trades": "ph",
+      "registration": "split",
+      "visit_date": "2026-07-08"
+    },
+    {
+      "id": "case-216",
+      "category": "holdout",
+      "language": "en",
+      "trades": "h",
+      "registration": "single",
+      "visit_date": "2026-07-26"
+    },
+    {
+      "id": "case-217",
+      "category": "holdout",
+      "language": "de",
+      "trades": "p",
+      "registration": "single",
+      "visit_date": "2026-08-06"
+    },
+    {
+      "id": "case-218",
+      "category": "holdout",
+      "language": "en",
+      "trades": "ph",
+      "registration": "shared",
+      "visit_date": "2026-08-16"
+    },
+    {
+      "id": "case-219",
+      "category": "holdout",
+      "language": "en",
+      "trades": "p",
+      "registration": "pending",
+      "visit_date": "2026-08-27"
+    },
+    {
+      "id": "case-220",
+      "category": "holdout",
+      "language": "de",
+      "trades": "ph",
+      "registration": "shared",
+      "visit_date": "2026-09-08"
+    },
+    {
+      "id": "case-221",
+      "category": "holdout",
+      "language": "de",
+      "trades": "p",
+      "registration": "absent",
+      "visit_date": "2026-09-24"
+    },
+    {
+      "id": "case-222",
+      "category": "holdout",
+      "language": "en",
+      "trades": "ph",
+      "registration": "split",
+      "visit_date": "2026-10-05"
+    },
+    {
+      "id": "case-223",
+      "category": "holdout",
+      "language": "en",
+      "trades": "p",
+      "registration": "single",
+      "visit_date": "2026-10-13"
+    },
+    {
+      "id": "case-224",
+      "category": "holdout",
+      "language": "de",
+      "trades": "ph",
+      "registration": "limited",
+      "visit_date": "2026-10-22"
+    }
+  ]
+}

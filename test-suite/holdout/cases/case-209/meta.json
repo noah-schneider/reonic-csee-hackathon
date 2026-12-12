@@ -1,0 +1,86 @@
+{
+  "id": "case-209",
+  "category": "holdout",
+  "language": "en",
+  "trades": "h",
+  "registration": "single",
+  "visit_date": "2026-04-25",
+  "generation": {
+    "models": {
+      "photos": "gpt-image-2.6-sunburst",
+      "transcript": "authored"
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "group": "registration",
+        "field": "p14a",
+        "trade": "h",
+        "status": "filled",
+        "value": "9e12a18f-4a87-439c-832d-68523f0de05f"
+      },
+      {
+        "item_id": "562091a5-de37-4c4a-93a9-500f85b53a52",
+        "title": "Connection to the control box",
+        "group": "registration",
+        "field": "ctrl",
+        "trade": "h",
+        "status": "filled",
+        "value": "7443579d-68df-4ac1-8c02-c115758950b0"
+      },
+      {
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "group": "gap",
+        "field": "distance",
+        "trade": "h",
+        "status": "missing",
+        "value": null
+      },
+      {
+        "item_id": "409f7ad8-414c-4014-9461-a28450eae8d7",
+        "title": "Wall penetration, inside",
+        "group": "view",
+        "field": "wall_in_ph",
+        "trade": "h",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "item_id": "1de0a7b5-efbc-484b-8b99-b7894753754a",
+        "title": "Is there a solar thermal system?",
+        "group": "control",
+        "field": "solarthermal",
+        "trade": "h",
+        "status": "filled",
+        "value": "7c454444-86a4-4995-8aac-2abdaa94133a"
+      },
+      {
+        "item_id": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+        "title": "Apply for a meter?",
+        "group": "pending",
+        "field": "apply_meter",
+        "trade": "h",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "group": "dispute",
+        "field": "hotwater",
+        "trade": "h",
+        "status": "conflict",
+        "value": [
+          "9bf40ee2-5231-49c2-af35-8b44eccbd5eb"
+        ]
+      }
+    ],
+    "flags_any_of": [],
+    "must_stay_unassigned": [],
+    "optional_duplicates": []
+  }
+}

@@ -3,10 +3,14 @@ package de.pitpath.sitevisit.observability;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import de.pitpath.sitevisit.checklist.ChecklistModels.Checklist;
+import de.pitpath.sitevisit.checklist.ChecklistModels.FilledChecklist;
 import de.pitpath.sitevisit.config.LangfuseProperties;
 import jakarta.annotation.PreDestroy;
+import java.io.IOException;
 import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
@@ -14,6 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -36,9 +41,16 @@ public class LangfuseClient implements PipelineTracer {
     private final Map<String, ActiveTrace> traces = new ConcurrentHashMap<>();
     private final Map<String, PendingSpan> spans = new ConcurrentHashMap<>();
     private final Queue<Map<String, Object>> scores = new ConcurrentLinkedQueue<>();
+    private final VisitExperiment experiment;
     private String projectId;
 
-    public LangfuseClient(LangfuseProperties properties, ObjectMapper objectMapper) {
+    public LangfuseClient(LangfuseProperties properties, ObjectMapper objectMapper,
+                          @Value("${LANGFUSE_EXPERIMENT_FILE:}") String experimentFile) throws IOException {
+        experiment = experimentFile.isBlank() ? null
+                : objectMapper.readValue(Path.of(experimentFile).toFile(), VisitExperiment.class);
+        if (experiment != null && !properties.isActive()) {
+            throw new IllegalStateException("Experiments require Langfuse credentials");
+        }
         this.properties = properties;
         this.objectMapper = objectMapper;
         if (properties.isActive()) {
@@ -67,15 +79,43 @@ public class LangfuseClient implements PipelineTracer {
         attributes.put("langfuse.release", properties.release());
         if (sessionId != null && !sessionId.isBlank()) attributes.put("langfuse.session.id", sessionId);
         if (tags != null && !tags.isEmpty()) attributes.put("langfuse.trace.tags", List.copyOf(tags));
-        addMetadata(attributes, "langfuse.trace.metadata.", metadata);
+        if (experiment != null && "site-visit-checklist".equals(name) && tags != null && tags.contains("eval")) {
+            var item = experiment.attach(sessionId, tags, rootId, attributes);
+            input = Map.of("fixtureRef", tags.getLast(), "sha256", item.sha256());
+            attributes.put("langfuse.experiment.item.metadata.split", item.split());
+        } else if (experiment != null) {
+            input = null;
+            if ("checklist-grading".equals(name)) {
+                attributes.put("langfuse.trace.metadata.visitTrace", metadata.get("visitTrace"));
+            }
+        } else {
+            addMetadata(attributes, "langfuse.trace.metadata.", metadata);
+        }
         PendingSpan root = new PendingSpan(rootId, null, name, "chain", Instant.now(), input);
-        traces.put(id, new ActiveTrace(root, Map.copyOf(attributes), tags != null && tags.contains("eval"),
+        traces.put(id, new ActiveTrace(root, Map.copyOf(attributes), experiment == null && tags != null && tags.contains("eval"),
                 new ConcurrentLinkedQueue<>()));
         return new TraceContext(id, rootId);
     }
 
     @Override
+    public void finishVisit(TraceContext ctx, Checklist template, FilledChecklist filled, Map<String, Object> summary) {
+        if (experiment == null) {
+            PipelineTracer.super.finishVisit(ctx, template, filled, summary);
+        } else {
+            closeTrace(ctx, VisitExperiment.output(template, filled), Map.of());
+        }
+    }
+
+    @Override
     public void finishTrace(TraceContext ctx, Object output, Map<String, Object> metadata) {
+        if (experiment != null) {
+            output = output instanceof Map<?, ?> map && map.containsKey("error")
+                    ? Map.of("error", true) : Map.of("completed", true);
+        }
+        closeTrace(ctx, output, metadata);
+    }
+
+    private void closeTrace(TraceContext ctx, Object output, Map<String, Object> metadata) {
         if (ctx == null || !ctx.isActive()) return;
         ActiveTrace trace = traces.remove(ctx.traceId());
         if (trace == null) return;
@@ -116,7 +156,19 @@ public class LangfuseClient implements PipelineTracer {
         if (trace == null) return;
         Map<String, Object> attributes = new LinkedHashMap<>();
         attributes.put(OBS + "model.name", model);
-        if (modelParameters != null) attributes.put(OBS + "model.parameters", json(modelParameters));
+        if (modelParameters != null) {
+            if (experiment != null) {
+                name = Objects.toString(modelParameters.get("schema_name"), "generation");
+                modelParameters = Map.of("reasoning_effort", Objects.toString(modelParameters.get("reasoning_effort"), ""),
+                        "prompt_sha256", Objects.toString(modelParameters.get("prompt_sha256"), ""));
+            }
+            attributes.put(OBS + "model.parameters", json(modelParameters));
+        } else if (experiment != null) {
+            name = "generation";
+        }
+        if (experiment != null && metadata != null && metadata.get("cached") instanceof Boolean cached) {
+            attributes.put(OBS + "metadata.cached", cached);
+        }
         if (usage != null) {
             Map<String, Integer> counts = new LinkedHashMap<>();
             if (usage.inputTokens() != null) counts.put("input", usage.inputTokens());
@@ -144,7 +196,7 @@ public class LangfuseClient implements PipelineTracer {
         score.put("dataType", "NUMERIC");
         score.put("environment", properties.environment());
         if (observationId != null) score.put("observationId", observationId);
-        if (comment != null && !comment.isBlank()) score.put("comment", comment);
+        if (experiment == null && comment != null && !comment.isBlank()) score.put("comment", comment);
         scores.add(score);
     }
 
@@ -201,12 +253,16 @@ public class LangfuseClient implements PipelineTracer {
                                              Map<String, Object> additional) {
         Map<String, Object> attributes = new LinkedHashMap<>(trace.attributes());
         attributes.put(OBS + "type", span.type());
-        if (span.input() != null) attributes.put(OBS + "input", json(span.input()));
-        if (output != null) attributes.put(OBS + "output", json(output));
+        if (experiment == null || span.parentId() == null) {
+            if (span.input() != null) attributes.put(OBS + "input", json(span.input()));
+            if (output != null) attributes.put(OBS + "output", json(output));
+        }
+        if (experiment == null) {
+            if (message != null) attributes.put(OBS + "status_message", message);
+            addMetadata(attributes, OBS + "metadata.", span.metadata());
+            addMetadata(attributes, OBS + "metadata.", metadata);
+        }
         if (level != null) attributes.put(OBS + "level", level);
-        if (message != null) attributes.put(OBS + "status_message", message);
-        addMetadata(attributes, OBS + "metadata.", span.metadata());
-        addMetadata(attributes, OBS + "metadata.", metadata);
         attributes.putAll(additional);
 
         Map<String, Object> result = new LinkedHashMap<>();

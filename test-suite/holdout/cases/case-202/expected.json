@@ -1,0 +1,41 @@
+{
+  "items": {
+    "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5": {
+      "status": "filled",
+      "value": "303e6ca1-269a-4c8b-a0d2-3cf55b167453"
+    },
+    "f44ea8c2-194d-4f0a-acb8-e9c93513b6d4": {
+      "status": "filled",
+      "value": "a2bdbdd8-31aa-43d3-9d95-1c9412c535f2"
+    },
+    "e38f2040-5ad2-462f-8bc6-6a44b1dc9762": {
+      "status": "missing",
+      "value": null
+    },
+    "8386b490-4831-4fd2-b8b1-2b2029872d15": {
+      "status": "missing",
+      "value": {}
+    },
+    "6c27d96c-a094-4a04-a792-66b929c22029": {
+      "status": "filled",
+      "value": "20008972-5d23-4df1-8f6b-8f0933b4e24c"
+    },
+    "9e18fc3f-02f8-4064-bc94-9179ee9393de": {
+      "status": "needs_human",
+      "value": null
+    },
+    "02312763-1094-45f4-89a8-7df62a843f2e": {
+      "status": "conflict",
+      "value": "1ISK08364297"
+    },
+    "2541a74d-d6fb-4c29-b866-1a159bdac688": {
+      "status": "filled",
+      "value": {
+        "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f": [
+          "WhatsApp_Image_2026-02-07_at_10.23.59.jpg"
+        ]
+      }
+    }
+  },
+  "flags": []
+}

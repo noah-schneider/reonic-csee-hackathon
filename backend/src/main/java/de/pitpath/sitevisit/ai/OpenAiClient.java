@@ -148,7 +148,8 @@ public class OpenAiClient {
                 : properties.reasoningEffort();
         Map<String, Object> modelParams = Map.of(
                 "reasoning_effort", effectiveEffort,
-                "schema_name", schemaName
+                "schema_name", schemaName,
+                "prompt_sha256", cache.computeKey("prompt", messages.getFirst().get("content").toString())
         );
 
         // Individual stages supply their version key. Bind it to the whole request as well,
@@ -190,6 +191,9 @@ public class OpenAiClient {
 
         Exception lastError = null;
         for (int attempt = 0; attempt < properties.maxRetries(); attempt++) {
+            if (Thread.currentThread().isInterrupted()) {
+                throw new IllegalStateException("Model request interrupted", lastError);
+            }
             try {
                 String rawResponse = restClient.post()
                         .uri("/chat/completions")

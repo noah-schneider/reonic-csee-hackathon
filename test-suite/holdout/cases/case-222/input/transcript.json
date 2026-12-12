@@ -1,0 +1,65 @@
+{
+  "meetingName": "Site visit in Goslar",
+  "segments": [
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 0.5,
+      "text": "You got my picture of the boiler plate?"
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 5.7,
+      "text": "Yes. The light's reflected straight back at the camera. I can't make out the lettering."
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 12.1,
+      "text": "Sorry, there's barely room to turn in there. I'll take another one after lunch."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 21.3,
+      "text": "Thanks. We're still quoting for both the heat pump and PV with storage?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 63.4,
+      "text": "We are. We need the heat pump in before next winter. I can live with doing the roof whenever the scaffold crew's free."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 74.7,
+      "text": "And the grid operator has sent the two sets of terms?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 82.5,
+      "text": "Yes. Listen, I have to take a call. I'll forward you the choices in writing instead."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 90.0,
+      "text": "That works. One more thing, is solar thermal doing any of your hot water?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 123.7,
+      "text": "No solar thermal here, it all runs off the boiler."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 131.0,
+      "text": "Shall I put down a meter replacement for the solar application?"
+    },
+    {
+      "speaker": "Speaker 1",
+      "timeSeconds": 137.9,
+      "text": "We haven't made a decision on a meter change for solar. Ask again once we hear from the electrician."
+    },
+    {
+      "speaker": "Speaker 2",
+      "timeSeconds": 148.1,
+      "text": "Okay. I'll let myself out through the front."
+    }
+  ]
+}
