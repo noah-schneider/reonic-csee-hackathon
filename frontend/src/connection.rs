@@ -484,6 +484,7 @@ impl Landing {
                 self.open_document = None;
                 self.follow_up = Default::default();
                 self.handover = Default::default();
+                self.refresh_chat(cx);
                 self.photo_checks_open = false;
                 self.photo_notes.clear();
                 self.gallery_scroll = ScrollHandle::new();

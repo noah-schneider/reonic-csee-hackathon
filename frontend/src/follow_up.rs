@@ -123,8 +123,8 @@ impl FollowUp {
         }
         match self.chat.as_ref().map(|c| c.status.as_str()) {
             Some("draft") if self.draft.is_some() => "Review message",
-            Some("active") | Some("funding") => "Waiting for reply",
-            Some("completed") => "Answered",
+            Some("active") | Some("funding") => "Waiting for answers",
+            Some("completed") => "Answers received",
             _ => "Ask customer",
         }
     }
@@ -145,7 +145,8 @@ impl Landing {
         cx.notify();
     }
 
-    fn refresh_chat(&mut self, cx: &mut Context<Self>) {
+    /// Loads the visit's latest customer chat, so the overview row shows the survey state.
+    pub(super) fn refresh_chat(&mut self, cx: &mut Context<Self>) {
         let visit = self.visit.id.clone();
         cx.spawn(async move |entity, cx| {
             let result = customer_chat::latest(&visit).await;
@@ -808,7 +809,12 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(follow.mode(), Mode::Conversation);
-        assert_eq!(follow.action(), "Waiting for reply");
+        assert_eq!(follow.action(), "Waiting for answers");
+        follow.chat.as_mut().unwrap().status = "funding".into();
+        assert_eq!(follow.action(), "Waiting for answers");
+        follow.chat.as_mut().unwrap().status = "completed".into();
+        assert_eq!(follow.action(), "Answers received");
+        follow.chat.as_mut().unwrap().status = "active".into();
         follow.composing = true;
         assert_eq!(follow.mode(), Mode::Choose);
         follow.composing = false;

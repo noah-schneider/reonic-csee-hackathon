@@ -741,7 +741,7 @@ mod tests {
                 "floorPlan": null,
                 "paperwork": {
                     "asOf": "2026-12-12",
-                    "customerMessage": "Hallo Piotr!",
+                    "customerMessage": "Guten Tag Herr Nowak, vielen Dank für den Termin.",
                     "blocks": [{
                         "id": "grid", "title": "Grid operator registration",
                         "groups": [{"title": "Customer", "entries": [
