@@ -63,7 +63,7 @@ impl Render for Landing {
         let safe = window.insets().safe_area;
         let width: f32 = (window.viewport_size().width - safe.left - safe.right).into();
         let height: f32 = (window.viewport_size().height - safe.top - safe.bottom).into();
-        if self.talk.open
+        if (self.talk.open && (!self.talk.compact || self.connection.loading || self.day.visible))
             || (self.day.visible
                 && !self.connection.empty
                 && (!self.visit.id.is_empty()
@@ -171,7 +171,9 @@ impl Render for Landing {
             work_width
         };
         // Leave space wherever the floating toolbar would cover the work column.
-        let dock_space = if keyboard_open {
+        let dock_space = if self.talk.open && keyboard_open {
+            window.insets().ime.bottom - safe.bottom + px(60.)
+        } else if keyboard_open {
             window.insets().ime.bottom - safe.bottom
                 + if self.media.mode == "recording" {
                     px(62.)
@@ -387,7 +389,7 @@ impl Render for Landing {
                     || media::SUPPORTED
                     || self.failed()
                     || self.checklist_state.completed.is_some())
-                    && (!keyboard_open || self.media.mode == "recording"),
+                    && (!keyboard_open || self.media.mode == "recording" || self.talk.open),
                 |s| {
                     s.child(
                         div()
@@ -437,7 +439,11 @@ impl Render for Landing {
                                         .bg(rgb(WHITE))
                                         .shadow_md()
                                         .occlude()
-                                        .child(self.capture_bar(cx)),
+                                        .child(if self.talk.open {
+                                            self.call_bar(cx)
+                                        } else {
+                                            self.capture_bar(cx)
+                                        }),
                                 )
                             })
                             .when(!rail && !keyboard_open, |s| {

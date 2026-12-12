@@ -61,7 +61,7 @@ impl Landing {
         };
         let appointment = self.appointment_for(&self.visit.id);
         let location = appointment.header_address();
-        let selectable = self.media.mode == "idle" && self.can_save();
+        let selectable = !self.talk.open && self.media.mode == "idle" && self.can_save();
         let time = if phone {
             appointment.time_label()
         } else {

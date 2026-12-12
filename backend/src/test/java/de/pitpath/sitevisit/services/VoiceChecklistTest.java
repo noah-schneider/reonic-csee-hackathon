@@ -52,6 +52,49 @@ class VoiceChecklistTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
+    @Test void checklistBeforeFirstVisitUsesTheSelectedStopWithoutStartingAVisit() throws Exception {
+        var events = new ArrayList<Map<String, ?>>();
+        var start = mapper.valueToTree(Map.of("next", id, "date", LocalDate.now()));
+        var tools = new LiveTools(voice, visits, mapper, events::add, start);
+        assertThat(tools.editing()).isEqualTo(id);
+        assertThat(tools.call("work", start).toString()).contains("Alex");
+        assertThat(tools.call("open_checklist", start).toString()).contains("Alex");
+        assertThat(events).hasSize(1);
+        assertThat(events.getFirst().get("type")).isEqualTo("checklist");
+        assertThat(events.getFirst().get("visit")).isEqualTo(id);
+        assertThat(read.exportChecklist(id).items()).isEmpty();
+    }
+
+    @Test void openingAnotherChecklistRequiresAnExplicitCustomerSwitch() throws Exception {
+        var events = new ArrayList<Map<String, ?>>();
+        UUID next=add("Blair");
+        var tools = new LiveTools(voice, visits, mapper, events::add,
+                mapper.valueToTree(Map.of("visit", id, "next", next, "date", LocalDate.now())));
+        var args=mapper.valueToTree(Map.of("target", "next"));
+        assertThat(tools.call("open_checklist",args).toString()).contains("askForConfirmation");
+        assertThat(events).isEmpty();
+        tools.heard("Yes, switch.");
+        tools.call("open_checklist",args);
+        assertThat(events.getLast().get("visit")).isEqualTo(next);
+        assertThat(events.getLast().get("type")).isEqualTo("checklist");
+        tools.call("finish",args);
+        assertThat(events.getLast().get("type")).isEqualTo("end");
+    }
+
+    @Test void recognizesDirectCommandsAcrossTimedFragmentsAndIgnoresNegations() {
+        var command = new VoiceCommands();
+        assertThat(command.append(" Could you please ha",0,550)).isEqualTo(VoiceCommands.Action.NONE);
+        assertThat(command.append("ng",550,700)).isEqualTo(VoiceCommands.Action.NONE);
+        assertThat(command.append(" up?",700,940)).isEqualTo(VoiceCommands.Action.END);
+        assertThat(command.append(" Open the check",2540,3050)).isEqualTo(VoiceCommands.Action.NONE);
+        assertThat(command.append("list",3050,3120)).isEqualTo(VoiceCommands.Action.CHECKLIST);
+        for (String phrase : List.of("Please hang up", "End this call.", "Stop", "Leg bitte auf!", "Bitte auflegen"))
+            assertThat(new VoiceCommands().append(phrase,0,500)).as(phrase).isEqualTo(VoiceCommands.Action.END);
+        for (String phrase : List.of("Don't hang up", "Can I hang up?", "stop asking", "next stop",
+                "Don't open the checklist", "Stop the recording", "Nicht auflegen"))
+            assertThat(new VoiceCommands().append(phrase,0,500)).as(phrase).isEqualTo(VoiceCommands.Action.NONE);
+    }
+
     @Test void visibleScopedChoicesOnlyAndVerbatimOperatorEvidence() {
         var fields=voice.brief(id).fields();
         assertThat(fields).noneMatch(f->f.label().contains("Meter number") || f.label().contains("hot water")

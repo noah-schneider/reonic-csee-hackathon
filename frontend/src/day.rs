@@ -123,6 +123,9 @@ impl Day {
     pub fn date(&self) -> &str {
         &self.route.date
     }
+    pub fn active(&self) -> &str {
+        &self.route.active
+    }
     pub fn previous(&self) -> &str {
         &self.route.previous
     }
@@ -150,6 +153,13 @@ impl Landing {
         if !r.active.is_empty() && !self.schedule.choices.iter().any(|v| v.id == r.active) {
             r.active.clear();
             self.day.visible = true;
+        }
+        if !r.previous.is_empty() && !self.schedule.choices.iter().any(|v| v.id == r.previous) {
+            // A removed appointment must never prevent the next call from starting.
+            r.previous.clear();
+            self.day.remaining = None;
+            self.day.counted = None;
+            self.day.count = None;
         }
         let id = self.day.next_id(&self.schedule.choices);
         let next = self.schedule.choices.iter().find(|v| v.id == id);
@@ -231,6 +241,9 @@ impl Landing {
                         this.day.remaining = None;
                         this.day.counted = None;
                     }
+                    if this.talk.open {
+                        this.stop_talk(cx);
+                    }
                     this.day.visible = true;
                     this.day.persist();
                     this.refresh_day(cx);
@@ -240,6 +253,11 @@ impl Landing {
             })
     }
     pub(super) fn go_home(&mut self, cx: &mut Context<Self>) {
+        if self.talk.open {
+            self.talk.compact = false;
+            cx.notify();
+            return;
+        }
         if self.can_save() && self.media.mode == "idle" && !self.failed() {
             self.day.visible = true;
             self.refresh_day(cx);
@@ -417,14 +435,18 @@ impl Landing {
             }
         }
         let previous_id = self.day.previous().to_owned();
-        let subtitle = match previous {
-            Some(v) => match self.day.remaining {
-                Some(0) => format!("{} · No voice questions left", v.client),
-                Some(1) => format!("1 question left for {}", v.client),
-                Some(n) => format!("{n} questions left for {}", v.client),
-                None => format!("Review the visit with {}", v.client),
-            },
-            None => "Ask about your next appointment".into(),
+        let subtitle = if let Some(v) = active {
+            format!("Review the visit with {}", v.client)
+        } else {
+            match previous {
+                Some(v) => match self.day.remaining {
+                    Some(0) => format!("{} · No voice questions left", v.client),
+                    Some(1) => format!("1 question left for {}", v.client),
+                    Some(n) => format!("{n} questions left for {}", v.client),
+                    None => format!("Review the visit with {}", v.client),
+                },
+                None => "Ask about your next appointment".into(),
+            }
         };
         let talk = div()
             .flex()
