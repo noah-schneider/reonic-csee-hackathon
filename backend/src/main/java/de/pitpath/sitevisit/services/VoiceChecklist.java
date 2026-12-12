@@ -210,28 +210,43 @@ public class VoiceChecklist {
         var items = new LinkedHashMap<>(current.items());
         var changed = new ArrayList<String>();
         var skipped = new ArrayList<String>();
+        var fields = engine.indexById(template);
+        var retired = visit.photoLinks();
         turn.previous().forEach((key, prior) -> {
             var row = overrides.findByVisitIdAndItemId(turn.visit(), key).orElse(null);
-            String label = engine.indexById(template).get(key).item().title();
-            if (row == null || !turn.token().equals(row.getVoiceTurn())) {
+            var field = fields.get(key).item();
+            String label = field.title();
+            boolean image = "Image".equals(field.type());
+            var answer = PhotoRemovalService.forUndo(prior.answer(), image, retired);
+            var original = json.read(prior.original(), FilledItem.class);
+            var restored = PhotoRemovalService.forUndo(original, image, retired);
+            if (row == null || !turn.token().equals(row.getVoiceTurn())
+                    || (prior.answer() != null && answer == null) || (original != null && restored == null)) {
                 skipped.add(label);
                 return;
             }
             if (prior.reminder() != null && !visit.reminders().containsKey(key)) {
-                visit.remind(key, prior.reminder());
+                var reminder = prior.reminder();
+                var photo = reminder.photo();
+                if (photo != null) photo = visit.photoLinks().getOrDefault(photo, photo);
+                if (photo == null || !photo.isEmpty()) visit.remind(key, new ItemReminder(reminder.reason(), photo));
             }
             if (prior.locked()) {
-                row.setOriginalItemJson(prior.original());
-                write(row, prior.turn(), prior.answer());
+                row.setOriginalItemJson(restored == null ? null : json.write(restored));
+                write(row, prior.turn(), answer);
             } else overrides.delete(row);
-            if (prior.answer() == null) items.remove(key);
-            else items.put(key, prior.answer());
+            if (answer == null) items.remove(key);
+            else items.put(key, answer);
             changed.add(label.replaceFirst("[?]$", "") + " restored to " +
                     (prior.answer() == null || prior.answer().value() == null ? "unanswered" : prior.answer().value()));
         });
         if (!changed.isEmpty()) {
             overrides.flush();
-            turn.hidden().forEach(items::putIfAbsent);
+            turn.hidden().forEach((key, item) -> {
+                boolean image = fields.containsKey(key) && "Image".equals(fields.get(key).item().type());
+                var answer = PhotoRemovalService.forUndo(item, image, retired);
+                if (answer != null) items.putIfAbsent(key, answer);
+            });
             var restored = state.apply(template, new FilledChecklist(items, current.flags()), state.locked(turn.visit()));
             visit.setFilledChecklistJson(json.write(restored));
         }

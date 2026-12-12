@@ -44,8 +44,15 @@ public class VisitPhotoService {
                                            String sourceFilename) {
         VisitEntity visit = visits.lock(id);
         String safeName = VisitFiles.requireFilename(filename);
+        if (visit.photoLinks().containsKey(safeName)) {
+            throw new ConflictException("This photo was removed from the visit. Use a new filename to upload it again.");
+        }
         String label = sourceFilename == null || sourceFilename.isBlank() ? null
                 : VisitFiles.requireFilename(sourceFilename.strip());
+        if (visit.photoLinks().entrySet().stream().anyMatch(link -> !link.getValue().isEmpty()
+                && (link.getKey().equalsIgnoreCase(safeName) || link.getKey().equalsIgnoreCase(label)))) {
+            throw new ConflictException("This name still links to another visit photo. Choose a new filename.");
+        }
         if (mime == null || !mime.matches("image/[a-zA-Z0-9.+-]{1,120}") || bytes.length == 0) {
             throw new BadRequestException("Upload a nonempty image with an image content type");
         }

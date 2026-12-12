@@ -6,6 +6,9 @@ import de.pitpath.sitevisit.requests.ExtraDocumentRequest;
 import de.pitpath.sitevisit.requests.PhotoMarksRequest;
 import de.pitpath.sitevisit.responses.VisitPhotoResponse;
 import de.pitpath.sitevisit.responses.VisitSourceResponse;
+import de.pitpath.sitevisit.responses.PhotoUsageResponse;
+import de.pitpath.sitevisit.responses.VisitChecklistResponse;
+import de.pitpath.sitevisit.services.PhotoRemovalService;
 import de.pitpath.sitevisit.services.VisitPhotoService;
 import de.pitpath.sitevisit.services.VisitSourceService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -28,6 +31,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class VisitMediaController {
 
     private final VisitPhotoService photos;
+    private final PhotoRemovalService removal;
     private final VisitSourceService sources;
 
     @GetMapping("/photos")
@@ -44,6 +48,20 @@ public class VisitMediaController {
                                           @RequestParam(defaultValue = "false") boolean updateChecklist) throws IOException {
         return photos.uploadPhoto(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(),
                 updateChecklist, sourceFilename);
+    }
+
+    @GetMapping("/photos/{photoId}/usage")
+    @Operation(summary = "Review where a visit photo is used before removing it")
+    public PhotoUsageResponse usage(@PathVariable UUID visitId, @PathVariable UUID photoId) {
+        return removal.usage(visitId, photoId);
+    }
+
+    @DeleteMapping("/photos/{photoId}")
+    @Operation(summary = "Remove an unused photo or explicitly move its links before removal")
+    public VisitChecklistResponse removePhoto(@PathVariable UUID visitId, @PathVariable UUID photoId,
+                                               @RequestParam String version,
+                                               @RequestParam(required = false) UUID replacementId) {
+        return removal.remove(visitId, photoId, version, replacementId);
     }
 
     @PutMapping("/photos/{photoId}/marks")

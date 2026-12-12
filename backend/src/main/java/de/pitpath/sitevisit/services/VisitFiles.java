@@ -30,6 +30,14 @@ public class VisitFiles {
         sources.findByVisitIdOrderByCreatedAtAsc(id).forEach(source -> {
             if (source.getStorageKey() != null) keys.add(source.getStorageKey());
         });
+        removeObjectsAfterCommit(keys);
+    }
+
+    void deletePhotoAfterCommit(String original, String thumbnail) {
+        removeObjectsAfterCommit(thumbnail == null ? List.of(original) : List.of(original, thumbnail));
+    }
+
+    private void removeObjectsAfterCommit(List<String> keys) {
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
             @Override
             public void afterCommit() {

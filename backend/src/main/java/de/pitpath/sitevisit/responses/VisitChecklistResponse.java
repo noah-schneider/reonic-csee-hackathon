@@ -17,6 +17,7 @@ public record VisitChecklistResponse(
         Map<String, ItemReminder> fieldReminders,
         Set<String> hiddenItemIds,
         List<VisitPhotoResponse> photos,
+        Map<String, String> retiredPhotoLinks,
         List<ChecklistFlag> flags,
         CompletionStats completion,
         boolean cachedAnalysisOnly,

@@ -513,6 +513,123 @@ class SiteVisitApiIT {
         mvc.perform(delete(path)).andExpect(status().isNoContent());
     }
 
+    private String attachPhoto(String path, String key, String label, byte[] bytes) throws Exception {
+        var saved = body(mvc.perform(multipart(path + "/photos").file(
+                new MockMultipartFile("file", key, "image/png", bytes)).param("sourceFilename", label))
+                .andExpect(status().isCreated()).andReturn());
+        return saved.path("id").asText();
+    }
+
+    private JsonNode usage(String photo) throws Exception {
+        return body(mvc.perform(get(photo + "/usage")).andExpect(status().isOk()).andReturn());
+    }
+
+    @Test
+    void deletion14RequiresFreshPreviewAndNeverResurrectsAnOfflineCopy() throws Exception {
+        String path = newPhotoVisit();
+        var key = attachPhoto(path, "old.png", "IMG_42.png", image());
+        String route = path + "/photos/" + key;
+        var preview = usage(route);
+        assertThat(preview.path("references")).isEmpty();
+        mvc.perform(get(newPhotoVisit() + "/photos/" + key + "/usage")).andExpect(status().isNotFound());
+        String other = attachPhoto(path, "new.png", "IMG_43.png", image());
+        mvc.perform(delete(route).param("version", preview.path("version").asText()))
+                .andExpect(status().isConflict());
+        mvc.perform(get(route + "/content")).andExpect(status().isOk()).andExpect(content().bytes(image()));
+        mvc.perform(delete(route).param("version", usage(route).path("version").asText()))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.photos.length()").value(1))
+                .andExpect(jsonPath("$.retiredPhotoLinks['old.png']").value(""))
+                .andExpect(jsonPath("$.photos[0].quality.likelyDuplicateOf").doesNotExist());
+        mvc.perform(get(route + "/content")).andExpect(status().isNotFound());
+        mvc.perform(get(path + "/photos/" + other + "/content")).andExpect(content().bytes(image()));
+        mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", "old.png", "image/png", image())))
+                .andExpect(status().isConflict());
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void replacing14TransfersLinksAndMarksTogetherAndRejectsUnsafeTargets() throws Exception {
+        String path = newPhotoVisit();
+        String other = newPhotoVisit();
+        byte[] bytes = image();
+        String a = attachPhoto(path, "A.png", "First.png", bytes);
+        String b = attachPhoto(path, "B.png", "Second view.png", bytes);
+        String c = attachPhoto(path, "C.png", "Third.png", java.util.Arrays.copyOf(bytes, bytes.length + 1));
+        String d = attachPhoto(other, "D.png", "First.png", bytes);
+        String route = path + "/photos/" + b;
+        String field = "2541a74d-d6fb-4c29-b866-1a159bdac688";
+        String slot = "99f5a523-c637-4204-a0f9-2b7cf5a1cb3f";
+        mvc.perform(patch(path + "/items/" + field).contentType(MediaType.APPLICATION_JSON).content("""
+                {"value":{"%s":["A.png","B.png"]},"status":"filled",
+                 "evidence":[{"type":"photo","file":"B.png"},{"type":"photo","file":"A.png"}]}
+                """.formatted(slot))).andExpect(status().isOk());
+        mvc.perform(put(path + "/items/" + PROPERTY + "/reminder").contentType(MediaType.APPLICATION_JSON)
+                .content("{\"reason\":\"CHECK_PHOTO\",\"photo\":\"B.png\"}")).andExpect(status().isOk());
+        mvc.perform(put(route + "/marks").contentType(MediaType.APPLICATION_JSON).content("""
+                {"expectedVersion":0,"marks":[{"x":0.1,"y":0.2,"width":0.3,"height":0.4,"comment":"Meter"}]}
+                """)).andExpect(status().isOk());
+        String before = usage(route).path("version").asText();
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "note.txt",
+                "text/plain", "See Second view.png".getBytes())).param("photoId", b)).andExpect(status().isCreated());
+        var preview = usage(route);
+        assertThat(preview.path("references").toString()).contains("Answer", "Photo note", "Mark 1", "Reminder");
+        assertThat(preview.path("identicalOnly").asBoolean()).isTrue();
+        String version = preview.path("version").asText();
+        mvc.perform(delete(route).param("version", before).param("replacementId", a)).andExpect(status().isConflict());
+        mvc.perform(delete(route).param("version", version)).andExpect(status().isConflict());
+        mvc.perform(delete(route).param("version", version).param("replacementId", d)).andExpect(status().isNotFound());
+        mvc.perform(delete(route).param("version", version).param("replacementId", c)).andExpect(status().isConflict());
+        assertThat(usage(route)).isEqualTo(preview);
+        mvc.perform(get(path + "/sources")).andExpect(jsonPath("$[0].photoFilename").value("B.png"));
+        var result = body(mvc.perform(delete(route).param("version", version).param("replacementId", a))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.photos.length()").value(2))
+                .andExpect(jsonPath("$.photos[0].marks[0].comment").value("Meter"))
+                .andExpect(jsonPath("$.photos[0].marksVersion").value(1)).andReturn());
+        assertThat(result.path("items").path(field).path("value").path(slot).toString()).isEqualTo("[\"A.png\"]");
+        assertThat(result.path("items").path(field).path("evidence").size()).isEqualTo(1);
+        assertThat(result.path("items").path(field).path("evidence").get(0).path("file").asText()).isEqualTo("A.png");
+        assertThat(result.path("retiredPhotoLinks").path("Second view.png").asText()).isEqualTo("A.png");
+        assertThat(result.path("fieldReminders").path(PROPERTY).path("photo").asText()).isEqualTo("A.png");
+        mvc.perform(get(path + "/sources")).andExpect(jsonPath("$[0].photoFilename").value("A.png"))
+                .andExpect(jsonPath("$[0].text").value("See Second view.png"));
+        assertThat(usage(path + "/photos/" + a).path("references").size()).isGreaterThanOrEqualTo(4);
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+        mvc.perform(delete(other)).andExpect(status().isNoContent());
+    }
+
+    @Test
+    void deletion14ProtectsHumanFilenamesAndFollowsFurtherReplacementsWithoutRewritingNotes() throws Exception {
+        String path = newPhotoVisit();
+        String a = attachPhoto(path, "A.png", "IMG_1.png", image());
+        String b = attachPhoto(path, "B.png", "IMG_2.png", image());
+        String c = attachPhoto(path, "C.png", "IMG_3.png", image());
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "details.txt",
+                "text/plain", "IMG_1.png shows the meter.".getBytes()))).andExpect(status().isCreated());
+        for (String[] pair : List.of(new String[]{a, b}, new String[]{b, c})) {
+            String route = path + "/photos/" + pair[0];
+            var preview = usage(route);
+            assertThat(preview.path("references").toString()).contains("details.txt");
+            mvc.perform(delete(route).param("version", preview.path("version").asText()).param("replacementId", pair[1]))
+                    .andExpect(status().isOk());
+        }
+        var links = body(mvc.perform(get(path + "/checklist")).andReturn()).path("retiredPhotoLinks");
+        for (String name : List.of("IMG_1.png", "A.png", "B.png")) {
+            assertThat(links.path(name).asText()).isEqualTo("C.png");
+        }
+        mvc.perform(get(path + "/sources")).andExpect(jsonPath("$[0].text").value("IMG_1.png shows the meter."));
+        mvc.perform(multipart(path + "/photos").file(new MockMultipartFile("file", "other.png", "image/png", image()))
+                .param("sourceFilename", "img_1.png")).andExpect(status().isConflict());
+        String e = attachPhoto(path, "E.png", "IMG_3.png", image());
+        mvc.perform(multipart(path + "/documents").file(new MockMultipartFile("file", "unclear.txt",
+                "text/plain", "IMG_3.png".getBytes()))).andExpect(status().isCreated());
+        String route = path + "/photos/" + e;
+        var ambiguous = usage(route);
+        assertThat(ambiguous.path("blocked").asText()).contains("more than one photo");
+        mvc.perform(delete(route).param("version", ambiguous.path("version").asText()).param("replacementId", c))
+                .andExpect(status().isConflict());
+        mvc.perform(delete(path)).andExpect(status().isNoContent());
+    }
+
     private String newPhotoVisit() throws Exception {
         var visit = body(mvc.perform(post(API + "/visits").contentType(MediaType.APPLICATION_JSON)
                 .content("{\"title\":\"Photo inspection\"}")).andExpect(status().isCreated()).andReturn());

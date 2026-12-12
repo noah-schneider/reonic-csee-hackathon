@@ -60,6 +60,16 @@ public class VisitEntity extends BaseEntity {
     @Column(name = "field_reminders", columnDefinition = "jsonb")
     private Map<String, ItemReminder> fieldReminders;
 
+    // Keys keep an offline client from re-uploading a removed photo. A non-empty
+    // value also resolves historical citations without rewriting a person's words.
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "retired_photo_links", columnDefinition = "jsonb")
+    private Map<String, String> retiredPhotoLinks;
+
+    public Map<String, String> photoLinks() {
+        return retiredPhotoLinks == null ? Map.of() : Map.copyOf(retiredPhotoLinks);
+    }
+
     public Map<String, ItemReminder> reminders() {
         return fieldReminders == null ? Map.of() : Map.copyOf(fieldReminders);
     }
