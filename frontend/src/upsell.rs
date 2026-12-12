@@ -1,6 +1,6 @@
 //! "Additional offers" at the end of the checklist: rule-based suggestions for the consultant only.
 //! The server recomputes them from the current checklist and photo findings; this view stores
-//! what the consultant did (mentioned, customer interested, dismissed) and shows a preliminary
+//! what the consultant did (customer interested or not, dismissed) and shows a preliminary
 //! price range for the offers the customer liked.
 use std::hash::{DefaultHasher, Hash, Hasher};
 
@@ -17,7 +17,6 @@ const OK_TEXT: u32 = 0x166a30;
 const NEUTRAL: u32 = 0xf4f4f5;
 const NO_TEXT: u32 = 0x52525b;
 const WARN_TEXT: u32 = 0x7a5a0a;
-const WARN_BG: u32 = 0xfceec8;
 
 #[derive(Clone, Deserialize)]
 pub struct Localized {
@@ -69,16 +68,12 @@ pub struct Summary {
 #[derive(Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Offers {
-    pub as_of: String,
-    pub placeholder: bool,
-    pub price_note: Localized,
     pub offers: Vec<Offer>,
     pub summary: Summary,
 }
 
 /// The consultant's change to one offer.
 enum Change {
-    Mentioned(bool),
     Interested(Option<&'static str>),
     Dismissed(bool),
 }
@@ -243,10 +238,6 @@ impl Landing {
             return;
         };
         let body = match change {
-            Change::Mentioned(value) => {
-                item.mentioned = value;
-                json!({ "offerId": item.id, "mentioned": value })
-            }
             Change::Interested(value) => {
                 item.interested = value.map(str::to_owned);
                 // Saying yes or no means it was brought up.
@@ -513,9 +504,10 @@ impl Landing {
     ) -> Div {
         let name = offer.name.en.clone();
         let (main_price, extra_price) = price_lines(offer);
-        let title = div()
+        // Name, price and dismiss share one centred line.
+        let header = div()
             .flex()
-            .items_baseline()
+            .items_center()
             .gap_2()
             .child(
                 label(name.clone(), 15., INK)
@@ -533,6 +525,7 @@ impl Landing {
                     // A monthly add-on goes beneath the one-off price so long names keep their width.
                     .child(
                         label(main_price, 14., INK)
+                            .font_weight(FontWeight::MEDIUM)
                             .line_height(px(20.))
                             .whitespace_nowrap(),
                     )
@@ -550,56 +543,7 @@ impl Landing {
                                 .whitespace_nowrap(),
                         )
                     }),
-            );
-        let why = self.offer_reason(index, offer, cx);
-        let body = if inline {
-            div()
-                .flex()
-                .items_center()
-                .gap_4()
-                .child(
-                    div()
-                        .flex_1()
-                        .min_w_0()
-                        .flex()
-                        .flex_col()
-                        .gap(px(2.))
-                        .child(title)
-                        .child(why),
-                )
-                .child(
-                    div()
-                        .flex()
-                        .items_center()
-                        .gap_3()
-                        .flex_shrink_0()
-                        .child(self.mentioned_toggle(index, offer, cx))
-                        .child(self.interest_toggle(index, offer, cx)),
-                )
-        } else {
-            div()
-                .flex()
-                .flex_col()
-                .gap(px(2.))
-                .child(title)
-                .child(why)
-                .child(
-                    div()
-                        .flex()
-                        .items_center()
-                        .justify_between()
-                        .gap_2()
-                        .child(self.mentioned_toggle(index, offer, cx))
-                        .child(self.interest_toggle(index, offer, cx)),
-                )
-        };
-        div()
-            .flex()
-            .items_start()
-            .gap_1()
-            .py_2()
-            .when(divider, |s| s.border_t_1().border_color(rgb(LINE)))
-            .child(body.flex_1().min_w_0())
+            )
             .child(
                 button(
                     SharedString::from(format!("upsell-dismiss-{}", offer.id)),
@@ -607,6 +551,7 @@ impl Landing {
                 )
                 .w(px(36.))
                 .min_h(px(36.))
+                .flex_shrink_0()
                 .justify_center()
                 .rounded_md()
                 .hover(|s| s.bg(rgb(TINT)))
@@ -614,70 +559,75 @@ impl Landing {
                 .on_click(cx.listener(move |this, _, _, cx| {
                     this.change_offer(index, Change::Dismissed(true), cx)
                 })),
-            )
+            );
+        let why = self.offer_reason(index, offer, cx);
+        let choice = self.interest_toggle(index, offer, cx);
+        let body = if inline {
+            div()
+                .flex()
+                .items_center()
+                .gap_4()
+                .child(why.flex_1().min_w_0())
+                .child(choice.w(px(300.)).flex_shrink_0())
+        } else {
+            div()
+                .flex()
+                .flex_col()
+                .gap_2()
+                .child(why)
+                .child(choice.w_full())
+        };
+        div()
+            .flex()
+            .flex_col()
+            .gap_1()
+            .py_3()
+            .when(divider, |s| s.border_t_1().border_color(rgb(LINE)))
+            .child(header)
+            .child(body)
     }
 
-    /// "Customer asked about a battery  “Just solar with a battery for now.” 0:58 ›" (link in blue)
+    /// Why we suggest it, linked to where it was found: "Customer asked about a battery · 2:48 ›".
     fn offer_reason(&self, index: usize, offer: &Offer, cx: &mut Context<Self>) -> Div {
         let reason = offer
             .reason
             .as_ref()
             .map(|r| r.en.clone())
             .unwrap_or_default();
-        let line = div()
-            .flex()
-            .flex_wrap()
-            .items_center()
-            .gap_x_2()
-            .child(label(reason, 13., MUTED).line_height(px(18.)));
-        let Some(source) = offer.evidence.first().cloned() else {
-            return line;
-        };
-        let (text, target) = match &source {
-            Evidence::Photo { file } => {
+        let line = div().flex().items_center();
+        let text = label(reason, 13., MUTED).line_height(px(18.)).min_w_0();
+        let source = offer.evidence.first().cloned();
+        let link = match &source {
+            Some(Evidence::Photo { file }) => {
                 let shown = self
                     .visit
                     .photos
                     .iter()
                     .find(|p| p.key == *file)
                     .map_or(file.clone(), |p| p.file.clone());
-                (format!("Photo {shown}"), format!("Open photo {shown}"))
+                Some(("Photo".to_owned(), format!("Open photo {shown}")))
             }
-            Evidence::Transcript { segment, quote, .. } => {
-                let short: String = if quote.chars().count() > 46 {
-                    let cut: String = quote.chars().take(44).collect();
-                    format!("“{}…”", cut.trim_end())
-                } else {
-                    format!("“{quote}”")
-                };
-                match segment.and_then(|n| self.visit.segments.get(n)) {
-                    Some(said) => {
-                        let time = crate::timecode(said.time_seconds as u32);
-                        (
-                            format!("{short} {time}"),
-                            format!("Open transcript at {time}"),
-                        )
-                    }
-                    None => (short, String::new()),
-                }
-            }
+            Some(Evidence::Transcript { segment, .. }) => segment
+                .and_then(|n| self.visit.segments.get(n))
+                .map(|said| {
+                    let time = crate::timecode(said.time_seconds as u32);
+                    (time.clone(), format!("Open transcript at {time}"))
+                }),
+            None => None,
         };
-        if target.is_empty() {
-            return line.child(label(text, 13., MUTED).line_height(px(18.)));
-        }
+        let (Some(source), Some((shown, target))) = (source, link) else {
+            return line.child(text);
+        };
         line.child(
             button(("upsell-evidence", index), target)
                 .min_h(px(32.))
                 .min_w_0()
-                .gap(px(2.))
+                .gap_1()
                 .rounded_md()
                 .hover(|s| s.bg(rgb(TINT)))
-                .child(
-                    label(text, 13., LINK)
-                        .line_height(px(18.))
-                        .min_w_0()
-                        .truncate(),
-                )
+                .child(text.truncate())
+                .child(label("·", 13., MUTED).flex_shrink_0())
+                .child(label(shown, 13., LINK).line_height(px(18.)).flex_shrink_0())
                 .child(icon(
                     include_bytes!("../assets/icons/chevron-right.svg"),
                     13.,
@@ -689,100 +639,54 @@ impl Landing {
         )
     }
 
-    fn mentioned_toggle(
+    /// Two buttons; the chosen one fills. Tapping it again clears the choice.
+    fn interest_toggle(
         &self,
         index: usize,
         offer: &Offer,
         cx: &mut Context<Self>,
     ) -> Stateful<Div> {
-        let checked = offer.mentioned;
-        button(
-            SharedString::from(format!("upsell-mentioned-{}", offer.id)),
-            format!("Mentioned {} to customer", offer.name.en),
-        )
-        .role(gpui::Role::CheckBox)
-        .aria_toggled(if checked {
-            gpui::Toggled::True
-        } else {
-            gpui::Toggled::False
-        })
-        .gap_2()
-        .pr_1()
-        .rounded_md()
-        .hover(|s| s.bg(rgb(TINT)))
-        .child(
-            div()
-                .size(px(18.))
-                .flex()
-                .items_center()
-                .justify_center()
-                .rounded(px(4.))
-                .border_1()
-                .border_color(rgb(if checked { INK } else { 0xa1a1aa }))
-                .bg(rgb(if checked { INK } else { WHITE }))
-                .when(checked, |s| {
-                    s.child(icon(
-                        include_bytes!("../assets/icons/check.svg"),
-                        13.,
-                        WHITE,
-                    ))
-                }),
-        )
-        .child(label("Mentioned to customer", 13., INK).whitespace_nowrap())
-        .on_click(cx.listener(move |this, _, _, cx| {
-            this.change_offer(index, Change::Mentioned(!checked), cx)
-        }))
-    }
-
-    fn interest_toggle(&self, index: usize, offer: &Offer, cx: &mut Context<Self>) -> Div {
         let current = offer.interested.clone();
-        let option =
-            |value: &'static str, text: &'static str, bg: u32, fg: u32, cx: &mut Context<Self>| {
-                let on = current.as_deref() == Some(value);
-                button(
-                    SharedString::from(format!("upsell-{value}-{}", offer.id)),
-                    format!("Customer interested in {}: {text}", offer.name.en),
-                )
-                .role(gpui::Role::RadioButton)
-                .aria_selected(on)
-                .min_h(px(32.))
-                .px(px(10.))
-                .justify_center()
-                .rounded_full()
-                .when(on, |s| s.bg(rgb(bg)))
-                .when(!on, |s| s.hover(|s| s.bg(rgb(NEUTRAL))))
-                .child(
-                    label(text, 13., if on { fg } else { MUTED }).font_weight(if on {
-                        FontWeight::SEMIBOLD
-                    } else {
-                        FontWeight::MEDIUM
-                    }),
-                )
-                .on_click(cx.listener(move |this, _, _, cx| {
-                    // Tapping the active choice clears it.
-                    let next = if on { None } else { Some(value) };
-                    this.change_offer(index, Change::Interested(next), cx)
-                }))
-            };
+        let option = |value: &'static str,
+                      text: &'static str,
+                      (bg, border, fg): (u32, u32, u32),
+                      cx: &mut Context<Self>| {
+            let on = current.as_deref() == Some(value);
+            button(
+                SharedString::from(format!("upsell-{value}-{}", offer.id)),
+                format!("{text}: {}", offer.name.en),
+            )
+            .role(gpui::Role::RadioButton)
+            .aria_selected(on)
+            .flex_1()
+            .min_h(px(40.))
+            .justify_center()
+            .rounded_lg()
+            .border_1()
+            .border_color(rgb(if on { border } else { LINE }))
+            .bg(rgb(if on { bg } else { WHITE }))
+            .when(!on, |s| s.hover(|s| s.bg(rgb(NEUTRAL))))
+            .child(
+                label(text, 14., if on { fg } else { INK }).font_weight(if on {
+                    FontWeight::SEMIBOLD
+                } else {
+                    FontWeight::MEDIUM
+                }),
+            )
+            .on_click(cx.listener(move |this, _, _, cx| {
+                let next = if on { None } else { Some(value) };
+                this.change_offer(index, Change::Interested(next), cx)
+            }))
+        };
         div()
+            .id(SharedString::from(format!("upsell-interest-{}", offer.id)))
+            .role(gpui::Role::RadioGroup)
+            .aria_label(format!("Customer interested in {}", offer.name.en))
             .flex()
             .items_center()
-            .gap_1()
-            .child(label("Interested", 13., MUTED).whitespace_nowrap())
-            .child(
-                div()
-                    .id(SharedString::from(format!("upsell-interest-{}", offer.id)))
-                    .role(gpui::Role::RadioGroup)
-                    .aria_label(format!("Customer interested in {}", offer.name.en))
-                    .flex()
-                    .items_center()
-                    .p(px(2.))
-                    .rounded_full()
-                    .border_1()
-                    .border_color(rgb(LINE))
-                    .child(option("yes", "Yes", OK_BG, OK_TEXT, cx))
-                    .child(option("no", "No", NEUTRAL, NO_TEXT, cx)),
-            )
+            .gap_2()
+            .child(option("yes", "Interested", (OK_BG, OK_TEXT, OK_TEXT), cx))
+            .child(option("no", "Not interested", (NEUTRAL, 0xa1a1aa, INK), cx))
     }
 
     fn dismissed_row(&self, index: usize, offer: &Offer, cx: &mut Context<Self>) -> Div {
@@ -823,9 +727,16 @@ impl Landing {
             .flex_col()
             .gap_2()
             .child(
-                label("Rough price range to give the customer", 15., INK)
-                    .font_weight(FontWeight::SEMIBOLD)
-                    .line_height(px(20.)),
+                div()
+                    .flex()
+                    .items_baseline()
+                    .gap_2()
+                    .child(
+                        label("Rough price range", 15., INK)
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .line_height(px(20.)),
+                    )
+                    .child(label("(preliminary)", 13., MUTED).line_height(px(20.))),
             );
         if summary.interested_count == 0 {
             return frame.child(
@@ -879,53 +790,34 @@ impl Landing {
             }
         }
         let copied = self.upsells.copied;
-        frame
-            .child(
-                div().px_2().py_1().rounded_md().bg(rgb(WARN_BG)).child(
-                    label(
-                        format!(
-                            "Preliminary. {}.{}",
-                            data.price_note.en,
-                            if data.placeholder {
-                                format!(" Placeholder prices as of {}.", data.as_of)
-                            } else {
-                                String::new()
-                            }
-                        ),
-                        12.,
-                        WARN_TEXT,
-                    )
-                    .line_height(px(17.)),
-                ),
-            )
-            .when(summary.text.is_some(), |s| {
-                s.child(
-                    button("upsell-copy", "Copy German text for the customer")
-                        .self_start()
-                        .gap_2()
-                        .px_3()
-                        .rounded_full()
-                        .bg(rgb(INK))
-                        .child(icon(
-                            if copied {
-                                include_bytes!("../assets/icons/check.svg")
-                            } else {
-                                include_bytes!("../assets/icons/copy.svg")
-                            },
-                            15.,
+        frame.when(summary.text.is_some(), |s| {
+            s.child(
+                button("upsell-copy", "Copy German text for the customer")
+                    .self_start()
+                    .gap_2()
+                    .px_3()
+                    .rounded_full()
+                    .bg(rgb(INK))
+                    .child(icon(
+                        if copied {
+                            include_bytes!("../assets/icons/check.svg")
+                        } else {
+                            include_bytes!("../assets/icons/copy.svg")
+                        },
+                        15.,
+                        WHITE,
+                    ))
+                    .child(
+                        label(
+                            if copied { "Copied" } else { "Copy German text" },
+                            14.,
                             WHITE,
-                        ))
-                        .child(
-                            label(
-                                if copied { "Copied" } else { "Copy German text" },
-                                14.,
-                                WHITE,
-                            )
-                            .font_weight(FontWeight::MEDIUM),
                         )
-                        .on_click(cx.listener(|this, _, _, cx| this.copy_offer_summary(cx))),
-                )
-            })
+                        .font_weight(FontWeight::MEDIUM),
+                    )
+                    .on_click(cx.listener(|this, _, _, cx| this.copy_offer_summary(cx))),
+            )
+        })
     }
 }
 

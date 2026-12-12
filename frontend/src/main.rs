@@ -228,6 +228,13 @@ fn button(id: impl Into<gpui::ElementId>, name: impl Into<SharedString>) -> Stat
         .active(|s| s.opacity(0.76))
 }
 
+/// A highlighted row: a tinted card that keeps its content in line with the rows around it.
+/// The tint reaches 12 px past the column on both sides, so fields and buttons inside never
+/// touch the edge of the highlight.
+fn highlighted<E: Styled>(row: E) -> E {
+    row.mx_neg_3().px_3().rounded_lg().bg(rgb(TINT))
+}
+
 fn back_button(name: impl Into<SharedString>) -> Stateful<Div> {
     button("back", name)
         .w(px(44.))

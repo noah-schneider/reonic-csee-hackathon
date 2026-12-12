@@ -271,11 +271,11 @@ impl Landing {
                     div()
                         .flex()
                         .flex_col()
-                        .when(!first && !heading, |s| {
+                        .when(!first && !heading && !highlight, |s| {
                             s.border_t_1().border_color(rgb(LINE))
                         })
                         .when(!compact, |s| s.py_3())
-                        .when(highlight, |s| s.bg(rgb(TINT)))
+                        .when(highlight, crate::highlighted)
                         .child(self.item_row(index, item, cx).anchor_scroll(target)),
                 );
                 first = false;
