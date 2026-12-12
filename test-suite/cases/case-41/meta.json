@@ -1,0 +1,165 @@
+{
+  "id": "case-41",
+  "title": "Roof covering described from an outdated invoice",
+  "category": "conflict",
+  "scope": "pv",
+  "edge_cases": [
+    "The roof covering differs from the invoice. Confirm the membrane before planning the mounting."
+  ],
+  "visit_date": "2026-09-08",
+  "appointment": {
+    "start": "10:20",
+    "end": "11:30",
+    "address": "Lochweg 14, 48161 Münster"
+  },
+  "people": [
+    "consultant Maja Rehm",
+    "resident owner Axel Link"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "consultant Maja Rehm"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "resident owner Axel Link"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0751.jpg": {
+      "key": "wide",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "low slope grey membrane roof with parapet and vent",
+      "qa": {
+        "ok": true,
+        "observed": "A brick building has a low-slope grey membrane roof with visible seams, a low metal-capped parapet, and a single rectangular vent near the center."
+      }
+    },
+    "PXL_20260908_103721878.jpg": {
+      "key": "skin",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "quality": "high",
+      "shows": "granular roof felt strips with continuous seams and no individual roof tiles",
+      "qa": {
+        "ok": true,
+        "observed": "The foreground flat roof has broad strips of gray granular felt with continuous seams, metal edge flashing, and two capped vents; individual tiles are visible only on a neighboring pitched roof."
+      }
+    },
+    "PXL_20260908_104106978.jpg": {
+      "key": "access",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "quality": "medium",
+      "shows": "wide flat paved strip at the base of a brick wall",
+      "qa": {
+        "ok": true,
+        "observed": "A wide, flat strip of gray pavers runs along the base of a red brick wall, between the house and the lawn, toward a dark shed."
+      }
+    },
+    "PXL_20260908_104227135.jpg": {
+      "key": "board",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "quality": "high",
+      "shows": "open electricity cabinet with breakers and digital meter",
+      "qa": {
+        "ok": true,
+        "observed": "The open wall-mounted electricity cabinet contains three rows of circuit breakers above a digital meter whose display appears to show 0057613."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "conflict",
+        "value": "Other"
+      },
+      {
+        "key": "tile_ph",
+        "item_id": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+        "title": "Photo of a roof tile",
+        "status": "filled",
+        "value": {
+          "Roof tile": [
+            "PXL_20260908_103721878.jpg"
+          ]
+        }
+      },
+      {
+        "key": "roof_cover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "DJI_0751.jpg"
+          ]
+        }
+      },
+      {
+        "key": "scaffold_ph",
+        "item_id": "b3d365c5-3e1b-44f1-a790-d3f8cb089a81",
+        "title": "Scaffolding area",
+        "status": "filled",
+        "value": {
+          "Scaffolding area on every side of the house that needs it": [
+            "PXL_20260908_104106978.jpg"
+          ]
+        }
+      },
+      {
+        "key": "existing_pv",
+        "item_id": "0c08e347-ba0f-481b-875a-622e45450818",
+        "title": "Existing PV system (incl. balcony solar)",
+        "status": "filled",
+        "value": "No"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "membrane",
+        "felt",
+        "tiles",
+        "roof covering"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "The roof covering differs from the invoice. Confirm the membrane before planning the mounting."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      90,
+      120
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

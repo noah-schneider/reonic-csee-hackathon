@@ -1,0 +1,114 @@
+{
+ "photos": {
+  "edge": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Overexposed snow covers a gray gutter, with icicles hanging over its edge and no identifiable roof tiles visible."
+   },
+   "jpeg": 35
+  },
+  "house": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Behind bare branches, snow completely covers the pitched roof of a white house, with a brick chimney rising through the snow."
+   },
+   "jpeg": 36
+  },
+  "shed": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A dark green wooden garden shed with a snow-covered roof stands beside a white house and a rusty wheelbarrow."
+   },
+   "jpeg": 48
+  },
+  "spare": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A loose red roof tile rests on the ground and leans against weathered green wooden siding beside snow-covered boards."
+   },
+   "jpeg": 53
+  },
+  "hall": {
+   "quality": "medium",
+   "attempts": 2,
+   "qa": {
+    "ok": true,
+    "observed": "A closed, padlocked wooden storage cupboard stands beneath the stairs beside shelves of boots, with no meter visible."
+   },
+   "jpeg": 45
+  }
+ },
+ "transcript": {
+  "target": [
+   55,
+   75
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 22,
+    "quote": "I'd go for as much as possible."
+   },
+   "timeline": {
+    "segment": 20,
+    "quote": "I'd like it done in six to twelve months."
+   },
+   "competitor": {
+    "segment": 18,
+    "quote": "No, I haven't had an offer from anyone else."
+   },
+   "wishes": {
+    "segment": 40,
+    "quote": "Only the house, on the garden side. The green shed's coming down."
+   },
+   "listed": {
+    "segment": 10,
+    "quote": "No, the house isn't listed."
+   },
+   "ownership": {
+    "segment": 8,
+    "quote": "I own it and this is where I live full time."
+   },
+   "scaffold": {
+    "segment": 47,
+    "quote": "Let's leave scaffolding access undecided. The path and its edges are still buried."
+   },
+   "tile": {
+    "segment": 56,
+    "quote": "That spare's from the green shed, not the house. Sorry, I've got no idea what's on the house roof."
+   },
+   "existing_pv": {
+    "segment": 16,
+    "quote": "No, I haven't got any solar, not even a balcony one."
+   },
+   "meter_loc": {
+    "segment": 24,
+    "quote": "The meter's in the hall under the stairs."
+   },
+   "property": {
+    "segment": 8,
+    "quote": "Yeah, it's a single-family house."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Walter Bruns, owner"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Mira Paul, installer"
+   }
+  ]
+ }
+}

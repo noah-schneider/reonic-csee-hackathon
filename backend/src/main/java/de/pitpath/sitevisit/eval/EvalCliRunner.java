@@ -1,5 +1,10 @@
 package de.pitpath.sitevisit.eval;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
@@ -15,6 +20,7 @@ import org.springframework.stereotype.Component;
 public class EvalCliRunner implements ApplicationRunner {
 
     private final EvalScoringService scoring;
+    private final ObjectMapper mapper;
     private final ConfigurableApplicationContext context;
 
     @Override
@@ -27,15 +33,33 @@ public class EvalCliRunner implements ApplicationRunner {
                     .map(String::trim).toList();
             String label = args.getOptionValues("label") == null || args.getOptionValues("label").isEmpty()
                     ? null : args.getOptionValues("label").getFirst();
-            EvalScoringService.Report report = scoring.run(cases, label, this::printCase);
+            Path destination = args.containsOption("output-dir")
+                    ? Path.of(args.getOptionValues("output-dir").getFirst()) : null;
+            if (destination != null) Files.createDirectories(destination);
+            EvalScoringService.Report report = scoring.run(cases, label, result -> {
+                printCase(result);
+                if (destination != null) export(destination, result);
+            });
             System.out.printf("Evaluation %s completed (%d visits)%n", report.label(), report.cases().size());
             exitCode = report.cases().stream().anyMatch(result -> result.error() != null) ? 1 : 0;
-        } catch (RuntimeException e) {
+        } catch (IOException | RuntimeException e) {
             System.err.println("Evaluation could not start: " + e.getClass().getSimpleName());
             exitCode = 1;
         }
         int code = exitCode;
         System.exit(SpringApplication.exit(context, () -> code));
+    }
+
+    private void export(Path directory, EvalScoringService.CaseResult result) {
+        try {
+            var json = mapper.writerWithDefaultPrettyPrinter();
+            json.writeValue(directory.resolve(result.caseId() + ".scored.json").toFile(), result);
+            if (result.filledChecklist() != null) {
+                json.writeValue(directory.resolve(result.caseId() + ".filled.json").toFile(), result.filledChecklist());
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     private void printCase(EvalScoringService.CaseResult result) {

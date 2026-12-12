@@ -18,20 +18,25 @@ import org.springframework.stereotype.Service;
 public class DeterministicVerifier {
 
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
+    // Strip only a separated, explicit number label. The prefix of a serial can itself be letters.
+    private static final Pattern NUMBER_LABEL = Pattern.compile("(?iu)^(?:nr|no|number|nummer)(?:\\.\\h*:?\\h*|:\\h*|\\h+)");
     private static final Pattern IDENTIFIER = Pattern.compile("(?iu)\\b(?=[a-z0-9]{6,}\\b)(?=[a-z0-9]*[0-9])[a-z0-9]+\\b");
     private final ChecklistEngine engine;
     private final PipelineProperties properties;
 
     public record Result(FilledChecklist checklist, VerificationReport report) {}
 
-    public Result verify(FilledChecklist proposed, SynthesisContext context, List<PhotoInput> photos,
+    public Result verify(FilledChecklist draft, SynthesisContext context, List<PhotoInput> photos,
                          ChecklistSynthesizer synthesizer, TraceContext trace) {
+        var proposed = synthesizer.reviewConflicts(draft, context, trace).orElse(draft);
         var audit = new Audit();
         Set<String> filenames = new HashSet<>();
         photos.forEach(photo -> filenames.add(photo.filename()));
         Map<String, FilledItem> items = new LinkedHashMap<>();
         List<ChecklistFlag> flags = new ArrayList<>(orEmpty(proposed.flags()));
         Map<String, FilledItem> proposedItems = proposed.items() == null ? Map.of() : proposed.items();
+        Map<String, FilledItem> visual = synthesizer.reviewPhotos(proposed, context, photos, trace);
+        if (!visual.isEmpty()) audit.notes.add("Reviewed " + visual.size() + " fields against the visit photos.");
         var index = engine.indexById(context.checklist());
         proposedItems.keySet().stream().filter(id -> !index.containsKey(id) || !index.get(id).item().isFillable())
                 .forEach(id -> audit.notes.add(id + ": Removed an item the pipeline cannot fill."));
@@ -48,8 +53,8 @@ public class DeterministicVerifier {
                 items.put(id, locked);
                 continue;
             }
-            if (!proposedItems.containsKey(id)) continue;
-            FilledItem candidate = proposedItems.get(id);
+            if (!proposedItems.containsKey(id) && !visual.containsKey(id)) continue;
+            FilledItem candidate = visual.getOrDefault(id, proposedItems.get(id));
             FilledItem verified = candidate == null ? null : normalize(item, candidate, context, filenames, audit);
             List<String> errors = errors(context, id, verified);
             if (!errors.isEmpty() && properties.enableAutoRepair()) {
@@ -72,13 +77,144 @@ public class DeterministicVerifier {
                         verified == null ? List.of() : verified.evidence(), note);
             }
             FilledItem grounded = resolveOcrConflict(item, verified, context, filenames, flags, audit);
-            items.put(id, grounded);
+            items.put(id, checkSource(item, grounded, context, audit));
         }
+        // The dedicated photo pass owns placement and quality. Review only the remaining claims.
+        Map<String, FilledItem> remaining = new LinkedHashMap<>(items);
+        remaining.keySet().removeAll(visual.keySet());
+        var originals = originalAnswers(draft, proposedItems, remaining, context, filenames, index);
+        FilledChecklist candidate = new FilledChecklist(Map.copyOf(remaining), List.copyOf(flags));
+        var review = synthesizer.review(candidate, originals, context, trace);
+        if (review.isPresent()) {
+            var decisions = review.get();
+            Set<String> dismissed = new HashSet<>();
+            items.replaceAll((id, answer) -> {
+                if (context.lockedOverrides().containsKey(id) || visual.containsKey(id)) return answer;
+                boolean disputed = answer.status() == FillStatus.CONFLICT;
+                boolean confirmed = disputed && decisions.confirmedConflicts().contains(id);
+                if (disputed && !confirmed && answer.note() != null) {
+                    dismissed.add(answer.note());
+                    audit.notes.add(id + ": Dismissed proposed disagreement. " + answer.note());
+                }
+                var accepted = decisions.supportedOptions().get(id);
+                if (accepted != null && answer.value() instanceof Collection<?> proposedChoices) {
+                    var kept = proposedChoices.stream().filter(accepted::contains).toList();
+                    if (kept.size() == proposedChoices.size() && (!disputed || confirmed)) return answer;
+                    audit.downgraded++;
+                    audit.notes.add(id + ": Retained " + kept.size() + " of " + proposedChoices.size()
+                            + " options. Disagreement confirmed: " + confirmed + ".");
+                    String note = confirmed ? "The sources disagree. Only supported choices are shown."
+                            : "Check the remaining choices against the original sources.";
+                    return new FilledItem(kept.isEmpty() ? null : kept,
+                            confirmed ? FillStatus.CONFLICT : FillStatus.NEEDS_HUMAN, null, answer.evidence(), note);
+                }
+                if (disputed) {
+                    if (!confirmed) {
+                        if (originals.containsKey(id) && decisions.supportedOriginals().contains(id)) {
+                            audit.notes.add(id + ": Retained the independently supported original answer.");
+                            return originals.get(id);
+                        }
+                        return reject(id, answer, "The sources do not establish a disagreement on this field.", audit);
+                    }
+                    if (answer.value() != null && !decisions.supportedItems().contains(id)) {
+                        audit.downgraded++;
+                        audit.notes.add(id + ": Confirmed the disagreement but withheld an unsupported resolution.");
+                        return new FilledItem(null, FillStatus.CONFLICT, null, answer.evidence(),
+                                "The sources disagree. Check both before choosing a value.");
+                    }
+                }
+                if (!claimsValue(answer) || decisions.supportedItems().contains(id)) return answer;
+                var premise = context.audit().premiseNote(id);
+                String reason = "The cited sources do not establish this answer.";
+                return reject(id, answer, premise == null ? reason : reason + " " + premise, audit);
+            });
+            items.values().stream().filter(a -> a.status() == FillStatus.CONFLICT)
+                    .forEach(a -> dismissed.remove(a.note()));
+            for (int i = flags.size() - 1; i >= 0; i--) {
+                if (!decisions.retainedFlags().contains(i) || dismissed.contains(flags.get(i).text())) {
+                    flags.remove(i);
+                    audit.notes.add("Removed unsupported or duplicate flag at index " + i + ".");
+                }
+            }
+            // Removing a choice may hide its dependants. Re-evaluate the whole chain in display order.
+            items.keySet().removeAll(engine.hiddenItemIds(context.checklist(), new FilledChecklist(items, flags)));
+        }
+        audit.notes.addAll(context.audit().notes(items));
+        // A conflict added after block synthesis should not be buried below routine reminders.
+        Set<String> disagreements = new HashSet<>();
+        items.values().stream().filter(a -> a.status() == FillStatus.CONFLICT && a.note() != null)
+                .forEach(a -> disagreements.add(a.note()));
+        flags.sort(Comparator.comparingInt(ChecklistFlag::severityOrder)
+                .thenComparing(flag -> !disagreements.contains(flag.text())));
         FilledChecklist checklist = new FilledChecklist(Collections.unmodifiableMap(items), List.copyOf(flags));
         List<ValidationIssue> issues = engine.validateFill(context.checklist(), checklist);
         return new Result(checklist, new VerificationReport(issues.stream().noneMatch(DeterministicVerifier::isError),
                 audit.verifiedQuotes, audit.repairedQuotes, audit.droppedQuotes, audit.repaired, audit.downgraded,
                 List.copyOf(audit.notes), List.copyOf(issues)));
+    }
+
+    /**
+     * Verify the original as an alternative when a review proposes a dispute without a new answer.
+     * The reviewer sees the actual value and its own citations. The working checklist stays unchanged
+     * so confirming the dispute cannot turn the alternative into an authorized resolution.
+     */
+    private Map<String, FilledItem> originalAnswers(FilledChecklist draft, Map<String, FilledItem> proposals,
+            Map<String, FilledItem> review, SynthesisContext context, Set<String> filenames,
+            Map<String, IndexedItem> index) {
+        Map<String, FilledItem> alternatives = new HashMap<>();
+        if (draft.items() == null) return Map.of();
+        review.forEach((id, disputed) -> {
+            if (disputed.status() != FillStatus.CONFLICT || context.lockedOverrides().containsKey(id)) return;
+            var original = draft.items().get(id);
+            var proposal = proposals.get(id);
+            if (original == null || original.status() != FillStatus.FILLED || original.value() == null
+                    || proposal == null || proposal.status() != FillStatus.CONFLICT) return;
+            var item = index.get(id).item();
+            if (!"Radio".equals(item.type()) && !"Freetext".equals(item.type())) return;
+            if (disputed.value() == null && !"Radio".equals(item.type())) return;
+            if (disputed.value() != null && !disputed.value().equals(original.value())) return;
+            var validation = new Audit();
+            var prior = normalize(item, original, context, filenames, validation);
+            if (prior.status() != FillStatus.FILLED || prior.evidence().isEmpty()
+                    || prior.evidence().stream().anyMatch(context::superseded)
+                    || (disputed.value() == null && prior.evidence().stream().noneMatch(e -> "transcript".equals(e.type())))
+                    || !errors(context, id, prior).isEmpty()
+                    || checkSource(item, prior, context, validation).status() != FillStatus.FILLED) return;
+            alternatives.put(id, prior);
+        });
+        return Map.copyOf(alternatives);
+    }
+
+    private static boolean claimsValue(FilledItem answer) {
+        return answer.status() != FillStatus.NOT_APPLICABLE && answer.status() != FillStatus.MISSING
+                && answer.value() != null;
+    }
+
+    private FilledItem checkSource(ChecklistItem item, FilledItem answer, SynthesisContext context, Audit audit) {
+        if (answer.status() == FillStatus.CONFLICT) {
+            var evidence = orEmpty(answer.evidence());
+            if (evidence.stream().noneMatch(e -> "photo".equals(e.type()))
+                    || evidence.stream().noneMatch(e -> "transcript".equals(e.type()) && !context.superseded(e))) {
+                return reject(item.id(), answer, "Both sides of the disagreement need a verifiable source.", audit);
+            }
+        }
+        if (!claimsValue(answer)) return answer;
+        if (orEmpty(answer.evidence()).isEmpty()) {
+            return reject(item.id(), answer, "No verifiable source for this answer.", audit);
+        }
+        if ("Freetext".equals(item.type()) && CabinetIdentifier.isCabinetField(item.title())
+                && !CabinetIdentifier.supported(answer, context.imageResult().observations())) {
+            audit.downgraded++;
+            audit.notes.add(item.id() + ": No separate cabinet identifier in the cited sources.");
+            return new FilledItem(null, FillStatus.MISSING, null, List.of(), "No cabinet identifier documented.");
+        }
+        return answer;
+    }
+
+    private static FilledItem reject(String id, FilledItem answer, String reason, Audit audit) {
+        audit.downgraded++;
+        audit.notes.add(id + ": " + reason);
+        return new FilledItem(null, FillStatus.NEEDS_HUMAN, null, answer.evidence(), reason);
     }
 
     private List<String> errors(SynthesisContext context, String id, FilledItem item) {
@@ -133,7 +269,7 @@ public class DeterministicVerifier {
             Object value = slots.get(part.id());
             if (value instanceof Collection<?> files) {
                 List<String> present = files.stream().filter(String.class::isInstance).map(String.class::cast)
-                        .filter(filenames::contains).distinct().limit(part.maxAttachments()).toList();
+                        .filter(filenames::contains).distinct().limit(part.maxAttachments() == null ? 50 : part.maxAttachments()).toList();
                 if (!present.isEmpty()) kept.put(part.id(), present);
             } else if (slots.containsKey(part.id())) {
                 kept.put(part.id(), value);
@@ -142,7 +278,7 @@ public class DeterministicVerifier {
         return kept;
     }
 
-    private Evidence verifyQuote(Evidence evidence, SynthesisContext context) {
+    static Evidence verifyQuote(Evidence evidence, SynthesisContext context) {
         String quote = evidence.quote();
         if (quote == null || quote.isBlank()) return null;
         if (evidence.file() != null) {
@@ -194,6 +330,7 @@ public class DeterministicVerifier {
         String field = normalizeLabel(item.title());
         List<OcrMatch> readings = orEmpty(context.imageResult().observations()).stream()
                 .filter(photo -> filenames.contains(photo.filename()) && photo.usable() && !photo.distractor())
+                .filter(photo -> !Boolean.FALSE.equals(photo.usableForReading()) && photo.duplicateOf() == null)
                 .filter(photo -> photo.pixelStats() == null || !photo.pixelStats().likelyBlurry())
                 .flatMap(photo -> orEmpty(photo.ocrReadings()).stream()
                         .filter(reading -> reading.legible() && reading.value() != null && !reading.value().isBlank())
@@ -206,31 +343,43 @@ public class DeterministicVerifier {
         Set<String> citedPhotos = new HashSet<>();
         evidence.stream().filter(citation -> "photo".equals(citation.type())).map(Evidence::file).forEach(citedPhotos::add);
         OcrMatch chosen = readings.stream().filter(match -> citedPhotos.contains(match.file())).findFirst().orElse(readings.getFirst());
-        String photoValue = chosen.reading().value();
-        if (readings.stream().anyMatch(match -> !sameValue(photoValue, match.reading().value()))
+        String photoValue = readingValue(field, chosen.reading());
+        if (readings.stream().anyMatch(match -> !sameValue(photoValue, readingValue(field, match.reading())))
                 && !citedPhotos.contains(chosen.file())) return fill;
 
         for (TextClaim claim : orEmpty(context.textResult().claims())) {
-            if (claim.supersededByLaterStatement() || !sameField(field, normalizeLabel(claim.topic()))) continue;
+            if (claim.supersededByLaterStatement() || claim.undecided() || claim.usesAmbiguousTerm()
+                    || !sameField(field, normalizeLabel(claim.topic()))) continue;
             if (claim.quote() == null) continue;
             Evidence citation = verifyQuote(new Evidence("transcript", claim.file(), claim.segment(), claim.quote()), context);
             if (citation != null && !evidence.contains(citation)) evidence.add(citation);
         }
         boolean conflict = evidence.stream()
-                .filter(citation -> "transcript".equals(citation.type()) && citation.segment() != null)
+                .filter(citation -> "transcript".equals(citation.type())
+                        && (citation.segment() != null || citation.file() != null))
+                .filter(citation -> !context.superseded(citation))
                 .anyMatch(citation -> contradicts(field, fill.value(), photoValue, citation.quote()));
         if (!conflict) return fill;
         Evidence photoCitation = Evidence.photo(chosen.file());
         if (!evidence.contains(photoCitation)) evidence.add(0, photoCitation);
-        String note = item.title() + " differs between the photo and the conversation. The value comes from the photo.";
+        String note = item.title() + " differs between the photo and the cited statement. The value comes from the photo.";
         ChecklistFlag flag = new ChecklistFlag("medium", note);
         if (!flags.contains(flag)) flags.add(flag);
         audit.notes.add(item.id() + ": " + note);
         return new FilledItem(photoValue, FillStatus.CONFLICT, chosen.reading().confidence(), List.copyOf(evidence), note);
     }
 
+    private static String readingValue(String field, OcrReading reading) {
+        String raw = reading.value().strip();
+        if (!"meter number".equals(field)) return raw;
+        String id = NUMBER_LABEL.matcher(raw).replaceFirst("");
+        return IDENTIFIER.matcher(id.replaceAll("[\\h-]", "")).matches() ? id : raw;
+    }
+
     private static boolean contradicts(String field, Object spoken, String photo, String quote) {
         if (sameValue(photo, quote) || verbatim(quote, photo) != null) return false;
+        if ("meter number".equals(field) && spoken instanceof String id && sameValue(photo, id)
+                && verbatim(quote, id) != null) return false;
         if (spoken instanceof String value && !sameValue(value, photo) && !value.isBlank()
                 && verbatim(quote, value) != null) return true;
         if (!field.equals("meter number") || !photo.matches("(?i)[a-z0-9 -]*[0-9][a-z0-9 -]*")) return false;

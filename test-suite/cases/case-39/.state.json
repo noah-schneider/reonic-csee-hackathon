@@ -1,0 +1,114 @@
+{
+ "photos": {
+  "roof": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Through a rain-streaked windshield, a white house with a red tiled roof and dormer windows stands beside a wet residential street."
+   },
+   "jpeg": 39
+  },
+  "in": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white chalk X marks a chipped interior wall just to the right of a vertical red pipe secured with metal clamps."
+   },
+   "jpeg": 49
+  },
+  "out": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white chalk X marks the exterior wall just to the right of a weathered red downpipe, and a car’s headlights reflect on the wet driveway."
+   },
+   "jpeg": 40
+  },
+  "front": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A gray car is parked on a wet paved driveway near a red downspout on a white house, and a ramp with metal handrails leads to the front door."
+   },
+   "jpeg": 46
+  },
+  "back": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "In low light, a blue rain barrel sits on blocks beneath a downspout beside a house, with gravel covering the narrow path between the house and a wooden fence."
+   },
+   "jpeg": 50
+  }
+ },
+ "transcript": {
+  "target": [
+   70,
+   95
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 13,
+    "quote": "I was thinking 5-7 kWp for the solar."
+   },
+   "timeline": {
+    "segment": 21,
+    "quote": "I'd like to do it in 4-6 months."
+   },
+   "wishes": {
+    "segment": 65,
+    "quote": "No, let's drop the front wall plan. I need the front drive kept clear for accessible parking for Dad."
+   },
+   "ownership": {
+    "segment": 11,
+    "quote": "I own this half and it's where I live full time."
+   },
+   "hotwater": {
+    "segment": 33,
+    "quote": "From the hot water storage tank there."
+   },
+   "solarthermal": {
+    "segment": 37,
+    "quote": "No, we don't have solar thermal."
+   },
+   "boiler_notes": {
+    "segment": 67,
+    "quote": "Both chalk crosses at the red downpipe mark that front route we've just ruled out."
+   },
+   "existing_pv": {
+    "segment": 55,
+    "quote": "No, we've got no PV at all, not even balcony solar."
+   },
+   "meter_loc": {
+    "segment": 41,
+    "quote": "the meter's in the entrance vestibule."
+   },
+   "property": {
+    "segment": 9,
+    "quote": "Yeah, it's a semi-detached house."
+   },
+   "merge": {
+    "segment": 47,
+    "quote": "There's only the one meter for us, so there's nothing to combine."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "installer Fynn Traut"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Dana Metz"
+   }
+  ]
+ }
+}

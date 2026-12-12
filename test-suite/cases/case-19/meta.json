@@ -11,6 +11,11 @@
     "old cabinet"
   ],
   "visit_date": "2026-10-15",
+  "appointment": {
+    "start": "13:00",
+    "end": "14:15",
+    "address": "Am Waldsaum 16, 67655 Kaiserslautern"
+  },
   "people": [
     "consultant Robert Engelhardt from Pfälzer Solarbau",
     "homeowner Ursula Zimmermann"

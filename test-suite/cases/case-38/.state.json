@@ -1,0 +1,106 @@
+{
+ "photos": {
+  "boiler": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Bins partly block the view of a blue floor-standing boiler in a dim room, with a metal flue rising from the boiler and bending along the ceiling and a tall white cylinder to the right; no numbers or model names are legible."
+   },
+   "jpeg": 43
+  },
+  "plate": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A blue heating unit has a round gauge and a scratched metal identification plate, but bright glare makes the model name and plate numbers unreadable."
+   },
+   "jpeg": 41
+  },
+  "bay": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Beside a green support post is an empty basement corner with a horizontal brown water-like stain across both walls and flaking plaster below it."
+   },
+   "jpeg": 51
+  },
+  "gate": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Through the bars of a black metal garden gate, a narrow paved strip with weeds between the slabs runs alongside a cream-colored house."
+   },
+   "jpeg": 37
+  },
+  "line": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A horizontal band of brown staining runs above peeling plaster at the base of a bare wall beside a green post, with no meters or equipment visible."
+   },
+   "jpeg": 46
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 21,
+    "quote": "The hot water comes from that storage tank."
+   },
+   "solarthermal": {
+    "segment": 67,
+    "quote": "No, we don't have solar thermal."
+   },
+   "hw_info": {
+    "segment": 23,
+    "quote": "It's two adults using that cylinder here in the cellar."
+   },
+   "passage": {
+    "segment": 42,
+    "quote": "The clear opening's 84 cm, and the headroom's 1.94 m."
+   },
+   "boiler_notes": {
+    "segment": 31,
+    "quote": "The cellar is always dry, honestly. And that bay by the green pillar is free for the indoor unit, right beside the old oil boiler."
+   },
+   "distance": {
+    "segment": 79,
+    "quote": "The nearest house next door measures 14 m from here. That's to the house, not the fence."
+   },
+   "outdoor_info": {
+    "segment": 69,
+    "quote": "Behind the garden gate, on the paved strip."
+   },
+   "meter_loc": {
+    "segment": 49,
+    "quote": "It's here in the cellar, right next to the garden steps."
+   },
+   "apply_meter": {
+    "segment": 57,
+    "quote": "No, don't apply for a meter for us."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "heating installer Tom Reuter"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "owner Pia Lang"
+   }
+  ]
+ }
+}

@@ -1,5 +1,6 @@
 package de.pitpath.sitevisit.pipeline.impl;
 
+import de.pitpath.sitevisit.config.OpenAiProperties;
 import de.pitpath.sitevisit.config.PipelineProperties;
 import de.pitpath.sitevisit.observability.PipelineTracer;
 import de.pitpath.sitevisit.observability.TraceContext;
@@ -36,24 +37,33 @@ public class StagedImageAnalysisPipeline implements ImageAnalysisPipeline {
     private final DetailOcrAnalyzer detailOcrAnalyzer;
     private final PipelineProperties properties;
     private final PipelineTracer tracer;
+    private final OpenAiProperties models;
 
     public StagedImageAnalysisPipeline(
             PhotoPreProcessor preProcessor,
             PhotoTriageAnalyzer triageAnalyzer,
             DetailOcrAnalyzer detailOcrAnalyzer,
             PipelineProperties properties,
-            PipelineTracer tracer
+            PipelineTracer tracer,
+            OpenAiProperties models
     ) {
         this.preProcessor = preProcessor;
         this.triageAnalyzer = triageAnalyzer;
         this.detailOcrAnalyzer = detailOcrAnalyzer;
         this.properties = properties;
         this.tracer = tracer;
+        this.models = models;
     }
 
     @Override
     public String strategyName() {
         return "staged-openai";
+    }
+
+    @Override
+    public String observationVersion() {
+        return String.join(":", strategyName(), "v2", models.visionModel(), models.visionEffort(),
+                models.ocrModel(), models.ocrEffort(), Boolean.toString(properties.enableSecondPassOcr()));
     }
 
     @Override

@@ -1,0 +1,185 @@
+{
+  "id": "case-39",
+  "title": "Cancelled wall route still marked, revised location only by message",
+  "category": "novel",
+  "scope": "both",
+  "edge_cases": [
+    "Both chalk marks belong to the cancelled front route. Request inside and outside photos for the rear route."
+  ],
+  "visit_date": "2026-11-06",
+  "appointment": {
+    "start": "15:45",
+    "end": "16:55",
+    "address": "Im Winkel 14, 89075 Ulm"
+  },
+  "people": [
+    "installer Fynn Traut",
+    "homeowner Dana Metz"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "installer Fynn Traut"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Dana Metz"
+    }
+  ],
+  "extra_sources": [
+    "extra/rueckruf.txt"
+  ],
+  "photos": {
+    "WhatsApp_Image_2026-11-06_at_15.56.58.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "red house roof seen through rain streaks",
+      "qa": {
+        "ok": true,
+        "observed": "Through a rain-streaked windshield, a white house with a red tiled roof and dormer windows stands beside a wet residential street."
+      }
+    },
+    "WhatsApp_Image_2026-11-06_at_15.58.14.jpg": {
+      "key": "in",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "chalk cross beside red pipe on interior wall",
+      "qa": {
+        "ok": true,
+        "observed": "A white chalk X marks a chipped interior wall just to the right of a vertical red pipe secured with metal clamps."
+      }
+    },
+    "WhatsApp_Image_2026-11-06_at_15.59.20.jpg": {
+      "key": "out",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "chalk cross near red downpipe outside by driveway, reflections or drops",
+      "qa": {
+        "ok": true,
+        "observed": "A white chalk X marks the exterior wall just to the right of a weathered red downpipe, and a car’s headlights reflect on the wet driveway."
+      }
+    },
+    "WhatsApp_Image_2026-11-06_at_16.01.56.jpg": {
+      "key": "front",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "driveway with parked car near red pipe",
+      "qa": {
+        "ok": true,
+        "observed": "A gray car is parked on a wet paved driveway near a red downspout on a white house, and a ramp with metal handrails leads to the front door."
+      }
+    },
+    "WhatsApp_Image_2026-11-06_at_16.03.19.jpg": {
+      "key": "back",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "blue barrel and gravel by house and fence in low light",
+      "qa": {
+        "ok": true,
+        "observed": "In low light, a blue rain barrel sits on blocks beneath a downspout beside a house, with gravel covering the narrow path between the house and a wooden fence."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "wall_in_ph",
+        "item_id": "409f7ad8-414c-4014-9461-a28450eae8d7",
+        "title": "Wall penetration, inside",
+        "status": "needs_human",
+        "value": {}
+      },
+      {
+        "key": "wall_out_ph",
+        "item_id": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+        "title": "Wall penetration, outside",
+        "status": "needs_human",
+        "value": {}
+      },
+      {
+        "key": "outdoor_ph",
+        "item_id": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+        "title": "Heat pump location outdoors",
+        "status": "filled",
+        "value": {
+          "Location, showing some of the surroundings": [
+            "WhatsApp_Image_2026-11-06_at_16.03.19.jpg"
+          ]
+        }
+      },
+      {
+        "key": "outdoor_info",
+        "item_id": "ba7ef50f-a44a-41ce-8ed4-09bac0bfbce0",
+        "title": "More information about the outdoor area",
+        "status": "filled",
+        "value": "Rear gravel strip by blue rain barrel."
+      },
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "filled",
+        "value": "10-20 m"
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": []
+      },
+      {
+        "key": "quality",
+        "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": []
+      }
+    ],
+    "flags_any_of": [
+      [
+        "cancelled",
+        "abandoned",
+        "front",
+        "chalk",
+        "rear route"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "WhatsApp_Image_2026-11-06_at_15.58.14.jpg",
+      "WhatsApp_Image_2026-11-06_at_15.59.20.jpg",
+      "WhatsApp_Image_2026-11-06_at_16.01.56.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Both chalk marks belong to the cancelled front route. Request inside and outside photos for the rear route."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      70,
+      95
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

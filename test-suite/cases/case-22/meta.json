@@ -9,6 +9,11 @@
     "needs human"
   ],
   "visit_date": "2026-11-05",
+  "appointment": {
+    "start": "13:45",
+    "end": "15:00",
+    "address": "Am Steinbogen 24, 97072 Würzburg"
+  },
   "people": [
     "consultant Matthias Keller from Mainfranken Solar",
     "Katharina Vogel"

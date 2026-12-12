@@ -10,6 +10,11 @@
     "2.8.0 feed-in photo missing"
   ],
   "visit_date": "2026-11-12",
+  "appointment": {
+    "start": "15:15",
+    "end": "16:30",
+    "address": "Rebenblick 27, 97082 Würzburg"
+  },
   "people": [
     "consultant Carina Schubert from Mainfranken Solar",
     "homeowner Wolfgang Becker"

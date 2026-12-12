@@ -1,11 +1,14 @@
 package de.pitpath.sitevisit.pipeline;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import de.pitpath.sitevisit.checklist.ChecklistModels.*;
 import de.pitpath.sitevisit.observability.TraceContext;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -55,7 +58,8 @@ public final class PipelineModels {
             String dHashHex,
             boolean likelyBlurry,
             boolean likelyDark,
-            String likelyDuplicateOf
+            String likelyDuplicateOf,
+            @JsonInclude(JsonInclude.Include.NON_DEFAULT) boolean exactDuplicate
     ) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
@@ -71,6 +75,7 @@ public final class PipelineModels {
             String filename,
             String sha256,
             boolean usable,
+            Boolean usableForReading,
             boolean distractor,
             String duplicateOf,
             List<String> qualityDefects,
@@ -129,7 +134,15 @@ public final class PipelineModels {
             List<TextClaim> claims,
             List<String> mentionedHazards,
             Map<String, List<String>> ambiguousTermsDetected
-    ) {}
+    ) {
+        public boolean superseded(Evidence citation) {
+            if (claims == null || citation.quote() == null || citation.quote().isBlank()) return false;
+            return claims.stream().filter(TextClaim::supersededByLaterStatement)
+                    .filter(c -> Objects.equals(c.file(), citation.file()) && Objects.equals(c.segment(), citation.segment()))
+                    .anyMatch(c -> c.quote() != null && !c.quote().isBlank()
+                            && (citation.quote().contains(c.quote()) || c.quote().contains(citation.quote())));
+        }
+    }
 
     public record SynthesisContext(
             Checklist checklist,
@@ -139,10 +152,31 @@ public final class PipelineModels {
             List<ExtraDocument> extraDocuments,
             Map<String, FilledItem> lockedOverrides,
             Map<String, FilledItem> previousItems,
+            @JsonIgnore List<PhotoInput> sourcePhotos,
             boolean incremental,
             TraceContext traceContext,
-            Consumer<PipelineStageEvent> progressListener
-    ) {}
+            Consumer<PipelineStageEvent> progressListener,
+            VisitEvidence evidence,
+            @JsonIgnore SynthesisAudit audit
+    ) {
+        public SynthesisContext(Checklist checklist, ImageAnalysisResult imageResult, TextExtractionResult textResult,
+                                TranscriptDocument transcript, List<ExtraDocument> extraDocuments,
+                                Map<String, FilledItem> lockedOverrides, Map<String, FilledItem> previousItems,
+                                List<PhotoInput> sourcePhotos, boolean incremental, TraceContext traceContext,
+                                Consumer<PipelineStageEvent> progressListener) {
+            this(checklist, imageResult, textResult, transcript, extraDocuments, lockedOverrides, previousItems,
+                    sourcePhotos, incremental, traceContext, progressListener, null, new SynthesisAudit());
+        }
+
+        public SynthesisContext withEvidence(VisitEvidence facts) {
+            return new SynthesisContext(checklist, imageResult, textResult, transcript, extraDocuments, lockedOverrides,
+                    previousItems, sourcePhotos, incremental, traceContext, progressListener, facts, audit);
+        }
+
+        public boolean superseded(Evidence citation) {
+            return textResult.superseded(citation) || (evidence != null && evidence.corrected(citation));
+        }
+    }
 
     public record VerificationReport(
             boolean valid,
@@ -160,8 +194,15 @@ public final class PipelineModels {
             ImageAnalysisResult imageResult,
             TextExtractionResult textResult,
             VerificationReport verificationReport,
-            String langfuseTraceId
-    ) {}
+            String langfuseTraceId,
+            FilledChecklist draft,
+            VisitEvidence evidence
+    ) {
+        public PipelineExecutionOutput(FilledChecklist filled, ImageAnalysisResult images, TextExtractionResult text,
+                                       VerificationReport verification, String traceId, FilledChecklist draft) {
+            this(filled, images, text, verification, traceId, draft, null);
+        }
+    }
 
     public record PipelineStageEvent(
             String stage,

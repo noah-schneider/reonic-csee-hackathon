@@ -1,0 +1,114 @@
+{
+ "photos": {
+  "water": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A round, blue-rimmed water meter is fitted into vertical brass pipework; its counter shows black digits 004276 followed by a red 9 beside the m³ marking, and the small dial is marked ×0,0001."
+   },
+   "jpeg": 53
+  },
+  "red": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A gray capped chimney and a smaller terracotta vent pipe rise from an otherwise clear red terracotta tile roof."
+   },
+   "jpeg": 41
+  },
+  "tape": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The electricity meter displays register 1.8.0 and a reading of 004327.6 kWh, with wide blue tape covering the serial-number area below the display."
+   },
+   "jpeg": 55
+  },
+  "wide": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open gray electrical cabinet contains two rows of circuit breakers above a single white digital meter that reads 00017429 and has blue tape below its display."
+   },
+   "jpeg": 39
+  },
+  "tile": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Orange beaver-tail roof tiles overlap in staggered rows, their rounded ends forming a scalloped pattern above a white stucco wall with a window and metal downspout."
+   },
+   "jpeg": 56
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 29,
+    "quote": "I was thinking 5-7 kWp. That's the range I want to stay in."
+   },
+   "ems": {
+    "segment": 37,
+    "quote": "No, I don't want smart energy management."
+   },
+   "timeline": {
+    "segment": 85,
+    "quote": "I'd like to get it done as soon as possible."
+   },
+   "competitor": {
+    "segment": 27,
+    "quote": "No, I haven't had an offer from anyone else."
+   },
+   "wishes": {
+    "segment": 73,
+    "quote": "I only want the panels on that single terracotta roof."
+   },
+   "listed": {
+    "segment": 77,
+    "quote": "No, the house isn't listed. No heritage protection."
+   },
+   "ownership": {
+    "segment": 13,
+    "quote": "I own it and it's where I live full time."
+   },
+   "existing_pv": {
+    "segment": 21,
+    "quote": "No, I've got no solar at all, not even one of those balcony panels."
+   },
+   "meter_loc": {
+    "segment": 49,
+    "quote": "The meter's in the basement near the water shutoff."
+   },
+   "property": {
+    "segment": 15,
+    "quote": "It's a single-family house."
+   },
+   "merge": {
+    "segment": 59,
+    "quote": "There's just the one meter down here, always has been. There's nothing to combine."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Frank Holm"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Leyla Roth"
+   }
+  ]
+ }
+}

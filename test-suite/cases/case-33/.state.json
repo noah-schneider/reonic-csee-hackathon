@@ -1,0 +1,102 @@
+{
+ "photos": {
+  "tank": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A cream-colored cylindrical tank with attached pipes has a worn but clearly legible label reading “Trinkwasserspeicher 200 L”."
+   },
+   "jpeg": 62
+  },
+  "wide": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A dim utility room contains a white wall-mounted boiler above a front-loading laundry appliance and a separate tall white cylinder on the right, partly hidden by the door and clothing; no numbers or model names are legible."
+   },
+   "jpeg": 46
+  },
+  "worn": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A torn label on a white equipment casing above several copper pipes has no legible model name or serial number."
+   },
+   "jpeg": 41
+  },
+  "sink": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A small electric water heater with a control dial and red- and blue-marked hose connections is mounted beneath the sink beside the drain trap, above stacked sponges and cleaning bottles; no numbers or model names are legible."
+   },
+   "jpeg": 45
+  },
+  "path": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A rotary clothesline with blue and white pegs stands on a green lawn beside a house, with a dense evergreen hedge along the back of the yard."
+   },
+   "jpeg": 53
+  }
+ },
+ "transcript": {
+  "target": [
+   65,
+   90
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 23,
+    "quote": "the hot water storage tank and the instantaneous heater are both in use."
+   },
+   "solarthermal": {
+    "segment": 26,
+    "quote": "No, we don't have a solar thermal system."
+   },
+   "hw_info": {
+    "segment": 22,
+    "quote": "The kitchen has its own electric instantaneous heater, and the bathroom gets its hot water from the cylinder."
+   },
+   "passage": {
+    "segment": 40,
+    "quote": "74 cm clear with the door off, and 1.91 m under the lintel."
+   },
+   "boiler_notes": {
+    "segment": 14,
+    "quote": "the gas boiler on the wall above the dryer, and the service slip is from last winter."
+   },
+   "distance": {
+    "segment": 64,
+    "quote": "It's 10-20 m from here to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 60,
+    "quote": "At the end of the washing line by the rear hedge."
+   },
+   "meter_loc": {
+    "segment": 50,
+    "quote": "The meter's outside in that locked cupboard by the entrance."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "homeowner Sabine Kern"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "heating adviser Nils Funk"
+   }
+  ]
+ }
+}

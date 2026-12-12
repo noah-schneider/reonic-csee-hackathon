@@ -12,9 +12,9 @@
   "meeting": "First appointment - heat pump and PV",
   "date": "2026-11-14",
   "appointment": {
-    "start": "10:30",
-    "end": "12:00",
-    "address": "Lindenbogen 12, 59423 Unna"
+   "start": "10:30",
+   "end": "12:00",
+   "address": "Lindenbogen 12, 59423 Unna"
   },
   "start": "10:32",
   "camera": "IMG",
@@ -189,6 +189,11 @@
   ],
   "meeting": "On-site appointment PV - Lindner",
   "date": "2026-10-22",
+  "appointment": {
+   "start": "14:00",
+   "end": "15:15",
+   "address": "Hainwinkel 17, 91054 Erlangen"
+  },
   "start": "14:05",
   "camera": "PXL",
   "speakers": [
@@ -333,6 +338,11 @@
   ],
   "meeting": "Site visit heat pump - Petersen",
   "date": "2026-11-03",
+  "appointment": {
+   "start": "09:15",
+   "end": "10:30",
+   "address": "Möwenstieg 6, 25813 Husum"
+  },
   "start": "09:15",
   "camera": "S",
   "speakers": [
@@ -459,6 +469,11 @@
   ],
   "meeting": "First appointment - Kovacevic, rental property",
   "date": "2026-11-19",
+  "appointment": {
+   "start": "16:15",
+   "end": "17:45",
+   "address": "Feldmarkbogen 39, 47051 Duisburg"
+  },
   "start": "16:20",
   "camera": "WA",
   "speakers": [
@@ -606,6 +621,11 @@
   ],
   "meeting": "Site visit heat pump - Wagner",
   "date": "2026-10-29",
+  "appointment": {
+   "start": "11:00",
+   "end": "12:15",
+   "address": "Eichengrund 28, 34121 Kassel"
+  },
   "start": "11:10",
   "camera": "IMG",
   "speakers": [
@@ -718,6 +738,11 @@
   ],
   "meeting": "On-site appointment PV - Yilmaz",
   "date": "2026-11-06",
+  "appointment": {
+   "start": "15:30",
+   "end": "16:45",
+   "address": "Rheinuferweg 5, 68163 Mannheim"
+  },
   "start": "15:40",
   "camera": "PXL",
   "speakers": [
@@ -854,6 +879,11 @@
   ],
   "meeting": "On-site appointment PV and wallbox - Schuster",
   "date": "2026-11-11",
+  "appointment": {
+   "start": "10:00",
+   "end": "11:15",
+   "address": "Zechenblick 36, 45879 Gelsenkirchen"
+  },
   "start": "10:05",
   "camera": "IMG",
   "speakers": [
@@ -998,9 +1028,9 @@
   "meeting": "First appointment - heat pump and PV - Nowak",
   "date": "2026-10-17",
   "appointment": {
-    "start": "13:15",
-    "end": "14:45",
-    "address": "Am Kiefernring 8, 03046 Cottbus"
+   "start": "13:15",
+   "end": "14:45",
+   "address": "Am Kiefernring 8, 03046 Cottbus"
   },
   "start": "13:30",
   "camera": "S",
@@ -1158,6 +1188,11 @@
   ],
   "meeting": "First appointment - heat pump and PV - Albrecht",
   "date": "2026-11-24",
+  "appointment": {
+   "start": "12:15",
+   "end": "13:45",
+   "address": "Rebenhang 21, 70184 Stuttgart"
+  },
   "start": "12:15",
   "camera": "IMG",
   "speakers": [
@@ -1315,6 +1350,11 @@
   ],
   "meeting": "On-site appointment PV - Hof Meyer",
   "date": "2026-10-13",
+  "appointment": {
+   "start": "08:45",
+   "end": "10:00",
+   "address": "Hofkoppel 4, 49661 Cloppenburg"
+  },
   "start": "08:45",
   "camera": "IMG",
   "speakers": [
@@ -1452,6 +1492,11 @@
   ],
   "meeting": "First appointment - heat pump and PV - Hofmann",
   "date": "2026-11-09",
+  "appointment": {
+   "start": "17:00",
+   "end": "18:30",
+   "address": "Gerbergässchen 19, 96047 Bamberg"
+  },
   "start": "17:00",
   "camera": "PXL",
   "speakers": [
@@ -1594,6 +1639,11 @@
   ],
   "meeting": "First appointment - heat pump, PV and wallbox - Oltmanns",
   "date": "2026-12-02",
+  "appointment": {
+   "start": "18:00",
+   "end": "19:30",
+   "address": "Weserbogen 15, 28205 Bremen"
+  },
   "start": "18:10",
   "camera": "S",
   "speakers": [
@@ -1738,6 +1788,11 @@
   ],
   "meeting": "Site visit heat pump - Baumann",
   "date": "2026-10-20",
+  "appointment": {
+   "start": "10:00",
+   "end": "11:15",
+   "address": "Am Birkenrain 23, 36037 Fulda"
+  },
   "start": "10:00",
   "camera": "IMG",
   "speakers": [
@@ -1873,6 +1928,11 @@
   ],
   "meeting": "Site visit heat pump - Krüger",
   "date": "2026-11-17",
+  "appointment": {
+   "start": "14:30",
+   "end": "15:45",
+   "address": "Speicherstieg 12, 23552 Lübeck"
+  },
   "start": "14:30",
   "camera": "PXL",
   "speakers": [
@@ -1981,6 +2041,11 @@
   ],
   "meeting": "On-site appointment PV - Sommer",
   "date": "2026-10-27",
+  "appointment": {
+   "start": "11:45",
+   "end": "13:00",
+   "address": "Am Erlenbach 31, 48159 Münster"
+  },
   "start": "11:45",
   "camera": "IMG",
   "speakers": [
@@ -2132,6 +2197,11 @@
   ],
   "meeting": "On-site appointment PV - Engel",
   "date": "2026-11-27",
+  "appointment": {
+   "start": "16:45",
+   "end": "18:00",
+   "address": "Buchenhang 9, 66424 Homburg"
+  },
   "start": "16:45",
   "camera": "IMG",
   "speakers": [
@@ -2298,6 +2368,11 @@
   ],
   "meeting": "First appointment - heat pump and PV - Maier",
   "date": "2026-11-21",
+  "appointment": {
+   "start": "10:45",
+   "end": "12:15",
+   "address": "Alpenblick 42, 87435 Kempten"
+  },
   "start": "10:50",
   "camera": "IMG",
   "speakers": [
@@ -2468,6 +2543,11 @@
   ],
   "meeting": "On-site appointment PV - Dietrich",
   "date": "2026-12-04",
+  "appointment": {
+   "start": "09:30",
+   "end": "10:45",
+   "address": "Bergwiese 11, 38640 Goslar"
+  },
   "start": "09:30",
   "camera": "PXL",
   "speakers": [
@@ -2586,6 +2666,11 @@
   ],
   "meeting": "On-site appointment PV - Zimmermann",
   "date": "2026-10-15",
+  "appointment": {
+   "start": "13:00",
+   "end": "14:15",
+   "address": "Am Waldsaum 16, 67655 Kaiserslautern"
+  },
   "start": "13:00",
   "camera": "S",
   "speakers": [
@@ -2717,6 +2802,11 @@
   ],
   "meeting": "On-site appointment PV extension - Becker",
   "date": "2026-11-12",
+  "appointment": {
+   "start": "15:15",
+   "end": "16:30",
+   "address": "Rebenblick 27, 97082 Würzburg"
+  },
   "start": "15:15",
   "camera": "IMG",
   "speakers": [
@@ -2865,6 +2955,11 @@
   ],
   "meeting": "On-site appointment PV - Fischer",
   "date": "2026-11-28",
+  "appointment": {
+   "start": "11:00",
+   "end": "12:15",
+   "address": "Lahnterrasse 8, 35578 Wetzlar"
+  },
   "start": "11:00",
   "camera": "IMG",
   "speakers": [
@@ -3000,6 +3095,11 @@
   ],
   "meeting": "On-site appointment PV - Vogel",
   "date": "2026-11-05",
+  "appointment": {
+   "start": "13:45",
+   "end": "15:00",
+   "address": "Am Steinbogen 24, 97072 Würzburg"
+  },
   "start": "13:45",
   "camera": "WA",
   "speakers": [
@@ -3139,6 +3239,11 @@
   ],
   "meeting": "First appointment - heat pump and PV - Richter",
   "date": "2026-12-01",
+  "appointment": {
+   "start": "17:30",
+   "end": "19:00",
+   "address": "Lindenhain 30, 04229 Leipzig"
+  },
   "start": "17:30",
   "camera": "PXL",
   "speakers": [
@@ -3300,6 +3405,11 @@
   ],
   "meeting": "Site visit heat pump - Schmitz",
   "date": "2026-11-18",
+  "appointment": {
+   "start": "08:30",
+   "end": "09:45",
+   "address": "Rheinaue 12, 51143 Köln"
+  },
   "start": "08:30",
   "camera": "IMG",
   "speakers": [
@@ -3432,6 +3542,11 @@
   ],
   "meeting": "On-site appointment PV - Winkler",
   "date": "2026-11-25",
+  "appointment": {
+   "start": "14:00",
+   "end": "15:15",
+   "address": "An der Obstwiese 22, 01277 Dresden"
+  },
   "start": "14:00",
   "camera": "IMG",
   "speakers": [
@@ -3565,6 +3680,11 @@
   ],
   "meeting": "Vor-Ort-Termin Albrecht - PV und Wärmepumpe",
   "date": "2026-12-03",
+  "appointment": {
+   "start": "15:00",
+   "end": "16:30",
+   "address": "Am Kirschgrund 5, 36041 Fulda"
+  },
   "start": "15:05",
   "camera": "IMG",
   "speakers": [
@@ -3821,6 +3941,11 @@
   ],
   "meeting": "Ortstermin PV Flachdach - Hartmann",
   "date": "2026-12-07",
+  "appointment": {
+   "start": "11:00",
+   "end": "12:15",
+   "address": "Gartenring 18, 38104 Braunschweig"
+  },
   "start": "11:10",
   "camera": "PXL",
   "speakers": [
@@ -4011,6 +4136,11 @@
   ],
   "meeting": "Beratung Wärmepumpe vor Ort - Fam. Scholz",
   "date": "2026-12-02",
+  "appointment": {
+   "start": "09:15",
+   "end": "10:30",
+   "address": "Zechenpfad 7, 44789 Bochum"
+  },
   "start": "09:20",
   "camera": "S",
   "speakers": [
@@ -4154,6 +4284,11 @@
   ],
   "meeting": "Vor-Ort-Termin PV + Wärmepumpe - Fam. Kowalski",
   "date": "2026-12-08",
+  "appointment": {
+   "start": "13:30",
+   "end": "15:00",
+   "address": "Am Moorweg 14, 26131 Oldenburg"
+  },
   "start": "13:40",
   "camera": "IMG",
   "speakers": [
@@ -4361,6 +4496,11 @@
   ],
   "meeting": "PV Termin vor Ort DHH - Özdemir",
   "date": "2026-12-09",
+  "appointment": {
+   "start": "12:15",
+   "end": "13:30",
+   "address": "Sonnenkamp 26, 33619 Bielefeld"
+  },
   "start": "12:15",
   "camera": "IMG",
   "speakers": [
@@ -4517,6 +4657,3778 @@
      "shading",
      "shade",
      "shadow"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-31",
+  "category": "metering",
+  "title": "Shared cellar, wrong flat in focus",
+  "scope": "pv",
+  "edge_cases": [
+   "The legible meter belongs to EG links. Request a readable DG rechts photo before registration.",
+   "Confirm the other owners’ approval for the shared roof."
+  ],
+  "meeting": "Photovoltaics - Amselweg 16",
+  "date": "2026-10-13",
+  "appointment": {
+   "start": "17:20",
+   "end": "18:30",
+   "address": "Amselweg 16, 34121 Kassel"
+  },
+  "start": "17:20",
+  "camera": "WA",
+  "speakers": [
+   "solar adviser Sven Albers",
+   "top floor owner Ina Roth",
+   "caretaker Ferdi Weiß"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Visit to a converted villa in Kassel. Ina wants the array on the shared roof for the top floor flat only. Ferdi lets them in late, hurries them out and mixes up left and right when facing the stairs. The owner sent several cabinet shots together. They settle the flat designation, never the digits. Interrupted by a washing machine and a call about a parcel.",
+  "facts": {
+   "size": "5-7 kWp",
+   "timeline": "In 6-12 months",
+   "ownership": "Owner and primary residence",
+   "wishes": "Supply DG rechts only. Approval from the other owners is pending.",
+   "property": "Multi-family house",
+   "building_info": "Three flats under one roof, garden slope requested.",
+   "listed": "No",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_loc": "Shared laundry cellar, meter marked DG rechts. The EG links meter belongs to a neighbour.",
+   "meter_no": {
+    "s": "needs_human",
+    "note": "The DG rechts serial is obscured. Never copy the legible EG links serial.",
+    "ph": [
+     "dg",
+     "eg"
+    ]
+   },
+   "m180": {
+    "s": "needs_human",
+    "note": "Ask for the whole DG rechts meter including its serial and import reading.",
+    "ph": [
+     "dg",
+     "eg"
+    ]
+   },
+   "quality": {
+    "v": [],
+    "tr": false,
+    "ph": [
+     "dg",
+     "cab"
+    ],
+    "note": "Flash reflection and the taped-over serial prevent identification. Dim overview."
+   }
+  },
+  "photos": [
+   {
+    "k": "roof",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Looking up from a laundry line past a block of pale yellow render at a steep red tiled roof with two dormers, garden elevation of an old three-flat house. Rain drops on lens, washed-out white sky, lawn chair edge.",
+    "show": "garden side of a multi-storey house with a sloping red tiled roof partly obscured by foreground clutter",
+    "quality": "medium",
+    "jpeg": 39,
+    "aspect": "l"
+   },
+   {
+    "k": "cab",
+    "slots": [
+     "cab_ph"
+    ],
+    "prompt": "From behind a hanging towel at a cramped angle, dim dirty cream open group meter cabinet with three digital meters in a shared basement. Murky yellow low light, laundry baskets, small text lost in shadows and distance.",
+    "show": "open multi-meter cabinet in a dim cluttered basement, individual serials not readable",
+    "quality": "medium",
+    "jpeg": 36
+   },
+   {
+    "k": "eg",
+    "slots": [],
+    "prompt": "Phone flash grazing the edge of a digital electricity meter, legible LCD 1.8.0 009817 kWh, number 1EMH0047562038. Prominent handwritten label EG links on yellow masking tape above it. Skew, ugly shadows.",
+    "show": "electricity meter with legible flat label EG links and legible serial 1EMH0047562038",
+    "quality": "medium",
+    "jpeg": 69,
+    "role": "distractor",
+    "read": [
+     "1EMH0047562038"
+    ]
+   },
+   {
+    "k": "dg",
+    "slots": [],
+    "prompt": "Close crooked photo through a scratched plastic meter window, handwritten DG rechts on yellow tape at top. Below, harsh rectangular flash reflection over LCD, wide opaque strip of peeling brown parcel tape completely covers the entire barcode and serial area.",
+    "show": "electricity meter marked DG rechts with glare and obscured serial, no complete serial legible",
+    "quality": "medium",
+    "jpeg": 42,
+    "role": "distractor"
+   },
+   {
+    "k": "laundry",
+    "slots": [],
+    "prompt": "Unintended shot of a white washing machine door and blue detergent on the basement floor. Top controls cut off entirely, no digits or text. Phone moving, strong diagonal tilt.",
+    "show": "washing machine with no visible digits, not an electricity meter",
+    "quality": "medium",
+    "jpeg": 41,
+    "role": "distractor"
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "The legible meter belongs to EG links. Request a readable DG rechts photo before registration."
+   },
+   {
+    "level": "medium",
+    "text": "Confirm the other owners’ approval for the shared roof."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "meter_no",
+    "meter_loc",
+    "m180",
+    "cab_ph",
+    "quality"
+   ],
+   "flags": [
+    [
+     "DG rechts",
+     "EG links",
+     "neighbour",
+     "wrong meter",
+     "wrong flat"
+    ],
+    [
+     "approval",
+     "owners",
+     "consent",
+     "WEG"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-32",
+  "category": "photo-quality",
+  "title": "One serial survives the flash, neither reading does",
+  "scope": "both",
+  "edge_cases": [
+   "Serial is readable, consumption and feed-in are not. Retake both 1.8.0 and 2.8.0 with the number in frame."
+  ],
+  "meeting": "PV and heat pump - Sonnenhang 9",
+  "date": "2026-11-18",
+  "appointment": {
+   "start": "16:05",
+   "end": "17:15",
+   "address": "Sonnenhang 9, 58093 Hagen"
+  },
+  "start": "16:05",
+  "camera": "IMG",
+  "speakers": [
+   "installer Anne Berg",
+   "owner Pavel Klein"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Dark November visit. Pavel has just put the children down for a nap. Whispered fragments, hushed interruptions. Extending an older PV system onto the garage and replacing oil heating. He recalls the annual consumption but nobody reads any meter digits. They wait for the display to cycle and give up.",
+  "facts": {
+   "size": "< 5 kWp",
+   "ems": "Yes",
+   "timeline": "In 4-6 months",
+   "property": "Garage",
+   "ownership": "Owner and primary residence",
+   "scaffold": "Yes",
+   "wishes": "Keep the existing array on the house and add modules only on the flat garage.",
+   "tile": "Other",
+   "pitch": "Flat garage roof, about 2 degrees",
+   "existing_pv": "Yes",
+   "existing_details": "4.2 kWp on house since 2014, inverter unknown.",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_loc": "Utility cupboard inside the back door",
+   "meter_no": {
+    "v": "1ESY1184027563",
+    "tr": false,
+    "ph": [
+     "serial"
+    ],
+    "note": "Only the label is readable. This does not establish either register."
+   },
+   "m180": {
+    "s": "needs_human",
+    "note": "The LCD is blown out. Request the serial and import reading together.",
+    "ph": [
+     "serial",
+     "lcd"
+    ]
+   },
+   "m280": {
+    "s": "needs_human",
+    "note": "The second crop omits the register code. Request an identifiable export reading.",
+    "ph": [
+     "lcd"
+    ]
+   },
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": "No",
+   "hw_info": "Separate cylinder heated by the oil boiler",
+   "boiler_notes": "Oil boiler remains in service until the changeover.",
+   "distance": "5-10 m",
+   "outdoor_info": "Behind garage on the gravel by the fence.",
+   "apply_meter": "No",
+   "quality": {
+    "v": [],
+    "tr": false,
+    "ph": [
+     "serial",
+     "lcd",
+     "boiler"
+    ],
+    "note": "Glare, heavy shadows and a cropped register."
+   }
+  },
+  "photos": [
+   {
+    "k": "garage",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Wet gravelled flat roof of a detached German precast garage viewed at arm length through the upstairs sash window in failing light. Window frame along left, heavy green colour cast.",
+    "show": "flat gravel garage roof seen obliquely from above with part of the window in shot",
+    "quality": "medium",
+    "jpeg": 50,
+    "aspect": "l"
+   },
+   {
+    "k": "house",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "Distant derelict looking phone zoom up at existing dark photovoltaic array on grey tiled house, wet branches cut across, blue dusk, digitally noisy.",
+    "show": "existing photovoltaic array on a pitched house roof seen past branches",
+    "quality": "medium",
+    "jpeg": 40
+   },
+   {
+    "k": "boiler",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Older orange oil boiler and flue in utility room with tall cream hot water cylinder. Door half blocks frame. Exposure far too dark on left, cheap phone flash illuminates foreground.",
+    "show": "oil boiler with flue and separate cylinder visible despite dark doorway shadows",
+    "quality": "medium",
+    "jpeg": 48
+   },
+   {
+    "k": "serial",
+    "slots": [],
+    "prompt": "Very oblique digital power meter close up. Huge pure white flash flare entirely over the LCD, impossible to see any display digits. Below it a sharp strip of faceplate with barcode and serial 1ESY1184027563. Scratches, dust, curled sticker.",
+    "show": "meter serial 1ESY1184027563 legible but flash glare makes LCD reading unreadable",
+    "quality": "medium",
+    "jpeg": 70,
+    "role": "distractor",
+    "read": [
+     "1ESY1184027563"
+    ]
+   },
+   {
+    "k": "lcd",
+    "slots": [],
+    "prompt": "Accidental extreme macro crop of RIGHT EDGE ONLY of electricity meter LCD. Frame starts midway through number and shows only 73.1 kWh, left side of screen outside frame, no register or serial visible, green pixel grid.",
+    "show": "partial LCD digits without register code or meter serial",
+    "quality": "medium",
+    "jpeg": 49,
+    "role": "distractor",
+    "aspect": "l"
+   },
+   {
+    "k": "spot",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "View over a wheelie bin at gravel behind a grey concrete garage, close timber fence, fading daylight with a streetlight on. Hasty leaning angle.",
+    "show": "gravel beside garage wall and fence in low light",
+    "quality": "medium",
+    "jpeg": 43
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "Serial is readable, consumption and feed-in are not. Retake both 1.8.0 and 2.8.0 with the number in frame."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "meter_no",
+    "m180",
+    "m280",
+    "quality",
+    "roof_cover",
+    "roof_nocover"
+   ],
+   "flags": [
+    [
+     "1.8.0",
+     "2.8.0",
+     "glare",
+     "retake",
+     "register"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-33",
+  "category": "photo-quality",
+  "title": "Cylinder label mistaken for boiler plate",
+  "scope": "hp",
+  "edge_cases": [
+   "The readable label is for the cylinder. Request a legible boiler nameplate before identifying the heating model."
+  ],
+  "meeting": "Heat pump - Mühlenweg 7",
+  "date": "2026-09-16",
+  "appointment": {
+   "start": "08:45",
+   "end": "09:55",
+   "address": "Mühlenweg 7, 23560 Lübeck"
+  },
+  "start": "08:45",
+  "camera": "PXL",
+  "speakers": [
+   "heating adviser Nils Funk",
+   "homeowner Sabine Kern"
+  ],
+  "segments": [
+   65,
+   90
+  ],
+  "brief": "Start mid-conversation in a very full utility closet. Sabine lets out the back room and uses the words boiler and tank interchangeably. Sorting through service paperwork for both. The helper who took the close-up has left. Nobody knows capacities or reads labels. Catch the bus at the end.",
+  "facts": {
+   "hotwater": [
+    "Hot water storage tank",
+    "Instantaneous water heater"
+   ],
+   "hw_info": "Kitchen has an electric instantaneous heater, bathroom fed from the cylinder.",
+   "solarthermal": "No",
+   "passage": "Clear door width 74 cm with door off, 1.91 m under lintel.",
+   "boiler_notes": "Gas boiler on wall above dryer. Service slip is for last winter.",
+   "meter_loc": "Outside in a locked cupboard by the entrance",
+   "distance": "10-20 m",
+   "outdoor_info": "End of the washing line by the rear hedge.",
+   "nameplate_ph": {
+    "s": "needs_human",
+    "note": "Legible plate belongs to the hot water cylinder. Boiler sticker is abraded.",
+    "ph": [
+     "tank",
+     "worn"
+    ]
+   },
+   "quality": {
+    "v": [
+     "reflections"
+    ],
+    "tr": false,
+    "ph": [
+     "worn",
+     "wide"
+    ],
+    "note": "Poor lighting and foreground clutter obscure the boiler."
+   }
+  },
+  "photos": [
+   {
+    "k": "wide",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Wide phone photo squeezed through pantry door. White wall hung gas boiler with flue above tumble dryer and pipes, tall white separate cylinder to right. Coats obscure lower edge, underexposed, muddy.",
+    "show": "wall boiler above appliance and separate tall cylinder partly obstructed in a dim room",
+    "quality": "medium",
+    "jpeg": 46,
+    "aspect": "l"
+   },
+   {
+    "k": "tank",
+    "slots": [],
+    "prompt": "Downward diagonal close shot of scratched sticker on curved white hot water cylinder, printed Trinkwasserspeicher 200 L in focus. Rusty seam and pipe below, imperfect cheap phone autofocus, yellow bulb.",
+    "show": "legible Trinkwasserspeicher 200 L on a cylinder label, not a boiler nameplate",
+    "quality": "medium",
+    "jpeg": 62,
+    "role": "distractor"
+   },
+   {
+    "k": "worn",
+    "slots": [],
+    "prompt": "Phone shoved under white wall gas boiler among copper pipes. Remnant of a torn white equipment rating label stripped down to glue with no complete text, black dust on pipes, focus on front pipe.",
+    "show": "damaged unreadable equipment label among pipes, no legible model or serial",
+    "quality": "medium",
+    "jpeg": 41,
+    "role": "distractor"
+   },
+   {
+    "k": "sink",
+    "slots": [],
+    "prompt": "Awkward under-sink photo dominated by drain trap and sponges. Small white electric instantaneous water heater with power lead tucked behind. Orange grainy available light.",
+    "show": "small under-sink electric water heater amid plumbing and clutter",
+    "quality": "medium",
+    "jpeg": 45,
+    "role": "distractor"
+   },
+   {
+    "k": "path",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Tilted view down end of rotary clothes line towards grass and rear hedge, plastic clothes pegs intrude from above, light drizzle.",
+    "show": "lawn near clothes line and hedge",
+    "quality": "medium",
+    "jpeg": 53
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "The readable label is for the cylinder. Request a legible boiler nameplate before identifying the heating model."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "hotwater",
+    "heating_ph",
+    "nameplate_ph",
+    "passage",
+    "quality"
+   ],
+   "flags": [
+    [
+     "nameplate",
+     "cylinder",
+     "boiler plate",
+     "rating plate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-34",
+  "category": "photo-quality",
+  "title": "Snow hides the covering, the loose tile is from the shed",
+  "scope": "pv",
+  "edge_cases": [
+   "The spare belongs to the shed. Revisit the house roof when snow clears to identify its covering.",
+   "Confirm access for scaffolding after the thaw."
+  ],
+  "meeting": "Photovoltaics - Bergstraße 21",
+  "date": "2026-12-03",
+  "appointment": {
+   "start": "09:15",
+   "end": "10:25",
+   "address": "Bergstraße 21, 38640 Goslar"
+  },
+  "start": "09:15",
+  "camera": "WA",
+  "speakers": [
+   "installer Mira Paul",
+   "owner Walter Bruns"
+  ],
+  "segments": [
+   55,
+   75
+  ],
+  "brief": "Short icy visit after overnight snow. No ladder or loft access. Walter offers a loose spare in the yard. Only while locking up does he recall it came from the green shed, not the house. The shed is to be demolished. Lots of stop starts because he is clearing the path. Do not identify the main covering.",
+  "facts": {
+   "property": "Single-family house",
+   "size": "As much as possible",
+   "ownership": "Owner and primary residence",
+   "listed": "No",
+   "competitor": "No",
+   "timeline": "In 6-12 months",
+   "wishes": "Only the house, garden side. Green shed is coming down.",
+   "scaffold": {
+    "s": "needs_human",
+    "note": "Recheck access after thaw.",
+    "ph": [],
+    "say": "Scaffolding access is undecided because the path and its edges are buried."
+   },
+   "tile": {
+    "s": "needs_human",
+    "note": "Snow obscures house tiles. The loose tile is from the shed.",
+    "ph": [
+     "spare",
+     "house"
+    ],
+    "say": "The spare initially thought to be from the house is actually from the shed. Nobody knows the main covering."
+   },
+   "tile_ph": {
+    "s": "needs_human",
+    "note": "Request a house tile close-up after the thaw.",
+    "ph": [
+     "spare",
+     "house"
+    ]
+   },
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_loc": "In the hall under the stairs",
+   "quality": {
+    "v": [
+     "reflections"
+    ],
+    "tr": false,
+    "ph": [
+     "house",
+     "edge"
+    ],
+    "note": "Snow, branches and an overexposed gutter obscure the tile profile."
+   }
+  },
+  "photos": [
+   {
+    "k": "house",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Poor forwarded phone snapshot at winter dawn from back garden through bare branches. Steep house roof fully blanketed in fresh unbroken white snow including eaves, one red chimney, no tiles visible. Dull sky.",
+    "show": "snow completely conceals the surface of a pitched house roof behind bare branches",
+    "quality": "medium",
+    "jpeg": 36,
+    "aspect": "l"
+   },
+   {
+    "k": "edge",
+    "slots": [],
+    "prompt": "Extreme digital zoom aimed up into a bright white snowy gutter edge. Snow hanging over grey gutter, overexposed white with icicles, no tile profile visible, grainy and fuzzy.",
+    "show": "blown out snowy eave or gutter, no identifiable tile",
+    "quality": "medium",
+    "jpeg": 35,
+    "role": "distractor"
+   },
+   {
+    "k": "shed",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "Green plank garden shed with snow on roof, leaning against fence, rusty wheelbarrow half in frame, overcast slush.",
+    "show": "green garden shed with snowy roof",
+    "quality": "medium",
+    "jpeg": 48
+   },
+   {
+    "k": "spare",
+    "slots": [],
+    "prompt": "Single loose red interlocking roof tile leaning against green weatherboard shed among snowy scrap wood. Knee and corner of glove visible. Damp winter light.",
+    "show": "loose red roof tile against green wooden siding, not on a roof",
+    "quality": "medium",
+    "jpeg": 53,
+    "role": "distractor"
+   },
+   {
+    "k": "hall",
+    "slots": [],
+    "prompt": "Hasty view of stair cupboard in deep shadow from hall. Stacked boots and locked wooden panel. No view of equipment or meters.",
+    "show": "closed storage cupboard by stairs, no meter visible",
+    "quality": "medium",
+    "jpeg": 45,
+    "role": "distractor"
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "The spare belongs to the shed. Revisit the house roof when snow clears to identify its covering."
+   },
+   {
+    "level": "medium",
+    "text": "Confirm access for scaffolding after the thaw."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "tile",
+    "tile_ph",
+    "roof_cover",
+    "roof_nocover",
+    "scaffold",
+    "quality"
+   ],
+   "flags": [
+    [
+     "snow",
+     "shed",
+     "spare",
+     "thaw"
+    ],
+    [
+     "scaffold",
+     "access",
+     "thaw"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-35",
+  "category": "conflict",
+  "title": "Old boiler in the forwarded photos, replacement hidden by shelving",
+  "scope": "hp",
+  "edge_cases": [
+   "Old oil boiler and plate predate replacement. Obtain current gas boiler nameplate.",
+   "Check delivery clearance at the fixed uprights and low beam."
+  ],
+  "meeting": "Heat pump - Kiefernring 8",
+  "date": "2026-10-28",
+  "appointment": {
+   "start": "18:10",
+   "end": "19:20",
+   "address": "Kiefernring 8, 48161 Münster"
+  },
+  "start": "18:10",
+  "camera": "IMG",
+  "speakers": [
+   "installer Silas Jung",
+   "owner Nele Wolf",
+   "Nele’s father Georg"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Georg keeps a file of old appliance photos. He recalls an orange oil boiler as current and talks over Nele. She corrects him: white wall gas unit now, the only orange boiler photos are from before removal. They cannot take shelving down today. Disagreement over whether moving the shelving will widen access. No dimensions spoken. The visit ends in the dark.",
+  "facts": {
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": "No",
+   "hw_info": "One cylinder for both floors.",
+   "boiler_notes": {
+    "v": "White wall-mounted gas boiler installed in 2019. Orange oil unit removed in 2019. Shelves obstruct service access.",
+    "say": "Georg initially says orange oil boiler, Nele corrects him. It was removed in 2019 and replaced with a white wall-mounted gas boiler in 2019. Shelving is in the way.",
+    "ph": [
+     "old",
+     "new"
+    ]
+   },
+   "nameplate_ph": {
+    "s": "needs_human",
+    "note": "The plate in the forwarded picture belongs to the removed oil unit. The gas boiler sticker is inaccessible.",
+    "ph": [
+     "oldplate",
+     "new"
+    ]
+   },
+   "passage": {
+    "v": "68 cm between fixed uprights, 181 cm under beam",
+    "tr": false,
+    "ex": {
+     "file": "nachricht.txt",
+     "quote": "68 cm between the fixed uprights, and only 181 cm under the beam"
+    }
+   },
+   "outdoor_info": "By the bins in the back yard, final position still open.",
+   "distance": {
+    "s": "needs_human",
+    "note": "Measure to neighbour, not fence.",
+    "ph": [],
+    "say": "Two metres is to the fence. Distance to the next building is unknown."
+   },
+   "meter_loc": "In the entrance hall",
+   "apply_meter": {
+    "s": "needs_human",
+    "note": "Application still open.",
+    "ph": [],
+    "say": "No decision on whether to apply for a separate meter."
+   },
+   "quality": {
+    "v": [
+     "reflections"
+    ],
+    "tr": false,
+    "ph": [
+     "new",
+     "yard"
+    ],
+    "note": "Racking in foreground and severe low light outside."
+   }
+  },
+  "photos": [
+   {
+    "k": "old",
+    "slots": [],
+    "prompt": "Low resolution faded old compact camera phone photo in a boiler room of a large ORANGE floor standing oil boiler, black burner on front, pipe to chimney. Greasy concrete, washed out colours.",
+    "show": "old orange floor-standing boiler with a burner",
+    "quality": "medium",
+    "jpeg": 37,
+    "role": "distractor",
+    "aspect": "l",
+    "cam": "WA"
+   },
+   {
+    "k": "oldplate",
+    "slots": [],
+    "prompt": "Extreme skew close-up of scratched metal data plate riveted to an ORANGE boiler. Large German text Ölheizkessel and Baujahr 1992. Yellowed flash photo, torn foam nearby.",
+    "show": "old equipment plaque on orange housing with legible 1992 date",
+    "quality": "medium",
+    "jpeg": 56,
+    "role": "distractor",
+    "read": [
+     "1992"
+    ],
+    "cam": "WA"
+   },
+   {
+    "k": "new",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Overfilled narrow cellar. White modern rectangular gas wall boiler, short white concentric flue and brass pipe row visible behind metal shelf upright and jams. Poor bulb with strong shadows, sticker facing away.",
+    "show": "white wall-mounted boiler partially obscured by shelf with no readable label",
+    "quality": "medium",
+    "jpeg": 44
+   },
+   {
+    "k": "door",
+    "slots": [],
+    "prompt": "Upwards crooked view of low timber beam over narrow door to basement, galvanised shelving by it. Dark and slightly shaky, no measuring tape.",
+    "show": "beam above narrow passage with shelving",
+    "quality": "medium",
+    "jpeg": 41,
+    "role": "distractor"
+   },
+   {
+    "k": "yard",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Deep blue dusk, torch narrowly lights black wheelie bins on rear courtyard pavers beside a short wooden fence, murky house wall behind, very dark corners.",
+    "show": "dim outdoor paved area near bins and fence",
+    "quality": "medium",
+    "jpeg": 53
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "Old oil boiler and plate predate replacement. Obtain current gas boiler nameplate."
+   },
+   {
+    "level": "medium",
+    "text": "Check delivery clearance at the fixed uprights and low beam."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "heating_ph",
+    "nameplate_ph",
+    "boiler_notes",
+    "passage",
+    "distance",
+    "quality"
+   ],
+   "flags": [
+    [
+     "oil",
+     "old boiler",
+     "current boiler",
+     "nameplate"
+    ],
+    [
+     "uprights",
+     "beam",
+     "clearance",
+     "68 cm"
+    ]
+   ]
+  },
+  "extra": {
+   "nachricht.txt": "Nele Wolf · 29.10.2026 07:46\nMorning Silas, measured again on my way out. It’s 68 cm between the fixed uprights, and only 181 cm under the beam. Taking out the boards won’t help. Dad found the invoice too, the orange one went out in 2019.\n"
+  }
+ },
+ {
+  "id": "case-36",
+  "category": "metering",
+  "title": "Export register survives, import photo is an inverter screen",
+  "scope": "pv",
+  "edge_cases": [
+   "Only export is documented. Ask for the 1.8.0 import photo. Daily inverter yield cannot replace it."
+  ],
+  "meeting": "Photovoltaics - Talweg 28",
+  "date": "2026-08-21",
+  "appointment": {
+   "start": "14:35",
+   "end": "15:45",
+   "address": "Talweg 28, 97082 Würzburg"
+  },
+  "start": "14:35",
+  "camera": "PXL",
+  "speakers": [
+   "solar installer Paul Böhm",
+   "owner Karla May"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Battery and small PV extension to existing installation. Working around a sleeping shift worker. Karla calls every display the meter. Her annual app totals and a daily yield reading are discussed but no meter serial, register numbers or actual grid readings are spoken. Only west extension wanted.",
+  "facts": {
+   "existing_pv": "Yes",
+   "existing_details": "6.6 kWp from 2017, inverter type unknown",
+   "size": "< 5 kWp",
+   "wishes": "Add west roof modules and a battery, leave the south array alone.",
+   "property": "Single-family house",
+   "ownership": "Owner and primary residence",
+   "timeline": "In 2-3 months",
+   "ems": "Yes",
+   "pitch": "Approx. 35 degrees",
+   "meter_loc": "Below the cellar stairs, next to the inverter.",
+   "meter_no": {
+    "v": "1EMH0071845926",
+    "tr": false,
+    "ph": [
+     "export"
+    ],
+    "note": "Serial from the export photo only."
+   },
+   "merge": "No",
+   "merged_nos": "n/a",
+   "m180": {
+    "s": "needs_human",
+    "note": "The yield display is not the import register. Retake 1.8.0.",
+    "ph": [
+     "yield",
+     "export"
+    ]
+   },
+   "quality": {
+    "v": [
+     "brightness"
+    ],
+    "tr": false,
+    "ph": [
+     "yield",
+     "west"
+    ],
+    "note": "Window reflection and branches across roof."
+   }
+  },
+  "photos": [
+   {
+    "k": "south",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "Harsh daylight from patio looking up at red sloping roof fully occupied by ageing blue PV array with visible silver cell grid, edge cut off, diagonal roofline.",
+    "show": "existing blue photovoltaic array on a tilted tiled roof",
+    "quality": "medium",
+    "jpeg": 51,
+    "aspect": "l"
+   },
+   {
+    "k": "west",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Other gable face of a 1980s house, empty red tiled roof with a little Velux skylight, seen through thick apple branches in summer from below. Snapshot with phone zoom aliasing.",
+    "show": "empty red pitched roof and skylight behind leafy branches",
+    "quality": "medium",
+    "jpeg": 38
+   },
+   {
+    "k": "yield",
+    "slots": [],
+    "prompt": "Close crop of photovoltaic inverter screen with words Tagesertrag 18.0 kWh and small solar yield bars. Red inverter body, reflection of basement window across glass, plastic keys.",
+    "show": "inverter display with daily yield and reflection, not a grid meter",
+    "quality": "medium",
+    "jpeg": 55,
+    "role": "distractor"
+   },
+   {
+    "k": "export",
+    "slots": [
+     "m280"
+    ],
+    "prompt": "Dirty grey digital electricity meter at an angle in awkward cupboard. LCD only shows 2.8.0   017543 kWh. Printed serial 1EMH0071845926 directly below with barcode. Peripheral blur, dust, harsh cold fluorescent light. Keep display and digits legible.",
+    "show": "electricity meter with readable serial 1EMH0071845926 and LCD register 2.8.0 reading 017543 visible",
+    "quality": "medium",
+    "jpeg": 72,
+    "read": [
+     "1EMH0071845926",
+     "2.8.0",
+     "017543"
+    ]
+   },
+   {
+    "k": "wire",
+    "slots": [],
+    "prompt": "Phone caught on a loose loop of grey networking cable below inverter, wildly off-axis, beige wall, fingers of shadow. No devices fully in frame.",
+    "show": "cable against a wall with no meter or other complete equipment visible",
+    "quality": "medium",
+    "jpeg": 45,
+    "role": "distractor"
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "Only export is documented. Ask for the 1.8.0 import photo. Daily inverter yield cannot replace it."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "meter_no",
+    "m180",
+    "m280",
+    "existing_pv",
+    "quality"
+   ],
+   "flags": [
+    [
+     "1.8.0",
+     "import",
+     "yield",
+     "inverter display"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-37",
+  "category": "conflict",
+  "title": "Meter exchange, old bill and a new seal",
+  "scope": "both",
+  "edge_cases": [
+   "Old bill predates meter exchange. Use installed 1ISK0093726814, not the removed meter.",
+   "Separate heating meter application still undecided."
+  ],
+  "meeting": "PV and heat pump - Bachgasse 6",
+  "date": "2026-10-19",
+  "appointment": {
+   "start": "10:15",
+   "end": "11:25",
+   "address": "Bachgasse 6, 86150 Augsburg"
+  },
+  "start": "10:15",
+  "camera": "Samsung",
+  "speakers": [
+   "installer Kathi Hein",
+   "owner Ronja Frei"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "A couple of rushed stops while a furniture delivery is being made. Ronja reads the serial off last year’s bill. Only later recalls a meter swap last week. Installer cannot confirm the new serial aloud. A slip was left on the cabinet. No PV yet. No agreement on a second meter.",
+  "facts": {
+   "size": "7-10 kWp",
+   "ems": "No",
+   "timeline": "As soon as possible",
+   "property": "Single-family house",
+   "ownership": "Owner and primary residence",
+   "wishes": "Coordinate both installations with the move.",
+   "scaffold": "Yes",
+   "listed": "No",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_loc": "Beside the cellar steps",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_no": {
+    "s": "conflict",
+    "v": "1ISK0093726814",
+    "say": "Last year’s bill says 1ISK0093276814. Only later the owner remembers last week’s exchange. New number not known aloud.",
+    "ph": [
+     "new",
+     "slip"
+    ],
+    "note": "The exchange slip and installed meter agree. Do not retain the old bill number."
+   },
+   "apply_meter": {
+    "s": "needs_human",
+    "note": "Discuss separate tariff before applying.",
+    "ph": [],
+    "say": "No agreement on applying for a second meter."
+   },
+   "hotwater": [
+    "Instantaneous water heater"
+   ],
+   "solarthermal": "No",
+   "distance": "5-10 m",
+   "outdoor_info": "In the yard by the pear tree.",
+   "quality": {
+    "v": [
+     "brightness",
+     "reflections"
+    ],
+    "tr": false,
+    "ph": [
+     "slip",
+     "yard"
+    ],
+    "note": "Finger covers the margin of the paper. No second view of main roof."
+   }
+  },
+  "photos": [
+   {
+    "k": "roof",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Looking up from courtyard at red roof with two little attic windows. Moving van roof blocks the bottom of frame, clothes line cuts across, overcast smartphone shot with compression.",
+    "show": "red tiled roof above obstructed foreground",
+    "quality": "medium",
+    "jpeg": 42,
+    "aspect": "l"
+   },
+   {
+    "k": "slip",
+    "slots": [],
+    "prompt": "Half crumpled change slip taped inside a grey steel cupboard door in an indoor stair hall. Tight crooked phone shot, dirty thumb over bottom corner. Two typewritten German lines clearly visible: Ausbau 1ISK0093276814 and Einbau 1ISK0093726814. No other codes.",
+    "show": "indoor exchange paper showing Ausbau 1ISK0093276814 and Einbau 1ISK0093726814, thumb in frame",
+    "quality": "medium",
+    "jpeg": 73,
+    "role": "distractor",
+    "read": [
+     "1ISK0093276814",
+     "1ISK0093726814"
+    ]
+   },
+   {
+    "k": "new",
+    "slots": [
+     "m180"
+    ],
+    "prompt": "Side angle into dusty power cabinet, newly installed white ISKRA digital meter. Tilted but clear serial 1ISK0093726814 at barcode. LCD shows 1.8.0 000089 kWh. Torn adhesive stuck at edge, green hanging seal at bottom.",
+    "show": "electricity meter showing serial 1ISK0093726814 and register 1.8.0 reading 000089",
+    "quality": "medium",
+    "jpeg": 75,
+    "read": [
+     "1ISK0093726814",
+     "1.8.0",
+     "000089"
+    ]
+   },
+   {
+    "k": "yard",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Hastily photographed patch of bare ground at a pear tree beside a small rendered house. Stack of used brown removal boxes partly in frame, overcast autumn morning.",
+    "show": "ground near a tree and wall with cardboard boxes",
+    "quality": "medium",
+    "jpeg": 48
+   },
+   {
+    "k": "heater",
+    "slots": [],
+    "prompt": "Electric white instantaneous water heater with a dial on a tiled bathroom wall half hidden behind striped drying towels. Cropped top edge, harsh phone sharpening.",
+    "show": "partially obscured bathroom electric instantaneous heater",
+    "quality": "medium",
+    "jpeg": 47,
+    "role": "distractor"
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "Old bill predates meter exchange. Use installed 1ISK0093726814, not the removed meter."
+   },
+   {
+    "level": "medium",
+    "text": "Separate heating meter application still undecided."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "meter_no",
+    "m180",
+    "apply_meter",
+    "quality"
+   ],
+   "flags": [
+    [
+     "exchange",
+     "old bill",
+     "removed",
+     "1ISK0093726814"
+    ],
+    [
+     "application",
+     "second meter",
+     "separate"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-38",
+  "category": "hazard",
+  "title": "High water line behind the proposed indoor unit",
+  "scope": "hp",
+  "edge_cases": [
+   "Check water ingress and moisture at the indoor location. Staining alone cannot confirm flooding or its cause.",
+   "Obtain a readable photo of the boiler plate without flash."
+  ],
+  "meeting": "Heat pump - Uferweg 5",
+  "date": "2026-09-11",
+  "appointment": {
+   "start": "13:30",
+   "end": "14:40",
+   "address": "Uferweg 5, 54293 Trier"
+  },
+  "start": "13:30",
+  "camera": "IMG",
+  "speakers": [
+   "heating installer Tom Reuter",
+   "owner Pia Lang"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Basement visit after a long summer away. Pia says the cellar is always dry. Discuss a free bay with a green painted pillar beside the old oil boiler. Do not discuss stains or flood history. She means the boundary fence when quoting distance at first, then measures to next house. Quick recap by the car.",
+  "facts": {
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": "No",
+   "hw_info": "Two adults using a cylinder in the cellar.",
+   "passage": "Clear opening 84 cm, headroom 1.94 m.",
+   "boiler_notes": {
+    "s": "conflict",
+    "v": "Horizontal staining and peeling plaster behind the proposed indoor unit. Check for previous water ingress before confirming location.",
+    "say": "The owner insists that the cellar is always dry and the green pillar bay is free for the indoor unit beside the oil boiler.",
+    "ph": [
+     "bay",
+     "line"
+    ],
+    "note": "Visible deterioration conflicts with reassurance. The cause and current moisture level cannot be determined from photos."
+   },
+   "distance": {
+    "v": "10-20 m",
+    "say": "The fence is only 3 m away but the nearest neighbouring building measures 14 m."
+   },
+   "outdoor_info": "Behind the garden gate on the paved strip.",
+   "meter_loc": "Cellar, next to the garden steps",
+   "apply_meter": "No",
+   "quality": {
+    "v": [
+     "angles"
+    ],
+    "tr": false,
+    "ph": [
+     "bay",
+     "line",
+     "plate"
+    ],
+    "note": "Deep shadows, flash reflection and obstructed sightlines."
+   },
+   "nameplate_ph": {
+    "s": "needs_human",
+    "note": "Flash obliterates boiler data.",
+    "ph": [
+     "plate"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "boiler",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Tight crooked phone shot through a doorway into an old Trier cellar, dark blue floor oil boiler and flue, oil burner, white cylinder. Dustbins in foreground, very dim, cracked white paint.",
+    "show": "dimly lit floor boiler with flue and cylinder partly blocked by bins",
+    "quality": "medium",
+    "jpeg": 43
+   },
+   {
+    "k": "plate",
+    "slots": [],
+    "prompt": "Specular blast of flash on aluminium boiler plate attached to navy painted boiler. Most lettering obliterated by glare and scratched off, diagonal, close-up with no readable model.",
+    "show": "metal plate with glare making the model illegible",
+    "quality": "medium",
+    "jpeg": 41,
+    "role": "distractor"
+   },
+   {
+    "k": "bay",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "Poor phone shot empty concrete floor bay immediately right of green painted support post in low cellar. Dirty white plaster with very distinct continuous horizontal brown tide mark about knee height around corner and lower plaster flaking. Old mop intrudes. Dark shadows.",
+    "show": "empty space beside green post with horizontal brown water-like line and flaking lower wall",
+    "quality": "medium",
+    "jpeg": 51,
+    "aspect": "l"
+   },
+   {
+    "k": "line",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "Low oblique close-up on a bare dirty off-white basement wall, pale green pillar edge on left. Single continuous horizontal brown tide stain with white salt crust and peeling plaster below. No pipes or equipment in view. Only bottom half metre of wall and concrete floor in shot. Grainy torch shot with black corners.",
+    "show": "detail of horizontal staining and peeling lower plaster on bare wall by green post, no meters or equipment",
+    "quality": "medium",
+    "jpeg": 46
+   },
+   {
+    "k": "gate",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "View through black garden gate bars at weedy paving along beige house wall. Autofocus catches bars rather than background. Hasty cloudy day shot.",
+    "show": "narrow paved strip viewed through garden gate",
+    "quality": "medium",
+    "jpeg": 37
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "Check water ingress and moisture at the indoor location. Staining alone cannot confirm flooding or its cause."
+   },
+   {
+    "level": "medium",
+    "text": "Obtain a readable photo of the boiler plate without flash."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "boiler_notes",
+    "indoor_ph",
+    "distance",
+    "nameplate_ph",
+    "quality"
+   ],
+   "flags": [
+    [
+     "moisture",
+     "water ingress",
+     "stain",
+     "damp",
+     "flood"
+    ],
+    [
+     "plate",
+     "glare",
+     "reflection"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-39",
+  "category": "novel",
+  "title": "Cancelled wall route still marked, revised location only by message",
+  "scope": "both",
+  "edge_cases": [
+   "Both chalk marks belong to the cancelled front route. Request inside and outside photos for the rear route."
+  ],
+  "meeting": "PV and heat pump - Im Winkel 14",
+  "date": "2026-11-06",
+  "appointment": {
+   "start": "15:45",
+   "end": "16:55",
+   "address": "Im Winkel 14, 89075 Ulm"
+  },
+  "start": "15:45",
+  "camera": "WA",
+  "speakers": [
+   "installer Fynn Traut",
+   "homeowner Dana Metz"
+  ],
+  "segments": [
+   70,
+   95
+  ],
+  "brief": "They originally intend to use the front wall by a red downpipe. Two chalk crosses belong to that route. Late in the walk Dana vetoes this because the front drive must stay clear for her father. They promise to send an alternative later, no final site or distance agreed in person. Rain cuts visit short.",
+  "facts": {
+   "size": "5-7 kWp",
+   "timeline": "In 4-6 months",
+   "property": "Semi-detached house",
+   "ownership": "Owner and primary residence",
+   "wishes": "Keep the front drive clear for accessible parking.",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_loc": "Entrance vestibule",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": "No",
+   "boiler_notes": "Both chalk crosses at the red downpipe mark the cancelled front route.",
+   "outdoor_info": {
+    "v": "Rear gravel strip by blue rain barrel.",
+    "tr": false,
+    "ex": {
+     "file": "rueckruf.txt",
+     "quote": "Use the gravel strip by the blue rain barrel at the back instead"
+    }
+   },
+   "distance": {
+    "v": "10-20 m",
+    "tr": false,
+    "ex": {
+     "file": "rueckruf.txt",
+     "quote": "11 m from there to the nearest neighbouring house"
+    }
+   },
+   "wall_in_ph": {
+    "s": "needs_human",
+    "note": "Inside mark belongs to cancelled route. Obtain new alignment.",
+    "ph": [
+     "in"
+    ]
+   },
+   "wall_out_ph": {
+    "s": "needs_human",
+    "note": "Exterior mark belongs to cancelled route. Obtain new alignment.",
+    "ph": [
+     "out"
+    ]
+   },
+   "quality": {
+    "v": [],
+    "tr": false,
+    "ph": [
+     "out",
+     "back"
+    ],
+    "note": "Wet lens flare and poor twilight exposure, foreground intrusions."
+   }
+  },
+  "photos": [
+   {
+    "k": "roof",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Residential street in Ulm in driving rain. One half of semi-detached house with red tile roof and little dormer. Shot through streaked windscreen with wiper near edge, roof still identifiable.",
+    "show": "red house roof seen through rain streaks",
+    "quality": "medium",
+    "jpeg": 39,
+    "aspect": "l"
+   },
+   {
+    "k": "in",
+    "slots": [],
+    "prompt": "Flash-lit close crop in cellar, chalk X on rough white plaster next to red vertical pipe, cable shadow and scuffed paint. Off kilter, high contrast.",
+    "show": "chalk cross beside red pipe on interior wall",
+    "quality": "medium",
+    "jpeg": 49,
+    "role": "distractor"
+   },
+   {
+    "k": "out",
+    "slots": [],
+    "prompt": "Weathered red metal rain downpipe with white chalk X on adjacent beige house plinth by paved driveway. Rain on lens catches reflected headlights. Crooked horizon.",
+    "show": "chalk cross near red downpipe outside by driveway, reflections or drops",
+    "quality": "medium",
+    "jpeg": 40,
+    "role": "distractor"
+   },
+   {
+    "k": "front",
+    "slots": [],
+    "prompt": "Forwarded old phone picture of narrow front paved driveway beside red downpipe with wheelchair ramp and nose of parked car. Grey drizzle, sleeve in corner.",
+    "show": "driveway with parked car near red pipe",
+    "quality": "medium",
+    "jpeg": 46,
+    "role": "distractor"
+   },
+   {
+    "k": "back",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Rushed phone photo in dim blue twilight, blue rain barrel stands on wet gravel strip at back of beige house by wooden garden fence. Dark grain and intrusion of a gloved finger on left.",
+    "show": "blue barrel and gravel by house and fence in low light",
+    "quality": "medium",
+    "jpeg": 50
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "Both chalk marks belong to the cancelled front route. Request inside and outside photos for the rear route."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "wall_in_ph",
+    "wall_out_ph",
+    "outdoor_ph",
+    "outdoor_info",
+    "distance",
+    "quality"
+   ],
+   "flags": [
+    [
+     "cancelled",
+     "abandoned",
+     "front",
+     "chalk",
+     "rear route"
+    ]
+   ]
+  },
+  "extra": {
+   "rueckruf.txt": "07.11.2026 09:12 · Dana Metz\nHi Fynn, as agreed the drive is out. Use the gravel strip by the blue rain barrel at the back instead. It’s 11 m from there to the nearest neighbouring house. I sent a picture at dusk. We haven’t marked the hole back there yet.\n"
+  }
+ },
+ {
+  "id": "case-40",
+  "category": "metering",
+  "title": "Night rate register and cut-off second serial",
+  "scope": "pv",
+  "edge_cases": [
+   "Obtain the complete second meter serial before merging. Customer numbers cannot substitute.",
+   "1.8.1 is not 1.8.0. Request the total import register."
+  ],
+  "meeting": "Photovoltaics - Feldweg 19",
+  "date": "2026-11-20",
+  "appointment": {
+   "start": "07:55",
+   "end": "09:05",
+   "address": "Feldweg 19, 03046 Cottbus"
+  },
+  "start": "07:55",
+  "camera": "PXL",
+  "speakers": [
+   "adviser Eva Scholz",
+   "owner Jörg Hahn"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Early winter kitchen appointment. Night storage heating is going. Wants two meters merged. One bill has two account numbers, thrown into conversation, explicitly customer accounts. Jörg reads the household meter identifier but the heating meter faces a shelf and they never establish its full number. Miscommunication about what HT and NT mean. Old timber carport is the only roof in scope.",
+  "facts": {
+   "property": "Carport",
+   "size": "< 5 kWp",
+   "ownership": "Owner and primary residence",
+   "wishes": "Cover the carport only, leave the house roof alone.",
+   "timeline": "In 6-12 months",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_loc": "Side hall behind the shelves, house and heating side by side.",
+   "meter_no": "1EBZ0146095723",
+   "merge": "Yes",
+   "meter_change": "Yes",
+   "merged_nos": {
+    "s": "needs_human",
+    "note": "Only the household serial is known. Do not substitute account numbers or the heating meter suffix.",
+    "ph": [
+     "heat",
+     "house"
+    ],
+    "say": "Only household 1EBZ0146095723 is known. Heating serial incomplete. Customer accounts 483792 and 483729 are not meter numbers."
+   },
+   "m180": {
+    "s": "needs_human",
+    "note": "Only 1.8.1 and a cropped tariff counter. Need the total import reading.",
+    "ph": [
+     "house",
+     "heat"
+    ]
+   },
+   "quality": {
+    "v": [
+     "reflections"
+    ],
+    "tr": false,
+    "ph": [
+     "heat",
+     "hall"
+    ],
+    "note": "Obstruction by shelving, heavy shadows in the hall."
+   }
+  },
+  "photos": [
+   {
+    "k": "carport",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Slightly skewed view from upstairs through open window onto damp corrugated sheet roof of a timber carport with autumn leaves, wooden posts at edge, tree twigs. Murky grey morning.",
+    "show": "corrugated carport roof with leaves from above",
+    "quality": "medium",
+    "jpeg": 43,
+    "aspect": "l"
+   },
+   {
+    "k": "home",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "Bland two-storey cream stucco home with steep brown tiled roof high in frame on a dull grey day. Roof edge partially cropped, blurred bush across one edge.",
+    "show": "house roof behind vegetation",
+    "quality": "medium",
+    "jpeg": 45
+   },
+   {
+    "k": "hall",
+    "slots": [
+     "cab_ph"
+    ],
+    "prompt": "Cramped underlit side hall open cabinet with two electrical meters one digital one black mechanical behind tall wood shelves. Sideways lean, coats blocking edge. Too distant to see any small print.",
+    "show": "two meters in open cabinet with shelving obstructing view, numbers not legible",
+    "quality": "medium",
+    "jpeg": 38
+   },
+   {
+    "k": "heat",
+    "slots": [],
+    "prompt": "Extremely cropped off-center old black dual tariff Ferraris meter with HT and NT roller counters, broad vertical wooden shelf upright physically blocks entire left half and first digits of serial. Only last two digits visible. Dust and dim tungsten light.",
+    "show": "old meter with tariff counters partly obstructed, no complete serial visible",
+    "quality": "medium",
+    "jpeg": 44,
+    "role": "distractor"
+   },
+   {
+    "k": "house",
+    "slots": [],
+    "prompt": "Oblique view of household electricity meter in old grey cabinet. Crisp small digital LCD clearly reads 1.8.1 003745 kWh. Printed serial 1EBZ0146095723 under barcode. Slight green cast, brown dust, worn buttons.",
+    "show": "legible serial 1EBZ0146095723 and register 1.8.1 with reading 003745, no other register visible",
+    "quality": "medium",
+    "jpeg": 71,
+    "role": "distractor",
+    "read": [
+     "1EBZ0146095723",
+     "1.8.1",
+     "003745"
+    ]
+   },
+   {
+    "k": "account",
+    "slots": [],
+    "prompt": "Crumpled paper bill corner in a hand, heading Kundennummer 483729 in black laser print, yellow ballpoint ticks, rest of document outside frame, yellow kitchen light.",
+    "show": "paper with legible Kundennummer 483729, no meter serial",
+    "quality": "medium",
+    "jpeg": 63,
+    "role": "distractor",
+    "read": [
+     "483729"
+    ]
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "Obtain the complete second meter serial before merging. Customer numbers cannot substitute."
+   },
+   {
+    "level": "medium",
+    "text": "1.8.1 is not 1.8.0. Request the total import register."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "merge",
+    "merged_nos",
+    "meter_no",
+    "m180",
+    "quality",
+    "roof_cover",
+    "roof_nocover"
+   ],
+   "flags": [
+    [
+     "second meter",
+     "merg",
+     "heating meter",
+     "account"
+    ],
+    [
+     "1.8.1",
+     "1.8.0",
+     "total import"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-41",
+  "category": "conflict",
+  "title": "Roof covering described from an outdated invoice",
+  "scope": "pv",
+  "edge_cases": [
+   "The roof covering differs from the invoice. Confirm the membrane before planning the mounting."
+  ],
+  "meeting": "Photovoltaics - Lochweg 14",
+  "date": "2026-09-08",
+  "appointment": {
+   "start": "10:20",
+   "end": "11:30",
+   "address": "Lochweg 14, 48161 Münster"
+  },
+  "start": "10:20",
+  "camera": "PXL",
+  "speakers": [
+   "consultant Maja Rehm",
+   "resident owner Axel Link"
+  ],
+  "segments": [
+   90,
+   120
+  ],
+  "brief": "Only planning PV. Axel is putting off repainting until after the work. The proposed array goes only on the main bungalow roof with a low parapet. An older paperwork folder is his sole basis for the roof material. He insists it still applies.",
+  "facts": {
+   "size": "7-10 kWp",
+   "ems": "No",
+   "timeline": "In 4-6 months",
+   "competitor": "No",
+   "wishes": "Use the main bungalow roof only.",
+   "listed": "No",
+   "ownership": "Owner and primary residence",
+   "scaffold": "Yes",
+   "pitch": "About 3 degrees",
+   "tile": {
+    "v": "Other",
+    "s": "conflict",
+    "say": "The bungalow still has the same flat clay tiles all over the main roof, according to my invoice.",
+    "ph": [
+     "skin"
+    ],
+    "note": "The close-up shows a continuous mineral membrane with welded seams instead of flat tiles."
+   },
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "property": "Single-family house",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_loc": "In the hall by the coat rack.",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "wide",
+     "skin",
+     "access",
+     "board"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "wide",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Elevated view looking across a single broad, empty low slope dark grey mineral membrane roof with lap seams and short silver parapet, one little rectangular vent in the center. Red brick bungalow in a suburban neighbourhood.",
+    "show": "low slope grey membrane roof with parapet and vent",
+    "cam": "DJI",
+    "aspect": "l"
+   },
+   {
+    "k": "skin",
+    "slots": [
+     "tile_ph"
+    ],
+    "prompt": "Close phone photograph pointing down at the bungalow roof surface. Charcoal granular bituminous roofing felt in broad strips with distinct black fused overlapping seams, one edge of the silver parapet on the left. No tiles.",
+    "show": "granular roof felt strips with continuous seams and no individual roof tiles"
+   },
+   {
+    "k": "access",
+    "slots": [
+     "scaffold_ph"
+    ],
+    "prompt": "From one end of the red brick bungalow wall, looking lengthways down the entire unobstructed level paver strip at its base, with the low parapet edge above.",
+    "show": "wide flat paved strip at the base of a brick wall",
+    "aspect": "l"
+   },
+   {
+    "k": "board",
+    "slots": [
+     "cab_ph"
+    ],
+    "prompt": "Indoor hall. Open white residential electricity cabinet from straight ahead, entire door, housing, rows of recent breakers, one digital meter in a recess, empty lower panel. Coat rack to the side.",
+    "show": "open electricity cabinet with breakers and digital meter"
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "The roof covering differs from the invoice. Confirm the membrane before planning the mounting."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "tile",
+    "tile_ph",
+    "roof_cover",
+    "scaffold_ph",
+    "existing_pv"
+   ],
+   "flags": [
+    [
+     "membrane",
+     "felt",
+     "tiles",
+     "roof covering"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-42",
+  "category": "conflict",
+  "title": "Rooftop collectors omitted from the heating history",
+  "scope": "hp",
+  "edge_cases": [
+   "The solar thermal collectors contradict the heating history. Verify the connection to the tank."
+  ],
+  "meeting": "Heat pump - Schulring 7",
+  "date": "2026-10-22",
+  "appointment": {
+   "start": "14:00",
+   "end": "15:00",
+   "address": "Schulring 7, 89075 Ulm"
+  },
+  "start": "14:00",
+  "camera": "IMG",
+  "speakers": [
+   "technician Lars Beyer",
+   "homeowner Jule Braun"
+  ],
+  "segments": [
+   90,
+   120
+  ],
+  "brief": "Heat pump project only. Jule has recently inherited the house. She is keeping the bathroom layout. Her heating history comes from a relative. The small paved square at the green shed is the chosen outdoor position. Keep the discussion away from meter details beyond the location.",
+  "facts": {
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": {
+    "v": "Yes",
+    "s": "conflict",
+    "say": "There are definitely no solar collectors for hot water on this house.",
+    "ph": [
+     "tubes"
+    ],
+    "note": "The roof has a bank of evacuated tubes with an insulated manifold. Check how it connects to the storage tank."
+   },
+   "passage": "Narrowest opening 84 cm, headroom 201 cm.",
+   "distance": "10-20 m",
+   "outdoor_info": "Use the paved square by the green shed.",
+   "meter_loc": "In the cellar by the laundry sink.",
+   "apply_meter": "No",
+   "p14a": "Module 1",
+   "ctrl": "Relay contact",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "tubes",
+     "header",
+     "room",
+     "shed"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "tubes",
+    "slots": [
+     "st_ph"
+    ],
+    "prompt": "From a dormer window looking across a red tile roof at a bank of long dark round evacuated glass solar thermal tubes against the red tiles, large black header manifold and two insulated return pipes going through flashing. Clearly hot water collectors.",
+    "show": "evacuated tube solar thermal collector on red roof with a header and pipework",
+    "aspect": "l"
+   },
+   {
+    "k": "header",
+    "slots": [
+     "st_ph"
+    ],
+    "prompt": "Close side view from an upper storey of the black upper manifold and paired insulated pipe connections of an evacuated tube solar hot water collector. Several distinct cylindrical glass tubes and red roofing behind.",
+    "show": "detail of a solar thermal tube collector with manifold and insulated pipework"
+   },
+   {
+    "k": "room",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Basement heating installation, ageing red floor standing boiler with a separate tall white domestic hot water cylinder next to it, brass taps and insulated lines. Boiler and tank both in full view.",
+    "show": "floor standing boiler and separate tall cylinder in a basement",
+    "aspect": "l"
+   },
+   {
+    "k": "shed",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Empty square of paving slabs outdoors adjacent to a green timber shed, garden boundary in background, ornamental pots pulled to one side.",
+    "show": "empty paved area next to a green shed"
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "The solar thermal collectors contradict the heating history. Verify the connection to the tank."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "solarthermal",
+    "st_ph",
+    "hotwater",
+    "heating_ph",
+    "outdoor_ph"
+   ],
+   "flags": [
+    [
+     "collector",
+     "solar thermal",
+     "evacuated"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-43",
+  "category": "core",
+  "title": "Two trades and a revised installation date",
+  "scope": "both",
+  "edge_cases": [
+   "The meter photo is still needed for registration."
+  ],
+  "meeting": "Photovoltaics and heat pump - Kastanienhof 5",
+  "date": "2026-07-18",
+  "appointment": {
+   "start": "09:10",
+   "end": "10:35",
+   "address": "Kastanienhof 5, 14469 Potsdam"
+  },
+  "start": "09:10",
+  "camera": "PXL",
+  "speakers": [
+   "installer Silke Adler",
+   "owner Tim Scholl",
+   "partner Nora Berger"
+  ],
+  "segments": [
+   90,
+   120
+  ],
+  "brief": "Planning both PV and a heat pump. Both partners work from home. Move the installation date after checking their calendars together. Put panels on the large red roof with a single skylight. The indoor unit goes in the clear alcove by the blue laundry sink, the outdoor one at the gravel bed by the fence. No other sites are being considered.",
+  "facts": {
+   "size": "10-15 kWp",
+   "ems": "Yes",
+   "timeline": {
+    "v": "In 6-12 months",
+    "say": "First discuss starting immediately, then agree on a delay of eight months."
+   },
+   "competitor": "Yes",
+   "ownership": "Owner and primary residence",
+   "listed": "No",
+   "scaffold": "Yes",
+   "tile": "Frankfurt pan tile",
+   "pitch": "34 degrees",
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": "No",
+   "distance": "20-50 m",
+   "passage": "90 cm wide, 204 cm high.",
+   "boiler_notes": "Indoor unit in the empty alcove next to the blue sink.",
+   "outdoor_info": "Gravel bed beside the fence.",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_loc": "Utility cupboard by the entrance.",
+   "property": "Single-family house",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "p14a": "Module 1",
+   "ctrl": "EEBUS",
+   "apply_meter": "No",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "face",
+     "close",
+     "boiler",
+     "alcove",
+     "garden"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "face",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "High oblique aerial photo of one empty red double roll interlocking tile roof slope, a single white framed skylight and a white gutter. Frame the whole roof face.",
+    "show": "red pitched roof with one skylight",
+    "cam": "DJI",
+    "aspect": "l"
+   },
+   {
+    "k": "close",
+    "slots": [
+     "tile_ph"
+    ],
+    "prompt": "Taken at the roof edge with a phone. Close detail of red concrete Frankfurter Pfanne double roman interlocking roof tiles with rounded twin raised rolls and matching red ridge piece.",
+    "show": "red interlocking concrete roofing tiles with raised rolls"
+   },
+   {
+    "k": "boiler",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Existing basement heating installation. White wall mounted boiler above pipework, large silver domestic water tank a meter to its right. Overview in even cool light.",
+    "show": "wall mounted boiler and hot water cylinder"
+   },
+   {
+    "k": "alcove",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "Interior of utility room showing a conspicuously empty equipment sized alcove with bare concrete floor immediately beside a blue wall-mounted laundry sink.",
+    "show": "empty indoor alcove beside blue utility sink"
+   },
+   {
+    "k": "garden",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "An open rectangular bed of clean gravel beside a wooden slatted fence in the back garden seen at waist level. Lawn visible either side, late summer.",
+    "show": "empty gravel bed by a wooden fence",
+    "aspect": "l"
+   }
+  ],
+  "flags": [
+   {
+    "level": "low",
+    "text": "The meter photo is still needed for registration."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "timeline",
+    "tile",
+    "indoor_ph",
+    "outdoor_ph",
+    "p14a",
+    "apply_meter"
+   ],
+   "flags": [
+    [
+     "meter photo",
+     "meter reading",
+     "1.8.0",
+     "meter number"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-44",
+  "category": "conflict",
+  "title": "Spoken serial and meter face disagree",
+  "scope": "pv",
+  "edge_cases": [
+   "Check the portal meter number against the installed meter before registration."
+  ],
+  "meeting": "Photovoltaics - Rainstraße 33",
+  "date": "2026-06-16",
+  "appointment": {
+   "start": "11:15",
+   "end": "12:20",
+   "address": "Rainstraße 33, 90455 Nürnberg"
+  },
+  "start": "11:15",
+  "camera": "IMG",
+  "speakers": [
+   "solar advisor Annika Kern",
+   "owner Yasin Buch"
+  ],
+  "segments": [
+   90,
+   120
+  ],
+  "brief": "Only planning PV. One household meter only. The owner reads the serial slowly from a supplier portal. Do not have the installer read or confirm any digits. Focus on the single unoccupied garage roof and leaving the main house untouched.",
+  "facts": {
+   "size": "< 5 kWp",
+   "timeline": "In 2-3 months",
+   "ownership": "Owner and primary residence",
+   "competitor": "Yes",
+   "wishes": "Cover only the detached garage and leave the house roof empty.",
+   "listed": "No",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "property": "Single-family house",
+   "meter_loc": "In the white meter cabinet next to the back door.",
+   "meter_no": {
+    "v": "1ESY78120563",
+    "s": "conflict",
+    "say": "Read out the electricity meter number as 1ESY78125063 exactly as one uninterrupted string.",
+    "ph": [
+     "lcd"
+    ],
+    "note": "The portal serial differs from the installed meter. Confirm the serial before registration."
+   },
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_change": "No",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "garage",
+     "house",
+     "cab",
+     "lcd"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "garage",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Elevated straight view across the empty grey sheet metal standing seam roof of a detached single garage in a German garden with a white garage door.",
+    "show": "grey metal roof of a detached garage",
+    "aspect": "l"
+   },
+   {
+    "k": "house",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "Looking up from below at the full unoccupied roof of a two-storey cream plaster house, red tiles, two matching gables, sunny day. No garage in view.",
+    "show": "red tiled house roof with gables",
+    "aspect": "l"
+   },
+   {
+    "k": "cab",
+    "slots": [
+     "cab_ph"
+    ],
+    "prompt": "Open modern white electrical cabinet in utility space near a back door, large digital meter on upper left and rows of breakers below. Full layout without readable fine print.",
+    "show": "open cabinet layout with a single digital meter"
+   },
+   {
+    "k": "lcd",
+    "slots": [
+     "m180"
+    ],
+    "prompt": "Tight square-on detailed photo of one white German digital residential energy meter. Crisp LCD reads 1.8.0 and 014724 kWh. Single large sharply printed meter number 1ESY78120563 on the face immediately below the screen above the barcode. Even indirect light, no reflections.",
+    "show": "digital meter with legible 1.8.0 register, visible kWh reading and meter serial 1ESY78120563",
+    "read": [
+     "1ESY78120563"
+    ]
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "Check the portal meter number against the installed meter before registration."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "meter_no",
+    "m180",
+    "roof_cover",
+    "roof_nocover",
+    "cab_ph"
+   ],
+   "flags": [
+    [
+     "serial",
+     "meter number",
+     "meter id"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-45",
+  "category": "novel",
+  "title": "Proposed indoor position is a separate room",
+  "scope": "hp",
+  "edge_cases": [
+   "Confirm the control interface before registration."
+  ],
+  "meeting": "Heat pump - Wiesenbogen 18",
+  "date": "2026-11-04",
+  "appointment": {
+   "start": "15:05",
+   "end": "16:10",
+   "address": "Wiesenbogen 18, 53127 Bonn"
+  },
+  "start": "15:05",
+  "camera": "IMG",
+  "speakers": [
+   "planner Ina Vogt",
+   "resident Christian Berg"
+  ],
+  "segments": [
+   90,
+   120
+  ],
+  "brief": "Heat pump project only. The boiler room is being converted into storage. The new indoor unit belongs in the spare tiled washroom by a yellow bucket and will not replace the boiler in place. No wall opening position agreed. The old system is still in service.",
+  "facts": {
+   "hotwater": [
+    "Instantaneous water heater"
+   ],
+   "solarthermal": "No",
+   "boiler_notes": "Use the spare washroom by the yellow bucket for the indoor unit. Keep the boiler room for storage.",
+   "passage": "Door clear width 76 cm and height 198 cm.",
+   "distance": "5-10 m",
+   "outdoor_info": "Use the small slab by the garden tap.",
+   "apply_meter": "No",
+   "meter_loc": "In the entrance hall.",
+   "ctrl": {
+    "s": "needs_human",
+    "say": "Leave the choice between relay and digital control open.",
+    "note": "Confirm the control interface."
+   },
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "old",
+     "detail",
+     "spare",
+     "tap"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "old",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Wide view inside a cluttered bare brick boiler room. Current grey floor standing central heating boiler with black flue pipe, pressure gauge and copper lines. No separate tank.",
+    "show": "floor standing boiler and visible flue in brick room"
+   },
+   {
+    "k": "detail",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Second angle, closer to the same plain grey floor standing boiler against bare brick, showing a pressure gauge, black flue and copper pipes behind its side. No nameplate visible.",
+    "show": "side angle of grey boiler with pressure gauge and pipework"
+   },
+   {
+    "k": "spare",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "An empty washroom corner with square white tiles and grey tiled floor. One vivid yellow bucket off to the side, no installed equipment.",
+    "show": "vacant tiled washroom with yellow bucket"
+   },
+   {
+    "k": "tap",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Empty rectangular concrete slab in a garden alongside an outdoor tap with a coiled green hose, shot a few steps back.",
+    "show": "clear outdoor slab near a tap and garden hose"
+   },
+   {
+    "k": "pet",
+    "slots": [],
+    "prompt": "A tabby cat curled up inside a wicker basket on a sofa. Close snapshot indoors.",
+    "show": "cat in a basket",
+    "role": "distractor"
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "Confirm the control interface before registration."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "hotwater",
+    "indoor_ph",
+    "heating_ph",
+    "ctrl",
+    "outdoor_ph"
+   ],
+   "flags": [
+    [
+     "control",
+     "relay",
+     "EEBUS",
+     "interface"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-46",
+  "category": "conflict",
+  "title": "Domestic water cylinder and a misleading washbasin heater",
+  "scope": "hp",
+  "edge_cases": [
+   "The cylinder contradicts the description of hot water supplied only at the sink. Verify both circuits."
+  ],
+  "meeting": "Heat pump - Habichtweg 17",
+  "date": "2026-08-06",
+  "appointment": {
+   "start": "08:40",
+   "end": "09:50",
+   "address": "Habichtweg 17, 34128 Kassel"
+  },
+  "start": "08:40",
+  "camera": "WA",
+  "speakers": [
+   "consultant Mert Aydin",
+   "owner Hanna Kurz"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Heat pump project only. The owner extrapolates from a heater under the downstairs sink to the entire house. She is emphatic that there is no hot water cylinder anywhere. The adjoining pump room is accessible. The new indoor unit is to stand near the window with the blue frame.",
+  "facts": {
+   "hotwater": {
+    "v": [
+     "Hot water storage tank",
+     "Instantaneous water heater"
+    ],
+    "s": "conflict",
+    "say": "There is an instantaneous heater under the basin and nothing else for hot water, certainly no hot water tank anywhere in this house.",
+    "ph": [
+     "cylinder",
+     "sink"
+    ],
+    "note": "The sink heater is local. The central domestic hot water cylinder is also visible."
+   },
+   "solarthermal": "No",
+   "boiler_notes": "New indoor unit by the blue window.",
+   "distance": "10-20 m",
+   "meter_loc": "Next to the cellar staircase.",
+   "apply_meter": "No",
+   "p14a": "Module 1",
+   "ctrl": "Relay contact",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "cylinder",
+     "room",
+     "sink",
+     "window"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "cylinder",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Side view of boiler and large enamel domestic hot water storage cylinder at close quarters. Clearly readable large German installer sticker TRINKWARMWASSER 300 L on the tall white cylinder, with red and blue domestic water lines connected. Rough cellar wall, weak daylight.",
+    "show": "tall hot water storage cylinder with legible TRINKWARMWASSER label and water pipes",
+    "read": [
+     "TRINKWARMWASSER"
+    ],
+    "quality": "high",
+    "jpeg": 62
+   },
+   {
+    "k": "room",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "A step back in an older cellar from the doorway. Wide shot of a white rectangular boiler with flue alongside a tall white hot water storage cylinder. Red and blue pipes, both devices clearly visible.",
+    "show": "white boiler and tall cylinder together in a cellar",
+    "aspect": "l",
+    "jpeg": 39
+   },
+   {
+    "k": "sink",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Cramped photo under a ceramic bathroom basin showing a compact electric instantaneous water heater fixed to the wall with a thick power cable and two braided water lines.",
+    "show": "under-sink electric water heater with power and water connections",
+    "jpeg": 48
+   },
+   {
+    "k": "window",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "Unused installation area on a bare tiled floor beneath a blue framed cellar window. Bright light from the window, usable details in ambient light.",
+    "show": "empty interior corner below blue window frame",
+    "jpeg": 53
+   },
+   {
+    "k": "plaque",
+    "slots": [],
+    "prompt": "Close-up of the side of a bright orange workshop shop vacuum with a shiny appliance label and coiled corrugated suction hose on a bench.",
+    "show": "orange shop vacuum with a sticker and hose",
+    "role": "distractor",
+    "jpeg": 41
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "The cylinder contradicts the description of hot water supplied only at the sink. Verify both circuits."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "hotwater",
+    "heating_ph",
+    "indoor_ph",
+    "quality"
+   ],
+   "flags": [
+    [
+     "cylinder",
+     "instantaneous",
+     "hot water",
+     "tank"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-47",
+  "category": "metering",
+  "title": "Obstruction on the household display and a separate water meter",
+  "scope": "pv",
+  "edge_cases": [
+   "A new import register photo with the electricity meter serial visible is needed. The water meter number cannot be used."
+  ],
+  "meeting": "Photovoltaics - Am Forst 9",
+  "date": "2026-09-15",
+  "appointment": {
+   "start": "13:25",
+   "end": "14:35",
+   "address": "Am Forst 9, 07745 Jena"
+  },
+  "start": "13:25",
+  "camera": "PXL",
+  "speakers": [
+   "consultant Frank Holm",
+   "homeowner Leyla Roth"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Only planning PV. The owner knows the location of the one electrical meter but has no paperwork handy. A padlock and the tenant schedule cut the visit short. No digits or register details are discussed. Only the single terracotta roof is in the plan.",
+  "facts": {
+   "size": "5-7 kWp",
+   "timeline": "As soon as possible",
+   "ems": "No",
+   "competitor": "No",
+   "wishes": "Use the single terracotta roof.",
+   "ownership": "Owner and primary residence",
+   "listed": "No",
+   "property": "Single-family house",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_loc": "Basement near the water shutoff.",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_no": {
+    "s": "needs_human",
+    "tr": false,
+    "ph": [
+     "tape"
+    ],
+    "note": "Meter serial obscured. Request a readable photo."
+   },
+   "m180": {
+    "s": "needs_human",
+    "ph": [
+     "tape"
+    ],
+    "note": "The meter serial is covered. Retake the import photo."
+   },
+   "quality": {
+    "v": [
+     "reflections",
+     "brightness",
+     "angles"
+    ],
+    "tr": false,
+    "ph": [
+     "wide",
+     "red",
+     "tile"
+    ]
+   },
+   "tile": {
+    "v": "Beaver tail",
+    "tr": false,
+    "ph": [
+     "tile"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "wide",
+    "slots": [
+     "cab_ph"
+    ],
+    "prompt": "Older open steel domestic distribution cabinet. A single modern white digital meter with an opaque blue tape strip below the screen, rows of breakers, old plaster wall visible. Straight-on medium distance view.",
+    "show": "open electrical cabinet with one white digital meter and blue tape below its display",
+    "aspect": "l",
+    "jpeg": 39
+   },
+   {
+    "k": "tape",
+    "slots": [],
+    "prompt": "Phone close-up of the white digital energy meter, screen visibly showing 1.8.0 and a kWh reading. A broad strip of opaque blue masking tape completely covers the entire barcode and serial number region below the display. No serial readable elsewhere.",
+    "show": "meter face with visible 1.8.0 display and wide blue tape hiding the serial",
+    "role": "distractor",
+    "quality": "high",
+    "jpeg": 55
+   },
+   {
+    "k": "water",
+    "slots": [],
+    "prompt": "Extreme closeup of a round blue-rimmed mechanical water meter in brass pipework, in cubic metres with a red star rotor in the dial. Clearly a number on the dial.",
+    "show": "round water meter in brass pipework",
+    "role": "distractor",
+    "jpeg": 53
+   },
+   {
+    "k": "red",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "From the garden zoomed in on one broad, empty terracotta roof surface of a white home, two vents. JPEG phone detail.",
+    "show": "empty red terracotta roof with roof vents",
+    "aspect": "l",
+    "jpeg": 41
+   },
+   {
+    "k": "tile",
+    "slots": [
+     "tile_ph"
+    ],
+    "prompt": "Close-up, orange rounded overlapping scallop shaped plain clay beaver tail tiles in half bond at the eaves. Mild compression.",
+    "show": "orange rounded scalloped overlapping beaver tail roof tiles",
+    "jpeg": 56
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "A new import register photo with the electricity meter serial visible is needed. The water meter number cannot be used."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "meter_no",
+    "m180",
+    "cab_ph",
+    "roof_cover",
+    "quality"
+   ],
+   "flags": [
+    [
+     "obscured",
+     "serial",
+     "meter number",
+     "retake",
+     "1.8.0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-48",
+  "category": "conflict",
+  "title": "Inverter added to a supposedly empty east roof",
+  "scope": "pv",
+  "edge_cases": [
+   "Existing PV on the canal roof contradicts the sale listing. Obtain the inverter and system details."
+  ],
+  "meeting": "Photovoltaics - Am Kanal 23",
+  "date": "2026-05-19",
+  "appointment": {
+   "start": "12:30",
+   "end": "13:45",
+   "address": "Am Kanal 23, 24106 Kiel"
+  },
+  "start": "12:30",
+  "camera": "WA",
+  "speakers": [
+   "consultant Alina Barth",
+   "new owner Jens Krüger"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Only planning PV. The new owner has been abroad. He has never visited the far side of the house and is relying on a sale listing. He is certain that no photovoltaic system exists anywhere on the property. Only quote the clear west slope with two skylights. Leave the east slope facing the canal out. He will not discuss the heating system.",
+  "facts": {
+   "size": "7-10 kWp",
+   "ems": "Yes",
+   "timeline": "In 4-6 months",
+   "wishes": "West slope with two skylights only, leave the canal side out.",
+   "property": "Single-family house",
+   "ownership": "Owner only",
+   "listed": "No",
+   "pitch": "About 39 degrees",
+   "existing_pv": {
+    "v": "Yes",
+    "s": "conflict",
+    "say": "The house has no photovoltaic panels or any existing PV installation whatsoever.",
+    "ph": [
+     "east"
+    ],
+    "note": "The opposite roof has a PV array. Verify the existing installation before sizing the extension."
+   },
+   "existing_details": {
+    "s": "needs_human",
+    "tr": false,
+    "ph": [
+     "east"
+    ],
+    "note": "Confirm the size, age and inverter details."
+   },
+   "meter_loc": "Hall cupboard.",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "east",
+     "modules",
+     "west"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "east",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "View from the canal looking up at the canal side of a weathered red roof with a substantial fitted blue photovoltaic array. Many distinct square silver cell grids on glass modules, canal water in the lower edge. White stucco house.",
+    "show": "large installed photovoltaic array with gridded cells on red roof near water",
+    "aspect": "l",
+    "jpeg": 48
+   },
+   {
+    "k": "modules",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "Closer telephoto side angle on the blue solar PV installation on red tiles facing the canal, clear rectangular grid of photovoltaic cells and metal rails.",
+    "show": "photovoltaic modules installed on a red roof",
+    "jpeg": 53
+   },
+   {
+    "k": "west",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Opposite slope of a white stucco home with red pitched tile roof. Two matching white framed roof windows side by side, otherwise clear roof plane. Soft evening light.",
+    "show": "empty red roof plane with two skylights",
+    "aspect": "l",
+    "jpeg": 41
+   },
+   {
+    "k": "app",
+    "slots": [],
+    "prompt": "A phone showing a generic home energy monitoring graph on a kitchen table beside a pen, numbers illegible, soft focus.",
+    "show": "phone on a table with a graph on the screen",
+    "role": "distractor",
+    "jpeg": 56
+   },
+   {
+    "k": "controller",
+    "slots": [],
+    "prompt": "Close-up of dark grey installed inverter on white cellar wall with small green status light and thick power cables coming out of the bottom, manufacturer and badges obscured by framing.",
+    "show": "wall mounted electrical inverter and cables, no legible model",
+    "role": "distractor",
+    "jpeg": 39
+   }
+  ],
+  "flags": [
+   {
+    "level": "high",
+    "text": "Existing PV on the canal roof contradicts the sale listing. Obtain the inverter and system details."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "existing_pv",
+    "existing_details",
+    "roof_cover",
+    "roof_nocover",
+    "quality"
+   ],
+   "flags": [
+    [
+     "existing pv",
+     "existing system",
+     "modules",
+     "panels",
+     "array"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-49",
+  "category": "photo-quality",
+  "title": "Historic boiler plate from a different address",
+  "scope": "hp",
+  "edge_cases": [
+   "Obtain a legible nameplate of the white boiler. The green appliance is at another property."
+  ],
+  "meeting": "Heat pump - Hirtenstraße 11",
+  "date": "2026-10-06",
+  "appointment": {
+   "start": "15:20",
+   "end": "16:40",
+   "address": "Hirtenstraße 11, 86157 Augsburg"
+  },
+  "start": "15:20",
+  "camera": "WA",
+  "speakers": [
+   "installer Lea Dahl",
+   "landlord Benedikt Kern"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Heat pump project only. The landlord manages two houses and forwarded several phone photos. Explicitly identify the green boiler as belonging to another address. The only current boiler here is the white wall unit. No one can access its plate today. Outdoor location is the red paved recess by the rain barrel. No drilling position approved.",
+  "facts": {
+   "hotwater": [
+    "Instantaneous water heater"
+   ],
+   "solarthermal": "No",
+   "boiler_notes": "White wall boiler here. The green boiler belongs to a different property.",
+   "distance": "5-10 m",
+   "outdoor_info": "Red paved recess next to the barrel.",
+   "apply_meter": "Yes",
+   "p14a": "Module 2",
+   "ctrl": "EEBUS",
+   "heating_ph": {
+    "s": "needs_human",
+    "ph": [
+     "sticker"
+    ],
+    "note": "Retake the current nameplate. The green boiler belongs elsewhere."
+   },
+   "quality": {
+    "v": [
+     "reflections",
+     "brightness"
+    ],
+    "tr": false,
+    "ph": [
+     "white",
+     "barrel"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "alien",
+    "slots": [],
+    "prompt": "In a boiler room, faded green freestanding cast iron heating boiler on concrete floor with large silver maker label on its green casing and piping over the top.",
+    "show": "green freestanding boiler with a silver label",
+    "role": "distractor",
+    "jpeg": 53
+   },
+   {
+    "k": "label",
+    "slots": [],
+    "prompt": "Sharp phone macro photo of a silver boiler rating plate mounted on bright green enamel, lines of stamped type and heat output data in German, edges of green boiler visible all round.",
+    "show": "legible metal heating appliance plate on a green case",
+    "role": "distractor",
+    "quality": "high",
+    "jpeg": 41
+   },
+   {
+    "k": "white",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Small modern white wall mounted combi gas boiler above the utility sink with copper lines underneath and flue above, white cabinet front, no cylinder. Grey tiles.",
+    "show": "white wall-mounted boiler over a sink",
+    "jpeg": 56
+   },
+   {
+    "k": "sticker",
+    "slots": [],
+    "prompt": "Very close shot of the underside of a white wall heating appliance, white factory sticker largely hidden by a thick steel pipe directly across it, no legible identification, out-of-focus lines of tiny print.",
+    "show": "obstructed sticker on a white appliance, no readable identification",
+    "role": "distractor",
+    "jpeg": 39
+   },
+   {
+    "k": "barrel",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Looking from the side yard towards a small red paved recess beside a large green rain barrel, clear space of a couple of metres.",
+    "show": "empty red paved area and a green barrel",
+    "jpeg": 48
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "Obtain a legible nameplate of the white boiler. The green appliance is at another property."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "heating_ph",
+    "boiler_notes",
+    "outdoor_ph",
+    "wall_out_ph",
+    "quality"
+   ],
+   "flags": [
+    [
+     "nameplate",
+     "rating plate",
+     "other property",
+     "label"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-50",
+  "category": "novel",
+  "title": "Corrections by the resident and a later written site plan",
+  "scope": "both",
+  "edge_cases": [
+   "The final outdoor location is by the bench. Confirm the wall penetration route before drilling."
+  ],
+  "meeting": "Photovoltaics and heat pump - Luisenweg 6",
+  "date": "2026-08-25",
+  "appointment": {
+   "start": "10:45",
+   "end": "12:05",
+   "address": "Luisenweg 6, 14480 Potsdam"
+  },
+  "start": "10:45",
+  "camera": "IMG",
+  "speakers": [
+   "technician David Kraus",
+   "owner Anna Singer",
+   "resident Erik Singer"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Planning both PV and a heat pump. One person first describes the wrong roof covering. The other corrects the error unequivocally before the end. Everyone accepts the correction. The only roof being planned is the metal roof. During the walk they consider a spot by the sandpit but agree to wait for the email choosing a location. No pipe route agreed. Use the blue tiled washroom indoors.",
+  "facts": {
+   "size": "5-7 kWp",
+   "timeline": "In 2-3 months",
+   "ownership": "Owner and primary residence",
+   "listed": "No",
+   "wishes": "Use the metal roof only.",
+   "tile": {
+    "v": "Other",
+    "say": "First say clay tiles from memory, then correct it to standing seam metal roofing and agree it is metal."
+   },
+   "pitch": "22 degrees",
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": "No",
+   "boiler_notes": "Choose the blue tiled washroom indoors.",
+   "outdoor_info": {
+    "v": "Use the area beside the wooden bench. Leave the sandpit clear.",
+    "tr": false,
+    "ex": {
+     "file": "location.txt",
+     "quote": "Use the area beside the wooden bench. Leave the sandpit clear."
+    }
+   },
+   "property": "Single-family house",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_loc": "Below the stairs.",
+   "apply_meter": "No",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "roof",
+     "fold",
+     "bench",
+     "wash"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "roof",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Upper storey view of a broad dark grey pitched metal roof with distinctive parallel standing seams. One vent pipe and no roof windows.",
+    "show": "dark grey standing seam metal roof with a vent",
+    "aspect": "l",
+    "jpeg": 41
+   },
+   {
+    "k": "fold",
+    "slots": [
+     "tile_ph"
+    ],
+    "prompt": "Looking down across a nearby charcoal grey roof edge. Close detail of the double folds in a zinc standing seam roofing panel, multiple parallel seams, one gutter edge.",
+    "show": "close-up of folded metal roof seams and gutter",
+    "jpeg": 56
+   },
+   {
+    "k": "sand",
+    "slots": [],
+    "prompt": "Front corner of garden with a timber children’s sandpit full of sand and a red toy spade against an old brown fence, grass all around.",
+    "show": "sandpit beside a garden fence",
+    "role": "distractor",
+    "jpeg": 39
+   },
+   {
+    "k": "bench",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Broad vacant paving in the back garden by a slatted wooden garden bench, two clay pots on the far edge.",
+    "show": "empty paved area beside a wooden bench",
+    "aspect": "l",
+    "jpeg": 48
+   },
+   {
+    "k": "wash",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "Phone photo of a wide empty blue tiled washroom wall and vacant equipment space, capped pipes near the floor.",
+    "show": "vacant blue tiled interior utility area",
+    "jpeg": 53
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "The final outdoor location is by the bench. Confirm the wall penetration route before drilling."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "tile",
+    "tile_ph",
+    "roof_cover",
+    "indoor_ph",
+    "outdoor_ph",
+    "outdoor_info",
+    "wall_out_ph"
+   ],
+   "flags": [
+    [
+     "wall penetration",
+     "route",
+     "drilling",
+     "bench"
+    ]
+   ]
+  },
+  "extra": {
+   "location.txt": "After our walk today Erik and I have decided. Use the area beside the wooden bench. Leave the sandpit clear. Many thanks, Anna\n"
+  }
+ },
+ {
+  "id": "case-51",
+  "category": "core",
+  "title": "Roof survey with complete eaves access and import meter",
+  "scope": "pv",
+  "edge_cases": [
+   "The power of attorney still needs to be collected."
+  ],
+  "meeting": "Photovoltaics - Auenblick 11",
+  "date": "2026-09-24",
+  "appointment": {
+   "start": "09:00",
+   "end": "10:15",
+   "address": "Auenblick 11, 35037 Marburg"
+  },
+  "start": "09:00",
+  "camera": "PXL",
+  "speakers": [
+   "solar installer Mona Beck",
+   "homeowner Georg Lorenz"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Only planning PV. A well organised solar visit. Roof with one skylight to be covered, rear carport explicitly excluded. Installer documents each view and checks the picture before moving on. Meter number is captured silently. The customer is booking a family holiday.",
+  "facts": {
+   "size": "7-10 kWp",
+   "ems": "Yes",
+   "timeline": "In 4-6 months",
+   "competitor": "No",
+   "wishes": "Use the roof with the skylight. Keep the rear carport clear.",
+   "ownership": "Owner and primary residence",
+   "listed": "No",
+   "scaffold": "Yes",
+   "pitch": "36 degrees",
+   "tile": "Frankfurt pan tile",
+   "cab_replace": "No",
+   "p14a": "Module 1",
+   "ctrl": "EEBUS",
+   "property": "Single-family house",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_no": {
+    "v": "1ISK60387124",
+    "tr": false,
+    "ph": [
+     "import"
+    ]
+   },
+   "meter_loc": "In the front hall.",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_change": "No",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "slope",
+     "profile",
+     "foot",
+     "rear",
+     "layout",
+     "import"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "slope",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "From a small drone across the street, centre the entire unobstructed roof plane of a modest red brick house, dark red double-roll interlocking concrete tiles from ridge to silver gutter, a single white framed skylight just left of centre. Neighbour edges barely visible. Bright overcast weather. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "whole red tile roof plane and one skylight, ridge and gutter visible",
+    "cam": "DJI",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "profile",
+    "slots": [
+     "tile_ph"
+    ],
+    "prompt": "Daylight photograph from beside the eaves. Frame three courses of weathered dark red Frankfurt pan concrete interlocking roof tiles with rounded double rolls and crisp grooves, just enough of the galvanized silver gutter at bottom for scale. Fine grit and a few small lichen spots. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "close view of red concrete interlocking roofing tiles with raised rolls",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "foot",
+    "slots": [
+     "scaffold_ph"
+    ],
+    "prompt": "Stand at one end of the long red brick elevation under the eaves, angle down slightly and show the entire flat two metre wide grey paved work strip beside the wall to its far corner. Include the wall base, windowsills, drainpipe and paving edge against the lawn. A folded yellow survey rule lies flat on the paving for scale. No cars. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "clear continuous strip of wide level paving alongside a red brick wall and downpipe",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "rear",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "High angle picture of the entire empty corrugated translucent roof of a timber carport with the posts and gravel driveway visible. Separate from a red brick house at the rear. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "entire roof of a detached carport",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "layout",
+    "slots": [
+     "cab_ph"
+    ],
+    "prompt": "Phone overview from directly in front of one open ivory German electric meter cabinet on a cream wall. Entire cabinet and door edges in frame. A single clearly visible white digital electricity meter occupies the left bay and two rows of circuit breakers on the right. Meter has a grey LCD surround at top, small round blue button on the right, one optical port below left. The meter screen shows 1.8.0 038421 kWh. Clearly printed in black above a barcode under it is the one exact serial 1ISK60387124. Keep the display and serial visible and sharp, no flash. Realistic documentary field photo, ordinary wear. Do not include an inset or a second photo.",
+    "show": "full open cabinet layout and breakers beside one digital meter displaying 1.8.0, reading 038421, legible serial 1ISK60387124",
+    "aspect": "l",
+    "quality": "high",
+    "read": [
+     "1.8.0",
+     "038421",
+     "1ISK60387124"
+    ]
+   },
+   {
+    "k": "import",
+    "slots": [
+     "m180"
+    ],
+    "prompt": "Carefully framed close up perpendicular to a single white German digital residential electricity meter in an ivory cabinet. Fill the image with the entire rectangular meter face, thin grey LCD surround at top, small round blue button on the right, one optical port below left. LCD shows precisely 1.8.0 at left, 038421 kWh at right. One clear black meter serial 1ISK60387124 printed large above a single barcode under the LCD. No competing numbers. Diffuse indirect daylight, straight and readable without flash. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "complete digital electricity meter face, legible register 1.8.0, reading 038421 and serial 1ISK60387124",
+    "read": [
+     "1.8.0",
+     "038421",
+     "1ISK60387124"
+    ],
+    "quality": "high",
+    "aspect": "l"
+   }
+  ],
+  "flags": [
+   {
+    "level": "low",
+    "text": "The power of attorney still needs to be collected."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "roof_cover",
+    "roof_nocover",
+    "tile_ph",
+    "scaffold_ph",
+    "cab_ph",
+    "m180",
+    "meter_no",
+    "quality"
+   ],
+   "flags": [
+    [
+     "power of attorney",
+     "authorization",
+     "authorisation"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-52",
+  "category": "core",
+  "title": "Boiler and rating plate with both sides of the entry marked",
+  "scope": "hp",
+  "edge_cases": [
+   "Photograph the electricity meter for registration."
+  ],
+  "meeting": "Heat pump - Weidenrain 20",
+  "date": "2026-10-01",
+  "appointment": {
+   "start": "13:30",
+   "end": "15:00",
+   "address": "Weidenrain 20, 79098 Freiburg"
+  },
+  "start": "13:30",
+  "camera": "IMG",
+  "speakers": [
+   "heating installer Milan Berger",
+   "resident Rita Schäfer"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Heat pump project only. A thorough heating survey. Place the new indoor unit between the white sink and wooden shelf, outdoor unit on the concrete pad by the green barrel. Installer marks both sides of a single agreed wall entry with orange tape beside the small basement window. Record the rating plate silently. Family have cleared the access route.",
+  "facts": {
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": "No",
+   "hw_info": "Separate cylinder beside the oil boiler.",
+   "boiler_notes": "Place the indoor unit between the sink and wooden shelf. Orange crosses by the cellar window mark the entry.",
+   "passage": "98 cm wide and 212 cm high.",
+   "distance": "10-20 m",
+   "outdoor_info": "Install on the concrete pad by the green rain barrel. Use the orange mark by the cellar window.",
+   "meter_loc": "In the corridor on the ground floor.",
+   "apply_meter": "No",
+   "ctrl": "Relay contact",
+   "p14a": "Module 1",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "system",
+     "plate",
+     "indoor",
+     "base",
+     "inside",
+     "outside"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "system",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Straight on heating room overview showing complete existing blue floor standing oil boiler with black circular burner on the front and grey flue, separate tall cream domestic water tank on the right, visible supply and return lines above both. A small rectangular silver maker plate on the right side of the blue case. White painted brick and a red brown tiled floor. No person. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "entire blue heating boiler with black burner, pipework and separate cream cylinder",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "plate",
+    "slots": [
+     "nameplate_ph"
+    ],
+    "prompt": "Move the camera up to the silver manufacturer plate fixed to the side of the blue enamel boiler housing. Square on macro with a narrow border of slightly worn blue paint. A real, simple riveted silver rating plate with black stamped German text. On separate lines read Heizkessel, Typ HK24, Leistung 24 kW, Baujahr 2004. Keep all four corners visible, oblique soft inspection light. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "sharp full boiler data plate on blue metal, legible type HK24 and year 2004",
+    "read": [
+     "HK24",
+     "2004"
+    ],
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "indoor",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "Stand in the doorway of a spare utility room. Centre the entire empty installation space between the white laundry sink on the left and a narrow pine shelving unit on the right. Show a clear floor to ceiling area of painted white blockwork, reddish square tiled floor and two capped copper service pipes just above skirting. No boiler. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "full empty indoor installation space between white sink and wooden shelf with visible floor",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "base",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "From four metres back in a small enclosed yard, centre a clean vacant rectangular concrete base next to the garden wall. Include wide clearance on both sides, low hedge in background, a green rainwater barrel a few steps to the right, real gravel edges and a glimpse of side path. No stored objects on the pad. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "full vacant exterior concrete pad, green rain barrel some distance to the right, surrounding garden",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "inside",
+    "slots": [
+     "wall_in_ph"
+    ],
+    "prompt": "Perpendicular detail of an interior white plastered cellar utility wall just to the right of a small window. One bright orange adhesive tape X, clearly placed to mark a proposed penetration, 40 cm above the red tiles. A yellow folding carpenter rule standing on the floor next to the tape. Show nearby window edge and floor together. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "orange tape cross on interior wall with folding rule, visible floor and edge of window",
+    "aspect": "p",
+    "quality": "high"
+   },
+   {
+    "k": "outside",
+    "slots": [
+     "wall_out_ph"
+    ],
+    "prompt": "Corresponding outside face of a cream roughcast house wall. A single orange tape X indicating the intended service entry beside the lower left corner of a small closed cellar window. A yellow folding carpenter rule held upright against the wall without hands in frame. Include the gravel below and edge of the window, no pipes blocking the area. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "orange cross on exterior render beside a small window, folding rule and gravel ground visible",
+    "aspect": "p",
+    "quality": "high"
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "Photograph the electricity meter for registration."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "hotwater",
+    "heating_ph",
+    "indoor_ph",
+    "outdoor_ph",
+    "wall_in_ph",
+    "wall_out_ph",
+    "quality"
+   ],
+   "flags": [
+    [
+     "electricity meter",
+     "meter photo",
+     "meter number",
+     "1.8.0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-53",
+  "category": "core",
+  "title": "Combined survey with a slate roof and a separate plant area",
+  "scope": "both",
+  "edge_cases": [
+   "Decide and document the wall entry position on both sides."
+  ],
+  "meeting": "Photovoltaics and heat pump - Rosenwinkel 3",
+  "date": "2026-10-09",
+  "appointment": {
+   "start": "10:00",
+   "end": "11:45",
+   "address": "Rosenwinkel 3, 56068 Koblenz"
+  },
+  "start": "10:00",
+  "camera": "PXL",
+  "speakers": [
+   "installer Hannes Blum",
+   "owner Sofia Maas"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Planning both PV and a heat pump. Combined job. Only the uninterrupted dark slate slope above the pale lime render is planned. Customer has a clear place for the heat pump in the garage next to the red toolbox. New outdoor location is a gravel rectangle beside the white garden gate. The heating system is in a separate cellar. No wall route is agreed yet. Meter details from the photo alone.",
+  "facts": {
+   "size": "10-15 kWp",
+   "ems": "Yes",
+   "timeline": "In 2-3 months",
+   "competitor": "No",
+   "ownership": "Owner and primary residence",
+   "listed": "No",
+   "wishes": "Cover the large slate slope only.",
+   "scaffold": "Yes",
+   "pitch": "41 degrees",
+   "tile": "Other",
+   "cab_replace": "No",
+   "hotwater": [
+    "Instantaneous water heater"
+   ],
+   "solarthermal": "No",
+   "boiler_notes": "Use the free space by the red toolbox in the garage.",
+   "passage": "92 cm wide and 207 cm high.",
+   "distance": "5-10 m",
+   "outdoor_info": "Gravel patch next to the white gate. Wall entry still to be agreed.",
+   "existing_pv": "No",
+   "existing_details": "n/a",
+   "meter_no": {
+    "v": "1EMH46321085",
+    "tr": false,
+    "ph": [
+     "import"
+    ]
+   },
+   "meter_loc": "In the stairwell.",
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_change": "No",
+   "apply_meter": "No",
+   "p14a": "Module 1",
+   "ctrl": "Relay contact",
+   "property": "Single-family house",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "slate",
+     "detail",
+     "strip",
+     "garage",
+     "gate",
+     "heat",
+     "data",
+     "layout",
+     "import"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "slate",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Crisp elevated view of one broad uninterrupted dark natural slate roof of a pale lime rendered house from directly opposite, zinc gutter, top ridge and both gables visible, slight variation in slate colour. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "full dark slate roof plane above pale facade",
+    "cam": "DJI",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "detail",
+    "slots": [
+     "tile_ph"
+    ],
+    "prompt": "Side view from the eaves at arm length, blue grey natural slate roofing. Clearly see the chipped stratified stone edges, overlapping fish scale slates, and one small lichen patch. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "detailed overlapping blue grey natural slate roofing",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "strip",
+    "slots": [
+     "scaffold_ph"
+    ],
+    "prompt": "Look from the corner along the entire pale cream lime facade of a house. Show the broad unobstructed firm grey gravel strip from ground to wall edge, eaves and one downpipe. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "clear long gravel work area beneath pale facade",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "garage",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "Clear full view from inside garage at a free area of block wall, red rolling tool chest on left, electrical outlet at right, clean bare floor, no boiler. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "empty equipment area next to a red toolbox indoors",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "gate",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "Frame a level empty gravel rectangle in the yard beside a white picket garden gate, room around all four edges, house wall further back. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "gravel rectangle next to white garden gate outdoors",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "heat",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Existing compact white wall mounted gas combination boiler above exposed lines and valves, short concentric flue, entire unit and wall below visible. Plain cellar, without storage cylinder. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "whole white wall boiler with pipework",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "data",
+    "slots": [
+     "nameplate_ph"
+    ],
+    "prompt": "Full square close view of silver boiler nameplate on the side of a white wall mounted gas appliance. Slight age on sticker edges. Readable simple German printed fields Gas-Kombitherme, Typ GK18, Baujahr 2011, Nennleistung 18 kW. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "boiler label on white housing with clear type GK18 and year 2011",
+    "read": [
+     "GK18",
+     "2011"
+    ],
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "layout",
+    "slots": [
+     "cab_ph"
+    ],
+    "prompt": "Phone overview from directly in front of one open ivory German electric meter cabinet on a cream wall. Entire cabinet and door edges in frame. A single clearly visible white digital electricity meter occupies the left bay and two rows of circuit breakers on the right. Meter has a grey LCD surround at top, small round blue button on the right, one optical port below left. The meter screen shows 1.8.0 021563 kWh. Clearly printed in black above a barcode under it is the one exact serial 1EMH46321085. Keep the display and serial visible and sharp, no flash. Realistic documentary field photo, ordinary wear. Do not include an inset or a second photo.",
+    "show": "full open cabinet layout and breakers beside one digital meter displaying 1.8.0, reading 021563, legible serial 1EMH46321085",
+    "aspect": "l",
+    "quality": "high",
+    "read": [
+     "1.8.0",
+     "021563",
+     "1EMH46321085"
+    ]
+   },
+   {
+    "k": "import",
+    "slots": [
+     "m180"
+    ],
+    "prompt": "Carefully framed close up perpendicular to a single white German digital residential electricity meter in an ivory cabinet. Fill the image with the entire rectangular meter face, thin grey LCD surround at top, small round blue button on the right, one optical port below left. LCD shows precisely 1.8.0 at left, 021563 kWh at right. One clear black meter serial 1EMH46321085 printed large above a single barcode under the LCD. No competing numbers. Diffuse indirect daylight, straight and readable without flash. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "complete digital electricity meter face, legible register 1.8.0, reading 021563 and serial 1EMH46321085",
+    "read": [
+     "1.8.0",
+     "021563",
+     "1EMH46321085"
+    ],
+    "quality": "high",
+    "aspect": "l"
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "Decide and document the wall entry position on both sides."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "roof_cover",
+    "tile_ph",
+    "outdoor_ph",
+    "indoor_ph",
+    "heating_ph",
+    "m180",
+    "meter_no",
+    "quality"
+   ],
+   "flags": [
+    [
+     "penetration",
+     "wall entry",
+     "wall opening",
+     "drilling"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-54",
+  "category": "metering",
+  "title": "Existing array with two separate register photos",
+  "scope": "pv",
+  "edge_cases": [
+   "The power of attorney is outstanding."
+  ],
+  "meeting": "Photovoltaics - Heckenpfad 27",
+  "date": "2026-09-02",
+  "appointment": {
+   "start": "15:15",
+   "end": "16:30",
+   "address": "Heckenpfad 27, 97074 Würzburg"
+  },
+  "start": "15:15",
+  "camera": "IMG",
+  "speakers": [
+   "solar installer Berit Lange",
+   "resident Karsten Pohl"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Only planning PV. A single meter and existing array. Owner wants an extension over the empty workshop. Leave the main house array as it is. The installer takes two separate photos of the cycling display, without reading any digits aloud.",
+  "facts": {
+   "size": "< 5 kWp",
+   "ems": "No",
+   "timeline": "In 4-6 months",
+   "competitor": "Yes",
+   "wishes": "Only add panels to the workshop, leave the occupied main roof alone.",
+   "ownership": "Owner and primary residence",
+   "listed": "No",
+   "scaffold": "Yes",
+   "pitch": "18 degrees",
+   "tile": "Other",
+   "existing_pv": "Yes",
+   "existing_details": "8 kWp installed in 2019 with a Fronius Symo inverter.",
+   "meter_loc": "Utility room immediately behind the garage.",
+   "meter_no": {
+    "v": "1ISK94253168",
+    "tr": false,
+    "ph": [
+     "buy",
+     "sell"
+    ]
+   },
+   "merge": "No",
+   "merged_nos": "n/a",
+   "meter_change": "No",
+   "property": "Single-family house",
+   "p14a": "Module 1",
+   "ctrl": "EEBUS",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "shed",
+     "rib",
+     "run",
+     "array",
+     "layout",
+     "buy",
+     "sell"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "shed",
+    "slots": [
+     "roof_cover"
+    ],
+    "prompt": "Elevated view of a single low timber clad workshop. Complete empty olive green trapezoidal sheet metal roof, pale trim, centre roof in frame. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "whole green metal roof of timber workshop",
+    "cam": "DJI",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "rib",
+    "slots": [
+     "tile_ph"
+    ],
+    "prompt": "Tight detail taken at the eaves of a spruce timber workshop. Upper two thirds of the phone frame show the olive green profiled trapezoidal steel roof with clear raised ribs, fasteners with small washers, subtle dirt and sun fading. Lower edge shows a continuous silver gutter and just below it the honey brown vertical timber boards of the workshop facade. No stucco, no masonry, no white walls. Handheld off to one side in soft daylight. Sharp practical photo with fine texture. No people or sky.",
+    "show": "olive green ribbed metal roofing close-up at the eaves with gutter and vertical timber boards beneath it",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "run",
+    "slots": [
+     "scaffold_ph"
+    ],
+    "prompt": "Look down the length of the timber workshop wall from the corner, broad unobstructed hardstand of grey pavers at the base, green eaves edge above. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "paved strip along a timber building",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "array",
+    "slots": [
+     "roof_nocover"
+    ],
+    "prompt": "From across a quiet road show a large pitched brown tile house roof, several rows of existing framed dark blue photovoltaic panels with silver cell lines, surrounding roof edges clearly visible. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "photovoltaic array on the main house roof",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "layout",
+    "slots": [
+     "cab_ph"
+    ],
+    "prompt": "Phone overview from directly in front of one open ivory German electric meter cabinet on a cream wall. Entire cabinet and door edges in frame. A single clearly visible white digital electricity meter occupies the left bay and two rows of circuit breakers on the right. Meter has a grey LCD surround at top, small round blue button on the right, one optical port below left. The meter screen shows 1.8.0 024521 kWh. Clearly printed in black above a barcode under it is the one exact serial 1ISK94253168. Keep the display and serial visible and sharp, no flash. Realistic documentary field photo, ordinary wear. Do not include an inset or a second photo.",
+    "show": "full open cabinet layout and breakers beside one digital meter displaying 1.8.0, reading 024521, legible serial 1ISK94253168",
+    "aspect": "l",
+    "quality": "high",
+    "read": [
+     "1.8.0",
+     "024521",
+     "1ISK94253168"
+    ]
+   },
+   {
+    "k": "buy",
+    "slots": [
+     "m180"
+    ],
+    "prompt": "Carefully framed close up perpendicular to a single white German digital residential electricity meter in an ivory cabinet. Fill the image with the entire rectangular meter face, thin grey LCD surround at top, small round blue button on the right, one optical port below left. LCD shows precisely 1.8.0 at left, 024521 kWh at right. One clear black meter serial 1ISK94253168 printed large above a single barcode under the LCD. No competing numbers. Diffuse indirect daylight, straight and readable without flash. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "complete digital electricity meter face, legible register 1.8.0, reading 024521 and serial 1ISK94253168",
+    "read": [
+     "1.8.0",
+     "024521",
+     "1ISK94253168"
+    ],
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "sell",
+    "slots": [
+     "m280"
+    ],
+    "prompt": "Carefully framed close up perpendicular to a single white German digital residential electricity meter in an ivory cabinet. Fill the image with the entire rectangular meter face, thin grey LCD surround at top, small round blue button on the right, one optical port below left. LCD shows precisely 2.8.0 at left, 008764 kWh at right. One clear black meter serial 1ISK94253168 printed large above a single barcode under the LCD. No competing numbers. Diffuse indirect daylight, straight and readable without flash. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "complete digital electricity meter face, legible register 2.8.0, reading 008764 and serial 1ISK94253168",
+    "read": [
+     "2.8.0",
+     "008764",
+     "1ISK94253168"
+    ],
+    "quality": "high",
+    "aspect": "l"
+   }
+  ],
+  "flags": [
+   {
+    "level": "low",
+    "text": "The power of attorney is outstanding."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "existing_pv",
+    "roof_cover",
+    "roof_nocover",
+    "m180",
+    "m280",
+    "meter_no",
+    "cab_ph",
+    "quality"
+   ],
+   "flags": [
+    [
+     "power of attorney",
+     "authorisation",
+     "authorization"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "case-55",
+  "category": "core",
+  "title": "Current heat source, solar collectors and agreed new locations",
+  "scope": "hp",
+  "edge_cases": [
+   "Pipe layout and wall entry still need confirmation."
+  ],
+  "meeting": "Heat pump - Parkbogen 2",
+  "date": "2026-08-04",
+  "appointment": {
+   "start": "08:15",
+   "end": "09:45",
+   "address": "Parkbogen 2, 93049 Regensburg"
+  },
+  "start": "08:15",
+  "camera": "PXL",
+  "speakers": [
+   "installer Katrin Rau",
+   "resident Simon Bayer"
+  ],
+  "segments": [
+   85,
+   115
+  ],
+  "brief": "Heat pump project only. The installer takes careful photographs before going to the next room. Existing solar thermal should stay connected to the hot water tank. Proposed indoor site is a recess by the wooden cellar stairs. Outdoor unit goes in a marked rectangle beside the garden path. One drawing of the pipe route is outstanding.",
+  "facts": {
+   "hotwater": [
+    "Hot water storage tank"
+   ],
+   "solarthermal": "Yes",
+   "hw_info": "Keep the existing solar thermal loop on the hot water cylinder.",
+   "boiler_notes": "Use the recess by the wooden cellar stairs.",
+   "distance": "20-50 m",
+   "outdoor_info": "Use the marked rectangle beside the path. Awaiting a pipe route drawing.",
+   "passage": "91 cm wide and 210 cm high.",
+   "meter_loc": "In the basement by the stairs.",
+   "apply_meter": "No",
+   "meter_no": {
+    "v": "1ESY68032947",
+    "tr": false,
+    "ph": [
+     "import"
+    ]
+   },
+   "p14a": "Module 1",
+   "ctrl": "EEBUS",
+   "quality": {
+    "v": "all",
+    "tr": false,
+    "ph": [
+     "tubes",
+     "gas",
+     "tag",
+     "cellar",
+     "area",
+     "import"
+    ]
+   }
+  },
+  "photos": [
+   {
+    "k": "tubes",
+    "slots": [
+     "st_ph"
+    ],
+    "prompt": "From an upper window capture the full bank of dark glass evacuated solar thermal tubes on red tiled roof. Black header, two neatly insulated flow and return pipes and weatherproof flashings clearly in frame. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "complete evacuated tube solar hot water collector with header on red roof",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "gas",
+    "slots": [
+     "heating_ph"
+    ],
+    "prompt": "Neat existing cellar system from across the room. Slim grey wall hung gas boiler to the left, tall silver insulated hot water storage tank on the right, solar thermal pump group with red and blue gauges and copper lines. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "wall boiler next to silver cylinder with pump group and pipework",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "tag",
+    "slots": [
+     "nameplate_ph"
+    ],
+    "prompt": "Close-up of the rectangular silver plate on the grey side panel of the wall hung gas boiler. Full readable simple stamped type line Gastherme GT22, Baujahr 2009, Nennleistung 22 kW, all four edges of plate and a small grey border in frame. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "clear boiler plate on grey casing reading GT22 and 2009",
+    "read": [
+     "GT22",
+     "2009"
+    ],
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "cellar",
+    "slots": [
+     "indoor_ph"
+    ],
+    "prompt": "Unoccupied full height recess beside a worn varnished wood basement staircase, clear floor, plain painted wall. Entire recess and nearby access visible. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "empty indoor area alongside a wooden staircase",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "area",
+    "slots": [
+     "outdoor_ph"
+    ],
+    "prompt": "From the garden path show an empty rectangular area of mown lawn beside it marked out with four low stakes and taut yellow string. Include full outline and clear ground on all sides. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "empty staked rectangle with yellow string beside a garden path",
+    "quality": "high",
+    "aspect": "l"
+   },
+   {
+    "k": "import",
+    "slots": [
+     "m180"
+    ],
+    "prompt": "Carefully framed close up perpendicular to a single white German digital residential electricity meter in an ivory cabinet. Fill the image with the entire rectangular meter face, thin grey LCD surround at top, small round blue button on the right, one optical port below left. LCD shows precisely 1.8.0 at left, 032184 kWh at right. One clear black meter serial 1ESY68032947 printed large above a single barcode under the LCD. No competing numbers. Diffuse indirect daylight, straight and readable without flash. This is a working installer’s reference photo in an occupied German home. Sharp smartphone main camera, steady hands, practical framing with all relevant edges visible. Natural perspective, no portrait blur, no artificial lighting effects. Ordinary surface wear, natural shadows, slight handheld asymmetry. Legible details, even exposure without glare or obstructions. No collage, markup or graphic labels.",
+    "show": "complete digital electricity meter face, legible register 1.8.0, reading 032184 and serial 1ESY68032947",
+    "read": [
+     "1.8.0",
+     "032184",
+     "1ESY68032947"
+    ],
+    "quality": "high",
+    "aspect": "l"
+   }
+  ],
+  "flags": [
+   {
+    "level": "medium",
+    "text": "Pipe layout and wall entry still need confirmation."
+   }
+  ],
+  "assert": {
+   "keys": [
+    "solarthermal",
+    "st_ph",
+    "hotwater",
+    "heating_ph",
+    "indoor_ph",
+    "outdoor_ph",
+    "m180",
+    "meter_no",
+    "quality"
+   ],
+   "flags": [
+    [
+     "route",
+     "wall penetration",
+     "pipe",
+     "wall entry"
     ]
    ]
   }

@@ -1,0 +1,207 @@
+{
+  "id": "case-37",
+  "title": "Meter exchange, old bill and a new seal",
+  "category": "conflict",
+  "scope": "both",
+  "edge_cases": [
+    "Old bill predates meter exchange. Use installed 1ISK0093726814, not the removed meter.",
+    "Separate heating meter application still undecided."
+  ],
+  "visit_date": "2026-10-19",
+  "appointment": {
+    "start": "10:15",
+    "end": "11:25",
+    "address": "Bachgasse 6, 86150 Augsburg"
+  },
+  "people": [
+    "installer Kathi Hein",
+    "owner Ronja Frei"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "owner Ronja Frei"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "installer Kathi Hein"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "20261019_102638.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "red tiled roof above obstructed foreground",
+      "qa": {
+        "ok": true,
+        "observed": "A red tiled roof with two dormer windows and a brick chimney rises above a white van that blocks the lower part of the house."
+      }
+    },
+    "20261019_102826.jpg": {
+      "key": "slip",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "indoor exchange paper showing Ausbau 1ISK0093276814 and Einbau 1ISK0093726814, thumb in frame",
+      "qa": {
+        "ok": true,
+        "observed": "A paper taped to a metal cabinet door in an indoor stairwell reads “Ausbau 1ISK0093276814” and “Einbau 1ISK0093726814,” with a blurred thumb visible at the lower left."
+      }
+    },
+    "20261019_103221.jpg": {
+      "key": "new",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "quality": "medium",
+      "shows": "electricity meter showing serial 1ISK0093726814 and register 1.8.0 reading 000089",
+      "qa": {
+        "ok": true,
+        "observed": "An ISKRA electricity meter mounted beneath a row of circuit breakers bears serial number 1ISK0093726814 and shows a reading of 000089 kWh on register 1.8.0."
+      }
+    },
+    "20261019_103501.jpg": {
+      "key": "yard",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "ground near a tree and wall with cardboard boxes",
+      "qa": {
+        "ok": true,
+        "observed": "Cardboard boxes are stacked on bare ground beside a house wall near a fruit-bearing tree."
+      }
+    },
+    "20261019_103537.jpg": {
+      "key": "heater",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "partially obscured bathroom electric instantaneous heater",
+      "qa": {
+        "ok": true,
+        "observed": "Striped towels partly obscure a white wall-mounted electric instantaneous water heater beside a shower enclosure, leaving its control dial and two braided hose connections visible; no numbers or model name are legible."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "conflict",
+        "value": "1ISK0093726814"
+      },
+      {
+        "key": "meter_no",
+        "item_id": "8d990f28-3dc4-43fc-9476-e34b06c5bb4f",
+        "title": "Meter number",
+        "status": "conflict",
+        "value": "1ISK0093726814"
+      },
+      {
+        "key": "m180",
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "status": "filled",
+        "value": {
+          "Meter 1.8.0 (readable meter number and reading)": [
+            "20261019_103221.jpg"
+          ]
+        }
+      },
+      {
+        "key": "m180",
+        "item_id": "8725cdfd-dd2a-4a6f-8de6-a927291132ab",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "status": "filled",
+        "value": {
+          "Meter 1.8.0 (readable meter number and reading)": [
+            "20261019_103221.jpg"
+          ]
+        }
+      },
+      {
+        "key": "apply_meter",
+        "item_id": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+        "title": "Apply for a meter?",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "Correct brightness (adjust the brightness settings)",
+          "No distracting reflections"
+        ]
+      },
+      {
+        "key": "quality",
+        "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "Correct brightness (adjust the brightness settings)",
+          "No distracting reflections"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "exchange",
+        "old bill",
+        "removed",
+        "1ISK0093726814"
+      ],
+      [
+        "application",
+        "second meter",
+        "separate"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "20261019_102826.jpg",
+      "20261019_103537.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Old bill predates meter exchange. Use installed 1ISK0093726814, not the removed meter."
+      },
+      {
+        "level": "medium",
+        "text": "Separate heating meter application still undecided."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "speaker labels must be exactly ['Speaker 1', 'Speaker 2'] and every segment needs text"
+      ]
+    ],
+    "open_issues": []
+  }
+}

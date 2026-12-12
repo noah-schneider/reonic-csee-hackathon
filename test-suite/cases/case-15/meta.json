@@ -10,6 +10,11 @@
     "hazards only hinted at in conversation"
   ],
   "visit_date": "2026-10-27",
+  "appointment": {
+    "start": "11:45",
+    "end": "13:00",
+    "address": "Am Erlenbach 31, 48159 Münster"
+  },
   "people": [
     "consultant Jana Vogt from Münsterland Solar",
     "homeowner Reinhard Sommer"

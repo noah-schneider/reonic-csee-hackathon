@@ -299,7 +299,7 @@ class SiteVisitApiIT {
                         throw new IllegalStateException(e);
                     }
                 }
-                return new PhotoObservation(photo.filename(), photo.sha256(), true, false, null, List.of(),
+                return new PhotoObservation(photo.filename(), photo.sha256(), true, null, false, null, List.of(),
                         "other", List.of(), "Visit photo", List.of(), List.of(), List.of(), false, .9, stats);
             };
         }

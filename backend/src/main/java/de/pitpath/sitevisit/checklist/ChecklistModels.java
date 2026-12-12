@@ -155,7 +155,13 @@ public final class ChecklistModels {
     public record ChecklistFlag(
             String level,
             String text
-    ) {}
+    ) {
+        public int severityOrder() {
+            if ("high".equalsIgnoreCase(level)) return 0;
+            if ("low".equalsIgnoreCase(level)) return 2;
+            return 1;
+        }
+    }
 
     public record ValidationIssue(
             String level,

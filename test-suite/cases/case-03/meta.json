@@ -9,6 +9,11 @@
     "separate heat pump meter requested"
   ],
   "visit_date": "2026-11-03",
+  "appointment": {
+    "start": "09:15",
+    "end": "10:30",
+    "address": "Möwenstieg 6, 25813 Husum"
+  },
   "people": [
     "consultant Lars Thomsen from Nordwärme Haustechnik",
     "homeowner Helga Petersen"

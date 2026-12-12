@@ -11,6 +11,11 @@
     "unreadable meter number and reading"
   ],
   "visit_date": "2026-11-27",
+  "appointment": {
+    "start": "16:45",
+    "end": "18:00",
+    "address": "Buchenhang 9, 66424 Homburg"
+  },
   "people": [
     "consultant Marvin Roth from Saarpfalz Solar",
     "homeowner Birgit Engel"

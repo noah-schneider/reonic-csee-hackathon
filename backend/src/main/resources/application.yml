@@ -77,6 +77,9 @@ app:
     local-dir: ${CONTENT_LOCAL_DIR:./data/storage}
     auto-create-bucket: ${CONTENT_S3_AUTO_CREATE_BUCKET:true}
 
+  grading:
+    model: ${EVAL_GRADER_MODEL:gpt-5.5}
+    effort: ${EVAL_GRADER_EFFORT:medium}
   openai:
     api-key: ${OPENAI_API_KEY:${OPENAPI_PLATFORM_KEY:}}
     base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
@@ -84,6 +87,11 @@ app:
     vision-model: ${OPENAI_VISION_MODEL:gpt-6.2-astra}
     ocr-model: ${OPENAI_OCR_MODEL:gpt-6.2-astra}
     stt-model: ${OPENAI_STT_MODEL:gpt-4o-mini-transcribe}
+    vision-effort: ${OPENAI_VISION_EFFORT:low}
+    ocr-effort: ${OPENAI_OCR_EFFORT:medium}
+    conflict-images: ${OPENAI_CONFLICT_IMAGES:true}
+    conflict-model: ${OPENAI_CONFLICT_MODEL:}
+    conflict-effort: ${OPENAI_CONFLICT_EFFORT:}
     reasoning-effort: ${OPENAI_REASONING_EFFORT:medium}
     timeout-seconds: ${OPENAI_TIMEOUT_SECONDS:180}
     max-retries: ${OPENAI_MAX_RETRIES:3}

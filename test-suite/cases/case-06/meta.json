@@ -8,6 +8,11 @@
     "tile type"
   ],
   "visit_date": "2026-11-06",
+  "appointment": {
+    "start": "15:30",
+    "end": "16:45",
+    "address": "Rheinuferweg 5, 68163 Mannheim"
+  },
   "people": [
     "consultant Daniel Hartmann from Kurpfalz Solar",
     "homeowner Emre Yılmaz"

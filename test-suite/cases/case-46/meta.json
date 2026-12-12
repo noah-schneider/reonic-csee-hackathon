@@ -1,0 +1,177 @@
+{
+  "id": "case-46",
+  "title": "Domestic water cylinder and a misleading washbasin heater",
+  "category": "conflict",
+  "scope": "hp",
+  "edge_cases": [
+    "The cylinder contradicts the description of hot water supplied only at the sink. Verify both circuits."
+  ],
+  "visit_date": "2026-08-06",
+  "appointment": {
+    "start": "08:40",
+    "end": "09:50",
+    "address": "Habichtweg 17, 34128 Kassel"
+  },
+  "people": [
+    "consultant Mert Aydin",
+    "owner Hanna Kurz"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Mert Aydin, consultant"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Hanna Kurz, owner"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "WhatsApp_Image_2026-08-06_at_08.53.18.jpg": {
+      "key": "cylinder",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "high",
+      "shows": "tall hot water storage cylinder with legible TRINKWARMWASSER label and water pipes",
+      "qa": {
+        "ok": true,
+        "observed": "A tall white hot water storage cylinder labeled “TRINKWARMWASSER 300 L” stands beside a wall-mounted boiler, with a red water pipe connected near the top of the cylinder and a blue one near the bottom."
+      }
+    },
+    "WhatsApp_Image_2026-08-06_at_08.54.22.jpg": {
+      "key": "room",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "medium",
+      "shows": "white boiler and tall cylinder together in a cellar",
+      "qa": {
+        "ok": true,
+        "observed": "A white wall-mounted boiler sits to the left of a tall white cylindrical tank in a cellar with exposed red and blue pipes; no numbers or model names are legible."
+      }
+    },
+    "WhatsApp_Image_2026-08-06_at_08.55.18.jpg": {
+      "key": "sink",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "medium",
+      "shows": "under-sink electric water heater with power and water connections",
+      "qa": {
+        "ok": true,
+        "observed": "A white electric water heater mounted beneath the sink has a power cord connected to the wall and two braided water hoses attached to red- and blue-marked fittings."
+      }
+    },
+    "WhatsApp_Image_2026-08-06_at_08.56.13.jpg": {
+      "key": "window",
+      "role": "site",
+      "slots": [
+        "indoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "empty interior corner below blue window frame",
+      "qa": {
+        "ok": true,
+        "observed": "Below a blue-framed window is an empty tiled corner with a floor drain and exposed plumbing on the right wall."
+      }
+    },
+    "WhatsApp_Image_2026-08-06_at_08.59.45.jpg": {
+      "key": "plaque",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "orange shop vacuum with a sticker and hose",
+      "qa": {
+        "ok": true,
+        "observed": "An orange shop vacuum sits on a workbench with a black corrugated hose attached and a silver rating label marked “230 V~ 50 Hz,” “1200 W,” and “CE.”"
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "conflict",
+        "value": [
+          "Hot water storage tank",
+          "Instantaneous water heater"
+        ]
+      },
+      {
+        "key": "heating_ph",
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "status": "filled",
+        "value": {
+          "Current heating system": [
+            "WhatsApp_Image_2026-08-06_at_08.53.18.jpg",
+            "WhatsApp_Image_2026-08-06_at_08.54.22.jpg",
+            "WhatsApp_Image_2026-08-06_at_08.55.18.jpg"
+          ]
+        }
+      },
+      {
+        "key": "indoor_ph",
+        "item_id": "7715652d-e2de-475b-9653-781ce74620f3",
+        "title": "Location of the new heat pump's indoor unit",
+        "status": "filled",
+        "value": {
+          "Location of the heat pump indoor unit": [
+            "WhatsApp_Image_2026-08-06_at_08.56.13.jpg"
+          ]
+        }
+      },
+      {
+        "key": "quality",
+        "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections",
+          "Correct brightness (adjust the brightness settings)",
+          "No fingers, shadows or other objects in the picture",
+          "Important areas photographed from different angles"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "cylinder",
+        "instantaneous",
+        "hot water",
+        "tank"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "WhatsApp_Image_2026-08-06_at_08.59.45.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "The cylinder contradicts the description of hot water supplied only at the sink. Verify both circuits."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

@@ -10,6 +10,11 @@
     "conduit and water pipe in the drilling path of the inside wall penetration"
   ],
   "visit_date": "2026-12-08",
+  "appointment": {
+    "start": "13:30",
+    "end": "15:00",
+    "address": "Am Moorweg 14, 26131 Oldenburg"
+  },
   "people": [
     "consultant Jan Petersen from Nordlicht Energiesysteme",
     "homeowner Agnieszka Kowalski"

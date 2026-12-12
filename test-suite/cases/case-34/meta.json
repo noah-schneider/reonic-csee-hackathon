@@ -1,0 +1,197 @@
+{
+  "id": "case-34",
+  "title": "Snow hides the covering, the loose tile is from the shed",
+  "category": "photo-quality",
+  "scope": "pv",
+  "edge_cases": [
+    "The spare belongs to the shed. Revisit the house roof when snow clears to identify its covering.",
+    "Confirm access for scaffolding after the thaw."
+  ],
+  "visit_date": "2026-12-03",
+  "appointment": {
+    "start": "09:15",
+    "end": "10:25",
+    "address": "Bergstraße 21, 38640 Goslar"
+  },
+  "people": [
+    "installer Mira Paul",
+    "owner Walter Bruns"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Walter Bruns, owner"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Mira Paul, installer"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "WhatsApp_Image_2026-12-03_at_09.30.15.jpg": {
+      "key": "house",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "snow completely conceals the surface of a pitched house roof behind bare branches",
+      "qa": {
+        "ok": true,
+        "observed": "Behind bare branches, snow completely covers the pitched roof of a white house, with a brick chimney rising through the snow."
+      }
+    },
+    "WhatsApp_Image_2026-12-03_at_09.33.24.jpg": {
+      "key": "edge",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "blown out snowy eave or gutter, no identifiable tile",
+      "qa": {
+        "ok": true,
+        "observed": "Overexposed snow covers a gray gutter, with icicles hanging over its edge and no identifiable roof tiles visible."
+      }
+    },
+    "WhatsApp_Image_2026-12-03_at_09.36.24.jpg": {
+      "key": "shed",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "quality": "medium",
+      "shows": "green garden shed with snowy roof",
+      "qa": {
+        "ok": true,
+        "observed": "A dark green wooden garden shed with a snow-covered roof stands beside a white house and a rusty wheelbarrow."
+      }
+    },
+    "WhatsApp_Image_2026-12-03_at_09.36.57.jpg": {
+      "key": "spare",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "loose red roof tile against green wooden siding, not on a roof",
+      "qa": {
+        "ok": true,
+        "observed": "A loose red roof tile rests on the ground and leans against weathered green wooden siding beside snow-covered boards."
+      }
+    },
+    "WhatsApp_Image_2026-12-03_at_09.38.43.jpg": {
+      "key": "hall",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "closed storage cupboard by stairs, no meter visible",
+      "qa": {
+        "ok": true,
+        "observed": "A closed, padlocked wooden storage cupboard stands beneath the stairs beside shelves of boots, with no meter visible."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "tile_ph",
+        "item_id": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+        "title": "Photo of a roof tile",
+        "status": "needs_human",
+        "value": {}
+      },
+      {
+        "key": "roof_cover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "WhatsApp_Image_2026-12-03_at_09.30.15.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "WhatsApp_Image_2026-12-03_at_09.36.24.jpg"
+          ]
+        }
+      },
+      {
+        "key": "roof_nocover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "WhatsApp_Image_2026-12-03_at_09.30.15.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "WhatsApp_Image_2026-12-03_at_09.36.24.jpg"
+          ]
+        }
+      },
+      {
+        "key": "scaffold",
+        "item_id": "bd6aa2b7-d067-4bd8-8f8b-f002d9411e13",
+        "title": "Can scaffolding be put up?",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "snow",
+        "shed",
+        "spare",
+        "thaw"
+      ],
+      [
+        "scaffold",
+        "access",
+        "thaw"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "WhatsApp_Image_2026-12-03_at_09.33.24.jpg",
+      "WhatsApp_Image_2026-12-03_at_09.36.57.jpg",
+      "WhatsApp_Image_2026-12-03_at_09.38.43.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "The spare belongs to the shed. Revisit the house roof when snow clears to identify its covering."
+      },
+      {
+        "level": "medium",
+        "text": "Confirm access for scaffolding after the thaw."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      55,
+      75
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

@@ -25,7 +25,13 @@
         "not_applicable": 4
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-14",
+      "appointment": {
+        "start": "10:30",
+        "end": "12:00",
+        "address": "Lindenbogen 12, 59423 Unna"
+      }
     },
     {
       "id": "case-02",
@@ -50,7 +56,13 @@
         "not_applicable": 25
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-10-22",
+      "appointment": {
+        "start": "14:00",
+        "end": "15:15",
+        "address": "Hainwinkel 17, 91054 Erlangen"
+      }
     },
     {
       "id": "case-03",
@@ -76,7 +88,13 @@
         "not_applicable": 34
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-03",
+      "appointment": {
+        "start": "09:15",
+        "end": "10:30",
+        "address": "Möwenstieg 6, 25813 Husum"
+      }
     },
     {
       "id": "case-04",
@@ -104,7 +122,13 @@
         "not_applicable": 4
       },
       "flags": 4,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-19",
+      "appointment": {
+        "start": "16:15",
+        "end": "17:45",
+        "address": "Feldmarkbogen 39, 47051 Duisburg"
+      }
     },
     {
       "id": "case-05",
@@ -129,7 +153,13 @@
         "not_applicable": 34
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-10-29",
+      "appointment": {
+        "start": "11:00",
+        "end": "12:15",
+        "address": "Eichengrund 28, 34121 Kassel"
+      }
     },
     {
       "id": "case-06",
@@ -154,7 +184,13 @@
         "not_applicable": 25
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-06",
+      "appointment": {
+        "start": "15:30",
+        "end": "16:45",
+        "address": "Rheinuferweg 5, 68163 Mannheim"
+      }
     },
     {
       "id": "case-07",
@@ -181,7 +217,13 @@
         "not_applicable": 25
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-11",
+      "appointment": {
+        "start": "10:00",
+        "end": "11:15",
+        "address": "Zechenblick 36, 45879 Gelsenkirchen"
+      }
     },
     {
       "id": "case-08",
@@ -207,7 +249,13 @@
         "not_applicable": 1
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-10-17",
+      "appointment": {
+        "start": "13:15",
+        "end": "14:45",
+        "address": "Am Kiefernring 8, 03046 Cottbus"
+      }
     },
     {
       "id": "case-09",
@@ -233,7 +281,13 @@
         "not_applicable": 4
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-24",
+      "appointment": {
+        "start": "12:15",
+        "end": "13:45",
+        "address": "Rebenhang 21, 70184 Stuttgart"
+      }
     },
     {
       "id": "case-10",
@@ -259,7 +313,13 @@
         "not_applicable": 25
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-10-13",
+      "appointment": {
+        "start": "08:45",
+        "end": "10:00",
+        "address": "Hofkoppel 4, 49661 Cloppenburg"
+      }
     },
     {
       "id": "case-11",
@@ -284,7 +344,13 @@
         "not_applicable": 4
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-09",
+      "appointment": {
+        "start": "17:00",
+        "end": "18:30",
+        "address": "Gerbergässchen 19, 96047 Bamberg"
+      }
     },
     {
       "id": "case-12",
@@ -311,7 +377,13 @@
         "not_applicable": 4
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-12-02",
+      "appointment": {
+        "start": "18:00",
+        "end": "19:30",
+        "address": "Weserbogen 15, 28205 Bremen"
+      }
     },
     {
       "id": "case-13",
@@ -337,7 +409,13 @@
         "not_applicable": 34
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-10-20",
+      "appointment": {
+        "start": "10:00",
+        "end": "11:15",
+        "address": "Am Birkenrain 23, 36037 Fulda"
+      }
     },
     {
       "id": "case-14",
@@ -364,7 +442,13 @@
         "not_applicable": 34
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-17",
+      "appointment": {
+        "start": "14:30",
+        "end": "15:45",
+        "address": "Speicherstieg 12, 23552 Lübeck"
+      }
     },
     {
       "id": "case-15",
@@ -391,7 +475,13 @@
         "not_applicable": 25
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-10-27",
+      "appointment": {
+        "start": "11:45",
+        "end": "13:00",
+        "address": "Am Erlenbach 31, 48159 Münster"
+      }
     },
     {
       "id": "case-16",
@@ -419,7 +509,13 @@
         "not_applicable": 25
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-27",
+      "appointment": {
+        "start": "16:45",
+        "end": "18:00",
+        "address": "Buchenhang 9, 66424 Homburg"
+      }
     },
     {
       "id": "case-17",
@@ -445,7 +541,13 @@
         "not_applicable": 4
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-21",
+      "appointment": {
+        "start": "10:45",
+        "end": "12:15",
+        "address": "Alpenblick 42, 87435 Kempten"
+      }
     },
     {
       "id": "case-18",
@@ -471,7 +573,13 @@
         "not_applicable": 25
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-12-04",
+      "appointment": {
+        "start": "09:30",
+        "end": "10:45",
+        "address": "Bergwiese 11, 38640 Goslar"
+      }
     },
     {
       "id": "case-19",
@@ -499,7 +607,13 @@
         "not_applicable": 24
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-10-15",
+      "appointment": {
+        "start": "13:00",
+        "end": "14:15",
+        "address": "Am Waldsaum 16, 67655 Kaiserslautern"
+      }
     },
     {
       "id": "case-20",
@@ -526,7 +640,13 @@
         "not_applicable": 23
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-12",
+      "appointment": {
+        "start": "15:15",
+        "end": "16:30",
+        "address": "Rebenblick 27, 97082 Würzburg"
+      }
     },
     {
       "id": "case-21",
@@ -553,7 +673,13 @@
         "not_applicable": 25
       },
       "flags": 1,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-28",
+      "appointment": {
+        "start": "11:00",
+        "end": "12:15",
+        "address": "Lahnterrasse 8, 35578 Wetzlar"
+      }
     },
     {
       "id": "case-22",
@@ -579,7 +705,13 @@
         "not_applicable": 25
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-05",
+      "appointment": {
+        "start": "13:45",
+        "end": "15:00",
+        "address": "Am Steinbogen 24, 97072 Würzburg"
+      }
     },
     {
       "id": "case-23",
@@ -606,7 +738,13 @@
         "not_applicable": 4
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-12-01",
+      "appointment": {
+        "start": "17:30",
+        "end": "19:00",
+        "address": "Lindenhain 30, 04229 Leipzig"
+      }
     },
     {
       "id": "case-24",
@@ -632,7 +770,13 @@
         "not_applicable": 34
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-18",
+      "appointment": {
+        "start": "08:30",
+        "end": "09:45",
+        "address": "Rheinaue 12, 51143 Köln"
+      }
     },
     {
       "id": "case-25",
@@ -661,7 +805,13 @@
         "not_applicable": 25
       },
       "flags": 2,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-11-25",
+      "appointment": {
+        "start": "14:00",
+        "end": "15:15",
+        "address": "An der Obstwiese 22, 01277 Dresden"
+      }
     },
     {
       "id": "case-26",
@@ -691,7 +841,13 @@
         "not_applicable": 3
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-12-03",
+      "appointment": {
+        "start": "15:00",
+        "end": "16:30",
+        "address": "Am Kirschgrund 5, 36041 Fulda"
+      }
     },
     {
       "id": "case-27",
@@ -721,7 +877,13 @@
         "not_applicable": 25
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-12-07",
+      "appointment": {
+        "start": "11:00",
+        "end": "12:15",
+        "address": "Gartenring 18, 38104 Braunschweig"
+      }
     },
     {
       "id": "case-28",
@@ -749,7 +911,13 @@
         "not_applicable": 34
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-12-02",
+      "appointment": {
+        "start": "09:15",
+        "end": "10:30",
+        "address": "Zechenpfad 7, 44789 Bochum"
+      }
     },
     {
       "id": "case-29",
@@ -776,7 +944,13 @@
         "not_applicable": 4
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-12-08",
+      "appointment": {
+        "start": "13:30",
+        "end": "15:00",
+        "address": "Am Moorweg 14, 26131 Oldenburg"
+      }
     },
     {
       "id": "case-30",
@@ -803,12 +977,780 @@
         "not_applicable": 25
       },
       "flags": 3,
-      "open_issues": []
+      "open_issues": [],
+      "visit_date": "2026-12-09",
+      "appointment": {
+        "start": "12:15",
+        "end": "13:30",
+        "address": "Sonnenkamp 26, 33619 Bielefeld"
+      }
+    },
+    {
+      "id": "case-31",
+      "title": "Shared cellar, wrong flat in focus",
+      "category": "metering",
+      "scope": "pv",
+      "edge_cases": [
+        "The legible meter belongs to EG links. Request a readable DG rechts photo before registration.",
+        "Confirm the other owners’ approval for the shared roof."
+      ],
+      "input": "cases/case-31/input",
+      "expected": "cases/case-31/expected.json",
+      "meta": "cases/case-31/meta.json",
+      "segments": 95,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 13,
+        "missing": 15,
+        "conflict": 0,
+        "needs_human": 2,
+        "not_applicable": 25
+      },
+      "flags": 2,
+      "open_issues": [],
+      "visit_date": "2026-10-13",
+      "appointment": {
+        "start": "17:20",
+        "end": "18:30",
+        "address": "Amselweg 16, 34121 Kassel"
+      }
+    },
+    {
+      "id": "case-32",
+      "title": "One serial survives the flash, neither reading does",
+      "category": "photo-quality",
+      "scope": "both",
+      "edge_cases": [
+        "Serial is readable, consumption and feed-in are not. Retake both 1.8.0 and 2.8.0 with the number in frame."
+      ],
+      "input": "cases/case-32/input",
+      "expected": "cases/case-32/expected.json",
+      "meta": "cases/case-32/meta.json",
+      "segments": 100,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 28,
+        "missing": 22,
+        "conflict": 0,
+        "needs_human": 3,
+        "not_applicable": 2
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-11-18",
+      "appointment": {
+        "start": "16:05",
+        "end": "17:15",
+        "address": "Sonnenhang 9, 58093 Hagen"
+      }
+    },
+    {
+      "id": "case-33",
+      "title": "Cylinder label mistaken for boiler plate",
+      "category": "photo-quality",
+      "scope": "hp",
+      "edge_cases": [
+        "The readable label is for the cylinder. Request a legible boiler nameplate before identifying the heating model."
+      ],
+      "input": "cases/case-33/input",
+      "expected": "cases/case-33/expected.json",
+      "meta": "cases/case-33/meta.json",
+      "segments": 75,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 10,
+        "missing": 10,
+        "conflict": 0,
+        "needs_human": 1,
+        "not_applicable": 34
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-09-16",
+      "appointment": {
+        "start": "08:45",
+        "end": "09:55",
+        "address": "Mühlenweg 7, 23560 Lübeck"
+      }
+    },
+    {
+      "id": "case-34",
+      "title": "Snow hides the covering, the loose tile is from the shed",
+      "category": "photo-quality",
+      "scope": "pv",
+      "edge_cases": [
+        "The spare belongs to the shed. Revisit the house roof when snow clears to identify its covering.",
+        "Confirm access for scaffolding after the thaw."
+      ],
+      "input": "cases/case-34/input",
+      "expected": "cases/case-34/expected.json",
+      "meta": "cases/case-34/meta.json",
+      "segments": 62,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 11,
+        "missing": 17,
+        "conflict": 0,
+        "needs_human": 3,
+        "not_applicable": 24
+      },
+      "flags": 2,
+      "open_issues": [],
+      "visit_date": "2026-12-03",
+      "appointment": {
+        "start": "09:15",
+        "end": "10:25",
+        "address": "Bergstraße 21, 38640 Goslar"
+      }
+    },
+    {
+      "id": "case-35",
+      "title": "Old boiler in the forwarded photos, replacement hidden by shelving",
+      "category": "conflict",
+      "scope": "hp",
+      "edge_cases": [
+        "Old oil boiler and plate predate replacement. Obtain current gas boiler nameplate.",
+        "Check delivery clearance at the fixed uprights and low beam."
+      ],
+      "input": "cases/case-35/input",
+      "expected": "cases/case-35/expected.json",
+      "meta": "cases/case-35/meta.json",
+      "segments": 96,
+      "photos": 5,
+      "extra_sources": [
+        "extra/nachricht.txt"
+      ],
+      "expected_status_counts": {
+        "filled": 9,
+        "missing": 9,
+        "conflict": 0,
+        "needs_human": 3,
+        "not_applicable": 34
+      },
+      "flags": 2,
+      "open_issues": [],
+      "visit_date": "2026-10-28",
+      "appointment": {
+        "start": "18:10",
+        "end": "19:20",
+        "address": "Kiefernring 8, 48161 Münster"
+      }
+    },
+    {
+      "id": "case-36",
+      "title": "Export register survives, import photo is an inverter screen",
+      "category": "metering",
+      "scope": "pv",
+      "edge_cases": [
+        "Only export is documented. Ask for the 1.8.0 import photo. Daily inverter yield cannot replace it."
+      ],
+      "input": "cases/case-36/input",
+      "expected": "cases/case-36/expected.json",
+      "meta": "cases/case-36/meta.json",
+      "segments": 94,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 15,
+        "missing": 16,
+        "conflict": 0,
+        "needs_human": 1,
+        "not_applicable": 23
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-08-21",
+      "appointment": {
+        "start": "14:35",
+        "end": "15:45",
+        "address": "Talweg 28, 97082 Würzburg"
+      }
+    },
+    {
+      "id": "case-37",
+      "title": "Meter exchange, old bill and a new seal",
+      "category": "conflict",
+      "scope": "both",
+      "edge_cases": [
+        "Old bill predates meter exchange. Use installed 1ISK0093726814, not the removed meter.",
+        "Separate heating meter application still undecided."
+      ],
+      "input": "cases/case-37/input",
+      "expected": "cases/case-37/expected.json",
+      "meta": "cases/case-37/meta.json",
+      "segments": 92,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 22,
+        "missing": 26,
+        "conflict": 2,
+        "needs_human": 1,
+        "not_applicable": 4
+      },
+      "flags": 2,
+      "open_issues": [],
+      "visit_date": "2026-10-19",
+      "appointment": {
+        "start": "10:15",
+        "end": "11:25",
+        "address": "Bachgasse 6, 86150 Augsburg"
+      }
+    },
+    {
+      "id": "case-38",
+      "title": "High water line behind the proposed indoor unit",
+      "category": "hazard",
+      "scope": "hp",
+      "edge_cases": [
+        "Check water ingress and moisture at the indoor location. Staining alone cannot confirm flooding or its cause.",
+        "Obtain a readable photo of the boiler plate without flash."
+      ],
+      "input": "cases/case-38/input",
+      "expected": "cases/case-38/expected.json",
+      "meta": "cases/case-38/meta.json",
+      "segments": 96,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 11,
+        "missing": 8,
+        "conflict": 1,
+        "needs_human": 1,
+        "not_applicable": 34
+      },
+      "flags": 2,
+      "open_issues": [],
+      "visit_date": "2026-09-11",
+      "appointment": {
+        "start": "13:30",
+        "end": "14:40",
+        "address": "Uferweg 5, 54293 Trier"
+      }
+    },
+    {
+      "id": "case-39",
+      "title": "Cancelled wall route still marked, revised location only by message",
+      "category": "novel",
+      "scope": "both",
+      "edge_cases": [
+        "Both chalk marks belong to the cancelled front route. Request inside and outside photos for the rear route."
+      ],
+      "input": "cases/case-39/input",
+      "expected": "cases/case-39/expected.json",
+      "meta": "cases/case-39/meta.json",
+      "segments": 80,
+      "photos": 5,
+      "extra_sources": [
+        "extra/rueckruf.txt"
+      ],
+      "expected_status_counts": {
+        "filled": 18,
+        "missing": 31,
+        "conflict": 0,
+        "needs_human": 2,
+        "not_applicable": 4
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-11-06",
+      "appointment": {
+        "start": "15:45",
+        "end": "16:55",
+        "address": "Im Winkel 14, 89075 Ulm"
+      }
+    },
+    {
+      "id": "case-40",
+      "title": "Night rate register and cut-off second serial",
+      "category": "metering",
+      "scope": "pv",
+      "edge_cases": [
+        "Obtain the complete second meter serial before merging. Customer numbers cannot substitute.",
+        "1.8.1 is not 1.8.0. Request the total import register."
+      ],
+      "input": "cases/case-40/input",
+      "expected": "cases/case-40/expected.json",
+      "meta": "cases/case-40/meta.json",
+      "segments": 97,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 13,
+        "missing": 16,
+        "conflict": 0,
+        "needs_human": 2,
+        "not_applicable": 24
+      },
+      "flags": 2,
+      "open_issues": [],
+      "visit_date": "2026-11-20",
+      "appointment": {
+        "start": "07:55",
+        "end": "09:05",
+        "address": "Feldweg 19, 03046 Cottbus"
+      }
+    },
+    {
+      "id": "case-41",
+      "title": "Roof covering described from an outdated invoice",
+      "category": "conflict",
+      "scope": "pv",
+      "edge_cases": [
+        "The roof covering differs from the invoice. Confirm the membrane before planning the mounting."
+      ],
+      "input": "cases/case-41/input",
+      "expected": "cases/case-41/expected.json",
+      "meta": "cases/case-41/meta.json",
+      "segments": 101,
+      "photos": 4,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 18,
+        "missing": 11,
+        "conflict": 1,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-09-08",
+      "appointment": {
+        "start": "10:20",
+        "end": "11:30",
+        "address": "Lochweg 14, 48161 Münster"
+      }
+    },
+    {
+      "id": "case-42",
+      "title": "Rooftop collectors omitted from the heating history",
+      "category": "conflict",
+      "scope": "hp",
+      "edge_cases": [
+        "The solar thermal collectors contradict the heating history. Verify the connection to the tank."
+      ],
+      "input": "cases/case-42/input",
+      "expected": "cases/case-42/expected.json",
+      "meta": "cases/case-42/meta.json",
+      "segments": 99,
+      "photos": 4,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 12,
+        "missing": 9,
+        "conflict": 1,
+        "needs_human": 0,
+        "not_applicable": 33
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-10-22",
+      "appointment": {
+        "start": "14:00",
+        "end": "15:00",
+        "address": "Schulring 7, 89075 Ulm"
+      }
+    },
+    {
+      "id": "case-43",
+      "title": "Two trades and a revised installation date",
+      "category": "core",
+      "scope": "both",
+      "edge_cases": [
+        "The meter photo is still needed for registration."
+      ],
+      "input": "cases/case-43/input",
+      "expected": "cases/case-43/expected.json",
+      "meta": "cases/case-43/meta.json",
+      "segments": 100,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 32,
+        "missing": 19,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-07-18",
+      "appointment": {
+        "start": "09:10",
+        "end": "10:35",
+        "address": "Kastanienhof 5, 14469 Potsdam"
+      }
+    },
+    {
+      "id": "case-44",
+      "title": "Spoken serial and meter face disagree",
+      "category": "conflict",
+      "scope": "pv",
+      "edge_cases": [
+        "Check the portal meter number against the installed meter before registration."
+      ],
+      "input": "cases/case-44/input",
+      "expected": "cases/case-44/expected.json",
+      "meta": "cases/case-44/meta.json",
+      "segments": 100,
+      "photos": 4,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 15,
+        "missing": 14,
+        "conflict": 1,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-06-16",
+      "appointment": {
+        "start": "11:15",
+        "end": "12:20",
+        "address": "Rainstraße 33, 90455 Nürnberg"
+      }
+    },
+    {
+      "id": "case-45",
+      "title": "Proposed indoor position is a separate room",
+      "category": "novel",
+      "scope": "hp",
+      "edge_cases": [
+        "Confirm the control interface before registration."
+      ],
+      "input": "cases/case-45/input",
+      "expected": "cases/case-45/expected.json",
+      "meta": "cases/case-45/meta.json",
+      "segments": 100,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 12,
+        "missing": 8,
+        "conflict": 0,
+        "needs_human": 1,
+        "not_applicable": 34
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-11-04",
+      "appointment": {
+        "start": "15:05",
+        "end": "16:10",
+        "address": "Wiesenbogen 18, 53127 Bonn"
+      }
+    },
+    {
+      "id": "case-46",
+      "title": "Domestic water cylinder and a misleading washbasin heater",
+      "category": "conflict",
+      "scope": "hp",
+      "edge_cases": [
+        "The cylinder contradicts the description of hot water supplied only at the sink. Verify both circuits."
+      ],
+      "input": "cases/case-46/input",
+      "expected": "cases/case-46/expected.json",
+      "meta": "cases/case-46/meta.json",
+      "segments": 100,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 10,
+        "missing": 10,
+        "conflict": 1,
+        "needs_human": 0,
+        "not_applicable": 34
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-08-06",
+      "appointment": {
+        "start": "08:40",
+        "end": "09:50",
+        "address": "Habichtweg 17, 34128 Kassel"
+      }
+    },
+    {
+      "id": "case-47",
+      "title": "Obstruction on the household display and a separate water meter",
+      "category": "metering",
+      "scope": "pv",
+      "edge_cases": [
+        "A new import register photo with the electricity meter serial visible is needed. The water meter number cannot be used."
+      ],
+      "input": "cases/case-47/input",
+      "expected": "cases/case-47/expected.json",
+      "meta": "cases/case-47/meta.json",
+      "segments": 96,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 16,
+        "missing": 12,
+        "conflict": 0,
+        "needs_human": 2,
+        "not_applicable": 25
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-09-15",
+      "appointment": {
+        "start": "13:25",
+        "end": "14:35",
+        "address": "Am Forst 9, 07745 Jena"
+      }
+    },
+    {
+      "id": "case-48",
+      "title": "Inverter added to a supposedly empty east roof",
+      "category": "conflict",
+      "scope": "pv",
+      "edge_cases": [
+        "Existing PV on the canal roof contradicts the sale listing. Obtain the inverter and system details."
+      ],
+      "input": "cases/case-48/input",
+      "expected": "cases/case-48/expected.json",
+      "meta": "cases/case-48/meta.json",
+      "segments": 95,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 12,
+        "missing": 18,
+        "conflict": 1,
+        "needs_human": 1,
+        "not_applicable": 23
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-05-19",
+      "appointment": {
+        "start": "12:30",
+        "end": "13:45",
+        "address": "Am Kanal 23, 24106 Kiel"
+      }
+    },
+    {
+      "id": "case-49",
+      "title": "Historic boiler plate from a different address",
+      "category": "photo-quality",
+      "scope": "hp",
+      "edge_cases": [
+        "Obtain a legible nameplate of the white boiler. The green appliance is at another property."
+      ],
+      "input": "cases/case-49/input",
+      "expected": "cases/case-49/expected.json",
+      "meta": "cases/case-49/meta.json",
+      "segments": 100,
+      "photos": 5,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 10,
+        "missing": 10,
+        "conflict": 0,
+        "needs_human": 1,
+        "not_applicable": 34
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-10-06",
+      "appointment": {
+        "start": "15:20",
+        "end": "16:40",
+        "address": "Hirtenstraße 11, 86157 Augsburg"
+      }
+    },
+    {
+      "id": "case-50",
+      "title": "Corrections by the resident and a later written site plan",
+      "category": "novel",
+      "scope": "both",
+      "edge_cases": [
+        "The final outdoor location is by the bench. Confirm the wall penetration route before drilling."
+      ],
+      "input": "cases/case-50/input",
+      "expected": "cases/case-50/expected.json",
+      "meta": "cases/case-50/meta.json",
+      "segments": 100,
+      "photos": 5,
+      "extra_sources": [
+        "extra/location.txt"
+      ],
+      "expected_status_counts": {
+        "filled": 23,
+        "missing": 28,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-08-25",
+      "appointment": {
+        "start": "10:45",
+        "end": "12:05",
+        "address": "Luisenweg 6, 14480 Potsdam"
+      }
+    },
+    {
+      "id": "case-51",
+      "title": "Roof survey with complete eaves access and import meter",
+      "category": "core",
+      "scope": "pv",
+      "edge_cases": [
+        "The power of attorney still needs to be collected."
+      ],
+      "input": "cases/case-51/input",
+      "expected": "cases/case-51/expected.json",
+      "meta": "cases/case-51/meta.json",
+      "segments": 96,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 25,
+        "missing": 5,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 25
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-09-24",
+      "appointment": {
+        "start": "09:00",
+        "end": "10:15",
+        "address": "Auenblick 11, 35037 Marburg"
+      }
+    },
+    {
+      "id": "case-52",
+      "title": "Boiler and rating plate with both sides of the entry marked",
+      "category": "core",
+      "scope": "hp",
+      "edge_cases": [
+        "Photograph the electricity meter for registration."
+      ],
+      "input": "cases/case-52/input",
+      "expected": "cases/case-52/expected.json",
+      "meta": "cases/case-52/meta.json",
+      "segments": 100,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 17,
+        "missing": 4,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 34
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-10-01",
+      "appointment": {
+        "start": "13:30",
+        "end": "15:00",
+        "address": "Weidenrain 20, 79098 Freiburg"
+      }
+    },
+    {
+      "id": "case-53",
+      "title": "Combined survey with a slate roof and a separate plant area",
+      "category": "core",
+      "scope": "both",
+      "edge_cases": [
+        "Decide and document the wall entry position on both sides."
+      ],
+      "input": "cases/case-53/input",
+      "expected": "cases/case-53/expected.json",
+      "meta": "cases/case-53/meta.json",
+      "segments": 98,
+      "photos": 9,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 41,
+        "missing": 10,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 4
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-10-09",
+      "appointment": {
+        "start": "10:00",
+        "end": "11:45",
+        "address": "Rosenwinkel 3, 56068 Koblenz"
+      }
+    },
+    {
+      "id": "case-54",
+      "title": "Existing array with two separate register photos",
+      "category": "metering",
+      "scope": "pv",
+      "edge_cases": [
+        "The power of attorney is outstanding."
+      ],
+      "input": "cases/case-54/input",
+      "expected": "cases/case-54/expected.json",
+      "meta": "cases/case-54/meta.json",
+      "segments": 100,
+      "photos": 7,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 26,
+        "missing": 6,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 23
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-09-02",
+      "appointment": {
+        "start": "15:15",
+        "end": "16:30",
+        "address": "Heckenpfad 27, 97074 Würzburg"
+      }
+    },
+    {
+      "id": "case-55",
+      "title": "Current heat source, solar collectors and agreed new locations",
+      "category": "core",
+      "scope": "hp",
+      "edge_cases": [
+        "Pipe layout and wall entry still need confirmation."
+      ],
+      "input": "cases/case-55/input",
+      "expected": "cases/case-55/expected.json",
+      "meta": "cases/case-55/meta.json",
+      "segments": 97,
+      "photos": 6,
+      "extra_sources": [],
+      "expected_status_counts": {
+        "filled": 18,
+        "missing": 4,
+        "conflict": 0,
+        "needs_human": 0,
+        "not_applicable": 33
+      },
+      "flags": 1,
+      "open_issues": [],
+      "visit_date": "2026-08-04",
+      "appointment": {
+        "start": "08:15",
+        "end": "09:45",
+        "address": "Parkbogen 2, 93049 Regensburg"
+      }
     }
   ],
   "totals": {
-    "cases": 30,
-    "photos": 216,
-    "segments": 3254
+    "cases": 55,
+    "photos": 349,
+    "segments": 5623
   }
 }

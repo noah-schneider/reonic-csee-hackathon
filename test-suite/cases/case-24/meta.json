@@ -9,6 +9,11 @@
     "hazard not named by anyone"
   ],
   "visit_date": "2026-11-18",
+  "appointment": {
+    "start": "08:30",
+    "end": "09:45",
+    "address": "Rheinaue 12, 51143 Köln"
+  },
   "people": [
     "consultant Dominik Hermes from Rheinwärme Technik",
     "homeowner Petra Schmitz"

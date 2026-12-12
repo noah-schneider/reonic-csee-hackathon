@@ -1,0 +1,185 @@
+{
+  "id": "case-31",
+  "title": "Shared cellar, wrong flat in focus",
+  "category": "metering",
+  "scope": "pv",
+  "edge_cases": [
+    "The legible meter belongs to EG links. Request a readable DG rechts photo before registration.",
+    "Confirm the other owners’ approval for the shared roof."
+  ],
+  "visit_date": "2026-10-13",
+  "appointment": {
+    "start": "17:20",
+    "end": "18:30",
+    "address": "Amselweg 16, 34121 Kassel"
+  },
+  "people": [
+    "solar adviser Sven Albers",
+    "top floor owner Ina Roth",
+    "caretaker Ferdi Weiß"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "solar adviser Sven Albers"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "top floor owner Ina Roth"
+    },
+    {
+      "speaker": "Speaker 3",
+      "person": "caretaker Ferdi Weiß"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "WhatsApp_Image_2026-10-13_at_17.28.26.jpg": {
+      "key": "roof",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "garden side of a multi-storey house with a sloping red tiled roof partly obscured by foreground clutter",
+      "qa": {
+        "ok": true,
+        "observed": "Trees and clotheslines partly obscure the garden side of a pale yellow multi-storey house with a sloping red tiled roof, two dormers and a brick chimney."
+      }
+    },
+    "WhatsApp_Image_2026-10-13_at_17.30.07.jpg": {
+      "key": "cab",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "quality": "medium",
+      "shows": "open multi-meter cabinet in a dim cluttered basement, individual serials not readable",
+      "qa": {
+        "ok": true,
+        "observed": "An open cabinet in a dim, cluttered basement contains three electricity meters beneath a row of breakers, with no legible serial numbers or model names."
+      }
+    },
+    "WhatsApp_Image_2026-10-13_at_17.33.12.jpg": {
+      "key": "eg",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "electricity meter with legible flat label EG links and legible serial 1EMH0047562038",
+      "qa": {
+        "ok": true,
+        "observed": "The Itron EMH eHZ electricity meter beneath the handwritten label “EG links” bears serial number 1EMH0047562038 and shows 009817 kWh on register 1.8.0."
+      }
+    },
+    "WhatsApp_Image_2026-10-13_at_17.34.08.jpg": {
+      "key": "dg",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "electricity meter marked DG rechts with glare and obscured serial, no complete serial legible",
+      "qa": {
+        "ok": true,
+        "observed": "The electricity meter labeled “DG rechts” shows 004893.7 kWh on register 1.8.0 and bears the ratings 3x230/400 V, 50 Hz, 0,25–5(60) A, Kl. B; glare reflects off the clear cover, and brown tape obscures the serial-number area so no complete serial is legible."
+      }
+    },
+    "WhatsApp_Image_2026-10-13_at_17.35.59.jpg": {
+      "key": "laundry",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "washing machine with no visible digits, not an electricity meter",
+      "qa": {
+        "ok": true,
+        "observed": "A white front-loading washing machine has sudsy laundry visible through its glass door, with no visible digits or model name."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "meter_loc",
+        "item_id": "28e68255-1c6f-4cec-93a1-f13444060f26",
+        "title": "Meter location",
+        "status": "filled",
+        "value": "Shared laundry cellar, meter marked DG rechts. The EG links meter belongs to a neighbour."
+      },
+      {
+        "key": "m180",
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "status": "needs_human",
+        "value": {}
+      },
+      {
+        "key": "cab_ph",
+        "item_id": "9b1143a1-f60c-4c6a-8344-c20a9f6817ee",
+        "title": "Photos of the meter cabinet",
+        "status": "filled",
+        "value": {
+          "Open meter cabinet": [
+            "WhatsApp_Image_2026-10-13_at_17.30.07.jpg"
+          ]
+        }
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": []
+      }
+    ],
+    "flags_any_of": [
+      [
+        "DG rechts",
+        "EG links",
+        "neighbour",
+        "wrong meter",
+        "wrong flat"
+      ],
+      [
+        "approval",
+        "owners",
+        "consent",
+        "WEG"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "WhatsApp_Image_2026-10-13_at_17.33.12.jpg",
+      "WhatsApp_Image_2026-10-13_at_17.34.08.jpg",
+      "WhatsApp_Image_2026-10-13_at_17.35.59.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "The legible meter belongs to EG links. Request a readable DG rechts photo before registration."
+      },
+      {
+        "level": "medium",
+        "text": "Confirm the other owners’ approval for the shared roof."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

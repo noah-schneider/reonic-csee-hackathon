@@ -77,11 +77,10 @@ public class OpenAiPhotoTriageAnalyzer implements PhotoTriageAnalyzer {
         userText.append("Photo filename: ").append(photo.filename()).append("\n");
         if (pixelStats != null) {
             userText.append(String.format(Locale.ROOT,
-                    "Automated pixel diagnostics: %dx%d, sharpness=%.1f (%s), meanBrightness=%.1f (%s)%s\n",
+                    "Automated pixel diagnostics: %dx%d, sharpness=%.1f (%s), meanBrightness=%.1f (%s)\n",
                     pixelStats.width(), pixelStats.height(),
                     pixelStats.sharpnessScore(), pixelStats.likelyBlurry() ? "LOW/POSSIBLY BLURRY" : "ok",
-                    pixelStats.meanBrightness(), pixelStats.likelyDark() ? "DARK/UNDEREXPOSED" : "ok",
-                    pixelStats.likelyDuplicateOf() != null ? ", near-duplicate of " + pixelStats.likelyDuplicateOf() : ""
+                    pixelStats.meanBrightness(), pixelStats.likelyDark() ? "DARK/UNDEREXPOSED" : "ok"
             ));
         }
         userText.append("\nCHECKLIST IMAGE SLOTS (pick matching partId values only):\n").append(slotsCatalog);
@@ -90,7 +89,7 @@ public class OpenAiPhotoTriageAnalyzer implements PhotoTriageAnalyzer {
         byte[] resized = imageService.resizeForVision(rawBytes, 1400);
 
         String cacheKey = cache.computeKey(
-                PROMPT_VERSION,
+                pixelStats != null && pixelStats.likelyDuplicateOf() != null ? PROMPT_VERSION + "-independent" : PROMPT_VERSION,
                 openAiProperties.visionModel(),
                 photo.sha256(),
                 cache.computeKey("slots", slotsCatalog)
@@ -104,7 +103,7 @@ public class OpenAiPhotoTriageAnalyzer implements PhotoTriageAnalyzer {
                 "high",
                 "photo_triage",
                 triageSchema(),
-                "low",
+                openAiProperties.visionEffort(),
                 traceContext,
                 "stage2a-photo-triage:" + photo.filename(),
                 cacheKey
@@ -131,12 +130,14 @@ public class OpenAiPhotoTriageAnalyzer implements PhotoTriageAnalyzer {
         }
         boolean distractor = node.path("distractor").asBoolean(false);
         boolean usable = !distractor && node.path("usable").asBoolean(true);
-        String dupOf = pixelStats != null ? pixelStats.likelyDuplicateOf() : null;
+        // A cycling meter can change one digit without changing the perceptual hash.
+        String dupOf = pixelStats != null && pixelStats.exactDuplicate() ? pixelStats.likelyDuplicateOf() : null;
 
         return new PhotoObservation(
                 photo.filename(),
                 photo.sha256(),
                 usable,
+                null,
                 distractor,
                 dupOf,
                 defects,

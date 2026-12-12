@@ -8,6 +8,11 @@
     "full PV + grid registration"
   ],
   "visit_date": "2026-10-22",
+  "appointment": {
+    "start": "14:00",
+    "end": "15:15",
+    "address": "Hainwinkel 17, 91054 Erlangen"
+  },
   "people": [
     "consultant Miriam Scholz from Frankenlicht Solartechnik",
     "homeowner Jörg Lindner"

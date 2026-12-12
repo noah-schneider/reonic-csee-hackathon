@@ -1,0 +1,234 @@
+{
+  "id": "case-51",
+  "title": "Roof survey with complete eaves access and import meter",
+  "category": "core",
+  "scope": "pv",
+  "edge_cases": [
+    "The power of attorney still needs to be collected."
+  ],
+  "visit_date": "2026-09-24",
+  "appointment": {
+    "start": "09:00",
+    "end": "10:15",
+    "address": "Auenblick 11, 35037 Marburg"
+  },
+  "people": [
+    "solar installer Mona Beck",
+    "homeowner Georg Lorenz"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "solar installer Mona Beck"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "homeowner Georg Lorenz"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0762.jpg": {
+      "key": "slope",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "high",
+      "shows": "whole red tile roof plane and one skylight, ridge and gutter visible",
+      "qa": {
+        "ok": true,
+        "observed": "The weathered red tile roof is visible from ridge to gutter, with one white-framed skylight left of center and a brick chimney near the ridge."
+      }
+    },
+    "PXL_20260924_091002326.jpg": {
+      "key": "profile",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "quality": "high",
+      "shows": "close view of red concrete interlocking roofing tiles with raised rolls",
+      "qa": {
+        "ok": true,
+        "observed": "The close-up shows overlapping rows of weathered red concrete interlocking roof tiles with raised rolls above a metal gutter."
+      }
+    },
+    "PXL_20260924_091054972.jpg": {
+      "key": "foot",
+      "role": "site",
+      "slots": [
+        "scaffold_ph"
+      ],
+      "quality": "high",
+      "shows": "clear continuous strip of wide level paving alongside a red brick wall and downpipe",
+      "qa": {
+        "ok": true,
+        "observed": "A wide, level strip of gray paving runs continuously alongside a red brick wall with a metal downpipe, bordered by a lawn and ending at a wooden gate."
+      }
+    },
+    "PXL_20260924_091343635.jpg": {
+      "key": "rear",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "quality": "high",
+      "shows": "entire roof of a detached carport",
+      "qa": {
+        "ok": true,
+        "observed": "The entire translucent corrugated roof of a freestanding timber carport is visible above a gravel driveway beside a red brick house."
+      }
+    },
+    "PXL_20260924_091428588.jpg": {
+      "key": "layout",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "quality": "high",
+      "shows": "full open cabinet layout and breakers beside one digital meter displaying 1.8.0, reading 038421, legible serial 1ISK60387124",
+      "qa": {
+        "ok": true,
+        "observed": "The open cabinet shows one eHZ digital meter on the left displaying register 1.8.0 with a reading of 038421 kWh and serial number 1ISK60387124, beside two rows of Hager breakers labeled B16 and B10 on the right."
+      }
+    },
+    "PXL_20260924_091504786.jpg": {
+      "key": "import",
+      "role": "site",
+      "slots": [
+        "m180"
+      ],
+      "quality": "high",
+      "shows": "complete digital electricity meter face, legible register 1.8.0, reading 038421 and serial 1ISK60387124",
+      "qa": {
+        "ok": true,
+        "observed": "The complete digital electricity meter face shows register 1.8.0 with a reading of 038421 kWh and serial number 1ISK60387124 printed above the barcode."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "roof_cover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "DJI_0762.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "PXL_20260924_091343635.jpg"
+          ]
+        }
+      },
+      {
+        "key": "roof_nocover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "DJI_0762.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "PXL_20260924_091343635.jpg"
+          ]
+        }
+      },
+      {
+        "key": "tile_ph",
+        "item_id": "8386b490-4831-4fd2-b8b1-2b2029872d15",
+        "title": "Photo of a roof tile",
+        "status": "filled",
+        "value": {
+          "Roof tile": [
+            "PXL_20260924_091002326.jpg"
+          ]
+        }
+      },
+      {
+        "key": "scaffold_ph",
+        "item_id": "b3d365c5-3e1b-44f1-a790-d3f8cb089a81",
+        "title": "Scaffolding area",
+        "status": "filled",
+        "value": {
+          "Scaffolding area on every side of the house that needs it": [
+            "PXL_20260924_091054972.jpg"
+          ]
+        }
+      },
+      {
+        "key": "cab_ph",
+        "item_id": "9b1143a1-f60c-4c6a-8344-c20a9f6817ee",
+        "title": "Photos of the meter cabinet",
+        "status": "filled",
+        "value": {
+          "Open meter cabinet": [
+            "PXL_20260924_091428588.jpg"
+          ]
+        }
+      },
+      {
+        "key": "m180",
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "status": "filled",
+        "value": {
+          "Meter 1.8.0 (readable meter number and reading)": [
+            "PXL_20260924_091504786.jpg"
+          ]
+        }
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1ISK60387124"
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections",
+          "Correct brightness (adjust the brightness settings)",
+          "No fingers, shadows or other objects in the picture",
+          "Important areas photographed from different angles"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "power of attorney",
+        "authorization",
+        "authorisation"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "low",
+        "text": "The power of attorney still needs to be collected."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

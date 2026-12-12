@@ -2,6 +2,7 @@ package de.pitpath.sitevisit.config;
 
 import java.time.Duration;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.cache.CacheManager;
 import org.springframework.context.annotation.Bean;
@@ -20,9 +21,11 @@ public class CacheConfig {
     public static final String CHECKLIST_TEMPLATES_CACHE = "checklist-templates";
 
     @Bean
-    public CacheManager cacheManager(RedisConnectionFactory connectionFactory, PipelineProperties pipelineProperties) {
+    public CacheManager cacheManager(RedisConnectionFactory connectionFactory, PipelineProperties pipelineProperties,
+                                     @Value("${app.pipeline.cache-scope:}") String cacheScope) {
+        String prefix = cacheScope.isBlank() ? "sitevisit:v1::" : "sitevisit:v1::" + cacheScope + "::";
         RedisCacheConfiguration baseConfig = RedisCacheConfiguration.defaultCacheConfig()
-                .prefixCacheNameWith("sitevisit:v1::")
+                .prefixCacheNameWith(prefix)
                 .entryTtl(Duration.ofMinutes(30))
                 .disableCachingNullValues()
                 .serializeKeysWith(RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer()))

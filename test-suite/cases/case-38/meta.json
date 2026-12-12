@@ -1,0 +1,188 @@
+{
+  "id": "case-38",
+  "title": "High water line behind the proposed indoor unit",
+  "category": "hazard",
+  "scope": "hp",
+  "edge_cases": [
+    "Check water ingress and moisture at the indoor location. Staining alone cannot confirm flooding or its cause.",
+    "Obtain a readable photo of the boiler plate without flash."
+  ],
+  "visit_date": "2026-09-11",
+  "appointment": {
+    "start": "13:30",
+    "end": "14:40",
+    "address": "Uferweg 5, 54293 Trier"
+  },
+  "people": [
+    "heating installer Tom Reuter",
+    "owner Pia Lang"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "heating installer Tom Reuter"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "owner Pia Lang"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_8881.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "medium",
+      "shows": "dimly lit floor boiler with flue and cylinder partly blocked by bins",
+      "qa": {
+        "ok": true,
+        "observed": "Bins partly block the view of a blue floor-standing boiler in a dim room, with a metal flue rising from the boiler and bending along the ceiling and a tall white cylinder to the right; no numbers or model names are legible."
+      }
+    },
+    "IMG_8883.jpg": {
+      "key": "plate",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "metal plate with glare making the model illegible",
+      "qa": {
+        "ok": true,
+        "observed": "A blue heating unit has a round gauge and a scratched metal identification plate, but bright glare makes the model name and plate numbers unreadable."
+      }
+    },
+    "IMG_8885.jpg": {
+      "key": "bay",
+      "role": "site",
+      "slots": [
+        "indoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "empty space beside green post with horizontal brown water-like line and flaking lower wall",
+      "qa": {
+        "ok": true,
+        "observed": "Beside a green support post is an empty basement corner with a horizontal brown water-like stain across both walls and flaking plaster below it."
+      }
+    },
+    "IMG_8886.jpg": {
+      "key": "line",
+      "role": "site",
+      "slots": [
+        "indoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "detail of horizontal staining and peeling lower plaster on bare wall by green post, no meters or equipment",
+      "qa": {
+        "ok": true,
+        "observed": "A horizontal band of brown staining runs above peeling plaster at the base of a bare wall beside a green post, with no meters or equipment visible."
+      }
+    },
+    "IMG_8888.jpg": {
+      "key": "gate",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "narrow paved strip viewed through garden gate",
+      "qa": {
+        "ok": true,
+        "observed": "Through the bars of a black metal garden gate, a narrow paved strip with weeds between the slabs runs alongside a cream-colored house."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "boiler_notes",
+        "item_id": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+        "title": "Anything else noticeable",
+        "status": "conflict",
+        "value": "Horizontal staining and peeling plaster behind the proposed indoor unit. Check for previous water ingress before confirming location."
+      },
+      {
+        "key": "indoor_ph",
+        "item_id": "7715652d-e2de-475b-9653-781ce74620f3",
+        "title": "Location of the new heat pump's indoor unit",
+        "status": "filled",
+        "value": {
+          "Location of the heat pump indoor unit": [
+            "IMG_8885.jpg",
+            "IMG_8886.jpg"
+          ]
+        }
+      },
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "filled",
+        "value": "10-20 m"
+      },
+      {
+        "key": "nameplate_ph",
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "status": "needs_human",
+        "value": {
+          "Current heating system": [
+            "IMG_8881.jpg"
+          ]
+        }
+      },
+      {
+        "key": "quality",
+        "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "Important areas photographed from different angles"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "moisture",
+        "water ingress",
+        "stain",
+        "damp",
+        "flood"
+      ],
+      [
+        "plate",
+        "glare",
+        "reflection"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "IMG_8883.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Check water ingress and moisture at the indoor location. Staining alone cannot confirm flooding or its cause."
+      },
+      {
+        "level": "medium",
+        "text": "Obtain a readable photo of the boiler plate without flash."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

@@ -10,6 +10,11 @@
     "neighbour's chimney shades the roof, seen only on photos"
   ],
   "visit_date": "2026-12-09",
+  "appointment": {
+    "start": "12:15",
+    "end": "13:30",
+    "address": "Sonnenkamp 26, 33619 Bielefeld"
+  },
   "people": [
     "consultant Lena Brückner from Brückner Solar",
     "homeowner Emre Özdemir"

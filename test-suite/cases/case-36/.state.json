@@ -1,0 +1,114 @@
+{
+ "photos": {
+  "south": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A blue photovoltaic array covers much of the house’s sloping red-tiled roof, with a chimney near the ridge and no legible numbers or model names."
+   },
+   "jpeg": 51
+  },
+  "yield": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A red inverter displays “Tagesertrag” and a daily yield of 18.0 kWh above a bar chart, with a window reflected in the glossy front panel."
+   },
+   "jpeg": 55
+  },
+  "west": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Leafy apple branches frame a beige house with a single skylight on an otherwise bare, red-tiled pitched roof."
+   },
+   "jpeg": 38
+  },
+  "wire": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A looped gray cable with a clear plug hangs against a beige wall below a cable duct, with only parts of a breaker panel and another electrical unit in view."
+   },
+   "jpeg": 45
+  },
+  "export": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The electricity meter bears serial number 1EMH0071845926, and its LCD shows register 2.8.0 with a reading of 017543 kWh."
+   },
+   "jpeg": 72
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 18,
+    "quote": "I'd keep the new bit under 5 kWp."
+   },
+   "ems": {
+    "segment": 57,
+    "quote": "Yeah, I do want the smart energy management."
+   },
+   "timeline": {
+    "segment": 78,
+    "quote": "I'd like the work done in 2-3 months, if we can aim for that."
+   },
+   "wishes": {
+    "segment": 16,
+    "quote": "I want a battery and some more panels on the west roof, and I want the south array left alone."
+   },
+   "ownership": {
+    "segment": 10,
+    "quote": "Yeah, I own it and it's where I live full time."
+   },
+   "pitch": {
+    "segment": 66,
+    "quote": "The roof pitch there is about 35 degrees."
+   },
+   "existing_pv": {
+    "segment": 21,
+    "quote": "We've already got solar panels on the south side."
+   },
+   "existing_details": {
+    "segment": 25,
+    "quote": "It's 6.6 kWp from 2017, but I don't know what type the inverter is."
+   },
+   "meter_loc": {
+    "segment": 42,
+    "quote": "The meter's below the cellar stairs, right next to the inverter."
+   },
+   "property": {
+    "segment": 12,
+    "quote": "It's just a single-family house."
+   },
+   "merge": {
+    "segment": 46,
+    "quote": "Just the one actual electricity meter for the whole house. There aren't two to put together or anything."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "solar installer Paul Böhm"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "owner Karla May"
+   }
+  ]
+ }
+}

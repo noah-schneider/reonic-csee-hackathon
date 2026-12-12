@@ -1,0 +1,153 @@
+{
+ "photos": {
+  "shed": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The entire green ribbed metal roof is visible on a timber-clad workshop with dark double doors between two windows."
+   }
+  },
+  "rib": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The close-up shows olive green ribbed metal roofing at the eaves, with a gray metal gutter above vertical timber boards."
+   }
+  },
+  "run": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A strip of gray paving stones runs alongside a timber-clad building with a green door and green-framed windows, leading to a metal gate."
+   }
+  },
+  "buy": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The complete digital electricity meter face shows register 1.8.0 with a reading of 024521 kWh and serial number 1ISK94253168 above the barcode."
+   }
+  },
+  "array": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The main house has two rows of photovoltaic panels on its tiled roof, alongside two skylights, a chimney, and a satellite dish."
+   }
+  },
+  "layout": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open cabinet shows one Landis+Gyr E350 digital meter on the left displaying register 1.8.0 with a reading of 024521 kWh and serial number 1ISK94253168, beside two rows of Hager breakers on the right."
+   }
+  },
+  "sell": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The complete digital electricity meter face shows register 2.8.0 with a reading of 008764 kWh and serial number 1ISK94253168 printed above the barcode."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 27,
+    "quote": "I want the new bit to be under 5 kWp."
+   },
+   "ems": {
+    "segment": 57,
+    "quote": "I don't want any of that smart energy management stuff."
+   },
+   "timeline": {
+    "segment": 83,
+    "quote": "I'd like it done in 4-6 months"
+   },
+   "competitor": {
+    "segment": 29,
+    "quote": "I had another company round, actually. They sent me an offer last week."
+   },
+   "wishes": {
+    "segment": 69,
+    "quote": "Only add panels to the workshop, please, and leave the main roof and the panels up there alone."
+   },
+   "listed": {
+    "segment": 15,
+    "quote": "the house isn't listed or anything."
+   },
+   "ownership": {
+    "segment": 11,
+    "quote": "It's my place and I live here full time."
+   },
+   "scaffold": {
+    "segment": 79,
+    "quote": "you can put scaffolding up here, no problem."
+   },
+   "pitch": {
+    "segment": 73,
+    "quote": "the workshop roof pitch is 18 degrees."
+   },
+   "tile": {
+    "segment": 76,
+    "quote": "for tile type, I'd put that under Other."
+   },
+   "p14a": {
+    "segment": 53,
+    "quote": "I'd go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 56,
+    "quote": "we'll use EEBUS for the connection to the control box."
+   },
+   "existing_pv": {
+    "segment": 21,
+    "quote": "we've already got panels on the main house."
+   },
+   "existing_details": {
+    "segment": 23,
+    "quote": "8 kWp installed in 2019 with a Fronius Symo inverter."
+   },
+   "meter_loc": {
+    "segment": 31,
+    "quote": "It's in the utility room immediately behind the garage."
+   },
+   "property": {
+    "segment": 13,
+    "quote": "It's a single-family house."
+   },
+   "merge": {
+    "segment": 40,
+    "quote": "there's nothing to merge with the one meter."
+   },
+   "meter_change": {
+    "segment": 42,
+    "quote": "the meter doesn't need to be changed for this."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "solar installer Berit Lange"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "resident Karsten Pohl"
+   }
+  ]
+ }
+}

@@ -33,7 +33,7 @@ public class DefaultPhotoPreProcessor implements PhotoPreProcessor {
 
         for (PhotoInput photo : photos) {
             if (photo.existingObservation() == null) continue;
-            seenSha.putIfAbsent(photo.sha256(), photo.filename());
+            rememberOriginal(seenSha, photo);
             PixelStats stored = photo.existingObservation().pixelStats();
             if (stored != null && stored.dHashHex() != null) {
                 seenHashes.put(photo.filename(), Long.parseUnsignedLong(stored.dHashHex(), 16));
@@ -55,7 +55,8 @@ public class DefaultPhotoPreProcessor implements PhotoPreProcessor {
                 String hashHex = String.format("%016x", dHash);
 
                 String dupOf = seenSha.get(photo.sha256());
-                if (dupOf == null) {
+                boolean exactDuplicate = dupOf != null;
+                if (!exactDuplicate) {
                     for (Map.Entry<String, Long> prev : seenHashes.entrySet()) {
                         if (Long.bitCount(prev.getValue() ^ dHash) <= DUPLICATE_HAMMING_THRESHOLD) {
                             dupOf = prev.getKey();
@@ -63,7 +64,7 @@ public class DefaultPhotoPreProcessor implements PhotoPreProcessor {
                         }
                     }
                 }
-                seenSha.putIfAbsent(photo.sha256(), photo.filename());
+                rememberOriginal(seenSha, photo);
                 seenHashes.put(photo.filename(), dHash);
 
                 PixelStats stats = new PixelStats(
@@ -74,7 +75,8 @@ public class DefaultPhotoPreProcessor implements PhotoPreProcessor {
                         hashHex,
                         metrics[0] < BLUR_SHARPNESS_THRESHOLD,
                         metrics[1] < DARK_BRIGHTNESS_THRESHOLD,
-                        dupOf
+                        dupOf,
+                        exactDuplicate
                 );
                 statsByFile.put(photo.filename(), stats);
             } catch (Exception e) {
@@ -82,6 +84,12 @@ public class DefaultPhotoPreProcessor implements PhotoPreProcessor {
             }
         }
         return statsByFile;
+    }
+
+    private static void rememberOriginal(Map<String, String> seen, PhotoInput photo) {
+        if (photo.sha256() != null && !photo.sha256().isBlank()) {
+            seen.putIfAbsent(photo.sha256(), photo.filename());
+        }
     }
 
     private double[] computeSharpnessAndBrightness(BufferedImage original) {

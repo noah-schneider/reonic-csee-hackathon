@@ -1,0 +1,101 @@
+{
+ "photos": {
+  "spare": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The vacant washroom has white tiled walls, a dark gray tiled floor, a wall-mounted tap, an exposed drainpipe, and a yellow bucket beneath the window."
+   }
+  },
+  "old": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A gray floor-standing boiler sits on a low concrete base in an exposed-brick room, with a black flue rising from its top and bending into the wall beside copper pipes and a pressure gauge."
+   }
+  },
+  "tap": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An unobstructed rectangular concrete slab sits beside a white house wall, near an outdoor tap connected to a coiled green garden hose."
+   }
+  },
+  "detail": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The grey boiler is viewed from its front-left side, with a pressure gauge marked 0 to 4 bar on the front, copper pipework along the brick wall, and a black flue above."
+   }
+  },
+  "pet": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A tabby cat is curled up in a wicker basket on a gray sofa beside a window."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   90,
+   120
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 21,
+    "quote": "It's an instantaneous water heater."
+   },
+   "solarthermal": {
+    "segment": 24,
+    "quote": "No, we don't have a solar thermal system."
+   },
+   "passage": {
+    "segment": 47,
+    "quote": "The clear width is 76 cm and the height is 198 cm."
+   },
+   "boiler_notes": {
+    "segment": 38,
+    "quote": "Use the spare washroom by the yellow bucket for the indoor unit. This boiler room's going to be storage."
+   },
+   "distance": {
+    "segment": 81,
+    "quote": "It's 5-10 m from that spot to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 77,
+    "quote": "Use the small slab by the garden tap."
+   },
+   "ctrl": {
+    "segment": 66,
+    "quote": "Let's leave the choice between relay and digital control open."
+   },
+   "meter_loc": {
+    "segment": 57,
+    "quote": "The meter's in the entrance hall"
+   },
+   "apply_meter": {
+    "segment": 63,
+    "quote": "No, don't apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "planner Ina Vogt"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "resident Christian Berg"
+   }
+  ]
+ }
+}

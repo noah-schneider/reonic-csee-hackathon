@@ -1,0 +1,161 @@
+{
+ "photos": {
+  "face": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white house has a pitched red tile roof with one rectangular, white-framed skylight slightly right of center."
+   }
+  },
+  "boiler": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white wall-mounted boiler with a flue and exposed pipework stands beside a tall silver hot water cylinder with a round gauge; no numbers or model names are legible."
+   }
+  },
+  "garden": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An empty rectangular bed of gray gravel with concrete edging sits between a lawn and a wooden slat fence."
+   }
+  },
+  "alcove": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An empty indoor alcove with a bare concrete floor and exposed pipes sits beside a blue utility sink beneath a window."
+   }
+  },
+  "close": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Weathered red interlocking concrete roof tiles have raised rolls running down the slope toward a gray gutter."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   90,
+   120
+  ],
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The transcript describes the intended panel roof as large and red, with one skylight."
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 11,
+    "quote": "We were thinking somewhere in the 10-15 kWp range."
+   },
+   "ems": {
+    "segment": 17,
+    "quote": "we do want the smart energy management"
+   },
+   "timeline": {
+    "segment": 94,
+    "quote": "we'll move it back eight months then."
+   },
+   "competitor": {
+    "segment": 13,
+    "quote": "We did get a quote from another installer already."
+   },
+   "listed": {
+    "segment": 26,
+    "quote": "No, the house isn't listed."
+   },
+   "ownership": {
+    "segment": 21,
+    "quote": "I own it and it's my main home."
+   },
+   "scaffold": {
+    "segment": 76,
+    "quote": "you can put scaffolding up here, that's fine."
+   },
+   "pitch": {
+    "segment": 71,
+    "quote": "it says the roof pitch is 34 degrees."
+   },
+   "tile": {
+    "segment": 73,
+    "quote": "Frankfurt pan tile. I had to look that up again this morning."
+   },
+   "hotwater": {
+    "segment": 36,
+    "quote": "The hot water comes from a storage tank."
+   },
+   "solarthermal": {
+    "segment": 38,
+    "quote": "No, we haven't got solar thermal."
+   },
+   "passage": {
+    "segment": 45,
+    "quote": "the narrowest and lowest passage on the way in, and it's 90 cm wide, 204 cm high."
+   },
+   "boiler_notes": {
+    "segment": 39,
+    "quote": "That empty alcove next to the blue laundry sink is where the indoor unit goes."
+   },
+   "distance": {
+    "segment": 81,
+    "quote": "They're in the 20-50 m range from where the outdoor unit goes."
+   },
+   "outdoor_info": {
+    "segment": 79,
+    "quote": "The outdoor unit goes on the gravel bed beside the fence."
+   },
+   "p14a": {
+    "segment": 59,
+    "quote": "Let's go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 61,
+    "quote": "let's use EEBUS to connect to the control box."
+   },
+   "existing_pv": {
+    "segment": 66,
+    "quote": "we've got no solar panels at all, not even balcony solar."
+   },
+   "meter_loc": {
+    "segment": 50,
+    "quote": "The meter's in the utility cupboard by the entrance."
+   },
+   "property": {
+    "segment": 23,
+    "quote": "it's a single-family house, just us."
+   },
+   "merge": {
+    "segment": 53,
+    "quote": "so there's nothing to merge there."
+   },
+   "apply_meter": {
+    "segment": 55,
+    "quote": "we don't need to apply for a meter for this."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Silke Adler, installer"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Tim Scholl, owner"
+   },
+   {
+    "speaker": "Speaker 3",
+    "person": "Nora Berger, partner"
+   }
+  ]
+ }
+}

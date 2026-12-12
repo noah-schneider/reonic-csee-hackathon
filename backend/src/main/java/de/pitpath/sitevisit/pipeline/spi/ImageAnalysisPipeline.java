@@ -11,5 +11,10 @@ public interface ImageAnalysisPipeline {
 
     String strategyName();
 
+    /** Identifies settings that affect reuse of persisted per-photo observations. */
+    default String observationVersion() {
+        return strategyName();
+    }
+
     ImageAnalysisResult analyze(ImageAnalysisContext context);
 }

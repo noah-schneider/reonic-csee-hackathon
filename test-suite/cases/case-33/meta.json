@@ -1,0 +1,177 @@
+{
+  "id": "case-33",
+  "title": "Cylinder label mistaken for boiler plate",
+  "category": "photo-quality",
+  "scope": "hp",
+  "edge_cases": [
+    "The readable label is for the cylinder. Request a legible boiler nameplate before identifying the heating model."
+  ],
+  "visit_date": "2026-09-16",
+  "appointment": {
+    "start": "08:45",
+    "end": "09:55",
+    "address": "Mühlenweg 7, 23560 Lübeck"
+  },
+  "people": [
+    "heating adviser Nils Funk",
+    "homeowner Sabine Kern"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "homeowner Sabine Kern"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "heating adviser Nils Funk"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "PXL_20260916_085225181.jpg": {
+      "key": "wide",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "medium",
+      "shows": "wall boiler above appliance and separate tall cylinder partly obstructed in a dim room",
+      "qa": {
+        "ok": true,
+        "observed": "A dim utility room contains a white wall-mounted boiler above a front-loading laundry appliance and a separate tall white cylinder on the right, partly hidden by the door and clothing; no numbers or model names are legible."
+      }
+    },
+    "PXL_20260916_085454307.jpg": {
+      "key": "tank",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "legible Trinkwasserspeicher 200 L on a cylinder label, not a boiler nameplate",
+      "qa": {
+        "ok": true,
+        "observed": "A cream-colored cylindrical tank with attached pipes has a worn but clearly legible label reading “Trinkwasserspeicher 200 L”."
+      }
+    },
+    "PXL_20260916_085749606.jpg": {
+      "key": "worn",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "damaged unreadable equipment label among pipes, no legible model or serial",
+      "qa": {
+        "ok": true,
+        "observed": "A torn label on a white equipment casing above several copper pipes has no legible model name or serial number."
+      }
+    },
+    "PXL_20260916_090018254.jpg": {
+      "key": "sink",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "small under-sink electric water heater amid plumbing and clutter",
+      "qa": {
+        "ok": true,
+        "observed": "A small electric water heater with a control dial and red- and blue-marked hose connections is mounted beneath the sink beside the drain trap, above stacked sponges and cleaning bottles; no numbers or model names are legible."
+      }
+    },
+    "PXL_20260916_090206077.jpg": {
+      "key": "path",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "lawn near clothes line and hedge",
+      "qa": {
+        "ok": true,
+        "observed": "A rotary clothesline with blue and white pegs stands on a green lawn beside a house, with a dense evergreen hedge along the back of the yard."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "filled",
+        "value": [
+          "Hot water storage tank",
+          "Instantaneous water heater"
+        ]
+      },
+      {
+        "key": "heating_ph",
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "status": "needs_human",
+        "value": {
+          "Current heating system": [
+            "PXL_20260916_085225181.jpg"
+          ]
+        }
+      },
+      {
+        "key": "nameplate_ph",
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "status": "needs_human",
+        "value": {
+          "Current heating system": [
+            "PXL_20260916_085225181.jpg"
+          ]
+        }
+      },
+      {
+        "key": "passage",
+        "item_id": "4de79312-09c1-4786-af04-56ff91d32a12",
+        "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+        "status": "filled",
+        "value": "Clear door width 74 cm with door off, 1.91 m under lintel."
+      },
+      {
+        "key": "quality",
+        "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "nameplate",
+        "cylinder",
+        "boiler plate",
+        "rating plate"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "PXL_20260916_085454307.jpg",
+      "PXL_20260916_085749606.jpg",
+      "PXL_20260916_090018254.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "The readable label is for the cylinder. Request a legible boiler nameplate before identifying the heating model."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      65,
+      90
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

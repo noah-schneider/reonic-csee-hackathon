@@ -14,7 +14,7 @@ docker compose --profile eval run --rm --build eval \
   --cases=case-01,case-05 --label=docker-smoke
 ```
 
-Omit `--cases=...` to evaluate all 30 visits in `test-suite/cases/`.
+Omit `--cases=...` to evaluate all visits listed in [the suite manifest](test-suite/manifest.json).
 
 ## What to read
 

@@ -1,0 +1,199 @@
+{
+  "id": "case-35",
+  "title": "Old boiler in the forwarded photos, replacement hidden by shelving",
+  "category": "conflict",
+  "scope": "hp",
+  "edge_cases": [
+    "Old oil boiler and plate predate replacement. Obtain current gas boiler nameplate.",
+    "Check delivery clearance at the fixed uprights and low beam."
+  ],
+  "visit_date": "2026-10-28",
+  "appointment": {
+    "start": "18:10",
+    "end": "19:20",
+    "address": "Kiefernring 8, 48161 Münster"
+  },
+  "people": [
+    "installer Silas Jung",
+    "owner Nele Wolf",
+    "Nele’s father Georg"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Silas Jung, installer"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Nele Wolf, owner"
+    },
+    {
+      "speaker": "Speaker 3",
+      "person": "Georg, Nele’s father"
+    }
+  ],
+  "extra_sources": [
+    "extra/nachricht.txt"
+  ],
+  "photos": {
+    "WhatsApp_Image_2026-10-28_at_18.20.34.jpg": {
+      "key": "old",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "old orange floor-standing boiler with a burner",
+      "qa": {
+        "ok": true,
+        "observed": "An old orange floor-standing boiler has a black front-mounted burner and a metal flue leading into the basement wall; no numbers or model names are legible."
+      }
+    },
+    "WhatsApp_Image_2026-10-28_at_18.21.24.jpg": {
+      "key": "oldplate",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "old equipment plaque on orange housing with legible 1992 date",
+      "qa": {
+        "ok": true,
+        "observed": "A worn metal plaque on an orange boiler housing reads “Ölheizkessel” and “Baujahr 1992” and lists 24 kW, 22 kW, Heizöl EL, 3 bar, and 110 °C."
+      }
+    },
+    "IMG_1568.jpg": {
+      "key": "new",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "medium",
+      "shows": "white wall-mounted boiler partially obscured by shelf with no readable label",
+      "qa": {
+        "ok": true,
+        "observed": "A metal shelf holding jars partly obscures the left side of a white wall-mounted boiler with a flue above, exposed pipes below, and no readable label, model name, or number."
+      }
+    },
+    "IMG_1569.jpg": {
+      "key": "door",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "beam above narrow passage with shelving",
+      "qa": {
+        "ok": true,
+        "observed": "A heavy wooden beam spans the entrance to a narrow passage, with exposed pipes overhead and metal shelving on the left holding crates, a bucket, and cans."
+      }
+    },
+    "IMG_1571.jpg": {
+      "key": "yard",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "dim outdoor paved area near bins and fence",
+      "qa": {
+        "ok": true,
+        "observed": "Three wheeled bins with yellow, blue, and black lids stand on a dimly lit paved area in front of a wooden fence beside a house."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "heating_ph",
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "status": "needs_human",
+        "value": {
+          "Current heating system": [
+            "IMG_1568.jpg"
+          ]
+        }
+      },
+      {
+        "key": "nameplate_ph",
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "status": "needs_human",
+        "value": {
+          "Current heating system": [
+            "IMG_1568.jpg"
+          ]
+        }
+      },
+      {
+        "key": "boiler_notes",
+        "item_id": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+        "title": "Anything else noticeable",
+        "status": "filled",
+        "value": "White wall-mounted gas boiler installed in 2019. Orange oil unit removed in 2019. Shelves obstruct service access."
+      },
+      {
+        "key": "passage",
+        "item_id": "4de79312-09c1-4786-af04-56ff91d32a12",
+        "title": "What are the dimensions of the narrowest and lowest passage on the way to the room where the new heat pump's indoor unit will stand?",
+        "status": "filled",
+        "value": "68 cm between fixed uprights, 181 cm under beam"
+      },
+      {
+        "key": "distance",
+        "item_id": "a2aa5384-bca5-49f5-8528-3055955fa440",
+        "title": "How far is the heat pump's location from neighbouring buildings?",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "quality",
+        "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "oil",
+        "old boiler",
+        "current boiler",
+        "nameplate"
+      ],
+      [
+        "uprights",
+        "beam",
+        "clearance",
+        "68 cm"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "WhatsApp_Image_2026-10-28_at_18.20.34.jpg",
+      "WhatsApp_Image_2026-10-28_at_18.21.24.jpg",
+      "IMG_1569.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Old oil boiler and plate predate replacement. Obtain current gas boiler nameplate."
+      },
+      {
+        "level": "medium",
+        "text": "Check delivery clearance at the fixed uprights and low beam."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

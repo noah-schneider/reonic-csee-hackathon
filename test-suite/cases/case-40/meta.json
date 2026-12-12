@@ -1,0 +1,221 @@
+{
+  "id": "case-40",
+  "title": "Night rate register and cut-off second serial",
+  "category": "metering",
+  "scope": "pv",
+  "edge_cases": [
+    "Obtain the complete second meter serial before merging. Customer numbers cannot substitute.",
+    "1.8.1 is not 1.8.0. Request the total import register."
+  ],
+  "visit_date": "2026-11-20",
+  "appointment": {
+    "start": "07:55",
+    "end": "09:05",
+    "address": "Feldweg 19, 03046 Cottbus"
+  },
+  "people": [
+    "adviser Eva Scholz",
+    "owner Jörg Hahn"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Jörg Hahn, owner"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Eva Scholz, adviser"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "PXL_20261120_080730765.jpg": {
+      "key": "carport",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "corrugated carport roof with leaves from above",
+      "qa": {
+        "ok": true,
+        "observed": "The photo looks down from an open window onto a wet corrugated carport roof with fallen leaves scattered across it and clustered along the far edge."
+      }
+    },
+    "PXL_20261120_080825951.jpg": {
+      "key": "home",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "quality": "medium",
+      "shows": "house roof behind vegetation",
+      "qa": {
+        "ok": true,
+        "observed": "Foreground branches and leaves partly obscure the left edge of a cream-colored house with a steep brown tiled roof and a chimney."
+      }
+    },
+    "PXL_20261120_081211447.jpg": {
+      "key": "hall",
+      "role": "site",
+      "slots": [
+        "cab_ph"
+      ],
+      "quality": "medium",
+      "shows": "two meters in open cabinet with shelving obstructing view, numbers not legible",
+      "qa": {
+        "ok": true,
+        "observed": "Two meters, one white and one black, sit side by side in an open cabinet, with shelving narrowing the view from the right, and neither meter’s numbers or model name can be read."
+      }
+    },
+    "PXL_20261120_081345321.jpg": {
+      "key": "heat",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "old meter with tariff counters partly obstructed, no complete serial visible",
+      "qa": {
+        "ok": true,
+        "observed": "A wooden shelf upright partly hides an old electricity meter whose HT and NT counters show 46315 and 28576 before the red decimal wheels; the face also shows 50 Hz, 72 over 175, and a partial number ending in 39, but no complete serial number."
+      }
+    },
+    "PXL_20261120_081418064.jpg": {
+      "key": "house",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "legible serial 1EBZ0146095723 and register 1.8.1 with reading 003745, no other register visible",
+      "qa": {
+        "ok": true,
+        "observed": "The three-phase electricity meter, serial 1EBZ0146095723, shows only register 1.8.1 with a reading of 003745 kWh; its label reads 3×230/400 V, 50 Hz, 0,25–5(60) A, Kl. B, and CE M20 0102."
+      }
+    },
+    "PXL_20261120_081713552.jpg": {
+      "key": "account",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "paper with legible Kundennummer 483729, no meter serial",
+      "qa": {
+        "ok": true,
+        "observed": "A hand holds a paper reading “Kundennummer 483729” in front of a wall-mounted Vaillant boiler, with no meter serial number visible."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "merge",
+        "item_id": "bbb6898c-dffd-44d9-8e06-a42e5643d9de",
+        "title": "Meters need merging?",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "merged_nos",
+        "item_id": "4e92c68d-178d-421d-bfe0-e730784e6feb",
+        "title": "If meters are merged: both meter numbers",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1EBZ0146095723"
+      },
+      {
+        "key": "m180",
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "status": "needs_human",
+        "value": {}
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections"
+        ]
+      },
+      {
+        "key": "roof_cover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "PXL_20261120_080730765.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "PXL_20261120_080825951.jpg"
+          ]
+        }
+      },
+      {
+        "key": "roof_nocover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "PXL_20261120_080730765.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "PXL_20261120_080825951.jpg"
+          ]
+        }
+      }
+    ],
+    "flags_any_of": [
+      [
+        "second meter",
+        "merg",
+        "heating meter",
+        "account"
+      ],
+      [
+        "1.8.1",
+        "1.8.0",
+        "total import"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "PXL_20261120_081345321.jpg",
+      "PXL_20261120_081418064.jpg",
+      "PXL_20261120_081713552.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Obtain the complete second meter serial before merging. Customer numbers cannot substitute."
+      },
+      {
+        "level": "medium",
+        "text": "1.8.1 is not 1.8.0. Request the total import register."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The customer describes the carport as old and made of timber, providing additional information about the structure."
+      ]
+    ],
+    "open_issues": []
+  }
+}

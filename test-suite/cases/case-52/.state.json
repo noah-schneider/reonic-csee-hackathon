@@ -1,0 +1,117 @@
+{
+ "photos": {
+  "plate": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The full boiler data plate on blue metal is in sharp focus and reads “Heizkessel”, “Typ HK24”, “Leistung 24 kW”, and “Baujahr 2004”."
+   }
+  },
+  "indoor": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An empty installation space with a visible red tile floor lies between a white utility sink on the left and wooden shelving on the right, with two capped copper pipes against the white block wall."
+   }
+  },
+  "system": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows the entire blue heating boiler with a black front-mounted burner, exposed pipework with pumps and gauges, and a separate cream cylinder to the right; no model names or numbers are clearly legible."
+   }
+  },
+  "base": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The entire empty concrete pad is visible beneath a house window, with a green rain barrel across a strip of gravel to the right and a lawn, hedges, and paved path in the surrounding garden."
+   }
+  },
+  "inside": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An orange tape X marks an interior plaster wall beside an upright yellow folding rule resting on the red tiled floor, with part of a window visible at upper left and exposed pipes on the right."
+   }
+  },
+  "outside": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An orange tape cross marks the rough cream exterior render just left of a small window sill, and a yellow folding rule stands vertically on the gravel beside it."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 26,
+    "quote": "It's a hot water storage tank."
+   },
+   "solarthermal": {
+    "segment": 32,
+    "quote": "No, there's no solar thermal here."
+   },
+   "hw_info": {
+    "segment": 28,
+    "quote": "It's that separate cylinder beside the oil boiler."
+   },
+   "passage": {
+    "segment": 20,
+    "quote": "the tightest bit on the way in is here, 98 cm wide and 212 cm high."
+   },
+   "boiler_notes": {
+    "segment": 90,
+    "quote": "The unit goes between the sink and the wooden shelf, and the orange crosses by the cellar window are where you go through"
+   },
+   "distance": {
+    "segment": 81,
+    "quote": "From where the unit will sit, it's 10-20 m to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 79,
+    "quote": "We'll put the outdoor unit on the concrete pad by the green rain barrel and go through at this orange mark by the cellar window."
+   },
+   "p14a": {
+    "segment": 57,
+    "quote": "for the reduced grid fees under § 14a EnWG, we'll go with Module 1."
+   },
+   "ctrl": {
+    "segment": 62,
+    "quote": "we'll use a relay contact to connect to the control box."
+   },
+   "meter_loc": {
+    "segment": 52,
+    "quote": "It's in the corridor on the ground floor."
+   },
+   "apply_meter": {
+    "segment": 60,
+    "quote": "No, we don't need to apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Milan Berger, heating installer"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Rita Schäfer, resident"
+   }
+  ]
+ }
+}

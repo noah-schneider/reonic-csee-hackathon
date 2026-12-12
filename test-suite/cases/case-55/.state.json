@@ -1,0 +1,117 @@
+{
+ "photos": {
+  "tag": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The metal plate on the grey boiler casing reads “Gastherme GT22”, “Baujahr 2009” and “Nennleistung 22 kW”."
+   }
+  },
+  "tubes": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A complete evacuated-tube solar hot water collector sits on a red tile roof, with a black header across the tops of the tubes and two insulated pipes connected at its right end."
+   }
+  },
+  "gas": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A wall-mounted gray boiler stands to the left of a tall silver cylinder, with a pump group, dial gauges and copper pipework between them; no numbers or model names are clearly legible."
+   }
+  },
+  "cellar": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An empty concrete-floored alcove sits beside a wooden staircase, with exposed pipes and a utility meter on the left wall."
+   }
+  },
+  "area": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Yellow string stretched between four wooden stakes outlines an empty rectangle on the lawn beside a paved garden path and a white house."
+   }
+  },
+  "import": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The complete digital electricity meter face shows register 1.8.0 with a reading of 032184 kWh and serial number 1ESY68032947 printed above the barcode."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 15,
+    "quote": "There's a hot water storage tank downstairs."
+   },
+   "solarthermal": {
+    "segment": 41,
+    "quote": "we've got solar thermal already."
+   },
+   "hw_info": {
+    "segment": 43,
+    "quote": "we want to keep the existing solar thermal loop on the hot water cylinder."
+   },
+   "passage": {
+    "segment": 30,
+    "quote": "the narrowest and lowest bit on the way in is this opening. It's 91 cm wide and 210 cm high."
+   },
+   "boiler_notes": {
+    "segment": 33,
+    "quote": "Use the recess by the wooden cellar stairs."
+   },
+   "distance": {
+    "segment": 82,
+    "quote": "from here to the neighbouring buildings, we're in the 20-50 m range."
+   },
+   "outdoor_info": {
+    "segment": 79,
+    "quote": "use the marked rectangle beside the path. We're still waiting for that pipe route drawing, aren't we?"
+   },
+   "p14a": {
+    "segment": 57,
+    "quote": "Let's go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 58,
+    "quote": "for the connection to the control box we'll use EEBUS."
+   },
+   "meter_loc": {
+    "segment": 53,
+    "quote": "The meter's in the basement by the stairs,"
+   },
+   "apply_meter": {
+    "segment": 60,
+    "quote": "No, we won't apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "installer Katrin Rau"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "resident Simon Bayer"
+   }
+  ]
+ }
+}

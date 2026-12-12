@@ -1,0 +1,134 @@
+{
+ "photos": {
+  "roof": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white house has a dark grey standing seam metal roof with a capped vent pipe near the ridge."
+   },
+   "jpeg": 41
+  },
+  "sand": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A wooden sandpit with a red toy shovel sits on the lawn beside a weathered garden fence near a white house."
+   },
+   "jpeg": 39
+  },
+  "wash": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The vacant utility area has blue tiled walls, a beige tiled floor, a radiator beneath a frosted window, and two red-capped pipes rising from the floor."
+   },
+   "jpeg": 53
+  },
+  "bench": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An empty gray paved patio extends beside a wooden bench against a brick house, with two terracotta pots and shrubs along the far edge."
+   },
+   "jpeg": 48
+  },
+  "fold": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The close-up shows a rain-wet metal roof with parallel folded seams ending above a gutter."
+   },
+   "jpeg": 56
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 14,
+    "quote": "We were thinking 5-7 kWp for the solar."
+   },
+   "timeline": {
+    "segment": 17,
+    "quote": "We'd like to do it in 2-3 months, if we can."
+   },
+   "wishes": {
+    "segment": 79,
+    "quote": "just use the metal roof, nothing else."
+   },
+   "listed": {
+    "segment": 27,
+    "quote": "No, the house isn't listed."
+   },
+   "ownership": {
+    "segment": 22,
+    "quote": "I own it and it's where I live full time."
+   },
+   "pitch": {
+    "segment": 33,
+    "quote": "The roof pitch is 22 degrees."
+   },
+   "tile": {
+    "segment": 77,
+    "quote": "Right, it's standing seam metal roofing, not clay tiles."
+   },
+   "hotwater": {
+    "segment": 42,
+    "quote": "We've got a hot water storage tank."
+   },
+   "solarthermal": {
+    "segment": 45,
+    "quote": "No, we don't have solar thermal."
+   },
+   "boiler_notes": {
+    "segment": 51,
+    "quote": "Let's use the blue tiled washroom for the indoor unit."
+   },
+   "existing_pv": {
+    "segment": 67,
+    "quote": "No, we've got no solar panels at all, not even balcony solar."
+   },
+   "meter_loc": {
+    "segment": 58,
+    "quote": "The meter's below the stairs."
+   },
+   "property": {
+    "segment": 25,
+    "quote": "Yeah, it's a single-family house."
+   },
+   "merge": {
+    "segment": 59,
+    "quote": "There's nothing to merge."
+   },
+   "apply_meter": {
+    "segment": 60,
+    "quote": "And we don't need to apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "David Kraus, technician"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Anna Singer, owner"
+   },
+   {
+    "speaker": "Speaker 3",
+    "person": "Erik Singer, resident"
+   }
+  ]
+ }
+}

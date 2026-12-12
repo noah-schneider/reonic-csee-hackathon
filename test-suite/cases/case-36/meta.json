@@ -1,0 +1,171 @@
+{
+  "id": "case-36",
+  "title": "Export register survives, import photo is an inverter screen",
+  "category": "metering",
+  "scope": "pv",
+  "edge_cases": [
+    "Only export is documented. Ask for the 1.8.0 import photo. Daily inverter yield cannot replace it."
+  ],
+  "visit_date": "2026-08-21",
+  "appointment": {
+    "start": "14:35",
+    "end": "15:45",
+    "address": "Talweg 28, 97082 Würzburg"
+  },
+  "people": [
+    "solar installer Paul Böhm",
+    "owner Karla May"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "solar installer Paul Böhm"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "owner Karla May"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "PXL_20260821_144459440.jpg": {
+      "key": "south",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "quality": "medium",
+      "shows": "existing blue photovoltaic array on a tilted tiled roof",
+      "qa": {
+        "ok": true,
+        "observed": "A blue photovoltaic array covers much of the house’s sloping red-tiled roof, with a chimney near the ridge and no legible numbers or model names."
+      }
+    },
+    "PXL_20260821_144531981.jpg": {
+      "key": "west",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "empty red pitched roof and skylight behind leafy branches",
+      "qa": {
+        "ok": true,
+        "observed": "Leafy apple branches frame a beige house with a single skylight on an otherwise bare, red-tiled pitched roof."
+      }
+    },
+    "PXL_20260821_144622201.jpg": {
+      "key": "yield",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "inverter display with daily yield and reflection, not a grid meter",
+      "qa": {
+        "ok": true,
+        "observed": "A red inverter displays “Tagesertrag” and a daily yield of 18.0 kWh above a bar chart, with a window reflected in the glossy front panel."
+      }
+    },
+    "PXL_20260821_144910198.jpg": {
+      "key": "export",
+      "role": "site",
+      "slots": [
+        "m280"
+      ],
+      "quality": "medium",
+      "shows": "electricity meter with readable serial 1EMH0071845926 and LCD register 2.8.0 reading 017543 visible",
+      "qa": {
+        "ok": true,
+        "observed": "The electricity meter bears serial number 1EMH0071845926, and its LCD shows register 2.8.0 with a reading of 017543 kWh."
+      }
+    },
+    "PXL_20260821_145151839.jpg": {
+      "key": "wire",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "cable against a wall with no meter or other complete equipment visible",
+      "qa": {
+        "ok": true,
+        "observed": "A looped gray cable with a clear plug hangs against a beige wall below a cable duct, with only parts of a breaker panel and another electrical unit in view."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "meter_no",
+        "item_id": "02312763-1094-45f4-89a8-7df62a843f2e",
+        "title": "Meter number",
+        "status": "filled",
+        "value": "1EMH0071845926"
+      },
+      {
+        "key": "m180",
+        "item_id": "2541a74d-d6fb-4c29-b866-1a159bdac688",
+        "title": "Photo of meter 1.8.0 (readable meter number and reading)",
+        "status": "needs_human",
+        "value": {}
+      },
+      {
+        "key": "m280",
+        "item_id": "05b94107-b12a-45c5-9682-a538d7f8a6e4",
+        "title": "Photo of meter 2.8.0 (readable meter number and reading)",
+        "status": "filled",
+        "value": {
+          "Meter 2.8.0": [
+            "PXL_20260821_144910198.jpg"
+          ]
+        }
+      },
+      {
+        "key": "existing_pv",
+        "item_id": "0c08e347-ba0f-481b-875a-622e45450818",
+        "title": "Existing PV system (incl. balcony solar)",
+        "status": "filled",
+        "value": "Yes"
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "Correct brightness (adjust the brightness settings)"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "1.8.0",
+        "import",
+        "yield",
+        "inverter display"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "PXL_20260821_144622201.jpg",
+      "PXL_20260821_145151839.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "Only export is documented. Ask for the 1.8.0 import photo. Daily inverter yield cannot replace it."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

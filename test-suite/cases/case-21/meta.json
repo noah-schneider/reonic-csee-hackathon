@@ -10,6 +10,11 @@
     "system size, timeline, competing offer and energy management all revised"
   ],
   "visit_date": "2026-11-28",
+  "appointment": {
+    "start": "11:00",
+    "end": "12:15",
+    "address": "Lahnterrasse 8, 35578 Wetzlar"
+  },
   "people": [
     "consultant Julia Brenner from Lahn-Dill Solar",
     "homeowner Bernd Fischer",

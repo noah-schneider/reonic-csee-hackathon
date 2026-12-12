@@ -9,6 +9,11 @@
     "meter not accessible"
   ],
   "visit_date": "2026-12-04",
+  "appointment": {
+    "start": "09:30",
+    "end": "10:45",
+    "address": "Bergwiese 11, 38640 Goslar"
+  },
   "people": [
     "consultant Fabian Lorenz from Harzer Sonnenstrom",
     "homeowner Monika Dietrich"

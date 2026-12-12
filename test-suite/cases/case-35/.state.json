@@ -1,0 +1,106 @@
+{
+ "photos": {
+  "old": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An old orange floor-standing boiler has a black front-mounted burner and a metal flue leading into the basement wall; no numbers or model names are legible."
+   },
+   "jpeg": 37
+  },
+  "door": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A heavy wooden beam spans the entrance to a narrow passage, with exposed pipes overhead and metal shelving on the left holding crates, a bucket, and cans."
+   },
+   "jpeg": 41
+  },
+  "oldplate": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A worn metal plaque on an orange boiler housing reads “Ölheizkessel” and “Baujahr 1992” and lists 24 kW, 22 kW, Heizöl EL, 3 bar, and 110 °C."
+   },
+   "jpeg": 56
+  },
+  "new": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A metal shelf holding jars partly obscures the left side of a white wall-mounted boiler with a flue above, exposed pipes below, and no readable label, model name, or number."
+   },
+   "jpeg": 44
+  },
+  "yard": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Three wheeled bins with yellow, blue, and black lids stand on a dimly lit paved area in front of a wooden fence beside a house."
+   },
+   "jpeg": 53
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 40,
+    "quote": "We've got a hot water storage tank."
+   },
+   "solarthermal": {
+    "segment": 45,
+    "quote": "No, we don't have solar thermal."
+   },
+   "hw_info": {
+    "segment": 42,
+    "quote": "it's one cylinder for both floors."
+   },
+   "boiler_notes": {
+    "segment": 29,
+    "quote": "The orange oil boiler came out in 2019 and the white wall-mounted gas boiler went in that same year. The shelving's in the way."
+   },
+   "distance": {
+    "segment": 81,
+    "quote": "Two metres is to the fence. I don't know how far it is to the next building."
+   },
+   "outdoor_info": {
+    "segment": 78,
+    "quote": "I was thinking by the bins in the back yard, but we haven't settled on the exact spot."
+   },
+   "meter_loc": {
+    "segment": 57,
+    "quote": "The meter's in the entrance hall"
+   },
+   "apply_meter": {
+    "segment": 65,
+    "quote": "I haven't decided whether to apply for a separate meter yet."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Silas Jung, installer"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Nele Wolf, owner"
+   },
+   {
+    "speaker": "Speaker 3",
+    "person": "Georg, Nele’s father"
+   }
+  ]
+ }
+}

@@ -11,6 +11,11 @@
     "extra source"
   ],
   "visit_date": "2026-12-07",
+  "appointment": {
+    "start": "11:00",
+    "end": "12:15",
+    "address": "Gartenring 18, 38104 Braunschweig"
+  },
   "people": [
     "consultant Tobias Engel from Engel Solar & Elektro",
     "homeowner Rainer Hartmann"

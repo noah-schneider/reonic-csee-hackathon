@@ -8,6 +8,11 @@
     "beaver tail tiles"
   ],
   "visit_date": "2026-11-09",
+  "appointment": {
+    "start": "17:00",
+    "end": "18:30",
+    "address": "Gerbergässchen 19, 96047 Bamberg"
+  },
   "people": [
     "consultant Philipp Seidel from Regnitz Energietechnik",
     "homeowner Claudia Hofmann"

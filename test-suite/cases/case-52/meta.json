@@ -1,0 +1,223 @@
+{
+  "id": "case-52",
+  "title": "Boiler and rating plate with both sides of the entry marked",
+  "category": "core",
+  "scope": "hp",
+  "edge_cases": [
+    "Photograph the electricity meter for registration."
+  ],
+  "visit_date": "2026-10-01",
+  "appointment": {
+    "start": "13:30",
+    "end": "15:00",
+    "address": "Weidenrain 20, 79098 Freiburg"
+  },
+  "people": [
+    "heating installer Milan Berger",
+    "resident Rita Schäfer"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Milan Berger, heating installer"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Rita Schäfer, resident"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "IMG_8086.jpg": {
+      "key": "system",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "high",
+      "shows": "entire blue heating boiler with black burner, pipework and separate cream cylinder",
+      "qa": {
+        "ok": true,
+        "observed": "The photo shows the entire blue heating boiler with a black front-mounted burner, exposed pipework with pumps and gauges, and a separate cream cylinder to the right; no model names or numbers are clearly legible."
+      }
+    },
+    "IMG_8088.jpg": {
+      "key": "plate",
+      "role": "site",
+      "slots": [
+        "nameplate_ph"
+      ],
+      "quality": "high",
+      "shows": "sharp full boiler data plate on blue metal, legible type HK24 and year 2004",
+      "qa": {
+        "ok": true,
+        "observed": "The full boiler data plate on blue metal is in sharp focus and reads “Heizkessel”, “Typ HK24”, “Leistung 24 kW”, and “Baujahr 2004”."
+      }
+    },
+    "IMG_8089.jpg": {
+      "key": "indoor",
+      "role": "site",
+      "slots": [
+        "indoor_ph"
+      ],
+      "quality": "high",
+      "shows": "full empty indoor installation space between white sink and wooden shelf with visible floor",
+      "qa": {
+        "ok": true,
+        "observed": "An empty installation space with a visible red tile floor lies between a white utility sink on the left and wooden shelving on the right, with two capped copper pipes against the white block wall."
+      }
+    },
+    "IMG_8091.jpg": {
+      "key": "base",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "high",
+      "shows": "full vacant exterior concrete pad, green rain barrel some distance to the right, surrounding garden",
+      "qa": {
+        "ok": true,
+        "observed": "The entire empty concrete pad is visible beneath a house window, with a green rain barrel across a strip of gravel to the right and a lawn, hedges, and paved path in the surrounding garden."
+      }
+    },
+    "IMG_8092.jpg": {
+      "key": "inside",
+      "role": "site",
+      "slots": [
+        "wall_in_ph"
+      ],
+      "quality": "high",
+      "shows": "orange tape cross on interior wall with folding rule, visible floor and edge of window",
+      "qa": {
+        "ok": true,
+        "observed": "An orange tape X marks an interior plaster wall beside an upright yellow folding rule resting on the red tiled floor, with part of a window visible at upper left and exposed pipes on the right."
+      }
+    },
+    "IMG_8093.jpg": {
+      "key": "outside",
+      "role": "site",
+      "slots": [
+        "wall_out_ph"
+      ],
+      "quality": "high",
+      "shows": "orange cross on exterior render beside a small window, folding rule and gravel ground visible",
+      "qa": {
+        "ok": true,
+        "observed": "An orange tape cross marks the rough cream exterior render just left of a small window sill, and a yellow folding rule stands vertically on the gravel beside it."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "hotwater",
+        "item_id": "b4da743f-5a00-4b3f-b8d5-2a2760ad8a3a",
+        "title": "How is hot water supplied?",
+        "status": "filled",
+        "value": [
+          "Hot water storage tank"
+        ]
+      },
+      {
+        "key": "heating_ph",
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "status": "filled",
+        "value": {
+          "Current heating system": [
+            "IMG_8086.jpg"
+          ],
+          "Nameplate of the current heating system": [
+            "IMG_8088.jpg"
+          ]
+        }
+      },
+      {
+        "key": "indoor_ph",
+        "item_id": "7715652d-e2de-475b-9653-781ce74620f3",
+        "title": "Location of the new heat pump's indoor unit",
+        "status": "filled",
+        "value": {
+          "Location of the heat pump indoor unit": [
+            "IMG_8089.jpg"
+          ]
+        }
+      },
+      {
+        "key": "outdoor_ph",
+        "item_id": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+        "title": "Heat pump location outdoors",
+        "status": "filled",
+        "value": {
+          "Location, showing some of the surroundings": [
+            "IMG_8091.jpg"
+          ]
+        }
+      },
+      {
+        "key": "wall_in_ph",
+        "item_id": "409f7ad8-414c-4014-9461-a28450eae8d7",
+        "title": "Wall penetration, inside",
+        "status": "filled",
+        "value": {
+          "Wall penetration, inside": [
+            "IMG_8092.jpg"
+          ]
+        }
+      },
+      {
+        "key": "wall_out_ph",
+        "item_id": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+        "title": "Wall penetration, outside",
+        "status": "filled",
+        "value": {
+          "Wall penetration, outside": [
+            "IMG_8093.jpg"
+          ]
+        }
+      },
+      {
+        "key": "quality",
+        "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections",
+          "Correct brightness (adjust the brightness settings)",
+          "No fingers, shadows or other objects in the picture",
+          "Important areas photographed from different angles"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "electricity meter",
+        "meter photo",
+        "meter number",
+        "1.8.0"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "Photograph the electricity meter for registration."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

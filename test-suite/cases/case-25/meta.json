@@ -10,6 +10,11 @@
     "extra source"
   ],
   "visit_date": "2026-11-25",
+  "appointment": {
+    "start": "14:00",
+    "end": "15:15",
+    "address": "An der Obstwiese 22, 01277 Dresden"
+  },
   "people": [
     "consultant Sebastian Kessler from Kessler Solartechnik",
     "homeowner Martina Winkler"

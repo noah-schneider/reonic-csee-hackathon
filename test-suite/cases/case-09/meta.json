@@ -9,6 +9,11 @@
     "neighbour closer than 5 m"
   ],
   "visit_date": "2026-11-24",
+  "appointment": {
+    "start": "12:15",
+    "end": "13:45",
+    "address": "Rebenhang 21, 70184 Stuttgart"
+  },
   "people": [
     "consultant Simon Krauß from Neckartal Energiesysteme",
     "homeowner Dr. Friederike Albrecht"

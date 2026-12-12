@@ -1,0 +1,142 @@
+{
+ "photos": {
+  "roof": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A red tiled roof with two dormer windows and a brick chimney rises above a white van that blocks the lower part of the house."
+   },
+   "jpeg": 42
+  },
+  "slip": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A paper taped to a metal cabinet door in an indoor stairwell reads “Ausbau 1ISK0093276814” and “Einbau 1ISK0093726814,” with a blurred thumb visible at the lower left."
+   },
+   "jpeg": 73
+  },
+  "yard": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Cardboard boxes are stacked on bare ground beside a house wall near a fruit-bearing tree."
+   },
+   "jpeg": 48
+  },
+  "new": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An ISKRA electricity meter mounted beneath a row of circuit breakers bears serial number 1ISK0093726814 and shows a reading of 000089 kWh on register 1.8.0."
+   },
+   "jpeg": 75
+  },
+  "heater": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Striped towels partly obscure a white wall-mounted electric instantaneous water heater beside a shower enclosure, leaving its control dial and two braided hose connections visible; no numbers or model name are legible."
+   },
+   "jpeg": 47
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "speaker labels must be exactly ['Speaker 1', 'Speaker 2'] and every segment needs text"
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 28,
+    "quote": "I was thinking 7-10 kWp for the solar."
+   },
+   "ems": {
+    "segment": 30,
+    "quote": "No, I don't want smart energy management."
+   },
+   "timeline": {
+    "segment": 19,
+    "quote": "As soon as possible, honestly."
+   },
+   "wishes": {
+    "segment": 20,
+    "quote": "I'd like both installations worked around the move, the solar and the heat pump."
+   },
+   "listed": {
+    "segment": 34,
+    "quote": "No, the house isn't listed."
+   },
+   "ownership": {
+    "segment": 9,
+    "quote": "I own it, yeah, and it's my main home."
+   },
+   "scaffold": {
+    "segment": 69,
+    "quote": "Yeah, you can put scaffolding up."
+   },
+   "hotwater": {
+    "segment": 40,
+    "quote": "We've got an instantaneous water heater for the hot water."
+   },
+   "solarthermal": {
+    "segment": 42,
+    "quote": "No, there's no solar thermal here."
+   },
+   "distance": {
+    "segment": 76,
+    "quote": "I'd say 5-10 m from there to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 72,
+    "quote": "In the yard by the pear tree."
+   },
+   "existing_pv": {
+    "segment": 66,
+    "quote": "No, we haven't got any PV at all, not even balcony solar."
+   },
+   "meter_no": {
+    "segment": 51,
+    "quote": "They swapped the meter last week, so 1ISK0093276814 is just what's on last year's bill. I don't know the new number."
+   },
+   "meter_loc": {
+    "segment": 45,
+    "quote": "The meter's just beside the cellar steps."
+   },
+   "property": {
+    "segment": 11,
+    "quote": "It's a single-family house, it's just us here."
+   },
+   "merge": {
+    "segment": 48,
+    "quote": "No, there's just the one meter. Nothing to put together."
+   },
+   "apply_meter": {
+    "segment": 81,
+    "quote": "Yeah, we haven't agreed to apply for a second meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "owner Ronja Frei"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "installer Kathi Hein"
+   }
+  ]
+ }
+}

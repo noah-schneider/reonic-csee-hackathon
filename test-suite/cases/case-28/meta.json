@@ -11,6 +11,11 @@
     "feasibility risk nobody spells out"
   ],
   "visit_date": "2026-12-02",
+  "appointment": {
+    "start": "09:15",
+    "end": "10:30",
+    "address": "Zechenpfad 7, 44789 Bochum"
+  },
   "people": [
     "consultant Mareike Lorenz from Lorenz Haustechnik",
     "homeowner Dieter Scholz"

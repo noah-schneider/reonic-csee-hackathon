@@ -1,0 +1,145 @@
+{
+ "photos": {
+  "profile": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The close-up shows overlapping rows of weathered red concrete interlocking roof tiles with raised rolls above a metal gutter."
+   }
+  },
+  "foot": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A wide, level strip of gray paving runs continuously alongside a red brick wall with a metal downpipe, bordered by a lawn and ending at a wooden gate."
+   }
+  },
+  "import": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The complete digital electricity meter face shows register 1.8.0 with a reading of 038421 kWh and serial number 1ISK60387124 printed above the barcode."
+   }
+  },
+  "slope": {
+   "quality": "high",
+   "attempts": 2,
+   "qa": {
+    "ok": true,
+    "observed": "The weathered red tile roof is visible from ridge to gutter, with one white-framed skylight left of center and a brick chimney near the ridge."
+   }
+  },
+  "layout": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open cabinet shows one eHZ digital meter on the left displaying register 1.8.0 with a reading of 038421 kWh and serial number 1ISK60387124, beside two rows of Hager breakers labeled B16 and B10 on the right."
+   }
+  },
+  "rear": {
+   "quality": "high",
+   "attempts": 2,
+   "qa": {
+    "ok": true,
+    "observed": "The entire translucent corrugated roof of a freestanding timber carport is visible above a gravel driveway beside a red brick house."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 15,
+    "quote": "I was thinking 7-10 kWp, somewhere in there."
+   },
+   "ems": {
+    "segment": 61,
+    "quote": "I do want the smart energy management with it."
+   },
+   "timeline": {
+    "segment": 89,
+    "quote": "I'd like the work done in 4-6 months."
+   },
+   "competitor": {
+    "segment": 21,
+    "quote": "No, I haven't had an offer from anyone else."
+   },
+   "wishes": {
+    "segment": 73,
+    "quote": "I want the panels on the roof with the skylight and I want the rear carport kept clear."
+   },
+   "listed": {
+    "segment": 27,
+    "quote": "No, the house isn't listed."
+   },
+   "ownership": {
+    "segment": 23,
+    "quote": "I own it and it's where I live full time."
+   },
+   "scaffold": {
+    "segment": 83,
+    "quote": "Yeah, you can put scaffolding up here."
+   },
+   "pitch": {
+    "segment": 78,
+    "quote": "the roof pitch there is 36 degrees."
+   },
+   "tile": {
+    "segment": 80,
+    "quote": "That's a Frankfurt pan tile up there."
+   },
+   "cab_replace": {
+    "segment": 54,
+    "quote": "No, we can keep this cabinet as it is."
+   },
+   "p14a": {
+    "segment": 62,
+    "quote": "for the reduced grid fees under § 14a EnWG, it's Module 1 we'd go with here."
+   },
+   "ctrl": {
+    "segment": 64,
+    "quote": "The connection to the control box will be through EEBUS."
+   },
+   "existing_pv": {
+    "segment": 39,
+    "quote": "No, we haven't got any solar at all, not even one of those balcony ones."
+   },
+   "meter_loc": {
+    "segment": 43,
+    "quote": "The meter's in the front hall"
+   },
+   "property": {
+    "segment": 25,
+    "quote": "Yeah, it's a single-family house."
+   },
+   "merge": {
+    "segment": 52,
+    "quote": "Right, so there's nothing to merge with it."
+   },
+   "meter_change": {
+    "segment": 56,
+    "quote": "No, the meter can stay as it is too."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "solar installer Mona Beck"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "homeowner Georg Lorenz"
+   }
+  ]
+ }
+}

@@ -9,6 +9,11 @@
     "unsorted roll"
   ],
   "visit_date": "2026-11-21",
+  "appointment": {
+    "start": "10:45",
+    "end": "12:15",
+    "address": "Alpenblick 42, 87435 Kempten"
+  },
   "people": [
     "consultant Leonie Fuchs from Allgäu Energiehaus",
     "homeowner Andreas Maier"

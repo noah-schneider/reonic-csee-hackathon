@@ -1,0 +1,201 @@
+{
+ "photos": {
+  "detail": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A close-up shows overlapping rows of blue-grey natural slate shingles with rough, layered edges on a sloping roof above a metal gutter."
+   }
+  },
+  "slate": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The full dark slate roof slope is visible from ridge to gutter above a pale green facade with three white-framed windows."
+   }
+  },
+  "strip": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A long, unobstructed strip of gray gravel runs between the lawn and the pale stucco facade, beneath white-framed windows."
+   }
+  },
+  "garage": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Inside a garage, a red rolling toolbox stands to the left of an empty concrete floor area along a gray block wall."
+   }
+  },
+  "gate": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A concrete-edged rectangular gravel bed sits against the house beside a white picket garden gate."
+   }
+  },
+  "import": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The digital electricity meter displays register 1.8.0 with a reading of 021563 kWh, and serial number 1EMH46321085 is printed above the barcode."
+   }
+  },
+  "heat": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo shows the entire white wall-mounted Vaillant ecoTEC plus boiler with a flue above, exposed pipework and valves below, and a display reading 55 °C."
+   }
+  },
+  "data": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The white boiler housing bears a label reading “Gas-Kombitherme,” with “Typ GK18,” “Baujahr 2011,” and “Nennleistung 18 kW.”"
+   }
+  },
+  "layout": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open cabinet shows one EMH eHZ digital meter on the left displaying register 1.8.0 with a reading of 021563 kWh and serial number 1EMH46321085, beside two rows of Hager breakers labeled B16 and B10 on the right."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The transcript gives additional building information: the exterior has pale lime render, and the existing heating equipment is in a separate cellar room."
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 23,
+    "quote": "I was thinking 10-15 kWp for the solar."
+   },
+   "ems": {
+    "segment": 27,
+    "quote": "Yeah, I do want the smart energy management."
+   },
+   "timeline": {
+    "segment": 17,
+    "quote": "I'd like it done in 2-3 months if you can."
+   },
+   "competitor": {
+    "segment": 21,
+    "quote": "No, I haven't had an offer from anyone else."
+   },
+   "wishes": {
+    "segment": 80,
+    "quote": "I only want panels on that large slate slope."
+   },
+   "listed": {
+    "segment": 15,
+    "quote": "No, the house isn't listed."
+   },
+   "ownership": {
+    "segment": 10,
+    "quote": "I own the house and it's where I live full time"
+   },
+   "scaffold": {
+    "segment": 86,
+    "quote": "Yeah, you can put scaffolding up here."
+   },
+   "pitch": {
+    "segment": 82,
+    "quote": "The pitch there is 41 degrees"
+   },
+   "tile": {
+    "segment": 84,
+    "quote": "it's slate, so the tile type goes under Other."
+   },
+   "cab_replace": {
+    "segment": 48,
+    "quote": "No, the meter cabinet can stay as it is."
+   },
+   "hotwater": {
+    "segment": 38,
+    "quote": "We've got an instantaneous water heater for that."
+   },
+   "solarthermal": {
+    "segment": 40,
+    "quote": "No, we don't have any solar thermal."
+   },
+   "passage": {
+    "segment": 66,
+    "quote": "narrowest and lowest passage on the way to the indoor unit. It's 92 cm wide and 207 cm high."
+   },
+   "boiler_notes": {
+    "segment": 63,
+    "quote": "Use that free space by the red toolbox in the garage for the indoor unit."
+   },
+   "distance": {
+    "segment": 76,
+    "quote": "It's 5-10 m from there to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 73,
+    "quote": "I want the outdoor unit on the gravel rectangle next to the white gate. Where it goes through the wall, we haven't agreed that yet."
+   },
+   "p14a": {
+    "segment": 57,
+    "quote": "we'll go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 59,
+    "quote": "We'll connect to the control box through a relay contact."
+   },
+   "existing_pv": {
+    "segment": 88,
+    "quote": "No, we've got no solar panels at all, not even balcony solar."
+   },
+   "meter_loc": {
+    "segment": 44,
+    "quote": "The meter's in the stairwell"
+   },
+   "property": {
+    "segment": 12,
+    "quote": "It's just a single-family house"
+   },
+   "merge": {
+    "segment": 50,
+    "quote": "No, we don't need to merge any meters for this."
+   },
+   "meter_change": {
+    "segment": 52,
+    "quote": "No, the meter doesn't need changing."
+   },
+   "apply_meter": {
+    "segment": 53,
+    "quote": "we don't need to apply for a meter either."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "installer Hannes Blum"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "owner Sofia Maas"
+   }
+  ]
+ }
+}

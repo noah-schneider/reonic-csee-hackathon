@@ -1,0 +1,163 @@
+{
+ "photos": {
+  "garage": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo looks obliquely down on a flat, gravel-covered garage roof with puddles and moss along its edges, with part of the window frame and handle visible on the left."
+   },
+   "jpeg": 50
+  },
+  "house": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Bare branches partially obscure a dark photovoltaic array mounted on the pitched tile roof of a white house."
+   },
+   "jpeg": 40
+  },
+  "boiler": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Through the shadowed doorway, an orange oil boiler with a front-mounted burner and a curved metal flue stands beside a separate cream-colored cylinder with a round gauge."
+   },
+   "jpeg": 48
+  },
+  "serial": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The meter serial number 1ESY1184027563 is legible beneath the barcode, but flash glare makes the LCD reading unreadable."
+   },
+   "jpeg": 70
+  },
+  "lcd": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The green meter LCD shows a cropped reading ending in “73.1 kWh,” with no register code or meter serial number visible."
+   },
+   "jpeg": 49
+  },
+  "spot": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A narrow gravel path runs between a wooden fence and a gray garage wall in low light, with a streetlamp glowing beyond the fence."
+   },
+   "jpeg": 43
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "ownership: The customer initially says they own and live in the property full time, but immediately says, “No, that was next door,” leaving ownership and primary residence unconfirmed."
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 24,
+    "quote": "I'd like the addition to stay under 5 kWp."
+   },
+   "ems": {
+    "segment": 27,
+    "quote": "Yeah, I do want the smart energy management."
+   },
+   "timeline": {
+    "segment": 33,
+    "quote": "For us, sometime in the next 4-6 months would be right."
+   },
+   "wishes": {
+    "segment": 20,
+    "quote": "I'd keep the existing panels on the house and only put new ones on the flat garage roof."
+   },
+   "ownership": {
+    "segment": 14,
+    "quote": "I own this place and it's my main home."
+   },
+   "scaffold": {
+    "segment": 80,
+    "quote": "Yeah, you can put scaffolding up here."
+   },
+   "pitch": {
+    "segment": 76,
+    "quote": "It's a flat garage roof, about 2 degrees."
+   },
+   "tile": {
+    "segment": 78,
+    "quote": "No, it's some other covering, not tiles."
+   },
+   "hotwater": {
+    "segment": 43,
+    "quote": "We've got a hot water storage tank down here."
+   },
+   "solarthermal": {
+    "segment": 48,
+    "quote": "No, there's no solar thermal here."
+   },
+   "hw_info": {
+    "segment": 44,
+    "quote": "It's a separate cylinder that the oil boiler heats."
+   },
+   "boiler_notes": {
+    "segment": 41,
+    "quote": "the oil boiler stays running until the changeover."
+   },
+   "distance": {
+    "segment": 86,
+    "quote": "It's 5-10 m from here to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 83,
+    "quote": "Behind the garage, on the gravel by the fence."
+   },
+   "existing_pv": {
+    "segment": 16,
+    "quote": "Yeah, we've already got PV up on the house."
+   },
+   "existing_details": {
+    "segment": 18,
+    "quote": "It's 4.2 kWp on the house, since 2014. I don't know what inverter it is."
+   },
+   "meter_loc": {
+    "segment": 52,
+    "quote": "The meter's in the utility cupboard just inside the back door."
+   },
+   "property": {
+    "segment": 21,
+    "quote": "it's the garage we're looking at for the new panels."
+   },
+   "merge": {
+    "segment": 66,
+    "quote": "No, there's nothing to merge."
+   },
+   "apply_meter": {
+    "segment": 68,
+    "quote": "Okay, I won't put in a meter application."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "owner Pavel Klein"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "installer Anne Berg"
+   }
+  ]
+ }
+}

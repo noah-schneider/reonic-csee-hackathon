@@ -5,6 +5,7 @@
   python validate.py --snapshot      record the fingerprint of the held-out golden set (metadata only)
 """
 import hashlib, json, os, re, sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -12,7 +13,6 @@ REPO = ROOT.parent
 CHECKLIST_PATH = REPO / 'datasets/checklist/checklist.example.en.json'
 GOLDEN_DIRS = [REPO / 'datasets/photos', REPO / 'datasets/transcripts']
 FINGERPRINT = ROOT / 'golden.fingerprint'
-N_CASES = 30
 FILLABLE = ('Radio', 'Checkbox', 'Image', 'Freetext')
 STATUSES = ('filled', 'missing', 'conflict', 'needs_human', 'not_applicable')
 
@@ -58,7 +58,7 @@ def is_image(path):
     return (jpeg or png) and len(b) > 20_000
 
 
-def check_case(d, items, err):
+def check_case(d, items, err, spec):
     cid = d.name
     e = lambda msg: err(f'{cid}: {msg}')
     tp, photos_dir = d / 'input/transcript.json', d / 'input/photos'
@@ -155,8 +155,39 @@ def check_case(d, items, err):
 
     # meta
     meta = json.loads((d / 'meta.json').read_text())
+    appointment = meta.get('appointment') or {}
+    start, end = (appointment.get(key, '') for key in ('start', 'end'))
+    if not all(re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', str(t)) for t in (start, end)) or start >= end:
+        e('appointment needs an increasing local HH:MM time range')
+    elif spec and not start <= spec['start'] < end:
+        e('recording starts outside the appointment')
+    if not re.fullmatch(r'.+ \d+\w*, \d{5} .+', appointment.get('address') or ''):
+        e('appointment needs a street, house number, postcode and town')
+    try:
+        date.fromisoformat(meta.get('visit_date', ''))
+    except (ValueError, TypeError):
+        e('invalid visit date')
     if set(meta.get('photos', {})) != set(photos):
         e('meta.json photos do not match input/photos')
+    if spec:
+        if appointment != spec.get('appointment') or meta.get('visit_date') != spec['date']:
+            e('appointment or visit date differs from specs.json')
+        by_key = {info['key']: info for info in meta['photos'].values()}
+        if set(by_key) != {p['k'] for p in spec['photos']}:
+            e('photo keys differ from specs.json')
+        for p in spec['photos']:
+            qa = by_key.get(p['k'], {}).get('qa') or {}
+            if p.get('show') and not qa.get('ok'):
+                e(f'missing or failed photo check for {p["k"]}')
+            for token in p.get('read', []):
+                if token not in qa.get('observed', '').replace(' ', ''):
+                    e(f'photo check could not read {token} in {p["k"]}')
+    blocked = set(meta.get('key_assertions', {}).get('must_stay_unassigned', []))
+    for iid, f in fill.items():
+        if items.get(iid, {}).get('type') == 'Image' and isinstance(f.get('value'), dict):
+            for files in f['value'].values():
+                if isinstance(files, list) and blocked.intersection(files):
+                    e('a photo marked as unassigned appears in an expected slot')
     for k in ('category', 'edge_cases', 'key_assertions'):
         if not meta.get(k):
             e(f'meta.json lacks {k}')
@@ -171,12 +202,14 @@ def main():
     errors = []
     items = checklist_items()
     dirs = sorted(p for p in (ROOT / 'cases').iterdir() if p.is_dir()) if (ROOT / 'cases').exists() else []
-    if len(dirs) != N_CASES:
-        errors.append(f'expected {N_CASES} cases, found {len(dirs)}')
+    definitions = json.loads((ROOT / 'specs.json').read_text())
+    specs = {s['id']: s for s in definitions}
+    if not specs or len(specs) != len(definitions) or list(specs) != [d.name for d in dirs]:
+        errors.append('specs.json must list each case directory exactly once, in order')
     seg_total = photo_total = 0
     for d in dirs:
         before = len(errors)
-        r = check_case(d, items, errors.append)
+        r = check_case(d, items, errors.append, specs.get(d.name))
         if r:
             seg_total, photo_total = seg_total + r[0], photo_total + r[1]
         print(f'{"ok  " if len(errors) == before else "FAIL"} {d.name}' + (f'  {r[0]} segments, {r[1]} photos' if r else ''))
@@ -184,6 +217,12 @@ def main():
     manifest = json.loads((ROOT / 'manifest.json').read_text()) if (ROOT / 'manifest.json').exists() else {}
     if [c['id'] for c in manifest.get('cases', [])] != [d.name for d in dirs]:
         errors.append('manifest.json does not list exactly the case directories')
+    for case in manifest.get('cases', []):
+        spec = specs.get(case['id'], {})
+        if case.get('appointment') != spec.get('appointment') or case.get('visit_date') != spec.get('date'):
+            errors.append(case['id'] + ': manifest schedule differs from specs.json')
+    if manifest.get('totals') != {'cases': len(dirs), 'photos': photo_total, 'segments': seg_total}:
+        errors.append('manifest.json totals differ from the visit inputs')
 
     if not FINGERPRINT.exists():
         errors.append('golden.fingerprint missing (run validate.py --snapshot before generating)')

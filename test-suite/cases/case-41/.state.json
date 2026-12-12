@@ -1,0 +1,113 @@
+{
+ "photos": {
+  "wide": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A brick building has a low-slope grey membrane roof with visible seams, a low metal-capped parapet, and a single rectangular vent near the center."
+   }
+  },
+  "access": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A wide, flat strip of gray pavers runs along the base of a red brick wall, between the house and the lawn, toward a dark shed."
+   }
+  },
+  "skin": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The foreground flat roof has broad strips of gray granular felt with continuous seams, metal edge flashing, and two capped vents; individual tiles are visible only on a neighboring pitched roof."
+   }
+  },
+  "board": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open wall-mounted electricity cabinet contains three rows of circuit breakers above a digital meter whose display appears to show 0057613."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   90,
+   120
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 16,
+    "quote": "I was thinking 7-10 kWp for the solar."
+   },
+   "ems": {
+    "segment": 19,
+    "quote": "No, I don't want smart energy management."
+   },
+   "timeline": {
+    "segment": 23,
+    "quote": "I'd like it done in 4-6 months."
+   },
+   "competitor": {
+    "segment": 27,
+    "quote": "No, I haven't had an offer from anyone else."
+   },
+   "wishes": {
+    "segment": 65,
+    "quote": "I only want the panels on the main bungalow roof."
+   },
+   "listed": {
+    "segment": 35,
+    "quote": "the house isn't listed or protected."
+   },
+   "ownership": {
+    "segment": 8,
+    "quote": "I own the place and it's where I live full time."
+   },
+   "scaffold": {
+    "segment": 68,
+    "quote": "You can put up scaffolding here, that's fine."
+   },
+   "pitch": {
+    "segment": 73,
+    "quote": "It's about 3 degrees, the pitch."
+   },
+   "tile": {
+    "segment": 84,
+    "quote": "The bungalow still has the same flat clay tiles all over the main roof, according to my invoice."
+   },
+   "existing_pv": {
+    "segment": 38,
+    "quote": "I don't have any solar panels, not even one of those balcony ones."
+   },
+   "meter_loc": {
+    "segment": 52,
+    "quote": "The meter's in the hall by the coat rack."
+   },
+   "property": {
+    "segment": 32,
+    "quote": "This is just a single-family house."
+   },
+   "merge": {
+    "segment": 55,
+    "quote": "There's just the one meter, so there's nothing to combine."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "consultant Maja Rehm"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "resident owner Axel Link"
+   }
+  ]
+ }
+}

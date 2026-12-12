@@ -1,0 +1,102 @@
+{
+ "photos": {
+  "room": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white wall-mounted boiler sits to the left of a tall white cylindrical tank in a cellar with exposed red and blue pipes; no numbers or model names are legible."
+   },
+   "jpeg": 39
+  },
+  "sink": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white electric water heater mounted beneath the sink has a power cord connected to the wall and two braided water hoses attached to red- and blue-marked fittings."
+   },
+   "jpeg": 48
+  },
+  "window": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Below a blue-framed window is an empty tiled corner with a floor drain and exposed plumbing on the right wall."
+   },
+   "jpeg": 53
+  },
+  "plaque": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An orange shop vacuum sits on a workbench with a black corrugated hose attached and a silver rating label marked “230 V~ 50 Hz,” “1200 W,” and “CE.”"
+   },
+   "jpeg": 41
+  },
+  "cylinder": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A tall white hot water storage cylinder labeled “TRINKWARMWASSER 300 L” stands beside a wall-mounted boiler, with a red water pipe connected near the top of the cylinder and a blue one near the bottom."
+   },
+   "jpeg": 62
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 16,
+    "quote": "an instantaneous heater under the downstairs basin and nothing else for hot water. There's certainly no hot water tank anywhere in this house."
+   },
+   "solarthermal": {
+    "segment": 32,
+    "quote": "No, we haven't got solar thermal."
+   },
+   "boiler_notes": {
+    "segment": 43,
+    "quote": "I'd like the new indoor unit to go by the window with the blue frame."
+   },
+   "distance": {
+    "segment": 81,
+    "quote": "It's 10-20 m from that spot to the neighbouring buildings."
+   },
+   "p14a": {
+    "segment": 62,
+    "quote": "let's go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 66,
+    "quote": "We'll use a relay contact for the connection to the control box."
+   },
+   "meter_loc": {
+    "segment": 54,
+    "quote": "The meter's next to the cellar staircase."
+   },
+   "apply_meter": {
+    "segment": 70,
+    "quote": "No, please don't apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Mert Aydin, consultant"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Hanna Kurz, owner"
+   }
+  ]
+ }
+}

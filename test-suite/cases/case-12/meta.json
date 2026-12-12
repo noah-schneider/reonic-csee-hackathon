@@ -10,6 +10,11 @@
     "combi boiler without tank"
   ],
   "visit_date": "2026-12-02",
+  "appointment": {
+    "start": "18:00",
+    "end": "19:30",
+    "address": "Weserbogen 15, 28205 Bremen"
+  },
   "people": [
     "consultant Hauke Brandes from Weserstrom Technik",
     "homeowner Jan Oltmanns"

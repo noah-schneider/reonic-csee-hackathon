@@ -10,6 +10,11 @@
     "meter change derived from photo"
   ],
   "visit_date": "2026-11-11",
+  "appointment": {
+    "start": "10:00",
+    "end": "11:15",
+    "address": "Zechenblick 36, 45879 Gelsenkirchen"
+  },
   "people": [
     "consultant Kevin Marx from Emscher Solar",
     "homeowner Erwin Schuster"

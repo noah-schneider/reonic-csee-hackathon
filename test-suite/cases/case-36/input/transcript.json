@@ -1,0 +1,475 @@
+{
+  "meetingName": "Photovoltaics - Talweg 28",
+  "segments": [
+    {
+      "timeSeconds": 1.65,
+      "speaker": "Speaker 1",
+      "text": "Hi, Paul Böhm. Sorry, was that your doorbell I just pressed? I didn't hear anything."
+    },
+    {
+      "timeSeconds": 7.65,
+      "speaker": "Speaker 2",
+      "text": "Yeah, I turned the sound off. Karla. Come in."
+    },
+    {
+      "timeSeconds": 12.78,
+      "speaker": "Speaker 1",
+      "text": "Ah, okay."
+    },
+    {
+      "timeSeconds": 13.89,
+      "speaker": "Speaker 2",
+      "text": "My son's asleep upstairs. He came off nights this morning, so if we could just keep it down in the hall."
+    },
+    {
+      "timeSeconds": 24.5,
+      "speaker": "Speaker 1",
+      "text": "Yeah, of course."
+    },
+    {
+      "timeSeconds": 26.93,
+      "speaker": "Speaker 2",
+      "text": "Did you find somewhere to park? It's awful on a Friday."
+    },
+    {
+      "timeSeconds": 32.14,
+      "speaker": "Speaker 1",
+      "text": "I got the one by the bend. I went past it once and then somebody pulled out."
+    },
+    {
+      "timeSeconds": 39.73,
+      "speaker": "Speaker 2",
+      "text": "Oh, you did well. Kitchen's through here, sorry, that's my shopping."
+    },
+    {
+      "timeSeconds": 44.41,
+      "speaker": "Speaker 1",
+      "text": "Am I all right putting my bag on that chair? Thanks."
+    },
+    {
+      "timeSeconds": 49.59,
+      "speaker": "Speaker 1",
+      "text": "And it's your place, is it? You live here yourself?"
+    },
+    {
+      "timeSeconds": 54.8,
+      "speaker": "Speaker 2",
+      "text": "Yeah, I own it and it's where I live full time."
+    },
+    {
+      "timeSeconds": 59.13,
+      "speaker": "Speaker 1",
+      "text": "Right. The whole house, not just this bit?"
+    },
+    {
+      "timeSeconds": 63.79,
+      "speaker": "Speaker 2",
+      "text": "Oh, the whole thing. It's just a single-family house."
+    },
+    {
+      "timeSeconds": 68.37,
+      "speaker": "Speaker 1",
+      "text": "Got you. I had battery in my notes from when we spoke."
+    },
+    {
+      "timeSeconds": 74.77,
+      "speaker": "Speaker 2",
+      "text": "Yeah, and the west side. I was looking out there again this morning and thinking, why didn't I just do that at the time?"
+    },
+    {
+      "timeSeconds": 84.33,
+      "speaker": "Speaker 1",
+      "text": "But the south side, you want that left as it is?"
+    },
+    {
+      "timeSeconds": 89.7,
+      "speaker": "Speaker 2",
+      "text": "Exactly. I want a battery and some more panels on the west roof, and I want the south array left alone."
+    },
+    {
+      "timeSeconds": 97.94,
+      "speaker": "Speaker 1",
+      "text": "Okay. How big were you thinking for the bit you're adding?"
+    },
+    {
+      "timeSeconds": 103.44,
+      "speaker": "Speaker 2",
+      "text": "I'd keep the new bit under 5 kWp. I don't want this turning into a huge job."
+    },
+    {
+      "timeSeconds": 110.33,
+      "speaker": "Speaker 1",
+      "text": "Right, just the west, then."
+    },
+    {
+      "timeSeconds": 112.68,
+      "speaker": "Speaker 2",
+      "text": "Yeah."
+    },
+    {
+      "timeSeconds": 114.23,
+      "speaker": "Speaker 2",
+      "text": "We've already got solar panels on the south side. Hang on, I'll get the app up."
+    },
+    {
+      "timeSeconds": 120.0,
+      "speaker": "Speaker 1",
+      "text": "No rush."
+    },
+    {
+      "timeSeconds": 121.27,
+      "speaker": "Speaker 2",
+      "text": "It's put the weather where the meter used to be. Oh, there, you swipe it."
+    },
+    {
+      "timeSeconds": 128.13,
+      "speaker": "Speaker 1",
+      "text": "Do you remember what size that system was, roughly?"
+    },
+    {
+      "timeSeconds": 132.14,
+      "speaker": "Speaker 2",
+      "text": "It's 6.6 kWp from 2017, but I don't know what type the inverter is."
+    },
+    {
+      "timeSeconds": 139.19,
+      "speaker": "Speaker 1",
+      "text": "Okay."
+    },
+    {
+      "timeSeconds": 141.25,
+      "speaker": "Speaker 2",
+      "text": "Last year here, 6,240 kWh. And the year before, hang on, 6,080 kWh. I always go into the wrong year first."
+    },
+    {
+      "timeSeconds": 151.46,
+      "speaker": "Speaker 1",
+      "text": "Those are the yearly production totals in the app, yeah?"
+    },
+    {
+      "timeSeconds": 156.14,
+      "speaker": "Speaker 2",
+      "text": "Yeah, that's it. I call it the meter even when it's on my phone. Drives my son mad."
+    },
+    {
+      "timeSeconds": 163.84,
+      "speaker": "Speaker 1",
+      "text": "I was going to say, we're not downstairs yet."
+    },
+    {
+      "timeSeconds": 168.44,
+      "speaker": "Speaker 2",
+      "text": "And today it's got 18.4 kWh there, see? There was practically no sun while I was having breakfast."
+    },
+    {
+      "timeSeconds": 175.73,
+      "speaker": "Speaker 1",
+      "text": "Yeah, that's what the panels have made so far today. I got soaked in Ulm this morning and then two streets over it was dry."
+    },
+    {
+      "timeSeconds": 185.25,
+      "speaker": "Speaker 2",
+      "text": "It's been like that all week. Do you want a coffee? I've only got the noisy machine, actually."
+    },
+    {
+      "timeSeconds": 192.69,
+      "speaker": "Speaker 1",
+      "text": "I'm all right, thanks. Had one in the van."
+    },
+    {
+      "timeSeconds": 196.77,
+      "speaker": "Speaker 2",
+      "text": "Good, because once it starts you can't stop the thing."
+    },
+    {
+      "timeSeconds": 202.05,
+      "speaker": "Speaker 1",
+      "text": "Could we go down and have a look while we're here?"
+    },
+    {
+      "timeSeconds": 207.59,
+      "speaker": "Speaker 2",
+      "text": "Yep. I've got to move these shoes or I'll be the one making all the noise."
+    },
+    {
+      "timeSeconds": 215.9,
+      "speaker": "Speaker 1",
+      "text": "Where's the light?"
+    },
+    {
+      "timeSeconds": 217.76,
+      "speaker": "Speaker 2",
+      "text": "On the left. Mind your head, it's that last step that gets you when you're looking down."
+    },
+    {
+      "timeSeconds": 225.77,
+      "speaker": "Speaker 1",
+      "text": "Oh, yeah. Thanks."
+    },
+    {
+      "timeSeconds": 228.46,
+      "speaker": "Speaker 2",
+      "text": "If you come all the way down and turn back, there."
+    },
+    {
+      "timeSeconds": 233.34,
+      "speaker": "Speaker 2",
+      "text": "The meter's below the cellar stairs, right next to the inverter."
+    },
+    {
+      "timeSeconds": 238.11,
+      "speaker": "Speaker 1",
+      "text": "Right. Mind if I take a photo while we're here?"
+    },
+    {
+      "timeSeconds": 242.17,
+      "speaker": "Speaker 2",
+      "text": "Go ahead. That's the other thing I call the meter, by the way, the little display there. Sorry."
+    },
+    {
+      "timeSeconds": 249.49,
+      "speaker": "Speaker 1",
+      "text": "That's all right. And have you got two meters for the house or just the one?"
+    },
+    {
+      "timeSeconds": 255.98,
+      "speaker": "Speaker 2",
+      "text": "Just the one actual electricity meter for the whole house. There aren't two to put together or anything."
+    },
+    {
+      "timeSeconds": 264.58,
+      "speaker": "Speaker 1",
+      "text": "Right, I follow you now."
+    },
+    {
+      "timeSeconds": 267.99,
+      "speaker": "Speaker 2",
+      "text": "Sorry about the bags. That's all stuff I said I'd take to my sister and then I didn't."
+    },
+    {
+      "timeSeconds": 275.03,
+      "speaker": "Speaker 1",
+      "text": "No, no, I've got room. I'll just take one more photo."
+    },
+    {
+      "timeSeconds": 280.78,
+      "speaker": "Speaker 2",
+      "text": "I had to ring the electricity company last week. You change tariffs and suddenly you're getting three emails that all look exactly the same."
+    },
+    {
+      "timeSeconds": 289.41,
+      "speaker": "Speaker 1",
+      "text": "And there's one that you do actually have to open."
+    },
+    {
+      "timeSeconds": 294.37,
+      "speaker": "Speaker 2",
+      "text": "Yeah. And with the gas prices I started doing the maths and just gave up and made dinner."
+    },
+    {
+      "timeSeconds": 301.86,
+      "speaker": "Speaker 1",
+      "text": "Fair. Can I sneak past you there?"
+    },
+    {
+      "timeSeconds": 305.15,
+      "speaker": "Speaker 2",
+      "text": "Oh, sorry. We can go back up. He's right over the hall, so I'll pull this door to gently."
+    },
+    {
+      "timeSeconds": 313.2,
+      "speaker": "Speaker 1",
+      "text": "With the battery, would you want smart energy management as well, or is that not something you want to bother with?"
+    },
+    {
+      "timeSeconds": 321.02,
+      "speaker": "Speaker 2",
+      "text": "You mean it decides when to charge and I don't have to keep going in and doing things?"
+    },
+    {
+      "timeSeconds": 327.72,
+      "speaker": "Speaker 2",
+      "text": "Yeah, I do want the smart energy management. If I have to remember to do it myself, I won't."
+    },
+    {
+      "timeSeconds": 335.82,
+      "speaker": "Speaker 1",
+      "text": "Yeah, nobody wants another thing to do after tea."
+    },
+    {
+      "timeSeconds": 340.05,
+      "speaker": "Speaker 2",
+      "text": "It'd be me doing it, too. Everyone else would go, oh, I thought you'd done it."
+    },
+    {
+      "timeSeconds": 347.37,
+      "speaker": "Speaker 1",
+      "text": "Do we go out this way for the west side?"
+    },
+    {
+      "timeSeconds": 352.75,
+      "speaker": "Speaker 2",
+      "text": "Through the kitchen. The back door sticks a bit, just give it a pull."
+    },
+    {
+      "timeSeconds": 357.75,
+      "speaker": "Speaker 1",
+      "text": "There we go."
+    },
+    {
+      "timeSeconds": 360.06,
+      "speaker": "Speaker 2",
+      "text": "It's warmer out here than I thought. I had a cardigan on ten minutes before you came."
+    },
+    {
+      "timeSeconds": 366.39,
+      "speaker": "Speaker 1",
+      "text": "If I stand by the path, yeah. Is that the side you meant?"
+    },
+    {
+      "timeSeconds": 373.01,
+      "speaker": "Speaker 2",
+      "text": "That one, yeah. I can see it better if I get out from under this thing."
+    },
+    {
+      "timeSeconds": 380.56,
+      "speaker": "Speaker 1",
+      "text": "The roof pitch there is about 35 degrees."
+    },
+    {
+      "timeSeconds": 384.32,
+      "speaker": "Speaker 2",
+      "text": "Ah, okay."
+    },
+    {
+      "timeSeconds": 385.57,
+      "speaker": "Speaker 1",
+      "text": "I'll take a photo from here as well, if that's all right."
+    },
+    {
+      "timeSeconds": 391.18,
+      "speaker": "Speaker 2",
+      "text": "Sure. Oh, don't step on that, that's mint. Although honestly it'd probably survive you."
+    },
+    {
+      "timeSeconds": 396.83,
+      "speaker": "Speaker 1",
+      "text": "My mum put hers in a pot and it still got out somehow."
+    },
+    {
+      "timeSeconds": 402.6,
+      "speaker": "Speaker 2",
+      "text": "Yeah, you pull up one bit and the whole garden comes with it. Do you want some? I've got far too much."
+    },
+    {
+      "timeSeconds": 412.05,
+      "speaker": "Speaker 1",
+      "text": "I'm good, thanks. I'd forget it in the van."
+    },
+    {
+      "timeSeconds": 416.67,
+      "speaker": "Speaker 2",
+      "text": "That's what I did with a bag of apples last year. Took me ages to work out what the smell was."
+    },
+    {
+      "timeSeconds": 426.18,
+      "speaker": "Speaker 1",
+      "text": "Oh, no."
+    },
+    {
+      "timeSeconds": 427.28,
+      "speaker": "Speaker 1",
+      "text": "When would you actually like us to do the work?"
+    },
+    {
+      "timeSeconds": 432.98,
+      "speaker": "Speaker 2",
+      "text": "Not right away. I've got family coming and I don't want to be doing six things at once again."
+    },
+    {
+      "timeSeconds": 441.31,
+      "speaker": "Speaker 1",
+      "text": "Yeah, what would suit you better?"
+    },
+    {
+      "timeSeconds": 444.63,
+      "speaker": "Speaker 2",
+      "text": "I'd like the work done in 2-3 months, if we can aim for that."
+    },
+    {
+      "timeSeconds": 450.05,
+      "speaker": "Speaker 1",
+      "text": "Okay, that's helpful. I can't give you a date standing out here, but I know what you're aiming for."
+    },
+    {
+      "timeSeconds": 458.63,
+      "speaker": "Speaker 2",
+      "text": "Oh, no, that's fine. Getting anybody to give you a day now, even the bloke who came to fix my washing machine, it's always between eight and whenever."
+    },
+    {
+      "timeSeconds": 472.45,
+      "speaker": "Speaker 1",
+      "text": "Yeah. And you know if you pop out for bread, that'll be when he comes."
+    },
+    {
+      "timeSeconds": 479.3,
+      "speaker": "Speaker 2",
+      "text": "Exactly. Come on, before I shut us both out."
+    },
+    {
+      "timeSeconds": 484.52,
+      "speaker": "Speaker 1",
+      "text": "Did I leave my bag on the chair?"
+    },
+    {
+      "timeSeconds": 488.93,
+      "speaker": "Speaker 2",
+      "text": "Yeah, by the shopping. I'll get it."
+    },
+    {
+      "timeSeconds": 491.87,
+      "speaker": "Speaker 1",
+      "text": "Thanks. I'll send you something by email rather than ring when he might be sleeping."
+    },
+    {
+      "timeSeconds": 499.1,
+      "speaker": "Speaker 2",
+      "text": "Email's good. I miss half my calls anyway because my phone's always on silent in this house."
+    },
+    {
+      "timeSeconds": 506.85,
+      "speaker": "Speaker 1",
+      "text": "You've got this down to an art."
+    },
+    {
+      "timeSeconds": 510.71,
+      "speaker": "Speaker 2",
+      "text": "No, wait till you hear me drop my keys. There you go."
+    },
+    {
+      "timeSeconds": 515.2,
+      "speaker": "Speaker 1",
+      "text": "I'll just pull the door, then, I won't let it go."
+    },
+    {
+      "timeSeconds": 520.15,
+      "speaker": "Speaker 2",
+      "text": "Oh, I'll do it. You need both hands with that bag."
+    },
+    {
+      "timeSeconds": 525.72,
+      "speaker": "Speaker 1",
+      "text": "All right. Thanks for showing me round."
+    },
+    {
+      "timeSeconds": 529.51,
+      "speaker": "Speaker 2",
+      "text": "Thanks for coming. Bye."
+    },
+    {
+      "timeSeconds": 531.91,
+      "speaker": "Speaker 1",
+      "text": "Bye."
+    }
+  ]
+}

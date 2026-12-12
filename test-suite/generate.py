@@ -8,7 +8,7 @@
 
 Needs OPENAPI_PLATFORM_KEY in ../.env and Pillow. Never reads datasets/photos or datasets/transcripts.
 """
-import argparse, base64, io, json, random, sys, threading, time, urllib.error, urllib.request
+import argparse, base64, io, json, os, random, re, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -18,8 +18,23 @@ from PIL import Image, ImageChops, ImageEnhance
 from validate import CHECKLIST_PATH, FILLABLE, banned_hits, snapshot_golden
 
 ROOT = Path(__file__).resolve().parent
-TEXT_MODEL, VISION_MODEL, IMAGE_MODEL = 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-image-2.6-sunburst'
-KEY = next(l.split('=', 1)[1].strip().strip('"\'') for l in (ROOT.parent / '.env').read_text().splitlines() if l.startswith('OPENAPI_PLATFORM_KEY='))
+TEXT_MODEL = os.getenv('FIXTURE_WRITER_MODEL', 'gpt-6.2-sol')
+IMAGE_MODEL = 'gpt-image-2.6-sunburst'
+AUDIT_MODEL = os.getenv('FIXTURE_AUDIT_MODEL', 'gpt-5.4')
+
+
+def check_auditor(model, creators=()):
+    def family(name):
+        return re.sub(r'-\d{4}-\d{2}-\d{2}$', '', name.strip().casefold())
+
+    used = (TEXT_MODEL, IMAGE_MODEL, *creators, os.getenv('EVAL_GRADER_MODEL', 'gpt-5.5'),
+            os.getenv('OPENAI_TEXT_MODEL', 'gpt-6.2-sol'), os.getenv('OPENAI_VISION_MODEL', 'gpt-6.2-astra'),
+            os.getenv('OPENAI_OCR_MODEL', 'gpt-6.2-astra'), os.getenv('OPENAI_CONFLICT_MODEL', ''))
+    if not model.strip() or family(model) in {family(name) for name in used}:
+        raise ValueError('Choose an independent fixture auditor')
+
+
+check_auditor(AUDIT_MODEL)
 CHECKLIST = json.loads(CHECKLIST_PATH.read_text())
 ITEMS = [(bi, it) for bi, b in enumerate(CHECKLIST['blocks']) for s in b['segments'] for it in s['items']]
 LOCK = threading.Lock()
@@ -61,11 +76,15 @@ TITLE = {k: next(it['title'] for _, it in ITEMS if ITEM_KEY.get(it['id']) == k) 
 # ---------- OpenAI ----------
 
 def api(path, body, timeout=600):
+    key = os.getenv('OPENAI_API_KEY') or os.getenv('OPENAPI_PLATFORM_KEY')
+    if not key:
+        key = next(line.split('=', 1)[1].strip().strip('"\'') for line in (ROOT.parent / '.env').read_text().splitlines()
+                   if line.startswith(('OPENAPI_PLATFORM_KEY=', 'OPENAI_API_KEY=')))
     err = None
     for attempt in range(6):
         try:
             req = urllib.request.Request('https://api.openai.com/v1/' + path, json.dumps(body).encode(),
-                                         {'Authorization': 'Bearer ' + KEY, 'Content-Type': 'application/json'})
+                                         {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
@@ -225,6 +244,14 @@ def check_transcript(spec, out):
     return ev, problems
 
 
+def audit_transcript(spec, segments, model=AUDIT_MODEL):
+    need, keep_open = spoken(spec), left_open(spec)
+    checks = json.dumps([{'key': k, 'kind': 'stated', 'question': TITLE[k], 'expected': v} for k, v in need.items()]
+                        + [{'key': k, 'kind': 'open', 'question': TITLE[k]} for k in keep_open], ensure_ascii=False)
+    numbered = '\n'.join(f'[{i}] {s["speaker"]}: {s["text"]}' for i, s in enumerate(segments))
+    return chat_json(model, [{'role': 'system', 'content': VERIFIER}, {'role': 'user', 'content': f'CHECKS\n{checks}\n\nTRANSCRIPT\n{numbered}'}], VERIFY_SCHEMA, 'medium')['issues']
+
+
 def make_transcript(spec, redo):
     d = case_dir(spec)
     state = load_state(spec)
@@ -240,15 +267,12 @@ def make_transcript(spec, redo):
         'people': spec['speakers'], 'brief': spec['brief'],
         'establish': [{'key': k, 'topic': TITLE[k], 'content': v} for k, v in need.items()],
         'leave_open': [TITLE[k] for k in keep_open]}, ensure_ascii=False, indent=1)
-    checks = json.dumps([{'key': k, 'kind': 'stated', 'question': TITLE[k], 'expected': v} for k, v in need.items()]
-                        + [{'key': k, 'kind': 'open', 'question': TITLE[k]} for k in keep_open], ensure_ascii=False)
     feedback, history = '', []
     for attempt in range(1, 5):
         out = chat_json(TEXT_MODEL, [{'role': 'system', 'content': writer}, {'role': 'user', 'content': task + feedback}], TR_SCHEMA, 'medium')
         ev, problems = check_transcript(spec, out)
         if not problems:
-            numbered = '\n'.join(f'[{i}] {s["speaker"]}: {s["text"]}' for i, s in enumerate(out['segments']))
-            issues = chat_json(TEXT_MODEL, [{'role': 'system', 'content': VERIFIER}, {'role': 'user', 'content': f'CHECKS\n{checks}\n\nTRANSCRIPT\n{numbered}'}], VERIFY_SCHEMA, 'low')['issues']
+            issues = audit_transcript(spec, out['segments'])
             problems = [f'{i["key"]}: {i["problem"]}' for i in issues]
         history.append(problems)
         if not problems:
@@ -262,7 +286,7 @@ def make_transcript(spec, redo):
     (d / 'input/transcript.json').write_text(json.dumps({'meetingName': spec['meeting'], 'segments': segments}, indent=2, ensure_ascii=False) + '\n')
     with LOCK:
         state = load_state(spec)
-        state['transcript'] = {'target': [lo, hi], 'attempts': attempt, 'rejected_drafts': history[:-1], 'open_issues': problems,
+        state['transcript'] = {'writer': TEXT_MODEL, 'auditor': AUDIT_MODEL, 'target': [lo, hi], 'attempts': attempt, 'rejected_drafts': history[:-1], 'open_issues': problems,
                                'evidence': ev, 'speakers': out['speakers']}
         save_state(spec, state)
     print(f'  transcript {spec["id"]}: {len(segments)} segments, {attempt} attempt(s)' + (f' OPEN ISSUES {problems}' if problems else ''), flush=True)
@@ -300,28 +324,51 @@ def photo_quality(p):
 def make_photo(spec, p, name, redo=False):
     out = case_dir(spec) / 'input/photos' / name
     quality = photo_quality(p)
-    # resumable: a photo generated at another quality than the spec now asks for is regenerated
-    if not redo and out.exists() and load_state(spec)['photos'].get(p['k'], {'quality': None}).get('quality', 'medium') == quality:
+    with LOCK:
+        prev = load_state(spec)['photos'].get(p['k'])
+    if (not redo and out.exists() and prev and prev.get('quality', 'medium') == quality
+            and prev.get('jpeg') == p.get('jpeg') and (prev.get('qa') or {}).get('ok', True)):
         return
     cam = 'DJI' if p.get('cam') == 'DJI' else 'phone'
     body = {'model': IMAGE_MODEL, 'prompt': STYLE[cam] + p['prompt'] + STYLE_END, 'quality': quality, 'output_format': 'jpeg',
             'size': '1536x1024' if p.get('aspect') == 'l' else '1024x1536'}
+    # Apply messenger-style compression at generation time, before checking legibility.
+    if 'jpeg' in p:
+        assert not p.get('post')
+        body['output_compression'] = p['jpeg']
+    check = p.get('show')
+    # Withhold exact identifiers from the reviewer to avoid leading its OCR.
+    for token in p.get('read', []):
+        assert token in check
+        check = check.replace(token, '(transcribe it in observed)')
     qa = None
     for attempt in range(1, 4):
         raw = base64.b64decode(api('images/generations', body)['data'][0]['b64_json'])
-        if not p.get('show'):
+        if 'jpeg' in p:
+            # Use the suite's normal JPEG export. Keep generation details in meta.json only.
+            buf = io.BytesIO()
+            Image.open(io.BytesIO(raw)).convert('RGB').save(buf, 'JPEG', quality=88)
+            raw = buf.getvalue()
+        if not check:
             break
-        qa = chat_json(VISION_MODEL, [{'role': 'user', 'content': [
-            {'type': 'text', 'text': QA.format(show=p['show'])},
+        qa = chat_json(AUDIT_MODEL, [{'role': 'user', 'content': [
+            {'type': 'text', 'text': QA.format(show=check)},
             {'type': 'image_url', 'image_url': {'url': 'data:image/jpeg;base64,' + base64.b64encode(raw).decode(), 'detail': 'high'}}]}],
             obj(ok={'type': 'boolean'}, observed=STR), 'low')
+        if not all(token in qa['observed'].replace(' ', '') for token in p.get('read', [])):
+            qa['ok'] = False
         if qa['ok']:
             break
     out.parent.mkdir(parents=True, exist_ok=True)
-    post_process(Image.open(io.BytesIO(raw)).convert('RGB'), p.get('post')).save(out, 'JPEG', quality=88)
+    if 'jpeg' in p:
+        out.write_bytes(raw)
+    else:
+        post_process(Image.open(io.BytesIO(raw)).convert('RGB'), p.get('post')).save(out, 'JPEG', quality=88)
     with LOCK:
         state = load_state(spec)
-        state['photos'][p['k']] = {'quality': quality, 'attempts': attempt, 'qa': qa}
+        state['photos'][p['k']] = {'quality': quality, 'attempts': attempt, 'qa': qa, 'auditor': AUDIT_MODEL}
+        if 'jpeg' in p:
+            state['photos'][p['k']]['jpeg'] = p['jpeg']
         save_state(spec, state)
     print(f'  photo {spec["id"]}/{name} ({p["k"]}, {quality}): {attempt} attempt(s)' + ('' if not qa or qa['ok'] else f' QA FAILED: {qa["observed"]}'), flush=True)
 
@@ -422,11 +469,17 @@ def finish_case(spec):
             if expected['items'][i]['status'] != 'not_applicable' or spec['scope'] == 'both':
                 key_items.append({'key': k, 'item_id': i, 'title': by_id[i]['title'], 'status': expected['items'][i]['status'],
                                   'value': readable(by_id[i], expected['items'][i])})
+    # A resumed generation must not relabel an older asset with today's configured model.
+    checkers = sorted({v.get('auditor', 'gpt-6.2-astra') for k, v in state['photos'].items() if k in names and v.get('qa')})
+    models = {'transcript': tr.get('writer', 'gpt-6.2-sol'), 'photos': IMAGE_MODEL,
+              'photo_check': ', '.join(checkers) or 'gpt-6.2-astra'}
+    if 'auditor' in tr:
+        models['transcript_check'] = tr['auditor']
     qa_failed = [names[k] for k, v in state['photos'].items() if k in names and v.get('qa') and not v['qa']['ok']]
     meta = {
         'id': spec['id'], 'title': spec['title'], 'category': spec['category'], 'scope': spec['scope'],
         'edge_cases': spec['edge_cases'], 'visit_date': spec['date'],
-        **({'appointment': spec['appointment']} if 'appointment' in spec else {}),
+        'appointment': spec['appointment'],
         'people': spec['speakers'], 'speakers': tr.get('speakers', []),
         'extra_sources': sorted('extra/' + f for f in spec.get('extra', {})),
         'photos': {names[p['k']]: {
@@ -441,7 +494,7 @@ def finish_case(spec):
             'must_stay_unassigned': [names[p['k']] for p in spec['photos'] if p.get('role') == 'distractor'],
             'optional_duplicates': [names[p['k']] for p in spec['photos'] if p.get('role') == 'duplicate'],
             'expected_flags': spec['flags']},
-        'generation': {'models': {'transcript': TEXT_MODEL, 'photos': IMAGE_MODEL, 'photo_check': VISION_MODEL},
+        'generation': {'models': models,
                        'transcript_target_segments': spec.get('segments', SEGMENTS),
                        'transcript_attempts': tr.get('attempts'), 'rejected_drafts': tr.get('rejected_drafts', []),
                        'open_issues': tr.get('open_issues', ['transcript not generated']) + [f'photo check failed: {f}' for f in qa_failed]
@@ -485,7 +538,13 @@ def main():
                 if not p.get('post', '').startswith('dup:'):
                     pool.submit(guarded, make_photo, s, p, names[p['k']], a.redo_photos)
 
-    cases = [finish_case(s) for s in specs if (case_dir(s) / 'input').exists()]
+    # A targeted run must not rewrite unrelated visits or prune their camera rolls.
+    manifest = ROOT / 'manifest.json'
+    prior = {c['id']: c for c in json.loads(manifest.read_text())['cases']} if manifest.exists() else {}
+    for spec in todo:
+        prior[spec['id']] = finish_case(spec)
+    cases = [{**prior[s['id']], 'visit_date': s['date'], 'appointment': s['appointment']}
+             for s in specs if s['id'] in prior]
     (ROOT / 'manifest.json').write_text(json.dumps({
         'checklist': 'datasets/checklist/checklist.example.en.json', 'cases': cases,
         'totals': {'cases': len(cases), 'photos': sum(c['photos'] for c in cases), 'segments': sum(c['segments'] for c in cases)}}, indent=2, ensure_ascii=False) + '\n')

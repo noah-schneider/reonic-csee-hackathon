@@ -1,0 +1,114 @@
+{
+ "photos": {
+  "cab": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open cabinet in a dim, cluttered basement contains three electricity meters beneath a row of breakers, with no legible serial numbers or model names."
+   },
+   "jpeg": 36
+  },
+  "laundry": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white front-loading washing machine has sudsy laundry visible through its glass door, with no visible digits or model name."
+   },
+   "jpeg": 41
+  },
+  "eg": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The Itron EMH eHZ electricity meter beneath the handwritten label “EG links” bears serial number 1EMH0047562038 and shows 009817 kWh on register 1.8.0."
+   },
+   "jpeg": 69
+  },
+  "dg": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The electricity meter labeled “DG rechts” shows 004893.7 kWh on register 1.8.0 and bears the ratings 3x230/400 V, 50 Hz, 0,25–5(60) A, Kl. B; glare reflects off the clear cover, and brown tape obscures the serial-number area so no complete serial is legible."
+   },
+   "jpeg": 42
+  },
+  "roof": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Trees and clotheslines partly obscure the garden side of a pale yellow multi-storey house with a sloping red tiled roof, two dormers and a brick chimney."
+   },
+   "jpeg": 39
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 30,
+    "quote": "I was thinking somewhere around 5-7 kWp"
+   },
+   "timeline": {
+    "segment": 34,
+    "quote": "I'd like to do it in 6-12 months."
+   },
+   "wishes": {
+    "segment": 39,
+    "quote": "I only want it to supply DG rechts, my flat. I'm still waiting for the other owners to approve using the shared roof."
+   },
+   "listed": {
+    "segment": 25,
+    "quote": "the building isn't listed."
+   },
+   "ownership": {
+    "segment": 18,
+    "quote": "I own the top floor flat and it's my main home."
+   },
+   "building_info": {
+    "segment": 82,
+    "quote": "There are three flats under this one roof. And could you have a look from the garden slope before you go?"
+   },
+   "existing_pv": {
+    "segment": 75,
+    "quote": "there's no solar here at all. No balcony solar either."
+   },
+   "meter_loc": {
+    "segment": 51,
+    "quote": "shared laundry cellar. Mine's the meter marked DG rechts, and EG links is my neighbour's meter."
+   },
+   "property": {
+    "segment": 21,
+    "quote": "it's a multi-family house now."
+   },
+   "merge": {
+    "segment": 60,
+    "quote": "No, nothing needs joining together. We want to keep the meters separate."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "solar adviser Sven Albers"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "top floor owner Ina Roth"
+   },
+   {
+    "speaker": "Speaker 3",
+    "person": "caretaker Ferdi Weiß"
+   }
+  ]
+ }
+}

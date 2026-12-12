@@ -77,7 +77,7 @@ public class OpenAiDetailOcrAnalyzer implements DetailOcrAnalyzer {
                 "high",
                 "photo_detail_ocr",
                 detailSchema(),
-                "medium",
+                openAiProperties.ocrEffort(),
                 traceContext,
                 "stage2b-detail-ocr:" + photo.filename(),
                 cacheKey
@@ -115,23 +115,25 @@ public class OpenAiDetailOcrAnalyzer implements DetailOcrAnalyzer {
                 if (!s.isEmpty()) mergedDefects.add(s);
             });
         }
-        boolean stillUsable = initial.usable() && out.path("usable_for_reading").asBoolean(true);
+        // A cabinet overview or tile close-up can be useful even when there is no text to read.
+        boolean readable = out.path("usable_for_reading").asBoolean(false);
 
         return new PhotoObservation(
                 initial.filename(),
                 initial.sha256(),
-                stillUsable,
+                initial.usable(),
+                readable,
                 initial.distractor(),
                 initial.duplicateOf(),
                 List.copyOf(mergedDefects),
                 initial.subjectCategory(),
-                stillUsable ? initial.candidatePartIds() : List.of(),
+                initial.candidatePartIds(),
                 initial.summary(),
                 List.copyOf(mergedFacts),
-                verifiedOcr.isEmpty() ? initial.ocrReadings() : verifiedOcr,
+                readable ? List.copyOf(verifiedOcr) : List.of(),
                 List.copyOf(mergedHazards),
                 false,
-                Math.max(initial.confidence(), out.path("confidence").asDouble(initial.confidence())),
+                initial.confidence(),
                 initial.pixelStats()
         );
     }

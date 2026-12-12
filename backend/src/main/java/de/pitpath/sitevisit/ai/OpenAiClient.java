@@ -2,6 +2,7 @@ package de.pitpath.sitevisit.ai;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import de.pitpath.sitevisit.config.OpenAiProperties;
 import de.pitpath.sitevisit.observability.PipelineTracer;
 import de.pitpath.sitevisit.observability.PipelineTracer.TokenUsage;
@@ -150,11 +151,15 @@ public class OpenAiClient {
                 "schema_name", schemaName
         );
 
+        // Individual stages supply their version key. Bind it to the whole request as well,
+        // including actual image bytes and the resolved effort, before any lookup or write.
         if (cacheKey != null) {
+            cacheKey = requestKey(cacheKey, model, effectiveEffort, messages, schemaName, jsonSchema);
             Optional<String> cached = cache.get(cacheKey);
             if (cached.isPresent()) {
                 try {
                     JsonNode parsed = objectMapper.readTree(cached.get());
+                    usage(schemaName, model, effectiveEffort, start, 0, null, cacheKey);
                     tracer.recordGeneration(
                             traceCtx, generationName, model, modelParams, traceInput, parsed,
                             TokenUsage.empty(), start, Instant.now(), "DEFAULT", "cache_hit",
@@ -173,9 +178,7 @@ public class OpenAiClient {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("model", model);
         payload.put("messages", messages);
-        if (!"none".equalsIgnoreCase(effectiveEffort)) {
-            payload.put("reasoning_effort", effectiveEffort);
-        }
+        payload.put("reasoning_effort", effectiveEffort);
         payload.put("response_format", Map.of(
                 "type", "json_schema",
                 "json_schema", Map.of(
@@ -200,6 +203,7 @@ public class OpenAiClient {
                 String content = root.path("choices").path(0).path("message").path("content").asText();
                 JsonNode parsed = objectMapper.readTree(content);
                 TokenUsage usage = parseUsage(root.path("usage"));
+                usage(schemaName, model, effectiveEffort, start, attempt + 1, root.path("usage"), cacheKey);
 
                 if (cacheKey != null) {
                     cache.put(cacheKey, content);
@@ -214,13 +218,15 @@ public class OpenAiClient {
             } catch (RestClientResponseException ex) {
                 lastError = ex;
                 HttpStatusCode status = ex.getStatusCode();
-                if (!RETRYABLE_STATUSES.contains(status.value())) {
+                boolean exhausted = quotaExhausted(ex);
+                if (!RETRYABLE_STATUSES.contains(status.value()) || exhausted) {
                     tracer.recordGeneration(
                             traceCtx, generationName, model, modelParams, traceInput, null,
                             TokenUsage.empty(), start, Instant.now(), "ERROR",
-                            "HTTP " + status.value(),
+                            exhausted ? "HTTP 429 (quota exhausted)" : "HTTP " + status.value(),
                             Map.of("httpStatus", status.value())
                     );
+                    if (exhausted) throw new QuotaExceeded(ex);
                     throw new IllegalStateException("OpenAI API error HTTP " + status.value(), ex);
                 }
                 if (attempt + 1 < properties.maxRetries()) sleepBackoff(attempt, apiFailure(ex));
@@ -237,6 +243,25 @@ public class OpenAiClient {
                 Map.of("retriesExhausted", true)
         );
         throw new IllegalStateException("OpenAI call failed after retries (" + generationName + ")", lastError);
+    }
+
+    String requestKey(String version, String model, String effort, Object messages, String schemaName, Object schema) {
+        try {
+            var json = objectMapper.writer().with(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS);
+            return cache.computeKey("chat-v2", json.writeValueAsString(List.of(
+                    properties.baseUrl(), version, model, effort, schemaName, schema, messages)));
+        } catch (com.fasterxml.jackson.core.JsonProcessingException e) {
+            throw new IllegalStateException("Cannot fingerprint model request", e);
+        }
+    }
+
+    private void usage(String stage, String model, String effort, Instant start, int attempts, JsonNode tokens, String key) {
+        if (!log.isDebugEnabled()) return;
+        log.debug("AI_USAGE stage={} model={} effort={} ms={} attempts={} input={} cached={} output={} key={}",
+                stage, model, effort, Duration.between(start, Instant.now()).toMillis(), attempts,
+                tokens == null ? 0 : tokens.path("prompt_tokens").asInt(-1),
+                tokens == null ? 0 : tokens.path("prompt_tokens_details").path("cached_tokens").asInt(),
+                tokens == null ? 0 : tokens.path("completion_tokens").asInt(-1), key);
     }
 
     public String transcribeAudio(
@@ -305,8 +330,27 @@ public class OpenAiClient {
         }
     }
 
+    public static final class QuotaExceeded extends IllegalStateException {
+        private QuotaExceeded(RestClientResponseException cause) {
+            super("Upstream API quota or spending limit reached.", cause);
+        }
+    }
+
+    // Both rate limiting and exhausted budgets use HTTP 429. Only retry the former.
+    boolean quotaExhausted(RestClientResponseException response) {
+        if (response.getStatusCode().value() != 429) return false;
+        try {
+            var error = objectMapper.readTree(response.getResponseBodyAsByteArray()).path("error");
+            return "insufficient_quota".equals(error.path("type").asText())
+                    || Set.of("insufficient_quota", "api_key_spend_limit_exceeded").contains(error.path("code").asText());
+        } catch (java.io.IOException ignored) {
+            return false;
+        }
+    }
+
     private String apiFailure(Exception error) {
         if (error instanceof RestClientResponseException response) {
+            if (quotaExhausted(response)) return "HTTP 429 (quota exhausted)";
             return "HTTP " + response.getStatusCode().value();
         }
         return error.getClass().getSimpleName();

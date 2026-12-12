@@ -1,5 +1,6 @@
 package de.pitpath.sitevisit.eval;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -11,6 +12,8 @@ import de.pitpath.sitevisit.exceptions.types.BadRequestException;
 import de.pitpath.sitevisit.observability.PipelineTracer;
 import de.pitpath.sitevisit.pipeline.PipelineModels.*;
 import de.pitpath.sitevisit.pipeline.PipelineOrchestrator;
+import de.pitpath.sitevisit.pipeline.VisitEvidence;
+import de.pitpath.sitevisit.requests.EvalRequest;
 import de.pitpath.sitevisit.services.VisitInputFolder;
 import de.pitpath.sitevisit.storage.ImageThumbnailService;
 import java.io.IOException;
@@ -29,7 +32,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class EvalScoringService {
 
-    private static final Pattern CASE_ID = Pattern.compile("case-(0[1-9]|[12][0-9]|30)");
+    private static final Pattern CASE_ID = Pattern.compile(EvalRequest.CASE_ID);
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]+");
     private static final Set<String> GENERAL_PV_KEYS = Set.of(
             "timeline", "ownership", "listed building", "when should the project be carried out",
@@ -38,7 +41,9 @@ public class EvalScoringService {
             "as", "with", "by", "be", "it", "or", "that", "there", "are", "this", "from",
             "im", "am", "auf", "für", "der", "die", "das", "den", "dem", "ein", "eine", "und", "mit", "ist");
     private static final List<String> METRICS = List.of("key_assertion_score", "status_accuracy", "choice_accuracy",
-            "slot_accuracy", "flag_recall", "verification_valid");
+            "slot_accuracy", "slot_f1", "slot_precision", "slot_recall", "slot_status_f1", "photo_quality_accuracy",
+            "freetext_accuracy", "flag_recall", "flag_precision", "flag_reference_recall",
+            "flag_f1", "verification_valid");
 
     private final AppProperties properties;
     private final ObjectMapper mapper;
@@ -47,6 +52,7 @@ public class EvalScoringService {
     private final ImageThumbnailService images;
     private final PipelineOrchestrator pipeline;
     private final PipelineTracer tracer;
+    private final SemanticGrader grader;
 
     public Report run(List<String> requestedCases, String requestedLabel) {
         return run(requestedCases, requestedLabel, ignored -> {});
@@ -74,15 +80,30 @@ public class EvalScoringService {
         return new Report(label, List.copyOf(results));
     }
 
-    private List<String> caseIds(List<String> requested, Path suite) {
-        List<String> ids = requested == null || requested.isEmpty()
-                ? java.util.stream.IntStream.rangeClosed(1, 30).mapToObj(n -> "case-%02d".formatted(n)).toList()
-                : requested.stream().distinct().toList();
-        if (ids.stream().anyMatch(id -> id == null || !CASE_ID.matcher(id).matches()
-                || !Files.isDirectory(suite.resolve("cases").resolve(id), LinkOption.NOFOLLOW_LINKS))) {
-            throw new BadRequestException("Evaluation cases must be available IDs from case-01 to case-30");
+    List<String> caseIds(List<String> requested, Path suite) {
+        List<String> ids = requested;
+        if (ids == null || ids.isEmpty()) {
+            // Generation can be in progress. Only the manifest defines a complete batch.
+            try {
+                var cases = mapper.readTree(suite.resolve("manifest.json").toFile()).path("cases");
+                if (!cases.isArray() || cases.isEmpty()) throw new BadRequestException("Empty evaluation manifest");
+                ids = new ArrayList<>();
+                for (var entry : cases) ids.add(entry.path("id").asText());
+            } catch (IOException e) {
+                throw new IllegalStateException("Could not read the evaluation manifest", e);
+            }
         }
-        return ids;
+        for (String id : ids) {
+            if (id == null || !CASE_ID.matcher(id).matches()) throw new BadRequestException("Invalid evaluation case ID");
+            Path dir = suite.resolve("cases").resolve(id);
+            if (!Files.isDirectory(dir, LinkOption.NOFOLLOW_LINKS)
+                    || !Files.isDirectory(dir.resolve("input"), LinkOption.NOFOLLOW_LINKS)
+                    || !Files.isRegularFile(dir.resolve("meta.json"), LinkOption.NOFOLLOW_LINKS)
+                    || !Files.isRegularFile(dir.resolve("expected.json"), LinkOption.NOFOLLOW_LINKS)) {
+                throw new BadRequestException("Unavailable or incomplete evaluation case " + id);
+            }
+        }
+        return ids.stream().distinct().toList();
     }
 
     private CaseResult runCase(Path cases, String id, String label, Checklist template) {
@@ -90,16 +111,20 @@ public class EvalScoringService {
         String category = "unknown";
         String traceId = null;
         try {
-            CaseMetadata meta = mapper.readValue(directory.resolve("meta.json").toFile(), CaseMetadata.class);
-            category = meta.category();
-            FilledChecklist expected = mapper.readValue(directory.resolve("expected.json").toFile(), FilledChecklist.class);
             VisitInputFolder.Input input = inputFolders.read(directory.resolve("input"));
             List<PhotoInput> photos = input.photos().stream().map(photo -> new PhotoInput(null, photo.filename(),
                     photo.contentType(), images.sha256(photo.bytes()), photo::bytes, null)).toList();
+            long started = System.nanoTime();
             PipelineExecutionOutput output = pipeline.executeInMemory(template, photos, input.transcript(),
-                    input.extraDocuments(), Map.of(), label, List.of("eval", category, id), null);
+                    input.extraDocuments(), Map.of(), label, List.of("eval", id), null);
+            long elapsed = (System.nanoTime() - started) / 1_000_000;
             traceId = output.langfuseTraceId();
-            CaseResult result = score(id, category, meta, template, expected, output);
+            // The visit has closed. Only now open the scoring material.
+            CaseMetadata meta = mapper.readValue(directory.resolve("meta.json").toFile(), CaseMetadata.class);
+            category = meta.category();
+            FilledChecklist expected = mapper.readValue(directory.resolve("expected.json").toFile(), FilledChecklist.class);
+            var grade = grader.grade(label, id, template, expected, output, meta.fixtureModels());
+            CaseResult result = score(id, category, meta, template, expected, output, grade, elapsed);
             recordScores(traceId, result);
             return result;
         } catch (IOException | RuntimeException e) {
@@ -108,14 +133,20 @@ public class EvalScoringService {
                     : "Evaluation failed (" + e.getClass().getSimpleName() + ").";
             Map<String, Double> failedScores = new LinkedHashMap<>();
             METRICS.forEach(metric -> failedScores.put(metric, 0.0));
-            CaseResult result = new CaseResult(id, category, traceId, failedScores, List.of(), List.of(reason), reason);
+            CaseResult result = new CaseResult(id, category, traceId, failedScores, List.of(), List.of(reason),
+                    reason, null, List.of(), null, null, null, Map.of(), null, null);
             recordScores(traceId, result);
             return result;
         }
     }
 
     CaseResult score(String id, String category, CaseMetadata meta, Checklist template, FilledChecklist expected,
-                     PipelineExecutionOutput output) {
+                     PipelineExecutionOutput output, SemanticGrader.Grade grade) {
+        return score(id, category, meta, template, expected, output, grade, null);
+    }
+
+    private CaseResult score(String id, String category, CaseMetadata meta, Checklist template, FilledChecklist expected,
+                             PipelineExecutionOutput output, SemanticGrader.Grade grade, Long inferenceMillis) {
         FilledChecklist actual = output.filledChecklist();
         var index = engine.indexById(template);
         KeyAssertions assertions = meta.keyAssertions() == null
@@ -129,7 +160,11 @@ public class EvalScoringService {
         Tally statuses = new Tally();
         Tally choices = new Tally();
         Tally slots = new Tally();
+        Tally quality = new Tally();
+        List<SlotResult> photoSlots = new ArrayList<>();
         Tally flags = new Tally();
+        Tally freeText = new Tally();
+        PhotoTally photos = new PhotoTally();
 
         expected.items().forEach((itemId, expect) -> {
             IndexedItem indexed = index.get(itemId);
@@ -137,15 +172,31 @@ public class EvalScoringService {
             ChecklistItem item = indexed.item();
             FilledItem got = visibleItem(actual, hiddenActual, itemId);
             boolean statusMatches = statusMatches(indexed, expect, got);
-            boolean valuesMatch = valueMatches(item, expect.value(), got == null ? null : got.value(), optional);
+            boolean valuesMatch = valueMatches(item, expect.value(), got == null ? null : got.value(), optional, grade);
             if (lenientGeneralPv(indexed, expect, got)) valuesMatch = true;
             statuses.add(statusMatches);
             if (Set.of("Radio", "Checkbox").contains(item.type()) && hasValue(expect.value())) choices.add(valuesMatch);
-            if ("Image".equals(item.type()) && expect.status() != FillStatus.NOT_APPLICABLE) {
+            if ("Checkbox".equals(item.type()) && "Photo quality check".equalsIgnoreCase(item.title())
+                    && expect.status() == FillStatus.FILLED) quality.add(statusMatches && valuesMatch);
+            if ("Freetext".equals(item.type()) && expect.status() != FillStatus.NOT_APPLICABLE
+                    && expect.status() != FillStatus.MISSING) freeText.add(statusMatches && valuesMatch);
+            if ("Image".equals(item.type())) {
                 for (ChecklistPart part : item.safeParts()) {
                     Set<String> expectedFiles = files(expect.value(), part.id(), optional);
                     Set<String> actualFiles = files(got == null ? null : got.value(), part.id(), optional);
-                    if (!expectedFiles.isEmpty() || !actualFiles.isEmpty()) slots.add(expectedFiles.equals(actualFiles));
+                    photos.add(expectedFiles, actualFiles, statusMatches);
+                    FilledItem draft = output.draft() == null ? null : output.draft().items().get(itemId);
+                    Set<String> proposed = files(draft == null ? null : draft.value(), part.id(), optional);
+                    List<String> candidates = output.imageResult() == null ? List.of() : output.imageResult().observations()
+                            .stream().filter(photo -> photo.candidatePartIds().contains(part.id()))
+                            .map(PhotoObservation::filename).filter(file -> !optional.contains(file)).toList();
+                    if (!expectedFiles.isEmpty() || !actualFiles.isEmpty() || !proposed.isEmpty() || !candidates.isEmpty()) {
+                        photoSlots.add(new SlotResult(itemId, part.id(), part.displayLabel(), status(expect), status(got),
+                                expectedFiles, candidates, proposed, actualFiles));
+                    }
+                    if (expect.status() != FillStatus.NOT_APPLICABLE && (!expectedFiles.isEmpty() || !actualFiles.isEmpty())) {
+                        slots.add(expectedFiles.equals(actualFiles));
+                    }
                 }
             }
             items.add(new ItemResult(itemId, item.title(), status(expect), status(got), statusMatches, valuesMatch));
@@ -156,7 +207,7 @@ public class EvalScoringService {
             FilledItem expect = new FilledItem(assertion.value(), assertion.status(), null, null, null);
             boolean passed = indexed != null && statusMatches(indexed, expect, got)
                     && (lenientGeneralPv(indexed, expect, got)
-                    || valueMatches(indexed.item(), expect.value(), got == null ? null : got.value(), optional));
+                    || valueMatches(indexed.item(), expect.value(), got == null ? null : got.value(), optional, grade));
             key.add(passed);
             if (!passed) failures.add("Key item " + assertion.title() + " expected " + status(expect) + ", got "
                     + status(got) + (status(expect) == status(got) ? " with a different value" : ""));
@@ -182,7 +233,7 @@ public class EvalScoringService {
             IndexedItem indexed = index.get(entry.getKey());
             if (indexed != null && "Image".equals(indexed.item().type())) {
                 List<ChecklistPart> parts = indexed.item().safeParts();
-                parts.forEach(part -> assigned.addAll(files(entry.getValue().value(), part.id(), optional)));
+                parts.forEach(part -> assigned.addAll(files(entry.getValue().value(), part.id(), Set.of())));
             }
         }
         for (String filename : safe(assertions.mustStayUnassigned())) {
@@ -196,11 +247,31 @@ public class EvalScoringService {
         scores.put("status_accuracy", statuses.score());
         scores.put("choice_accuracy", choices.score());
         scores.put("slot_accuracy", slots.score());
+        scores.put("slot_f1", photos.totals().f1());
+        scores.put("slot_precision", ratio(photos.correct, photos.predicted, photos.expected == 0));
+        scores.put("slot_recall", ratio(photos.correct, photos.expected, true));
+        scores.put("slot_status_f1", ratio(2 * photos.statusCorrect, photos.expected + photos.predicted, true));
+        scores.put("photo_quality_accuracy", quality.score());
+        scores.put("freetext_accuracy", freeText.score());
         scores.put("flag_recall", flags.score());
+        int predicted = safe(actual.flags()).size();
+        int references = safe(expected.flags()).size();
+        double precision = ratio(grade.relevantPredictions().size(), predicted, references == 0);
+        double recall = ratio(grade.coveredReferences().size(), references, true);
+        scores.put("flag_precision", precision);
+        scores.put("flag_reference_recall", recall);
+        scores.put("flag_f1", precision + recall == 0 ? 0 : 2 * precision * recall / (precision + recall));
         scores.put("verification_valid", output.verificationReport().valid() ? 1.0 : 0.0);
         if (!output.verificationReport().valid()) failures.add("Checklist validation still has errors");
+        Map<String, List<OcrReading>> readings = new LinkedHashMap<>();
+        if (output.imageResult() != null) {
+            for (var photo : output.imageResult().observations()) {
+                readings.put(photo.filename(), photo.ocrReadings().stream().filter(OcrReading::legible).toList());
+            }
+        }
         return new CaseResult(id, category, output.langfuseTraceId(), Collections.unmodifiableMap(scores),
-                List.copyOf(items), List.copyOf(failures), null);
+                List.copyOf(items), List.copyOf(failures), null, photos.totals(), List.copyOf(photoSlots),
+                grade, output.verificationReport(), inferenceMillis, readings, output.evidence(), actual);
     }
 
     private void recordScores(String traceId, CaseResult result) {
@@ -232,18 +303,38 @@ public class EvalScoringService {
                 && GENERAL_PV_KEYS.stream().anyMatch(title::contains);
     }
 
-    private boolean valueMatches(ChecklistItem item, Object expected, Object actual, Set<String> optional) {
+    private boolean valueMatches(ChecklistItem item, Object expected, Object actual, Set<String> optional,
+                                 SemanticGrader.Grade grade) {
+        // A completed check with no passing options is different from an omitted answer.
+        if ("Checkbox".equals(item.type()) && expected instanceof Collection<?> check && check.isEmpty()) {
+            return actual instanceof Collection<?> selection && selection.isEmpty();
+        }
         if (!hasValue(expected) && !hasValue(actual)) return true;
         return switch (item.type()) {
             case "Radio" -> engine.findPart(item, expected).isPresent()
                     && engine.findPart(item, expected).equals(engine.findPart(item, actual));
             case "Checkbox" -> expected instanceof Collection<?> want && actual instanceof Collection<?> got
                     && choices(item, want).equals(choices(item, got));
-            case "Image" -> item.safeParts().stream().allMatch(part ->
-                    files(expected, part.id(), optional).equals(files(actual, part.id(), optional)));
-            case "Freetext" -> expected instanceof String want && actual instanceof String got && similarText(want, got);
+            case "Image" -> imageMatches(item, expected, actual, optional);
+            case "Freetext" -> expected instanceof String want && actual instanceof String got
+                    && (want.strip().equalsIgnoreCase(got.strip()) || (grade.matchingText().contains(item.id())
+                    && SemanticGrader.preservesNumbers(want, got)));
             default -> Objects.equals(expected, actual);
         };
+    }
+
+    // Key assertions can use the human-readable slot title. Full fills always use part IDs.
+    private boolean imageMatches(ChecklistItem item, Object expected, Object actual, Set<String> optional) {
+        Map<String, Object> canonical = new HashMap<>();
+        if (expected instanceof Map<?, ?> slots) {
+            for (var entry : slots.entrySet()) {
+                var part = engine.findPart(item, entry.getKey());
+                if (part.isEmpty()) return false;
+                canonical.put(part.get().id(), entry.getValue());
+            }
+        }
+        return item.safeParts().stream().allMatch(part ->
+                files(canonical, part.id(), optional).equals(files(actual, part.id(), optional)));
     }
 
     private Set<String> choices(ChecklistItem item, Collection<?> values) {
@@ -264,7 +355,7 @@ public class EvalScoringService {
 
     private static Set<String> files(Object value, String partId, Set<String> optional) {
         if (!(value instanceof Map<?, ?> slots) || !(slots.get(partId) instanceof Collection<?> names)) return Set.of();
-        Set<String> result = new HashSet<>();
+        Set<String> result = new LinkedHashSet<>();
         names.stream().filter(String.class::isInstance).map(String.class::cast)
                 .filter(name -> !optional.contains(name)).forEach(result::add);
         return result;
@@ -299,6 +390,34 @@ public class EvalScoringService {
         return values == null ? List.of() : values;
     }
 
+    private static double ratio(int matches, int total, boolean perfectIfEmpty) {
+        return total == 0 ? (perfectIfEmpty ? 1.0 : 0.0) : (double) matches / total;
+    }
+
+    private static final class PhotoTally {
+        private int correct, statusCorrect, expected, predicted;
+
+        void add(Set<String> wanted, Set<String> found, boolean statusMatches) {
+            expected += wanted.size();
+            predicted += found.size();
+            for (String file : found) {
+                if (!wanted.contains(file)) continue;
+                correct++;
+                if (statusMatches) statusCorrect++;
+            }
+        }
+
+        PhotoCounts totals() {
+            return new PhotoCounts(correct, expected, predicted);
+        }
+    }
+
+    public record PhotoCounts(int correct, int expected, int predicted) {
+        double f1() {
+            return ratio(2 * correct, expected + predicted, true);
+        }
+    }
+
     private static final class Tally {
         private int total;
         private int correct;
@@ -314,13 +433,29 @@ public class EvalScoringService {
     }
 
     public record Report(String label, List<CaseResult> cases) {}
+    public record SlotResult(String itemId, String partId, String slot, FillStatus expectedStatus, FillStatus actualStatus,
+                             Set<String> expected, List<String> candidates, Set<String> proposed, Set<String> assigned) {}
     public record CaseResult(String caseId, String category, String traceId, Map<String, Double> scores,
-                             List<ItemResult> items, List<String> failures, String error) {}
+                             List<ItemResult> items, List<String> failures, String error, PhotoCounts photos,
+                             List<SlotResult> photoSlots, SemanticGrader.Grade grade, VerificationReport verification,
+                             Long inferenceMillis, Map<String, List<OcrReading>> ocrReadings, VisitEvidence evidence,
+                             @JsonIgnore FilledChecklist filledChecklist) {}
     public record ItemResult(String itemId, String title, FillStatus expectedStatus, FillStatus actualStatus,
                              boolean statusMatches, boolean valueMatches) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
-    record CaseMetadata(String category, @JsonProperty("key_assertions") KeyAssertions keyAssertions) {}
+    record CaseMetadata(String category, @JsonProperty("key_assertions") KeyAssertions keyAssertions, Generation generation) {
+        CaseMetadata(String category, KeyAssertions keyAssertions) {
+            this(category, keyAssertions, null);
+        }
+
+        Map<String, String> fixtureModels() {
+            return generation == null || generation.models() == null ? Map.of() : generation.models();
+        }
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record Generation(Map<String, String> models) {}
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     record KeyAssertions(List<KeyItem> items, @JsonProperty("flags_any_of") List<List<String>> flagsAnyOf,

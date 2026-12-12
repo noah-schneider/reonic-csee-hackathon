@@ -1,0 +1,187 @@
+{
+  "id": "case-48",
+  "title": "Inverter added to a supposedly empty east roof",
+  "category": "conflict",
+  "scope": "pv",
+  "edge_cases": [
+    "Existing PV on the canal roof contradicts the sale listing. Obtain the inverter and system details."
+  ],
+  "visit_date": "2026-05-19",
+  "appointment": {
+    "start": "12:30",
+    "end": "13:45",
+    "address": "Am Kanal 23, 24106 Kiel"
+  },
+  "people": [
+    "consultant Alina Barth",
+    "new owner Jens Krüger"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Jens Krüger"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Alina Barth"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "WhatsApp_Image_2026-05-19_at_12.46.26.jpg": {
+      "key": "east",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "quality": "medium",
+      "shows": "large installed photovoltaic array with gridded cells on red roof near water",
+      "qa": {
+        "ok": true,
+        "observed": "A large photovoltaic array with blue gridded cells covers most of the red-tiled roof of a white house beside the water."
+      }
+    },
+    "WhatsApp_Image_2026-05-19_at_12.49.07.jpg": {
+      "key": "modules",
+      "role": "site",
+      "slots": [
+        "roof_nocover"
+      ],
+      "quality": "medium",
+      "shows": "photovoltaic modules installed on a red roof",
+      "qa": {
+        "ok": true,
+        "observed": "Blue photovoltaic modules are mounted on the sloping red tile roof of a brick house beside a canal."
+      }
+    },
+    "WhatsApp_Image_2026-05-19_at_12.51.41.jpg": {
+      "key": "west",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "empty red roof plane with two skylights",
+      "qa": {
+        "ok": true,
+        "observed": "The white house has two side-by-side skylights on an otherwise empty red-tiled roof slope."
+      }
+    },
+    "WhatsApp_Image_2026-05-19_at_12.53.37.jpg": {
+      "key": "app",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "phone on a table with a graph on the screen",
+      "qa": {
+        "ok": true,
+        "observed": "A phone lies beside a blue pen on a wooden kitchen table, showing a multicolored bar graph above a line graph; no numbers or model names are clearly legible."
+      }
+    },
+    "WhatsApp_Image_2026-05-19_at_12.55.17.jpg": {
+      "key": "controller",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "wall mounted electrical inverter and cables, no legible model",
+      "qa": {
+        "ok": true,
+        "observed": "A gray wall-mounted electrical inverter has a green indicator light and red and black cables connected underneath, with no legible model name or number."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "existing_pv",
+        "item_id": "0c08e347-ba0f-481b-875a-622e45450818",
+        "title": "Existing PV system (incl. balcony solar)",
+        "status": "conflict",
+        "value": "Yes"
+      },
+      {
+        "key": "existing_details",
+        "item_id": "f730f804-c238-4e42-aa2e-a58745297225",
+        "title": "Details of the existing system (kWp, inverter type, year installed)",
+        "status": "needs_human",
+        "value": null
+      },
+      {
+        "key": "roof_cover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "WhatsApp_Image_2026-05-19_at_12.51.41.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "WhatsApp_Image_2026-05-19_at_12.46.26.jpg",
+            "WhatsApp_Image_2026-05-19_at_12.49.07.jpg"
+          ]
+        }
+      },
+      {
+        "key": "roof_nocover",
+        "item_id": "1aa2942f-cf3c-4dbc-bd41-354d75390a11",
+        "title": "Photos of the roof surfaces",
+        "status": "filled",
+        "value": {
+          "Roof surfaces to cover": [
+            "WhatsApp_Image_2026-05-19_at_12.51.41.jpg"
+          ],
+          "Roof surfaces not to cover": [
+            "WhatsApp_Image_2026-05-19_at_12.46.26.jpg",
+            "WhatsApp_Image_2026-05-19_at_12.49.07.jpg"
+          ]
+        }
+      },
+      {
+        "key": "quality",
+        "item_id": "148134d0-069e-402e-8098-3799af32c279",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections",
+          "Correct brightness (adjust the brightness settings)",
+          "No fingers, shadows or other objects in the picture",
+          "Important areas photographed from different angles"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "existing pv",
+        "existing system",
+        "modules",
+        "panels",
+        "array"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "WhatsApp_Image_2026-05-19_at_12.53.37.jpg",
+      "WhatsApp_Image_2026-05-19_at_12.55.17.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "high",
+        "text": "Existing PV on the canal roof contradicts the sale listing. Obtain the inverter and system details."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

@@ -1,0 +1,93 @@
+{
+ "photos": {
+  "room": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A red floor-standing boiler with a metal flue stands beside a separate tall white cylinder in a basement; no model names or numbers are clearly legible."
+   }
+  },
+  "header": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The close-up shows a rooftop solar thermal collector with parallel glass tubes entering a black manifold and two foam-insulated pipes connected by brass fittings."
+   }
+  },
+  "shed": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An open paved area lies beside a dark green shed, with potted plants along the left edge and a wire fence at the back."
+   }
+  },
+  "tubes": {
+   "quality": "medium",
+   "attempts": 2,
+   "qa": {
+    "ok": true,
+    "observed": "An evacuated-tube solar thermal collector sits on a red tile roof, with parallel glass tubes connected to a dark header and two insulated pipes running from its left end into the roof."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   90,
+   120
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 40,
+    "quote": "The hot water comes from a storage tank."
+   },
+   "solarthermal": {
+    "segment": 70,
+    "quote": "There are definitely no solar collectors for hot water on this house."
+   },
+   "passage": {
+    "segment": 31,
+    "quote": "84 cm at the narrowest opening and 201 cm for headroom at the lowest point."
+   },
+   "distance": {
+    "segment": 80,
+    "quote": "From this spot it's about 10-20 m to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 76,
+    "quote": "let's use the paved square by the green shed for the outdoor unit."
+   },
+   "p14a": {
+    "segment": 88,
+    "quote": "let's go with Module 1 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 89,
+    "quote": "the connection to the control box, that'll be through a relay contact."
+   },
+   "meter_loc": {
+    "segment": 53,
+    "quote": "The meter's in the cellar by the laundry sink."
+   },
+   "apply_meter": {
+    "segment": 92,
+    "quote": "No, please don't apply for a meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Technician Lars Beyer"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Homeowner Jule Braun"
+   }
+  ]
+ }
+}

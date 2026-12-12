@@ -54,6 +54,7 @@ services:
         required: false
     environment:
       PORT: "0"
+      SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE: "3"
       DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-sitevisit}
       DB_USERNAME: ${POSTGRES_USER:-sitevisit}
       DB_PASSWORD: ${POSTGRES_PASSWORD:-sitevisit}

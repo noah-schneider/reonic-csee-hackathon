@@ -1,0 +1,197 @@
+{
+  "id": "case-43",
+  "title": "Two trades and a revised installation date",
+  "category": "core",
+  "scope": "both",
+  "edge_cases": [
+    "The meter photo is still needed for registration."
+  ],
+  "visit_date": "2026-07-18",
+  "appointment": {
+    "start": "09:10",
+    "end": "10:35",
+    "address": "Kastanienhof 5, 14469 Potsdam"
+  },
+  "people": [
+    "installer Silke Adler",
+    "owner Tim Scholl",
+    "partner Nora Berger"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "Silke Adler, installer"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "Tim Scholl, owner"
+    },
+    {
+      "speaker": "Speaker 3",
+      "person": "Nora Berger, partner"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "DJI_0846.jpg": {
+      "key": "face",
+      "role": "site",
+      "slots": [
+        "roof_cover"
+      ],
+      "quality": "medium",
+      "shows": "red pitched roof with one skylight",
+      "qa": {
+        "ok": true,
+        "observed": "A white house has a pitched red tile roof with one rectangular, white-framed skylight slightly right of center."
+      }
+    },
+    "PXL_20260718_092435469.jpg": {
+      "key": "close",
+      "role": "site",
+      "slots": [
+        "tile_ph"
+      ],
+      "quality": "high",
+      "shows": "red interlocking concrete roofing tiles with raised rolls",
+      "qa": {
+        "ok": true,
+        "observed": "Weathered red interlocking concrete roof tiles have raised rolls running down the slope toward a gray gutter."
+      }
+    },
+    "PXL_20260718_092831668.jpg": {
+      "key": "boiler",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "medium",
+      "shows": "wall mounted boiler and hot water cylinder",
+      "qa": {
+        "ok": true,
+        "observed": "A white wall-mounted boiler with a flue and exposed pipework stands beside a tall silver hot water cylinder with a round gauge; no numbers or model names are legible."
+      }
+    },
+    "PXL_20260718_093117943.jpg": {
+      "key": "alcove",
+      "role": "site",
+      "slots": [
+        "indoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "empty indoor alcove beside blue utility sink",
+      "qa": {
+        "ok": true,
+        "observed": "An empty indoor alcove with a bare concrete floor and exposed pipes sits beside a blue utility sink beneath a window."
+      }
+    },
+    "PXL_20260718_093351165.jpg": {
+      "key": "garden",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "empty gravel bed by a wooden fence",
+      "qa": {
+        "ok": true,
+        "observed": "An empty rectangular bed of gray gravel with concrete edging sits between a lawn and a wooden slat fence."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "timeline",
+        "item_id": "9e6950c6-70b7-4121-acb7-f4a348826585",
+        "title": "When should the project be carried out?",
+        "status": "filled",
+        "value": "In 6-12 months"
+      },
+      {
+        "key": "tile",
+        "item_id": "d9a11fbf-48f0-41ce-a06a-4ff3ad12a64b",
+        "title": "Tile type",
+        "status": "filled",
+        "value": "Frankfurt pan tile"
+      },
+      {
+        "key": "indoor_ph",
+        "item_id": "7715652d-e2de-475b-9653-781ce74620f3",
+        "title": "Location of the new heat pump's indoor unit",
+        "status": "filled",
+        "value": {
+          "Location of the heat pump indoor unit": [
+            "PXL_20260718_093117943.jpg"
+          ]
+        }
+      },
+      {
+        "key": "outdoor_ph",
+        "item_id": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+        "title": "Heat pump location outdoors",
+        "status": "filled",
+        "value": {
+          "Location, showing some of the surroundings": [
+            "PXL_20260718_093351165.jpg"
+          ]
+        }
+      },
+      {
+        "key": "p14a",
+        "item_id": "5b22bc4f-0c46-4db2-acca-80a4c1ad48a5",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "status": "filled",
+        "value": "Module 1"
+      },
+      {
+        "key": "p14a",
+        "item_id": "493519fa-c6eb-463f-bc3b-1585317f8716",
+        "title": "Option for reduced grid fees (§ 14a EnWG)",
+        "status": "filled",
+        "value": "Module 1"
+      },
+      {
+        "key": "apply_meter",
+        "item_id": "3f99f655-a4fe-4fc8-87d0-411c9d5083c7",
+        "title": "Apply for a meter?",
+        "status": "filled",
+        "value": "No"
+      }
+    ],
+    "flags_any_of": [
+      [
+        "meter photo",
+        "meter reading",
+        "1.8.0",
+        "meter number"
+      ]
+    ],
+    "must_stay_unassigned": [],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "low",
+        "text": "The meter photo is still needed for registration."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      90,
+      120
+    ],
+    "transcript_attempts": 2,
+    "rejected_drafts": [
+      [
+        "building_info: The transcript describes the intended panel roof as large and red, with one skylight."
+      ]
+    ],
+    "open_issues": []
+  }
+}

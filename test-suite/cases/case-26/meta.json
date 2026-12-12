@@ -11,6 +11,11 @@
     "extra source"
   ],
   "visit_date": "2026-12-03",
+  "appointment": {
+    "start": "15:00",
+    "end": "16:30",
+    "address": "Am Kirschgrund 5, 36041 Fulda"
+  },
   "people": [
     "consultant Florian Dietz from Rhön Energie",
     "homeowner Gisela Albrecht"

@@ -1,5 +1,6 @@
 package de.pitpath.sitevisit.pipeline;
 
+import de.pitpath.sitevisit.ai.OpenAiClient;
 import de.pitpath.sitevisit.checklist.ChecklistEngine;
 import de.pitpath.sitevisit.checklist.ChecklistModels.*;
 import de.pitpath.sitevisit.config.PipelineProperties;
@@ -154,9 +155,11 @@ public class PipelineOrchestrator {
         ImageAnalysisResult imageResult = image.analyze(new ImageAnalysisContext(checklist, photos, incremental, trace, listener));
         listener.accept(PipelineStageEvent.of("text_extraction", "running", 48, "Reading transcript and documents"));
         TextExtractionResult textResult = text.extract(checklist, transcript, extras, trace);
-        listener.accept(PipelineStageEvent.of("synthesis", "running", 57, "Filling checklist answers"));
+        listener.accept(PipelineStageEvent.of("synthesis", "running", 55, "Comparing source claims"));
         SynthesisContext context = new SynthesisContext(checklist, imageResult, textResult, transcript, extras,
-                locked, previous, incremental, trace, listener);
+                locked, previous, List.copyOf(photos), incremental, trace, listener);
+        context = context.withEvidence(synthesis.compareClaims(context));
+        listener.accept(PipelineStageEvent.of("synthesis", "running", 57, "Filling checklist answers"));
         FilledChecklist candidate = synthesis.synthesize(context);
         listener.accept(PipelineStageEvent.of("verification", "running", 91, "Checking checklist answers and sources"));
         TraceContext span = tracer.startSpan(trace, "stage-5-deterministic-verification",
@@ -164,7 +167,8 @@ public class PipelineOrchestrator {
         try {
             DeterministicVerifier.Result verified = verifier.verify(candidate, context, photos, synthesis, span);
             tracer.finishSpan(span, verified.report(), "DEFAULT", null, Map.of());
-            return new PipelineExecutionOutput(verified.checklist(), imageResult, textResult, verified.report(), trace.traceId());
+            return new PipelineExecutionOutput(verified.checklist(), imageResult, textResult, verified.report(),
+                    trace.traceId(), candidate, context.evidence());
         } catch (RuntimeException e) {
             tracer.finishSpan(span, null, "ERROR", e.getClass().getSimpleName(), Map.of());
             throw e;
@@ -188,7 +192,7 @@ public class PipelineOrchestrator {
             VisitText visitText = loadSources(visitId, trace);
             List<PhotoInput> photoInputs = uploaded.stream().map(photo -> new PhotoInput(photo.getId(), photo.getFilename(),
                     photo.getContentType(), photo.getSha256(), () -> storage.get(photo.getStorageKey()),
-                    incremental ? json.read(photo.getObservationJson(), PhotoObservation.class) : null)).toList();
+                    incremental ? json.reusableObservation(photo.getObservationJson(), image.observationVersion()) : null)).toList();
             Map<String, FilledItem> previous = incremental ? json.filled(visit.getFilledChecklistJson()).items() : Map.of();
             PipelineExecutionOutput output = execute(checklist, photoInputs, visitText.transcript(), visitText.extras(),
                     state.locked(visitId), previous, incremental, trace, progress);
@@ -249,7 +253,7 @@ public class PipelineOrchestrator {
                 PhotoObservation observation = observations.get(input.filename());
                 if (observation != null) {
                     VisitPhotoEntity photo = photos.findById(input.photoId()).orElseThrow();
-                    photo.setObservationJson(json.write(observation));
+                    photo.setObservationJson(json.writeObservation(observation, image.observationVersion()));
                     photo.setAnalyzedAt(now);
                     photos.save(photo);
                 }
@@ -290,6 +294,7 @@ public class PipelineOrchestrator {
 
     private static String failureReason(Throwable error) {
         for (Throwable cause = error; cause != null; cause = cause.getCause()) {
+            if (cause instanceof OpenAiClient.QuotaExceeded) return "Pipeline failed. " + cause.getMessage();
             if (cause instanceof org.springframework.web.client.RestClientResponseException response) {
                 return "Pipeline failed. Upstream service returned HTTP " + response.getStatusCode().value() + ".";
             }

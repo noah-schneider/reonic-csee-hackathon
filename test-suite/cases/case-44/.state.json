@@ -1,0 +1,105 @@
+{
+ "photos": {
+  "garage": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A detached white garage has a gently sloping grey standing-seam metal roof and a closed white sectional door."
+   }
+  },
+  "house": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The cream-colored house has a red tiled roof with two front-facing gables and a gray chimney."
+   }
+  },
+  "cab": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The open electrical cabinet contains a single digital meter on the left and four rows of circuit breakers on the right; no meter reading or model name is legible."
+   }
+  },
+  "lcd": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The ISKRA MT174-D1A51-V22 digital meter, serial 1ESY78120563, displays 014724 kWh on register 1.8.0."
+   }
+  }
+ },
+ "transcript": {
+  "target": [
+   90,
+   120
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 27,
+    "quote": "I want to stay under 5 kWp."
+   },
+   "timeline": {
+    "segment": 33,
+    "quote": "I'd like it done in 2-3 months."
+   },
+   "competitor": {
+    "segment": 22,
+    "quote": "I've already got a quote from another company."
+   },
+   "wishes": {
+    "segment": 76,
+    "quote": "I only want panels on the detached garage. Leave the house roof empty, don't touch it."
+   },
+   "listed": {
+    "segment": 82,
+    "quote": "No, the house isn't listed or anything like that."
+   },
+   "ownership": {
+    "segment": 12,
+    "quote": "I own the place and it's where I live full time."
+   },
+   "existing_pv": {
+    "segment": 45,
+    "quote": "we don't have any solar at all, not even one of those balcony ones."
+   },
+   "meter_no": {
+    "segment": 65,
+    "quote": "The electricity meter number is 1ESY78125063."
+   },
+   "meter_loc": {
+    "segment": 51,
+    "quote": "It's in the white meter cabinet next to the back door."
+   },
+   "property": {
+    "segment": 14,
+    "quote": "Yeah, it's a single-family house."
+   },
+   "merge": {
+    "segment": 55,
+    "quote": "There's just the one household meter, always has been, so there's nothing to merge."
+   },
+   "meter_change": {
+    "segment": 58,
+    "quote": "there's no need to change the meter for this."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "solar advisor Annika Kern"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "owner Yasin Buch"
+   }
+  ]
+ }
+}

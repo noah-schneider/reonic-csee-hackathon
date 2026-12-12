@@ -10,6 +10,11 @@
     "needs human on several registration items"
   ],
   "visit_date": "2026-12-01",
+  "appointment": {
+    "start": "17:30",
+    "end": "19:00",
+    "address": "Lindenhain 30, 04229 Leipzig"
+  },
   "people": [
     "consultant Benedikt Schramm from Sachsenenergie Haustechnik",
     "homeowner Tobias Richter"

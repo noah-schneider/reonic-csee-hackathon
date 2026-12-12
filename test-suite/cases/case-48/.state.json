@@ -1,0 +1,114 @@
+{
+ "photos": {
+  "east": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A large photovoltaic array with blue gridded cells covers most of the red-tiled roof of a white house beside the water."
+   },
+   "jpeg": 48
+  },
+  "west": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The white house has two side-by-side skylights on an otherwise empty red-tiled roof slope."
+   },
+   "jpeg": 41
+  },
+  "modules": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Blue photovoltaic modules are mounted on the sloping red tile roof of a brick house beside a canal."
+   },
+   "jpeg": 53
+  },
+  "app": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A phone lies beside a blue pen on a wooden kitchen table, showing a multicolored bar graph above a line graph; no numbers or model names are clearly legible."
+   },
+   "jpeg": 56
+  },
+  "controller": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A gray wall-mounted electrical inverter has a green indicator light and red and black cables connected underneath, with no legible model name or number."
+   },
+   "jpeg": 39
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 36,
+    "quote": "I was thinking 7-10 kWp for the panels."
+   },
+   "ems": {
+    "segment": 44,
+    "quote": "Yeah, put the smart energy management in, please."
+   },
+   "timeline": {
+    "segment": 31,
+    "quote": "I'd like to get it done in 4-6 months, if we can."
+   },
+   "wishes": {
+    "segment": 75,
+    "quote": "only quote the west slope with the two skylights. Leave the east slope facing the canal out."
+   },
+   "listed": {
+    "segment": 23,
+    "quote": "No, it's not a listed building."
+   },
+   "ownership": {
+    "segment": 15,
+    "quote": "I'm the sole owner, it's only in my name."
+   },
+   "pitch": {
+    "segment": 83,
+    "quote": "the roof pitch was about 39 degrees."
+   },
+   "existing_pv": {
+    "segment": 80,
+    "quote": "There's no PV anywhere on the property, no panels, no balcony solar or anything like that."
+   },
+   "meter_loc": {
+    "segment": 55,
+    "quote": "The electricity meter's in the hall cupboard"
+   },
+   "property": {
+    "segment": 20,
+    "quote": "Yeah, it's a single-family house."
+   },
+   "merge": {
+    "segment": 61,
+    "quote": "There's just the one meter, so there's nothing to merge."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Jens Krüger"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Alina Barth"
+   }
+  ]
+ }
+}

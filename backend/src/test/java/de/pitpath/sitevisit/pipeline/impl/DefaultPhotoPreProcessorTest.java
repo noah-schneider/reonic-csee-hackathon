@@ -1,7 +1,20 @@
 package de.pitpath.sitevisit.pipeline.impl;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import de.pitpath.sitevisit.ai.AiResponseCache;
+import de.pitpath.sitevisit.ai.OpenAiClient;
+import de.pitpath.sitevisit.checklist.ChecklistEngine;
+import de.pitpath.sitevisit.checklist.ChecklistModels.Checklist;
+import de.pitpath.sitevisit.config.OpenAiProperties;
+import de.pitpath.sitevisit.config.PipelineProperties;
+import de.pitpath.sitevisit.observability.PipelineTracer;
+import de.pitpath.sitevisit.observability.TraceContext;
+import de.pitpath.sitevisit.pipeline.PipelineModels.ImageAnalysisContext;
 import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoInput;
 import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoObservation;
+import de.pitpath.sitevisit.pipeline.spi.DetailOcrAnalyzer;
+import de.pitpath.sitevisit.services.VisitJson;
+import de.pitpath.sitevisit.storage.ImageThumbnailService;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
@@ -11,8 +24,23 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.*;
 
 class DefaultPhotoPreProcessorTest {
+
+    @Test
+    void olderObservationsRemainReadableButAreNotReusedAcrossModelSettings() {
+        var json = new VisitJson(new ObjectMapper());
+        var observation = new PhotoObservation("file.jpg", "digest", true, null, false, null,
+                List.of(), "room", List.of(), "Overview", List.of(), List.of(), List.of(), false, .9, null);
+        var stored = json.writeObservation(observation, "model-a:low");
+        assertThat(json.read(stored, PhotoObservation.class)).isEqualTo(observation);
+        assertThat(json.reusableObservation(stored, "model-a:low")).isEqualTo(observation);
+        assertThat(json.reusableObservation(stored, "model-a:high")).isNull();
+        assertThat(json.reusableObservation(stored, "model-b:low")).isNull();
+        assertThat(json.reusableObservation(json.write(observation), "model-a:low")).isNull();
+    }
 
     @Test
     void spotsBlurDarknessAndAnExactDuplicate() throws Exception {
@@ -36,11 +64,59 @@ class DefaultPhotoPreProcessorTest {
         assertThat(stats.get("flat.png").likelyDark()).isFalse();
         assertThat(stats.get("dark.png").likelyDark()).isTrue();
         assertThat(stats.get("copy.png").likelyDuplicateOf()).isEqualTo("sharp.png");
-        var observed = new PhotoObservation("sharp.png", "a", true, false, null, List.of(), "meter",
+        assertThat(stats.get("copy.png").exactDuplicate()).isTrue();
+        var observed = new PhotoObservation("sharp.png", "a", true, null, false, null, List.of(), "meter",
                 List.of(), "", List.of(), List.of(), List.of(), false, 1, stats.get("sharp.png"));
         var saved = new PhotoInput(null, "sharp.png", "image/png", "a", () -> fail("Stored bytes should not be read"), observed);
         var incremental = processor.preProcess(List.of(photo("copy.png", "a", sharp), saved));
         assertThat(incremental.get("copy.png").likelyDuplicateOf()).isEqualTo("sharp.png");
+        assertThat(incremental.get("copy.png").exactDuplicate()).isTrue();
+    }
+
+    @Test
+    void aSmallDisplayChangeSurvivesAPerceptualHashCollision() throws Exception {
+        var screen = new BufferedImage(200, 200, BufferedImage.TYPE_INT_RGB);
+        var first = photo("first.png", "a", screen);
+        screen.setRGB(1, 1, Color.WHITE.getRGB());
+        var second = photo("second.png", "b", screen);
+        var stats = new DefaultPhotoPreProcessor().preProcess(List.of(first, second));
+        assertThat(stats.get("first.png").dHashHex()).isEqualTo(stats.get("second.png").dHashHex());
+        assertThat(stats.get("second.png").likelyDuplicateOf()).isEqualTo("first.png");
+        assertThat(stats.get("second.png").exactDuplicate()).isFalse();
+    }
+
+    @Test
+    void detailPassReadsBothDisplaysButSkipsTheByteForByteCopy() throws Exception {
+        var client = mock(OpenAiClient.class);
+        when(client.visionJson(any(), any(), any(), anyList(), any(), any(), any(), any(), any(), any(), any()))
+                .thenReturn(new ObjectMapper().readTree("""
+                        {"subject_category":"electricity_meter","usable":true,"needs_detail_ocr":true}
+                        """));
+        var triage = new OpenAiPhotoTriageAnalyzer(client, new OpenAiProperties(null, null, null, null, null,
+                null, null, 0, 0, null, null, true, null, null), mock(AiResponseCache.class), new ChecklistEngine(), new ImageThumbnailService());
+        var detail = mock(DetailOcrAnalyzer.class);
+        when(detail.refineWithDetailPass(any(), any(), any(), any())).thenAnswer(call -> call.getArgument(1));
+        var pipeline = new StagedImageAnalysisPipeline(new DefaultPhotoPreProcessor(), triage, detail,
+                new PipelineProperties(null, null, null, null, 2, 1, true, true, false, 1), mock(PipelineTracer.class), mock(OpenAiProperties.class));
+        var screen = new BufferedImage(200, 200, BufferedImage.TYPE_INT_RGB);
+        var first = photo("first.png", "a", screen);
+        screen.setRGB(1, 1, Color.WHITE.getRGB());
+        var second = photo("second.png", "b", screen);
+        var copy = photo("copy.png", "b", screen);
+        var result = pipeline.analyze(new ImageAnalysisContext(new Checklist("Visit", "site", List.of()),
+                List.of(first, second, copy), false, TraceContext.noop(), null));
+        assertThat(result.observations()).extracting(PhotoObservation::duplicateOf).containsExactly(null, null, "second.png");
+        verify(detail).refineWithDetailPass(eq(first), any(), any(), any());
+        verify(detail).refineWithDetailPass(eq(second), any(), any(), any());
+        verifyNoMoreInteractions(detail);
+    }
+
+    @Test
+    void missingChecksumsCannotProveTwoImagesAreIdentical() throws Exception {
+        var screen = new BufferedImage(200, 200, BufferedImage.TYPE_INT_RGB);
+        var stats = new DefaultPhotoPreProcessor().preProcess(List.of(
+                photo("first.png", null, screen), photo("second.png", null, screen)));
+        assertThat(stats.get("second.png").exactDuplicate()).isFalse();
     }
 
     private PhotoInput photo(String name, String sha, BufferedImage image) throws Exception {

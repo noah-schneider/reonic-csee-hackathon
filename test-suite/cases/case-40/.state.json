@@ -1,0 +1,127 @@
+{
+ "photos": {
+  "carport": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The photo looks down from an open window onto a wet corrugated carport roof with fallen leaves scattered across it and clustered along the far edge."
+   },
+   "jpeg": 43
+  },
+  "home": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Foreground branches and leaves partly obscure the left edge of a cream-colored house with a steep brown tiled roof and a chimney."
+   },
+   "jpeg": 45
+  },
+  "hall": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "Two meters, one white and one black, sit side by side in an open cabinet, with shelving narrowing the view from the right, and neither meter’s numbers or model name can be read."
+   },
+   "jpeg": 38
+  },
+  "heat": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A wooden shelf upright partly hides an old electricity meter whose HT and NT counters show 46315 and 28576 before the red decimal wheels; the face also shows 50 Hz, 72 over 175, and a partial number ending in 39, but no complete serial number."
+   },
+   "jpeg": 44
+  },
+  "house": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "The three-phase electricity meter, serial 1EBZ0146095723, shows only register 1.8.1 with a reading of 003745 kWh; its label reads 3×230/400 V, 50 Hz, 0,25–5(60) A, Kl. B, and CE M20 0102."
+   },
+   "jpeg": 71
+  },
+  "account": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A hand holds a paper reading “Kundennummer 483729” in front of a wall-mounted Vaillant boiler, with no meter serial number visible."
+   },
+   "jpeg": 63
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 2,
+  "rejected_drafts": [
+   [
+    "building_info: The customer describes the carport as old and made of timber, providing additional information about the structure."
+   ]
+  ],
+  "open_issues": [],
+  "evidence": {
+   "size": {
+    "segment": 27,
+    "quote": "I'd like to keep it under 5 kWp."
+   },
+   "timeline": {
+    "segment": 31,
+    "quote": "I'd like it done in 6-12 months"
+   },
+   "wishes": {
+    "segment": 24,
+    "quote": "I only want panels on the carport. Leave the house roof alone."
+   },
+   "ownership": {
+    "segment": 20,
+    "quote": "I own it, yeah. This is where I live full time."
+   },
+   "existing_pv": {
+    "segment": 22,
+    "quote": "No, nothing at all. Not even one of those balcony ones."
+   },
+   "meter_no": {
+    "segment": 57,
+    "quote": "The household meter number is 1EBZ0146095723."
+   },
+   "meter_loc": {
+    "segment": 48,
+    "quote": "They're in this side hall, behind the shelves. The house meter and the heating one are side by side."
+   },
+   "merged_nos": {
+    "segment": 63,
+    "quote": "Only the household meter number, 1EBZ0146095723, is complete. The heating number's incomplete, and 483792 and 483729 are customer accounts, not meter numbers."
+   },
+   "property": {
+    "segment": 77,
+    "quote": "That's the carport there. That's the one we're talking about."
+   },
+   "merge": {
+    "segment": 39,
+    "quote": "What I want is to get the two meters merged, so I'm down to one."
+   },
+   "meter_change": {
+    "segment": 66,
+    "quote": "Yes, a meter change is needed when we merge them."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "Jörg Hahn, owner"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "Eva Scholz, adviser"
+   }
+  ]
+ }
+}

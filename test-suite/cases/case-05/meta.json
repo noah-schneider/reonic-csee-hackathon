@@ -8,6 +8,11 @@
     "hot water supply"
   ],
   "visit_date": "2026-10-29",
+  "appointment": {
+    "start": "11:00",
+    "end": "12:15",
+    "address": "Eichengrund 28, 34121 Kassel"
+  },
   "people": [
     "consultant Annika Busch from Fuldatal Wärmetechnik",
     "homeowner Thomas Wagner"

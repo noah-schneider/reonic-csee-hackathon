@@ -1,0 +1,175 @@
+{
+  "id": "case-49",
+  "title": "Historic boiler plate from a different address",
+  "category": "photo-quality",
+  "scope": "hp",
+  "edge_cases": [
+    "Obtain a legible nameplate of the white boiler. The green appliance is at another property."
+  ],
+  "visit_date": "2026-10-06",
+  "appointment": {
+    "start": "15:20",
+    "end": "16:40",
+    "address": "Hirtenstraße 11, 86157 Augsburg"
+  },
+  "people": [
+    "installer Lea Dahl",
+    "landlord Benedikt Kern"
+  ],
+  "speakers": [
+    {
+      "speaker": "Speaker 1",
+      "person": "installer Lea Dahl"
+    },
+    {
+      "speaker": "Speaker 2",
+      "person": "landlord Benedikt Kern"
+    }
+  ],
+  "extra_sources": [],
+  "photos": {
+    "WhatsApp_Image_2026-10-06_at_15.31.52.jpg": {
+      "key": "alien",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "green freestanding boiler with a silver label",
+      "qa": {
+        "ok": true,
+        "observed": "A green freestanding boiler has a silver label reading “Buderus” on its front, with exposed pipes and a pressure gauge above it."
+      }
+    },
+    "WhatsApp_Image_2026-10-06_at_15.33.03.jpg": {
+      "key": "label",
+      "role": "distractor",
+      "slots": [],
+      "quality": "high",
+      "shows": "legible metal heating appliance plate on a green case",
+      "qa": {
+        "ok": true,
+        "observed": "A metal plate screwed to a green boiler case identifies a Viessmann Vitola 200 oil/gas boiler, serial number 7560 758, built in 1999, and lists an output range of 18–27 kW, nominal output of 27 kW at 80/60 °C, water capacity of 70 l, operating limits of 3 bar and 110 °C, oil consumption of 2,5–3,4 kg/h, gas input of 19–29 kW at 20 mbar, electrical ratings of 230 V AC, 50 Hz and 135 W, and standards DIN EN 303-1 and DIN EN 303-2."
+      }
+    },
+    "WhatsApp_Image_2026-10-06_at_15.33.36.jpg": {
+      "key": "white",
+      "role": "site",
+      "slots": [
+        "heating_ph"
+      ],
+      "quality": "medium",
+      "shows": "white wall-mounted boiler over a sink",
+      "qa": {
+        "ok": true,
+        "observed": "A white wall-mounted boiler with a curved flue and exposed copper pipes hangs above a stainless-steel sink; no numbers or model names are legible."
+      }
+    },
+    "WhatsApp_Image_2026-10-06_at_15.37.10.jpg": {
+      "key": "sticker",
+      "role": "distractor",
+      "slots": [],
+      "quality": "medium",
+      "shows": "obstructed sticker on a white appliance, no readable identification",
+      "qa": {
+        "ok": true,
+        "observed": "A horizontal metal pipe partly blocks a sticker on the underside of a white appliance, and no identifying numbers or model names are legible."
+      }
+    },
+    "WhatsApp_Image_2026-10-06_at_15.40.13.jpg": {
+      "key": "barrel",
+      "role": "site",
+      "slots": [
+        "outdoor_ph"
+      ],
+      "quality": "medium",
+      "shows": "empty red paved area and a green barrel",
+      "qa": {
+        "ok": true,
+        "observed": "An empty red brick-paved area runs beside a white house, where a downspout feeds a green rain barrel with a tap."
+      }
+    }
+  },
+  "key_assertions": {
+    "items": [
+      {
+        "key": "heating_ph",
+        "item_id": "1c1070c9-1532-4fcd-bc3c-a12f0ea383b0",
+        "title": "Photos of the current heating system",
+        "status": "needs_human",
+        "value": {
+          "Current heating system": [
+            "WhatsApp_Image_2026-10-06_at_15.33.36.jpg"
+          ]
+        }
+      },
+      {
+        "key": "boiler_notes",
+        "item_id": "f2efc498-c270-4a19-8943-9f390c5c98c6",
+        "title": "Anything else noticeable",
+        "status": "filled",
+        "value": "White wall boiler here. The green boiler belongs to a different property."
+      },
+      {
+        "key": "outdoor_ph",
+        "item_id": "aaa8f15f-fa0b-41ec-bb58-486e92a2e8d9",
+        "title": "Heat pump location outdoors",
+        "status": "filled",
+        "value": {
+          "Location, showing some of the surroundings": [
+            "WhatsApp_Image_2026-10-06_at_15.40.13.jpg"
+          ]
+        }
+      },
+      {
+        "key": "wall_out_ph",
+        "item_id": "5dd345d5-89fc-4db5-a60c-31599a7fdf5c",
+        "title": "Wall penetration, outside",
+        "status": "missing",
+        "value": {}
+      },
+      {
+        "key": "quality",
+        "item_id": "025b3032-678d-4113-828c-ac733e37f1cf",
+        "title": "Photo quality check",
+        "status": "filled",
+        "value": [
+          "No distracting reflections",
+          "Correct brightness (adjust the brightness settings)"
+        ]
+      }
+    ],
+    "flags_any_of": [
+      [
+        "nameplate",
+        "rating plate",
+        "other property",
+        "label"
+      ]
+    ],
+    "must_stay_unassigned": [
+      "WhatsApp_Image_2026-10-06_at_15.31.52.jpg",
+      "WhatsApp_Image_2026-10-06_at_15.33.03.jpg",
+      "WhatsApp_Image_2026-10-06_at_15.37.10.jpg"
+    ],
+    "optional_duplicates": [],
+    "expected_flags": [
+      {
+        "level": "medium",
+        "text": "Obtain a legible nameplate of the white boiler. The green appliance is at another property."
+      }
+    ]
+  },
+  "generation": {
+    "models": {
+      "transcript": "gpt-6.2-sol",
+      "photos": "gpt-image-2.6-sunburst",
+      "photo_check": "gpt-6.2-astra"
+    },
+    "transcript_target_segments": [
+      85,
+      115
+    ],
+    "transcript_attempts": 1,
+    "rejected_drafts": [],
+    "open_issues": []
+  }
+}

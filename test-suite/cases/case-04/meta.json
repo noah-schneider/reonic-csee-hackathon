@@ -11,6 +11,11 @@
     "tile type only from photo"
   ],
   "visit_date": "2026-11-19",
+  "appointment": {
+    "start": "16:15",
+    "end": "17:45",
+    "address": "Feldmarkbogen 39, 47051 Duisburg"
+  },
   "people": [
     "consultant Nils Ackermann from Ruhrstrom Energie",
     "owner Dragan Kovačević"

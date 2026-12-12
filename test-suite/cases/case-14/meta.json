@@ -10,6 +10,11 @@
     "indoor unit cannot be carried in"
   ],
   "visit_date": "2026-11-17",
+  "appointment": {
+    "start": "14:30",
+    "end": "15:45",
+    "address": "Speicherstieg 12, 23552 Lübeck"
+  },
   "people": [
     "consultant Ole Jansen from Trave Heiztechnik",
     "homeowner Susanne Krüger"

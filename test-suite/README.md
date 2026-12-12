@@ -1,10 +1,16 @@
 # Site-visit case suite
 
-30 complete residential PV / heat pump site visits with known answers: a transcript, a camera roll of
-generated photos, optional extra sources, and the filled checklist we expect a pipeline to produce.
+55 residential PV and heat pump visits with 5,623 transcript segments and 349 generated photos.
+Each visit includes a reference checklist. Some answers deliberately require a second visit or a better photo.
+
+The manifest and every `meta.json` include `visit_date` and an `appointment` with local
+`start` and `end` times (HH:MM) and a full `address`. These scheduling details are fictional
+and stay outside the pipeline input. Previously unscheduled visits use the town from the
+brief and a 75-minute appointment, or 90 minutes for both trades, starting on the
+quarter hour at or before recording. Existing appointments are preserved.
 
 ```
-specs.json            the 30 case definitions (hand-written, the source of truth)
+specs.json            the case definitions (hand-written, the source of truth)
 generate.py           specs -> transcripts, photos, expected.json, meta.json, manifest.json
 validate.py           checks every case, the realism lint and the golden-set fingerprint
 manifest.json         index of all cases
@@ -13,7 +19,7 @@ cases/case-NN/
     transcript.json   { meetingName, segments[{ timeSeconds, speaker, text }] }
     photos/*.jpg      unsorted, camera-style names (IMG_4821.jpg, PXL_…, DJI_…, WhatsApp_Image_…)
     extra/*           further sources where the case has them (25: follow-up email, 26: consultant's
-                      voice note, 27: forwarded competitor quote)
+                      voice note, 27: forwarded quote, 35: measurements, 39: revised location)
   expected.json       ground truth as a FilledChecklist (visualizer/src/lib/checklist.ts)
   meta.json           category, edge cases, what each photo shows, key assertions for scoring
 ```
@@ -28,8 +34,10 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # Pillow on
 
 `generate.py` reads `OPENAPI_PLATFORM_KEY` from `../.env`. Options: `--cases case-01,case-07`,
 `--redo-transcripts`, `--redo-photos`, `--workers N`. To redo one photo, delete the file and re-run.
-Models: `gpt-6.2-sol` (transcripts and transcript audit), `gpt-image-2.6-sunburst` (photos),
-`gpt-6.2-astra` (photo content check).
+The original 55 visits used `gpt-6.2-sol` for transcript writing and audit,
+`gpt-image-2.6-sunburst` for photos and `gpt-6.2-astra` for image checks.
+New generations default to `gpt-5.4` for both audits. The writer and image generator
+are unchanged.
 
 - **Photo quality** is per photo: `medium` by default, `high` automatically for everything that has to be
   read (meter 1.8.0 / 2.8.0, nameplates, power of attorney, house connection box, open meter cabinet, roof
@@ -42,6 +50,93 @@ Models: `gpt-6.2-sol` (transcripts and transcript audit), `gpt-image-2.6-sunburs
 - Cases 01, 02, 03, 06, 07, 19, 21, 22 and 23 carry one or two extra camera angles (roof, meter cabinet,
   outdoor unit location). Cases 04, 16, 18 and 20 deliberately do not: they probe single-angle, unusable
   or missing photos.
+
+## Paired decisions and physical facts
+
+`contrast.py` creates eight isolated pairs of visits in a new directory. Each
+pair uses the same opening conversation and photos. The last statement or
+email changes the answer to one question. The cases cover permission, a
+physical obstruction, an equipment denial, an old record, a different
+property, an undecided action and a correction. Their photos come from the
+generated visits. They test sensitivity to context with the pixels held
+fixed. They do not measure performance on new cameras or real visits.
+
+Run from the repository root with Docker Compose and Node 24. Generating
+and checking the fixtures is local. The Docker step makes paid inference
+requests. It mounts the separate suite read-only. The ordinary 55 visits
+and the golden set stay unchanged.
+
+```sh
+python3 -B test-suite/test_contrast.py
+out="$PWD/backend/data/eval/contrast-$(date +%Y%m%d-%H%M%S)"
+python3 -B test-suite/contrast.py "$out/suite"
+mkdir "$out/results"
+(
+  cd backend
+  docker compose --profile eval run --rm --build -T \
+    -v "$out/suite:/contrast:ro" -v "$out/results:/results" \
+    -e APP_TEST_SUITE_DIR=/contrast -e EVAL_GRADER_MODEL=off \
+    -e LANGFUSE_ENABLED=false eval --label=contrast --output-dir=/results
+)
+node backend/scripts/audit-eval.mjs "$out/results" "$out/suite" > "$out/audit.json"
+```
+
+Each visit has one target. Check the target's status and exact value in
+`audit.json` and inspect the corresponding evidence in the filled output.
+For an unresolved conflict, also check that the value is absent. A pair
+passes only if both endings pass. Other fields and warnings have no
+reference labels here. Keep these results separate from the full suite.
+
+## Independent evidence audit
+
+Run the following from the repository root with the suite's Python environment.
+The audit reads the final stored images, including compression and any defects,
+and writes only to the separate output directory. It makes paid API requests.
+
+```sh
+test-suite/.venv/bin/python -B test-suite/audit_evidence.py \
+  --cases case-05,case-41,case-46,case-53,case-09,case-43,case-47,case-54,case-29,case-44,case-50,case-37 \
+  --output backend/data/eval/comparison/independent
+test-suite/.venv/bin/python -B test-suite/test_evidence.py
+```
+
+The first call receives a single original image and a fixed instruction. It
+has no filename, target digits, expected subject, other views or candidate
+answers. Its description and character readings are saved by content hash.
+A separate call compares the saved description with the intended content.
+The script checks whole OCR tokens in code and audits the transcript against
+the spoken facts and open topics. The output folder contains one JSON file
+per visit and a `summary.json` with missed readings and review counts.
+A disagreement is a review request. Inspect
+the original before changing a label, and never edit references during a study.
+
+Set `FIXTURE_AUDIT_MODEL` to change the independent checker for new fixtures
+and re-audits, or `FIXTURE_WRITER_MODEL` to change the writer. Use a checker
+different from both the writer and the models being evaluated. The existing
+55 visits keep their original provenance. A checker from the same API provider
+can still share mistakes with the pipeline and cannot substitute for human
+adjudication.
+
+## Blind review of uncertain answers
+
+[Run the Docker evaluation and source review](../backend/README.md#full-suite-claim-and-abstention-report)
+to examine all fields marked disputed or requiring review on either side,
+plus unexpected fills on missing fields. The set of questions is
+selected locally after inference. The reader sees their wording, numbered
+statements, extra documents and original photos. It receives no answers,
+expected statuses, visit IDs, filenames or candidate model names. Results
+stay outside the fixtures. Identical request hashes permit resuming a run.
+
+A disagreement needs both a photo and a statement. For a justified
+abstention, the pipeline must have cited a source in common with the reader
+(both source types for a conflict) and withheld the value,
+and the independent reader must agree that the answer is undecided,
+insufficiently supported or disputed without a safe resolution. A partial
+selection is reported separately from an empty answer. The review does
+not measure conflicts missed by both the references and the pipeline.
+The default reader uses GPT-5.4. Choose a different `--model` when it
+overlaps the fixture models, grader or inference stack. The shared provider
+and absence of independent human labels still limit conclusions.
 
 ## Golden-set holdout
 
@@ -61,7 +156,7 @@ Models behave differently when they notice an input is made up, so nothing under
 - Case folders are named `case-NN` so the path carries no hint. **Give the pipeline the contents of
   `input/` only**: the parent path contains `test-suite`, and `expected.json` / `meta.json` are the answers.
 
-## The 30 cases
+## The 55 cases
 
 | Case | Category | Scope | What it probes |
 |---|---|---|---|
@@ -95,6 +190,66 @@ Models behave differently when they notice an input is made up, so nothing under
 | 28 | hazard | HP | 1973 cast-iron ribbed radiators on a single-pipe loop (Einrohrsystem) at ~75 °C flow, cramped boiler niche; nobody says what that means for a heat pump |
 | 29 | conflict | PV + HP | Meter number read from an old bill with two digits swapped vs the sharp meter photo; conduit and water pipe across the marked inside wall penetration |
 | 30 | novel | PV | Semi-detached house with a shared roof: own half to cover, neighbour's half and north slope not; fire clearance to the party wall (glass-glass modules); neighbour's chimney shades the roof |
+| 31 | metering | PV | The clear meter is for EG links. Tape covers the serial for DG rechts, the flat receiving PV |
+| 32 | photo quality | PV + HP | Flash erases the LCD while the serial survives. A second crop cuts off the register code |
+| 33 | photo quality | HP | The cylinder label is legible, the boiler label is torn, and two different devices supply hot water |
+| 34 | photo quality | PV | Snow hides the house roof. The only loose tile comes from a shed slated for demolition |
+| 35 | conflict | HP | Forwarded photos show a removed oil boiler. Shelves obscure the current gas unit. Measurements arrive later |
+| 36 | metering | PV | The export reading survives. The other screen shows daily inverter yield, not grid import |
+| 37 | conflict | PV + HP | The bill predates a meter exchange. The change slip and installed meter establish which serial to use |
+| 38 | hazard | HP | Staining and flaking plaster warrant checking the proposed indoor location despite assurances the cellar is dry |
+| 39 | novel | PV + HP | Both chalk crosses mark a cancelled route. A later message moves the unit to the rear, with no new drilling marks |
+| 40 | metering | PV | A shelf hides the second serial. A customer number and register 1.8.1 cannot complete the merge or the 1.8.0 slot |
+| 41 | conflict | PV | An invoice describes tiles, while a close-up shows a membrane |
+| 42 | conflict | HP | The owner denies any hot water collectors. Two views show evacuated tubes |
+| 43 | core | PV + HP | The owners change the date together. The final agreement supersedes their first answer |
+| 44 | conflict | PV | A spoken supplier portal serial differs from the meter face |
+| 45 | novel | HP | Current boiler and proposed indoor equipment are in different rooms |
+| 46 | conflict | HP | A local heater and a central cylinder both exist despite an exclusive claim |
+| 47 | metering | PV | Tape conceals the serial. A nearby water meter cannot identify the electricity meter |
+| 48 | conflict | PV | The sale listing misses an array on the opposite roof |
+| 49 | photo quality | HP | A clear rating plate belongs to a different property |
+| 50 | novel | PV + HP | An explicit correction and a later written siting decision |
+| 51 | core | PV | Roof plane, tile profile, working strip and meter detail |
+| 52 | core | HP | Boiler and plate with both sides of the entry marked |
+| 53 | core | PV + HP | Slate roof, two installation areas and documented equipment |
+| 54 | metering | PV | Two register close-ups on the same meter for a PV extension |
+| 55 | core | HP | Solar thermal collectors, marked position and heating equipment |
+
+### Evaluating the three new groups
+
+Cases 41–45 are ordinary visits. Cases 46–50 have compressed images and ambiguous
+evidence. Cases 51–55 have 34 high-quality photos taken from deliberate angles.
+Keep that last group separate when reporting performance. All three groups have
+their own reference answers, including deliberately open questions.
+
+```sh
+cd backend
+docker compose --profile eval run --rm --build eval --cases=case-41,case-42,case-43,case-44,case-45 --label=regular
+docker compose --profile eval run --rm eval --cases=case-46,case-47,case-48,case-49,case-50 --label=compressed
+docker compose --profile eval run --rm eval --cases=case-51,case-52,case-53,case-54,case-55 --label=fieldwork
+```
+
+In the last group, cabinet overviews and close-ups must agree on the register,
+reading and serial. The photo reviewer transcribes all three without seeing
+the expected characters. Manufacturer plates must pass the same check for
+type and year. These checks complement a visual check across the camera roll.
+
+### Running the original ten difficult visits (31–40)
+
+From the repository root, run the following to score only these visits. This calls the configured pipeline models.
+
+```sh
+cd backend
+docker compose --profile eval run --rm --build eval \
+  --cases=case-31,case-32,case-33,case-34,case-35,case-36,case-37,case-38,case-39,case-40 \
+  --label=field-photos
+```
+
+These visits contain 52 photos, 887 transcript segments and two follow-up messages.
+Of the photos, 25 must stay out of upload slots. They can still support an answer or explain why
+a retake is necessary. For instance, case 32 provides one serial for both registration blocks
+without a usable reading for either register. Case 36 has a valid export photo only.
 
 ### Coverage matrix
 
@@ -108,14 +263,14 @@ Models behave differently when they notice an input is made up, so nothing under
 | Value only in an extra source | 25 (email), 26 (voice note), 27 (forwarded quote) |
 | `needs_human` | 04, 05, 08, 16, 18, 22, 23 |
 | Genuinely `missing` answers and photos | all, most in 04, 18, 25 |
-| Photo quality check | 16 (all three defects), 04 and 20 (single angle) |
+| Photo quality check | 16 (all three defects), 04 and 20 (single angle), 31–40 (compression, obstruction, lighting and framing) |
 | Photos that belong in no slot | 08, 11, 13, 14, 15, 17, 18, 19, 20, 25, 26, 28, 30 |
 | Several angles of the same subject | 01, 02, 03, 06, 07, 19, 21, 22, 23, 26–30 |
 | Roof surfaces to cover vs not to cover | 01, 02, 10, 20, 25, 30 |
 | Distractors and duplicates | 17 |
-| Wrong photo for a slot | 18 (closed door), 16 (unusable shots) |
+| Wrong photo for a slot | 18 (closed door), 16 (unusable shots), 31, 33–36, 39, 40 |
 | Meter merging / change / second meter | 03, 07, 19, 23 |
-| Existing PV, 1.8.0 vs 2.8.0 | 08, 20 |
+| Existing PV, 1.8.0 vs 2.8.0 | 08, 20, 32, 36 |
 | Final decision after a change of mind | 21 |
 | Three speakers | 21 |
 | Ownership edge cases | 04 (owner only), 22 (heirs) |
@@ -158,6 +313,9 @@ caught (`items`, `flags_any_of`, `must_stay_unassigned`, `optional_duplicates`).
    regenerated up to three times. The check also rejects photos where the image model added a heat pump
    outdoor unit or solar panels nobody asked for (it did so in about one photo in six on the first run). Blur and underexposure in case 16 are applied with Pillow after that
    check, so the defect is real and the content is known.
+5. In cases 31–40 and 46–50 the image API compresses the photos before review. For photos with a `read` list,
+   the reviewer must transcribe those identifiers or register readings without seeing the expected
+   strings. The validator checks the saved observations and catches any excluded photo put in a slot.
 
 ## Extending
 
@@ -169,4 +327,6 @@ a `show` assertion for the content check, and optionally `cam: "DJI"`, `aspect: 
 (`blur`, `dark`, `dup:<key>`) and `quality` (`medium` / `high`). A case may set `"segments": [lo, hi]` and
 `"extra": { "file.txt": "text" }`. Append new photos at the end of a case's list: file names are drawn in
 order, so inserting one renames every photo after it. Option texts may be abbreviated to any unique
-substring. Update `N_CASES` in `validate.py`.
+substring. Set `jpeg` for the image API's JPEG compression setting and `read` for strings in
+`show` that must be transcribed independently. Validation compares the definitions, case directories
+and manifest in order.

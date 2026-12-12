@@ -9,6 +9,11 @@
     "barn as property type"
   ],
   "visit_date": "2026-10-13",
+  "appointment": {
+    "start": "08:45",
+    "end": "10:00",
+    "address": "Hofkoppel 4, 49661 Cloppenburg"
+  },
   "people": [
     "consultant Tobias Wilken from Hasetal Solar",
     "homeowner Heinrich Meyer"

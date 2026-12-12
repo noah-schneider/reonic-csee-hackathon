@@ -3,6 +3,8 @@ package de.pitpath.sitevisit.services;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import de.pitpath.sitevisit.pipeline.PipelineModels.PhotoObservation;
 import de.pitpath.sitevisit.checklist.ChecklistModels.*;
 import de.pitpath.sitevisit.entities.ItemOverrideEntity;
 import de.pitpath.sitevisit.enums.FillStatus;
@@ -32,6 +34,20 @@ public class VisitJson {
         } catch (JsonProcessingException e) {
             throw new IllegalStateException("Could not read stored visit data", e);
         }
+    }
+
+    public String writeObservation(PhotoObservation observation, String version) {
+        ObjectNode stored = mapper.valueToTree(observation);
+        stored.put("analysisVersion", version);
+        return write(stored);
+    }
+
+    // Old observations can still be displayed, but must be recomputed before reuse.
+    public PhotoObservation reusableObservation(String value, String version) {
+        if (value == null) return null;
+        ObjectNode stored = read(value, ObjectNode.class);
+        if (!version.equals(stored.path("analysisVersion").asText())) return null;
+        return mapper.convertValue(stored, PhotoObservation.class);
     }
 
     public FilledChecklist filled(String value) {

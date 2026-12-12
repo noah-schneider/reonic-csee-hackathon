@@ -1,0 +1,102 @@
+{
+ "photos": {
+  "alien": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A green freestanding boiler has a silver label reading “Buderus” on its front, with exposed pipes and a pressure gauge above it."
+   },
+   "jpeg": 53
+  },
+  "sticker": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A horizontal metal pipe partly blocks a sticker on the underside of a white appliance, and no identifying numbers or model names are legible."
+   },
+   "jpeg": 39
+  },
+  "barrel": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "An empty red brick-paved area runs beside a white house, where a downspout feeds a green rain barrel with a tap."
+   },
+   "jpeg": 48
+  },
+  "white": {
+   "quality": "medium",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A white wall-mounted boiler with a curved flue and exposed copper pipes hangs above a stainless-steel sink; no numbers or model names are legible."
+   },
+   "jpeg": 56
+  },
+  "label": {
+   "quality": "high",
+   "attempts": 1,
+   "qa": {
+    "ok": true,
+    "observed": "A metal plate screwed to a green boiler case identifies a Viessmann Vitola 200 oil/gas boiler, serial number 7560 758, built in 1999, and lists an output range of 18–27 kW, nominal output of 27 kW at 80/60 °C, water capacity of 70 l, operating limits of 3 bar and 110 °C, oil consumption of 2,5–3,4 kg/h, gas input of 19–29 kW at 20 mbar, electrical ratings of 230 V AC, 50 Hz and 135 W, and standards DIN EN 303-1 and DIN EN 303-2."
+   },
+   "jpeg": 41
+  }
+ },
+ "transcript": {
+  "target": [
+   85,
+   115
+  ],
+  "attempts": 1,
+  "rejected_drafts": [],
+  "open_issues": [],
+  "evidence": {
+   "hotwater": {
+    "segment": 41,
+    "quote": "The hot water comes from an instantaneous water heater."
+   },
+   "solarthermal": {
+    "segment": 45,
+    "quote": "No, there's no solar thermal here."
+   },
+   "boiler_notes": {
+    "segment": 31,
+    "quote": "The white wall boiler is the only boiler here. The green boiler belongs to the other address."
+   },
+   "distance": {
+    "segment": 83,
+    "quote": "It's about 5-10 m from there to the neighbouring buildings."
+   },
+   "outdoor_info": {
+    "segment": 79,
+    "quote": "The spot for it is the red paved recess next to the barrel."
+   },
+   "p14a": {
+    "segment": 61,
+    "quote": "Let's go with Module 2 for the reduced grid fees."
+   },
+   "ctrl": {
+    "segment": 66,
+    "quote": "We'll use EEBUS for the connection to the control box."
+   },
+   "apply_meter": {
+    "segment": 63,
+    "quote": "Yes, please go ahead and apply for the meter."
+   }
+  },
+  "speakers": [
+   {
+    "speaker": "Speaker 1",
+    "person": "installer Lea Dahl"
+   },
+   {
+    "speaker": "Speaker 2",
+    "person": "landlord Benedikt Kern"
+   }
+  ]
+ }
+}
