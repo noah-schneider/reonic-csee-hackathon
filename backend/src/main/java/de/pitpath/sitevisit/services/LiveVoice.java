@@ -90,6 +90,32 @@ public class LiveVoice extends AbstractWebSocketHandler implements WebSocketConf
         if (call != null) call.end("end","");
     }
 
+    // GPT-Live can start an acknowledgement before the function even runs. Discard that
+    // audio and its captions together. Never queue them for playback after the result.
+    static final class Playback {
+        private String waitingFor;
+        private long started;
+
+        boolean suppress(JsonNode event, long now) {
+            String type = event.path("type").asText();
+            if ("session.delegation.created".equals(type)) {
+                var delegation = event.path("delegation");
+                if ("responses".equals(delegation.path("target").asText())) {
+                    waitingFor = delegation.path("id").asText(null);
+                    started = now;
+                }
+            }
+            // A missing terminal event must not silence the rest of the call.
+            if (waitingFor != null && now - started >= TimeUnit.SECONDS.toNanos(12)) waitingFor = null;
+            return waitingFor != null && ("session.output_audio.delta".equals(type)
+                    || "session.output_transcript.delta".equals(type));
+        }
+
+        void finished(String delegation) {
+            if (delegation.equals(waitingFor)) waitingFor = null;
+        }
+    }
+
     private final class Call implements WebSocket.Listener {
         final WebSocketSession peer;
         final long created = System.nanoTime();
@@ -100,6 +126,7 @@ public class LiveVoice extends AbstractWebSocketHandler implements WebSocketConf
         Map<String, Object> initial;
         final StringBuilder buffer = new StringBuilder();
         final VoiceCommands commands = new VoiceCommands();
+        final Playback playback = new Playback();
         private ScheduledFuture<?> command;
         final Set<String> completed = new HashSet<>();
         final Map<String,List<Map<String, Object>>> outputs = new HashMap<>();
@@ -211,6 +238,7 @@ public class LiveVoice extends AbstractWebSocketHandler implements WebSocketConf
         }
 
         void receive(JsonNode event) throws Exception {
+            if (playback.suppress(event, System.nanoTime())) return;
             switch (event.path("type").asText()) {
                 case "session.started" -> {
                     ready = true;
@@ -260,11 +288,16 @@ public class LiveVoice extends AbstractWebSocketHandler implements WebSocketConf
                 }
                 case "response.completed" -> {
                     var results = outputs.remove(delegation);
-                    if (results == null) return;
+                    if (results == null) {
+                        playback.finished(delegation);
+                        return;
+                    }
+                    // This is an intermediate response. The delegate still needs the results.
                     for (var output : results) up(Map.of("type","response.item.create","item",output));
                     up(Map.of("type","response.create"));
                 }
-                case "response.failed", "response.cancelled" -> {
+                case "response.failed", "response.cancelled", "response.incomplete" -> {
+                    playback.finished(delegation);
                     outputs.remove(delegation);
                     send(Map.of("type","notice","text","Check the last answer before continuing."));
                 }
