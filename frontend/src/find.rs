@@ -12,38 +12,86 @@ use crate::{
     icon, label, timecode,
 };
 
+#[derive(Clone)]
 pub(super) struct Find {
     input: Entity<FieldInput>,
     pub scroll: ScrollHandle,
 }
 
+use crate::terminology::{Query, fold};
+
 fn matches_terms(text: &str, terms: &str) -> bool {
-    let text = text.to_lowercase();
-    terms
+    let haystack = fold(text);
+    fold(terms)
         .split_whitespace()
-        .all(|term| text.contains(&term.to_lowercase()))
+        .all(|word| haystack.contains(word))
 }
 
-fn matches_field(item: &Item, terms: &str) -> bool {
-    let value = checklist::answer(item);
-    let slot = item.capture_slot.as_deref().unwrap_or_default();
+fn rank(item: &Item, query: &Query) -> Option<(u8, bool, usize)> {
+    let title = fold(&item.title);
+    let concise = fold(crate::checklist_fields::detail_title(item));
     let names = item
-        .photos
+        .slots
         .iter()
-        .map(|(name, _)| name.as_str())
+        .map(|s| s.title.as_str())
         .collect::<Vec<_>>()
         .join(" ");
-    matches_terms(
-        &format!(
-            "{} {} {} {} {} {} {value} {slot} {names}",
-            item.trade,
-            item.section,
-            item.title,
-            crate::checklist_fields::detail_title(item),
-            trade_name(&item.trade),
-            section_name(&item.section)
-        ),
-        terms,
+    let field = fold(&format!("{title} {concise} {names}"));
+    let context = fold(&format!(
+        "{field} {} {} {} {}",
+        item.trade,
+        item.section,
+        trade_name(&item.trade),
+        section_name(&item.section)
+    ));
+    let priority = if query.text.is_empty() || title == query.text || concise == query.text {
+        0
+    } else if query.exact(&title) || query.exact(&concise) {
+        1
+    } else if query.contains(&field) || query.related(&field) {
+        2
+    } else if query.contains(&context) {
+        3
+    } else {
+        let answer = fold(&checklist::answer(item));
+        if !query.contains(&format!("{context} {answer}")) && !query.related(&answer) {
+            return None;
+        }
+        4
+    };
+    Some((priority, !crate::departure::outstanding(item), title.len()))
+}
+
+#[cfg(test)]
+fn matches_field(item: &Item, terms: &str) -> bool {
+    rank(item, &Query::new(terms)).is_some()
+}
+
+fn excerpt(answer: &str, query: &Query) -> String {
+    let text = answer.split_whitespace().collect::<Vec<_>>().join(" ");
+    if text.chars().count() <= 94 {
+        return text;
+    }
+    let lower = fold(&text);
+    let at = query
+        .text
+        .split_whitespace()
+        .filter_map(|word| lower.find(word))
+        .min()
+        .unwrap_or(0);
+    // Find a word boundary in the original, even for an expanded umlaut.
+    let before = lower[..at].split_whitespace().count().saturating_sub(5);
+    let rest = text
+        .split_whitespace()
+        .skip(before)
+        .collect::<Vec<_>>()
+        .join(" ");
+    let sample: String = rest.chars().take(90).collect();
+    format!(
+        "{}{}{}",
+        if before > 0 { "…" } else { "" },
+        sample,
+        if rest.len() > sample.len() { "…" } else { "" }
     )
 }
 
@@ -52,14 +100,20 @@ impl Landing {
         let name = if self.nav.pane == Pane::Audio {
             "Search transcript"
         } else {
-            "Search checklist"
+            "Search fields"
         };
         button("find", name)
-            .w(px(44.))
+            .px_2()
+            .gap_1()
             .justify_center()
             .rounded_lg()
             .hover(|s| s.bg(rgb(TINT)))
-            .child(icon(include_bytes!("../assets/icons/search.svg"), 19., INK))
+            .child(icon(include_bytes!("../assets/icons/search.svg"), 17., INK))
+            .when(
+                self.nav.pane == Pane::Checklist
+                    && (self.checklist_state.is_index() || self.nav.wide),
+                |s| s.child(label("Search fields", 13., INK).whitespace_nowrap()),
+            )
             .tooltip(move |_, cx| cx.new(|_| crate::ControlHint(name.into())).into())
             .on_click(cx.listener(|this, _, win, cx| this.start_find(win, cx)))
     }
@@ -121,7 +175,7 @@ impl Landing {
                 button("cancel-find", "Cancel search")
                     .px_1()
                     .child(label("Cancel", 14., 0x2350c8))
-                    .on_click(cx.listener(|this, _, win, cx| this.stop_find(win, cx))),
+                    .on_click(cx.listener(|this, _, win, cx| this.go_back(win, cx))),
             )
     }
 
@@ -149,22 +203,32 @@ impl Landing {
                 })
                 .collect()
         } else {
-            self.visit
+            let query = Query::new(terms);
+            let mut hits: Vec<_> = self
+                .visit
                 .items
                 .iter()
                 .enumerate()
-                .filter_map(|(i, item)| {
-                    if !matches_field(item, terms) {
-                        return None;
-                    }
+                .filter_map(|(i, item)| Some((rank(item, &query)?, i, item)))
+                .collect();
+            if !query.text.is_empty() {
+                hits.sort_by_key(|(score, _, _)| *score);
+            }
+            hits.into_iter()
+                .map(|((priority, _, _), i, item)| {
                     let detail = match item.status {
                         Status::Missing => "Missing".into(),
                         Status::Conflict => "Conflict".into(),
                         Status::NeedsHuman => "Check on site".into(),
                         Status::NotApplicable => "Not applicable".into(),
-                        Status::Filled => checklist::answer(item),
+                        Status::Filled => excerpt(&checklist::answer(item), &query),
                     };
-                    Some((
+                    let detail = if priority == 4 && item.status != Status::Filled {
+                        format!("{detail} · {}", excerpt(&checklist::answer(item), &query))
+                    } else {
+                        detail
+                    };
+                    (
                         i,
                         item.display_title().to_owned(),
                         format!(
@@ -172,7 +236,7 @@ impl Landing {
                             trade_name(&item.trade),
                             section_name(&item.section)
                         ),
-                    ))
+                    )
                 })
                 .collect()
         };
@@ -260,6 +324,20 @@ pub(super) fn scroll_to_anchor(anchor: ScrollAnchor, win: &mut Window) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn bilingual_meter_search_leads_with_the_device_number() {
+        let visit = crate::visit::Visit::load(0);
+        for key in ["Zähler", "Zaehler", "Stromzähler", "meter", "Zählernummer"] {
+            let query = Query::new(key);
+            let top = visit
+                .items
+                .iter()
+                .filter_map(|i| Some((rank(i, &query)?, i)))
+                .min_by_key(|(score, _)| *score)
+                .unwrap();
+            assert_eq!(top.1.title, "Meter number", "{key}");
+        }
+    }
     #[test]
     fn search_across_sections_answers_and_speakers() {
         let visit = crate::visit::Visit::load(0);

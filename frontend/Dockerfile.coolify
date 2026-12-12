@@ -6,6 +6,7 @@ RUN curl -fsSL --retry 3 https://github.com/wasm-bindgen/wasm-bindgen/releases/d
 WORKDIR /build/frontend
 COPY docs/brand/reonic-wordmark.svg /build/docs/brand/
 COPY backend/src/main/resources/checklist-trades.json /build/backend/src/main/resources/
+COPY datasets/terminology/terminology.*.json /build/datasets/terminology/
 COPY frontend/ ./
 ARG VISIT_API_URL=https://reonic-api.pitpath.net/api/v1
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
