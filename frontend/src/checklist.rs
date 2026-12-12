@@ -8,7 +8,7 @@ use gpui::{
 use crate::checklist_navigation::{Page, sections};
 use crate::field_input::{FieldInput, Submit};
 use crate::visit::{Evidence, Item, Status};
-use crate::{INK, LINE, Landing, MUTED, TINT, WHITE, icon, label};
+use crate::{INK, LINE, Landing, MUTED, TINT, WHITE, icon, text_style};
 
 const NEUTRAL: u32 = 0xf4f4f5;
 const CHECK_TEXT: u32 = 0x7a5a0a;
@@ -255,12 +255,7 @@ impl Landing {
                 } else if !remaining && section.is_grid() && item.group.as_ref() != group {
                     group = item.group.as_ref();
                     if let Some(name) = group {
-                        list = list.child(
-                            label(name.clone(), 16., INK)
-                                .font_weight(FontWeight::SEMIBOLD)
-                                .pt_4()
-                                .pb_2(),
-                        );
+                        list = list.child(text_style::section(name.clone()).pt_4().pb_2());
                         heading = true;
                     }
                 }
@@ -309,7 +304,7 @@ impl Landing {
                 18.,
                 0x2350c8,
             ))
-            .child(label(action, 14., 0x2350c8).font_weight(FontWeight::MEDIUM))
+            .child(text_style::action(action, text_style::LINK))
     }
 
     pub(super) fn photo_action(
@@ -350,11 +345,7 @@ impl Landing {
         }
         let title = crate::checklist_fields::detail_title(item).to_owned();
         let mut row = div().id(("checklist-row", index)).flex().flex_col().gap_1();
-        row = row.child(
-            label(title, 16., INK)
-                .font_weight(FontWeight::MEDIUM)
-                .line_height(px(22.)),
-        );
+        row = row.child(text_style::body(title, INK).font_weight(FontWeight::MEDIUM));
         row.when_some(self.field_inputs.get(&item.id).cloned(), |s, input| {
             s.child(self.entry(&item.id, input, cx))
         })
@@ -393,14 +384,10 @@ impl Landing {
                     .px_4()
                     .rounded_lg()
                     .bg(rgb(if disabled { NEUTRAL } else { INK }))
-                    .child(
-                        label(
-                            if review { "Save answer" } else { "Save" },
-                            15.,
-                            if disabled { MUTED } else { WHITE },
-                        )
-                        .font_weight(FontWeight::SEMIBOLD),
-                    )
+                    .child(text_style::action(
+                        if review { "Save answer" } else { "Save" },
+                        if disabled { MUTED } else { WHITE },
+                    ))
                     .when(disabled, |s| s.cursor_default().tab_stop(false))
                     .when(!disabled, |s| {
                         s.on_click(cx.listener(move |this, _, win, cx| {
@@ -413,6 +400,24 @@ impl Landing {
     }
 
     pub(crate) fn sources(&self, index: usize, item: &Item, cx: &mut Context<Self>) -> Div {
+        let note = item
+            .note
+            .clone()
+            .filter(|_| {
+                item.status == Status::Filled
+                    && item.capture_slot.is_none()
+                    && item.entered_at.is_none()
+            })
+            .map(|note| {
+                div().pb_2().child(self.linked_text(
+                    ("source-note", index),
+                    note,
+                    text_style::BODY,
+                    MUTED,
+                    Some(index),
+                    cx,
+                ))
+            });
         let files = photo_sources(item);
         let photos = files.chunks(3).map(|row| {
             div()
@@ -427,7 +432,7 @@ impl Landing {
                         .enumerate()
                         .find(|(_, photo)| photo.key == file)
                     else {
-                        return label(file.to_owned(), 14., MUTED).into_any_element();
+                        return text_style::meta(file.to_owned()).into_any_element();
                     };
                     let key = photo.key.clone();
                     // The gallery already displays the full photo next to the decision.
@@ -444,7 +449,7 @@ impl Landing {
                             16.,
                             0x2350c8,
                         ))
-                        .child(label("Inspect photo", 14., 0x2350c8))
+                        .child(text_style::action("Inspect photo", text_style::LINK))
                         .on_click(cx.listener(move |this, _, win, cx| {
                             this.select_photo(position, cx);
                             this.enlarge_photo(win, cx);
@@ -484,9 +489,7 @@ impl Landing {
             else {
                 return None;
             };
-            let passage = label(format!("“{quote}”"), 15., INK)
-                .line_height(px(21.))
-                .w_full();
+            let passage = text_style::body(format!("“{quote}”"), INK).w_full();
             let Some((n, said)) =
                 segment.and_then(|n| self.visit.segments.get(n).map(|said| (n, said)))
             else {
@@ -497,7 +500,7 @@ impl Landing {
                 return Some(
                     div()
                         .py_2()
-                        .child(label(name.to_owned(), 14., MUTED).line_height(px(20.)))
+                        .child(text_style::meta(name.to_owned()))
                         .child(passage)
                         .into_any_element(),
                 );
@@ -522,13 +525,15 @@ impl Landing {
                         .items_center()
                         .gap_1()
                         .child(
-                            label(said.speaker.clone(), 14., MUTED)
+                            text_style::meta(said.speaker.clone())
                                 .truncate()
                                 .flex_1()
-                                .min_w_0()
-                                .line_height(px(19.)),
+                                .min_w_0(),
                         )
-                        .child(label(time, 14., 0x2350c8).font_weight(FontWeight::MEDIUM))
+                        .child(
+                            text_style::meta_in(time, text_style::LINK)
+                                .font_weight(FontWeight::MEDIUM),
+                        )
                         .child(icon(
                             include_bytes!("../assets/icons/chevron-right.svg"),
                             14.,
@@ -545,36 +550,30 @@ impl Landing {
             .flex()
             .flex_col()
             .when_some(item.entered_at.clone(), |s, date| {
-                s.child(label(format!("Operator entry · {date}"), 13., MUTED))
-                    .when(source_count(item) > 1, |s| {
+                let entry = if crate::customer_reported::checked(item) {
+                    "Checked on site"
+                } else {
+                    "Operator entry"
+                };
+                s.child(text_style::meta(format!("{entry} · {date}"))).when(
+                    source_count(item) > 1,
+                    |s| {
                         s.child(
-                            label("Original visit evidence", 13., MUTED)
+                            text_style::meta("Original visit evidence")
                                 .pt_3()
                                 .font_weight(FontWeight::SEMIBOLD),
                         )
-                    })
+                    },
+                )
             })
-            .when(
-                item.status == Status::Filled
-                    && item.capture_slot.is_none()
-                    && item.entered_at.is_none(),
-                |s| {
-                    s.when_some(item.note.clone(), |s, note| {
-                        s.child(label(note, 13., MUTED).line_height(px(19.)).pb_2())
-                    })
-                },
-            )
+            .children(note)
             .children(photos)
             .children(quotes)
             .when(item.status == Status::Filled && item.uncited(), |s| {
-                s.child(
-                    label(
-                        "No source cited. Confirm this answer on site.",
-                        13.,
-                        CHECK_TEXT,
-                    )
-                    .line_height(px(19.)),
-                )
+                s.child(text_style::meta_in(
+                    "No source cited. Confirm this answer on site.",
+                    CHECK_TEXT,
+                ))
             })
     }
 }

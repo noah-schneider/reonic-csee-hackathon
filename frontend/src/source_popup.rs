@@ -5,7 +5,10 @@ use gpui::{
 
 use crate::checklist::{answer, source_count};
 use crate::visit::Status;
-use crate::{BLUE, INK, LINE, Landing, MUTED, Pane, Surface, TINT, WHITE, button, label};
+use crate::{
+    BLUE, INK, LINE, Landing, MUTED, Pane, Surface, TINT, WHITE, button, customer_reported,
+    text_style,
+};
 
 pub(super) struct SourcePopup {
     index: usize,
@@ -41,24 +44,37 @@ impl Landing {
         .rounded_md()
         .hover(|s| s.bg(rgb(TINT)))
         .child(
-            label(title.to_owned(), 14., MUTED)
+            text_style::body(title.to_owned(), MUTED)
                 .when(!stack, |s| s.w(relative(0.42)))
                 .min_w_0()
-                .flex_shrink_0()
-                .line_height(px(20.)),
+                .flex_shrink_0(),
         )
         .child(
             div()
-                .when(!stack, |s| s.flex_1().text_align(TextAlign::Right))
+                .when(!stack, |s| {
+                    s.flex_1().items_end().text_align(TextAlign::Right)
+                })
                 .min_w_0()
                 .flex()
                 .flex_col()
+                .gap(px(2.))
                 .child(
-                    label(value, 15., 0x2350c8)
+                    div()
                         .font_weight(FontWeight::MEDIUM)
-                        .line_height(px(20.)),
+                        .child(self.linked_text(
+                            ("detail-text", index),
+                            value,
+                            text_style::BODY,
+                            text_style::LINK,
+                            Some(index),
+                            cx,
+                        )),
                 )
-                .when(item.uncited(), |s| s.child(label("No source", 12., MUTED))),
+                .children(self.reported_pill(index))
+                .when(customer_reported::checked(item), |s| {
+                    s.child(text_style::meta("Checked on site"))
+                })
+                .when(item.uncited(), |s| s.child(text_style::meta("No source"))),
         )
         .on_click(cx.listener(move |this, event, win, cx| {
             this.open_source(index, question.clone(), event, win, cx);
@@ -73,6 +89,17 @@ impl Landing {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        self.open_source_at(index, title, event.position(), window, cx);
+    }
+
+    pub(super) fn open_source_at(
+        &mut self,
+        index: usize,
+        title: String,
+        position: Point<Pixels>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
         let close_focus = cx.focus_handle().tab_stop(true);
         self.source_popup = Some(SourcePopup {
             index,
@@ -80,7 +107,7 @@ impl Landing {
             selected_photo: None,
             slot: None,
             title,
-            position: event.position(),
+            position,
             trigger: window.focused(cx),
             close_focus: close_focus.clone(),
             scroll: gpui::ScrollHandle::new(),
@@ -119,7 +146,7 @@ impl Landing {
                         .object_fit(ObjectFit::Contain)
                         .rounded_lg(),
                 )
-                .child(label(self.visit.photo_label(&photo.file), 13., MUTED))
+                .child(text_style::meta(self.visit.photo_label(&photo.file)))
                 .child(
                     div()
                         .flex()
@@ -127,7 +154,7 @@ impl Landing {
                         .justify_between()
                         .child(
                             button("choose-again", "Choose another photo")
-                                .child(label("Choose another", 14., 0x2350c8))
+                                .child(text_style::action("Choose another", text_style::LINK))
                                 .on_click(cx.listener(|this, _, _, cx| {
                                     if let Some(popup) = &mut this.source_popup {
                                         popup.selected_photo = None;
@@ -140,9 +167,7 @@ impl Landing {
                                 .rounded_full()
                                 .px_4()
                                 .bg(rgb(INK))
-                                .child(
-                                    label("Use photo", 14., WHITE).font_weight(FontWeight::MEDIUM),
-                                )
+                                .child(text_style::action("Use photo", WHITE))
                                 .on_click(cx.listener(move |this, _, win, cx| {
                                     this.close_source(win, cx);
                                     this.save_photo(index, Some((&field, &key)), cx);
@@ -171,7 +196,7 @@ impl Landing {
                             18.,
                             WHITE,
                         ))
-                        .child(label(add, 15., WHITE).font_weight(FontWeight::MEDIUM))
+                        .child(text_style::action(add, WHITE))
                         .on_click(cx.listener(move |this, _, win, cx| {
                             this.close_source(win, cx);
                             this.media_action("photos", &field, cx);
@@ -179,11 +204,7 @@ impl Landing {
                 )
             })
             .when(!self.visit.photos.is_empty(), |s| {
-                s.child(
-                    label("From this visit", 15., INK)
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .pt_2(),
-                )
+                s.child(text_style::section("From this visit").pt_2())
             })
             .children(self.visit.photos.chunks(3).enumerate().map(|(row, group)| {
                 div()
@@ -263,12 +284,24 @@ impl Landing {
             .overflow_y_scroll()
             .px_4()
             .pb_3()
+            .when(!picking && !popup.editing, |s| {
+                s.children(self.reported_notice(popup.index, cx))
+            })
             .when(
                 choices.is_none()
                     && !value.is_empty()
                     && !popup.editing
                     && item.status == Status::Filled,
-                |s| s.child(label(value, 16., INK).line_height(px(22.)).pb_2()),
+                |s| {
+                    s.child(div().pb_2().child(self.linked_text(
+                        "popup-value",
+                        value,
+                        text_style::SECTION,
+                        INK,
+                        Some(popup.index),
+                        cx,
+                    )))
+                },
             )
             .when_some(choices, |s, options| {
                 s.child(self.choice_controls(popup.index, item, options, cx).mb_2())
@@ -282,7 +315,7 @@ impl Landing {
                 } else {
                     s.child(
                         button("edit-answer", "Edit answer")
-                            .child(label("Edit answer", 14., BLUE))
+                            .child(text_style::action("Edit answer", BLUE))
                             .on_click(cx.listener(move |this, _, win, cx| {
                                 if let Some(popup) = &mut this.source_popup {
                                     popup.editing = true;
@@ -299,7 +332,14 @@ impl Landing {
                 !picking && item.status != Status::Filled && self.checklist_state.review.is_none(),
                 |s| {
                     s.when_some(item.note.clone(), |s, note| {
-                        s.child(label(note, 14., MUTED).line_height(px(20.)).pb_2())
+                        s.child(div().pb_2().child(self.linked_text(
+                            "popup-note",
+                            note,
+                            text_style::BODY,
+                            MUTED,
+                            Some(popup.index),
+                            cx,
+                        )))
                     })
                 },
             )
@@ -308,7 +348,7 @@ impl Landing {
             })
             .when(
                 !picking && !has_source && crate::checklist::is_open(item.status),
-                |s| s.child(label("No source cited.", 14., MUTED)),
+                |s| s.child(text_style::body("No source cited.", MUTED)),
             );
         let content = content.when(
             !picking
@@ -319,11 +359,16 @@ impl Landing {
                 && self.can_save(),
             |s| {
                 let field = item.id.clone();
+                let restore = if customer_reported::checked(item) {
+                    "Undo check"
+                } else {
+                    "Restore visit answer"
+                };
                 s.child(
-                    button("restore-answer", "Restore visit answer")
+                    button("restore-answer", restore)
                         .self_start()
                         .px_2()
-                        .child(label("Restore visit answer", 14., BLUE))
+                        .child(text_style::action(restore, BLUE))
                         .on_click(cx.listener(move |this, _, win, cx| {
                             this.close_source(win, cx);
                             this.save_text_answer(&field, "", cx);
@@ -392,12 +437,10 @@ impl Landing {
                             .pt_2()
                             .flex_shrink_0()
                             .child(
-                                label(popup.title.clone(), 17., INK)
-                                    .font_weight(FontWeight::SEMIBOLD)
+                                text_style::title(popup.title.clone())
                                     .flex_1()
                                     .min_w_0()
-                                    .py_2()
-                                    .line_height(px(22.)),
+                                    .py_2(),
                             )
                             .child(
                                 button("close-source", "Close source")
@@ -405,7 +448,7 @@ impl Landing {
                                     .rounded_md()
                                     .justify_center()
                                     .px_2()
-                                    .child(label("Close", 14., BLUE))
+                                    .child(text_style::action("Close", BLUE))
                                     .on_click(
                                         cx.listener(|this, _, win, cx| this.close_source(win, cx)),
                                     ),

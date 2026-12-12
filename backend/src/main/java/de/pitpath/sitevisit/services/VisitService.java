@@ -27,6 +27,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.*;
 import lombok.RequiredArgsConstructor;
@@ -169,6 +170,14 @@ public class VisitService {
     public List<VisitPhotoResponse> listPhotos(UUID id) {
         get(id);
         return photos.findByVisitIdOrderByFilenameAsc(id).stream().map(this::photoResponse).toList();
+    }
+
+    @Transactional
+    public VisitPhotoResponse reviewPhoto(UUID id, UUID photoId, boolean accepted) {
+        VisitPhotoEntity photo = photos.findByIdAndVisitId(photoId, id)
+                .orElseThrow(() -> new ResourceNotFoundException("Visit photo not found"));
+        photo.setQualityAcceptedAt(accepted ? Instant.now() : null);
+        return photoResponse(photos.save(photo));
     }
 
     public PhotoContent photoContent(UUID id, UUID photoId, String variant) {

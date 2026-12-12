@@ -130,46 +130,111 @@ impl Landing {
                     this.set_pane(Pane::Photos, cx);
                 }
             }))
-            .children(self.visit.photos.iter().enumerate().map(|(index, item)| {
-                div()
-                    .id(("thumb", index))
-                    .role(Role::Button)
-                    .aria_label(format!(
-                        "Photo {} of {}. {}",
-                        index + 1,
-                        self.visit.photos.len(),
-                        item.slot.as_ref().unwrap_or(&item.file)
-                    ))
-                    .aria_selected(selected && index == self.photo)
-                    .size(px(if compact { 68. } else { 72. }))
-                    .flex_shrink_0()
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .rounded_lg()
-                    .border_2()
-                    .border_color(if selected && index == self.photo {
-                        rgb(BLUE).into()
-                    } else {
-                        gpui::transparent_black()
+            .children(
+                self.visit
+                    .photos
+                    .iter()
+                    .enumerate()
+                    .filter(|(index, _)| {
+                        self.photo_review.show_similar
+                            || *index == self.photo
+                            || !self.visit.similar(*index)
                     })
-                    .cursor_pointer()
-                    .hover(|s| s.bg(rgb(TINT)))
-                    .child(
-                        img(item.image.clone())
-                            .size(px(if compact { 60. } else { 64. }))
-                            .aspect_square()
-                            .rounded_md()
-                            .object_fit(ObjectFit::Cover),
-                    )
-                    .on_click(cx.listener(move |this, _, window, cx| {
-                        window.focus(&this.photo_focus, cx);
-                        this.select_photo(index, cx);
-                        if !selected {
-                            this.set_pane(Pane::Photos, cx);
-                        }
-                    }))
-            }))
+                    .map(|(index, item)| {
+                        let check = self.visit.photo_check(index);
+                        div()
+                            .id(("thumb", index))
+                            .relative()
+                            .role(Role::Button)
+                            .aria_label(format!(
+                                "Photo {} of {}. {}{}",
+                                index + 1,
+                                self.visit.photos.len(),
+                                item.slot.as_ref().unwrap_or(&item.file),
+                                check
+                                    .as_ref()
+                                    .map(|c| format!(". {}", c.level.label()))
+                                    .unwrap_or_default()
+                            ))
+                            .aria_selected(selected && index == self.photo)
+                            .size(px(if compact { 68. } else { 72. }))
+                            .flex_shrink_0()
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .rounded_lg()
+                            .border_2()
+                            .border_color(if selected && index == self.photo {
+                                rgb(BLUE).into()
+                            } else {
+                                gpui::transparent_black()
+                            })
+                            .cursor_pointer()
+                            .hover(|s| s.bg(rgb(TINT)))
+                            .child(
+                                img(item.image.clone())
+                                    .size(px(if compact { 60. } else { 64. }))
+                                    .aspect_square()
+                                    .rounded_md()
+                                    .object_fit(ObjectFit::Cover),
+                            )
+                            .when_some(check, |s, check| {
+                                s.child(crate::photo_checks::badge(check.level, 14.))
+                            })
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                window.focus(&this.photo_focus, cx);
+                                this.select_photo(index, cx);
+                                if !selected {
+                                    this.set_pane(Pane::Photos, cx);
+                                }
+                            }))
+                    }),
+            )
+            .children(self.similar_toggle(compact, cx))
+    }
+
+    /// Repeated shots stay in the visit behind one tile at the end of the strip.
+    fn similar_toggle(&self, compact: bool, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+        let similar = (0..self.visit.photos.len())
+            .filter(|&i| self.visit.similar(i))
+            .count();
+        if similar == 0 {
+            return None;
+        }
+        let open = self.photo_review.show_similar;
+        let name = if open {
+            "Hide similar photos".to_owned()
+        } else if similar == 1 {
+            "1 more photo".to_owned()
+        } else {
+            format!("{similar} more photos")
+        };
+        let size = if compact { 68. } else { 72. };
+        Some(
+            button("similar-photos", name)
+                .aria_expanded(open)
+                .size(px(size))
+                .min_h(px(size))
+                .flex_shrink_0()
+                .flex_col()
+                .justify_center()
+                .rounded_lg()
+                .bg(rgb(0xf4f4f5))
+                .hover(|s| s.bg(rgb(TINT)))
+                .child(crate::text_style::action(
+                    if open {
+                        "Less".to_owned()
+                    } else {
+                        format!("+{similar}")
+                    },
+                    INK,
+                ))
+                .child(crate::text_style::meta("similar"))
+                .on_click(cx.listener(move |this, _, _, cx| {
+                    this.photo_review.show_similar = !open;
+                    cx.notify();
+                })),
+        )
     }
 
     pub(super) fn gallery(
@@ -187,7 +252,7 @@ impl Landing {
                 .flex()
                 .items_center()
                 .justify_center()
-                .child(label("No site photos yet", 15., MUTED));
+                .child(crate::text_style::body("No site photos yet", MUTED));
         };
         // One photo can be filed under scaffolding and also resolve a PV question.
         let reviewing = self
@@ -266,7 +331,7 @@ impl Landing {
                     .pr_1()
                     .min_h(px(if self.wide { 56. } else { 52. }))
                     .child(
-                        heading("gallery-title", "Site photos", 2, 17.)
+                        heading("gallery-title", "Site photos", 2, crate::text_style::TITLE)
                             .flex_1()
                             .min_w_0(),
                     )
@@ -275,11 +340,11 @@ impl Landing {
                             .flex()
                             .items_center()
                             .child(page_control(false))
-                            .child(label(
-                                format!("{} / {}", self.photo + 1, self.visit.photos.len()),
-                                13.,
-                                MUTED,
-                            ))
+                            .child(crate::text_style::meta(format!(
+                                "{} / {}",
+                                self.photo + 1,
+                                self.visit.photos.len()
+                            )))
                             .child(page_control(true)),
                     ),
             )
@@ -339,14 +404,12 @@ impl Landing {
                     .when(compact, |s| s.flex_col().gap(px(2.)).min_h(px(56.)))
                     .when(!compact, |s| s.items_center().gap_2())
                     .child(
-                        label(caption, 16., INK)
+                        crate::text_style::section(caption)
                             .min_w_0()
-                            .line_height(px(20.))
-                            .when(!compact, |s| s.flex_1())
-                            .font_weight(FontWeight::SEMIBOLD),
+                            .when(!compact, |s| s.flex_1()),
                     )
                     .child(
-                        label(self.visit.photo_label(&photo.file), 13., MUTED)
+                        crate::text_style::meta(self.visit.photo_label(&photo.file))
                             .min_w_0()
                             .truncate()
                             .when(!compact, |s| s.max_w(gpui::relative(0.42))),
@@ -554,19 +617,33 @@ impl Landing {
                     .when(active, |s| s.bg(rgb(TINT)))
                     .hover(|s| s.bg(rgb(TINT)))
                     .child(
-                        img(photo.image.clone())
-                            .size(px(44.))
-                            .aspect_square()
-                            .rounded_md()
-                            .object_fit(ObjectFit::Cover),
+                        div()
+                            .relative()
+                            .child(
+                                img(photo.image.clone())
+                                    .size(px(44.))
+                                    .aspect_square()
+                                    .rounded_md()
+                                    .object_fit(ObjectFit::Cover),
+                            )
+                            .when_some(self.visit.photo_check(index), |s, check| {
+                                s.child(
+                                    crate::photo_checks::badge(check.level, 12.)
+                                        .top(px(-3.))
+                                        .right(px(-3.)),
+                                )
+                            }),
                     )
                     .child(
                         div()
                             .flex()
                             .flex_col()
                             .min_w_0()
-                            .child(label(self.visit.photo_subject(photo), 14., INK))
-                            .child(label(self.visit.photo_label(&photo.file), 12., MUTED)),
+                            .child(crate::text_style::body(
+                                self.visit.photo_subject(photo),
+                                INK,
+                            ))
+                            .child(crate::text_style::meta(self.visit.photo_label(&photo.file))),
                     )
                     .on_click(cx.listener(move |this, _, _, cx| this.select_photo(index, cx)))
             }))

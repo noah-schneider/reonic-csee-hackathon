@@ -3,6 +3,7 @@ package de.pitpath.sitevisit.controllers;
 import de.pitpath.sitevisit.constants.AppUrls;
 import de.pitpath.sitevisit.pipeline.PipelineModels.TranscriptDocument;
 import de.pitpath.sitevisit.requests.ExtraDocumentRequest;
+import de.pitpath.sitevisit.requests.PhotoReviewRequest;
 import de.pitpath.sitevisit.responses.VisitPhotoResponse;
 import de.pitpath.sitevisit.responses.VisitSourceResponse;
 import de.pitpath.sitevisit.services.VisitService;
@@ -39,6 +40,13 @@ public class VisitMediaController {
     public VisitPhotoResponse uploadPhoto(@PathVariable UUID visitId, @RequestPart MultipartFile file,
                                           @RequestParam(defaultValue = "false") boolean updateChecklist) throws IOException {
         return visits.uploadPhoto(visitId, file.getOriginalFilename(), file.getContentType(), file.getBytes(), updateChecklist);
+    }
+
+    @PatchMapping("/photos/{photoId}")
+    @Operation(summary = "Keep a photo despite its quality warning, or show the warning again")
+    public VisitPhotoResponse reviewPhoto(@PathVariable UUID visitId, @PathVariable UUID photoId,
+                                          @Valid @RequestBody PhotoReviewRequest request) {
+        return visits.reviewPhoto(visitId, photoId, request.qualityAccepted());
     }
 
     @GetMapping("/photos/{photoId}/content")

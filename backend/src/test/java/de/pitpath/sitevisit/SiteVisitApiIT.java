@@ -13,6 +13,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -92,6 +93,16 @@ class SiteVisitApiIT {
         mvc.perform(get(photoPath).header("If-None-Match", etag)).andExpect(status().isNotModified());
         mvc.perform(get(photoPath).param("variant", "thumb")).andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.IMAGE_JPEG)).andExpect(header().string("ETag", etag));
+        String review = path + "/photos/" + photoId;
+        mvc.perform(patch(review).contentType(MediaType.APPLICATION_JSON).content("{\"qualityAccepted\":true}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.qualityAcceptedAt").isNotEmpty());
+        mvc.perform(get(path + "/photos")).andExpect(jsonPath("$[0].qualityAcceptedAt").isNotEmpty());
+        mvc.perform(patch(review).contentType(MediaType.APPLICATION_JSON).content("{\"qualityAccepted\":false}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.qualityAcceptedAt").doesNotExist());
+        mvc.perform(patch(review).contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(patch(path + "/photos/" + UUID.randomUUID()).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"qualityAccepted\":true}")).andExpect(status().isNotFound());
 
         mvc.perform(put(path + "/transcript").contentType(MediaType.APPLICATION_JSON).content("""
                 {"meetingName":"Visit","segments":[{"timeSeconds":2,"speaker":"Customer","text":"It is a detached house."}]}
