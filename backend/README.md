@@ -33,7 +33,7 @@ For customer messages, select up to five IDs from `followUpQuestions` in the vis
 
 ## Planner handover
 
-`POST /visits/{id}/handover/share` creates a read-only link for the planner, or returns the active one. Add `rotate=true` to replace it. `DELETE` on the same path revokes it. `GET /visits/{id}/handover` returns the summary, the link if one exists and ready-made WhatsApp, email and customer document texts. Nothing is sent.
+`POST /visits/{id}/handover/share` creates a read-only link for the planner, or returns the active one. Add `rotate=true` to replace it. `DELETE` on the same path revokes it and returns the summary without a link. `GET /visits/{id}/handover` returns the summary, the link if one exists and ready-made WhatsApp, email and customer document texts. Nothing is sent.
 
 Anyone with the link can open `GET /handover/{token}` (printable HTML) and `GET /handover/{token}.pdf` (A4, Geist embedded, `download=true` for an attachment) without logging in. Tokens are 256-bit random. Unknown links return 404, revoked links 410, and responses are never cached. Only the key photos of the summary are served, cropped to 3:2. Set `HANDOVER_PUBLIC_URL` when the API runs behind a proxy so links use the public host.
 

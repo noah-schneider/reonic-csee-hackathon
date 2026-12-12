@@ -151,6 +151,7 @@ impl Landing {
                 ))
                 .on_click(cx.listener(|this, _, _, cx| {
                     this.follow_up.open = false;
+                    this.handover.open = false;
                     this.pane_scroll[crate::Pane::Visit as usize].set_offset(Default::default());
                     this.set_pane(crate::Pane::Visit, cx);
                 })),
@@ -322,6 +323,12 @@ impl Landing {
                         ),
                     )
                 },
+            )
+            .child(
+                div().border_b_1().border_color(rgb(LINE)).child(
+                    link("handover", "Planner handover", self.handover.action().into())
+                        .on_click(cx.listener(|this, _, win, cx| this.open_handover(win, cx))),
+                ),
             )
             .when(!self.wide, |s| {
                 s.child(

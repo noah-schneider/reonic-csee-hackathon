@@ -208,7 +208,7 @@ impl Landing {
                 Pane::Checklist => !self.checklist_state.is_index(),
                 Pane::Audio => self.assistant_state.in_detail(),
                 Pane::Photos => true,
-                Pane::Visit => self.follow_up.open,
+                Pane::Visit => self.follow_up.open || self.handover.open,
             }
     }
 

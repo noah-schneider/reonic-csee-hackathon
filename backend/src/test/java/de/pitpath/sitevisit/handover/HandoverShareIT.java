@@ -121,7 +121,8 @@ class HandoverShareIT {
         mvc.perform(get("/handover/" + next)).andExpect(status().isOk());
 
         // Revoking stops the current link too.
-        mvc.perform(delete(visitPath + "/handover/share")).andExpect(status().isNoContent());
+        mvc.perform(delete(visitPath + "/handover/share")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.share").doesNotExist());
         mvc.perform(get("/handover/" + next)).andExpect(status().isGone());
         JsonNode after = body(mvc.perform(get(visitPath + "/handover")).andExpect(status().isOk()));
         assertThat(after.path("share").isNull()).isTrue();

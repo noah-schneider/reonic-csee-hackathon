@@ -96,7 +96,7 @@ async fn request(method: &'static str, path: &str, mime: &str, body: Vec<u8>) ->
         })
 }
 
-async fn json<T: DeserializeOwned>(
+pub(crate) async fn json<T: DeserializeOwned>(
     method: &'static str,
     path: &str,
     data: Option<Value>,

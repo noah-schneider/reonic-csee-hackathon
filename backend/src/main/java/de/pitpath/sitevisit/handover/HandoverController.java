@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -45,10 +44,10 @@ public class HandoverController {
     }
 
     @DeleteMapping("/share")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @Operation(summary = "Revoke the handover link")
-    public void revoke(@PathVariable UUID visitId) {
+    @Operation(summary = "Revoke the handover link and return the handover without one")
+    public HandoverResponse revoke(@PathVariable UUID visitId, HttpServletRequest request) {
         handovers.revoke(visitId);
+        return response(visitId, null, request);
     }
 
     private HandoverResponse response(UUID visitId, HandoverShareEntity share, HttpServletRequest request) {
