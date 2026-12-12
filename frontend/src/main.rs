@@ -6,8 +6,8 @@ mod checklist;
 mod checklist_fields;
 mod checklist_navigation;
 mod connection;
-mod customer_reported;
 mod customer_chat;
+mod customer_reported;
 mod departure;
 mod field_input;
 mod find;
@@ -15,6 +15,7 @@ mod floor_plan;
 mod follow_up;
 mod gallery;
 mod gestures;
+mod handover;
 mod media;
 mod photo_checks;
 mod photo_details;
@@ -120,6 +121,7 @@ struct Landing {
     analysis: visit_overview::Analysis,
     follow_up: follow_up::FollowUp,
     upsells: upsell::Upsells,
+    handover: handover::Handover,
     open_document: Option<usize>,
     photo_notes: std::collections::HashMap<String, gpui::Entity<field_input::FieldInput>>,
     photo_checks_open: bool,
@@ -270,6 +272,7 @@ impl Landing {
             analysis: Default::default(),
             follow_up: Default::default(),
             upsells: Default::default(),
+            handover: Default::default(),
             open_document: None,
             photo_notes: Default::default(),
             photo_checks_open: false,
@@ -345,6 +348,7 @@ impl Landing {
             Pane::Checklist if !self.checklist_state.is_index() => self.show_sections(win, cx),
             Pane::Audio => self.leave_transcript(win, cx),
             Pane::Visit if self.follow_up.open => self.leave_follow_up(win, cx),
+            Pane::Visit if self.handover.open => self.leave_handover(win, cx),
             _ => {}
         }
     }
@@ -882,6 +886,7 @@ impl Render for Landing {
                 Pane::Checklist => Some(self.checklist_bar(split, width, cx)),
                 Pane::Audio => Some(self.assistant_bar(cx)),
                 Pane::Visit if self.follow_up.open => Some(self.follow_up_bar(cx)),
+                Pane::Visit if self.handover.open => Some(self.handover_bar(cx)),
                 Pane::Visit | Pane::Photos => None,
             }
         };
@@ -898,6 +903,8 @@ impl Render for Landing {
                 &find.scroll
             } else if pane == Pane::Visit && self.follow_up.open {
                 &self.follow_up.scroll
+            } else if pane == Pane::Visit && self.handover.open {
+                &self.handover.scroll
             } else if pane == Pane::Checklist
                 && let Some(review) = &self.checklist_state.review
             {
@@ -912,6 +919,7 @@ impl Render for Landing {
             } else {
                 match pane {
                     Pane::Visit if self.follow_up.open => self.follow_up_page(height, cx),
+                    Pane::Visit if self.handover.open => self.handover_page(cx),
                     Pane::Visit => self.visit_overview(cx),
                     Pane::Photos => div()
                         .flex()
