@@ -5,6 +5,7 @@ import de.pitpath.sitevisit.checklist.ChecklistModels.Checklist;
 import de.pitpath.sitevisit.checklist.ChecklistModels.FilledChecklist;
 import de.pitpath.sitevisit.checklist.ChecklistModels.FilledItem;
 import de.pitpath.sitevisit.config.OpenAiProperties;
+import de.pitpath.sitevisit.pipeline.RoofPitch;
 import de.pitpath.sitevisit.entities.ChecklistTemplateEntity;
 import de.pitpath.sitevisit.entities.ItemOverrideEntity;
 import de.pitpath.sitevisit.entities.VisitEntity;
@@ -47,6 +48,15 @@ public class VisitChecklistService {
         overrides.findByVisitId(visit.getId()).stream().filter(ItemOverrideEntity::isLocked).forEach(override ->
                 locked.put(override.getItemId(), new VisitChecklistResponse.LockedOverride(true, override.getUpdatedAt(),
                         json.read(override.getOriginalItemJson(), FilledItem.class))));
+        // Old runs may have persisted a bare number. Only adapt the view,
+        // keeping the recorded run, operator decisions and audit data intact.
+        var items = new LinkedHashMap<>(fill.items());
+        engine.indexById(checklist).forEach((id, field) -> {
+            if (!locked.containsKey(id) && RoofPitch.matches(field.item())) {
+                items.computeIfPresent(id, (key, answer) -> RoofPitch.review(answer, citation -> true));
+            }
+        });
+        fill = new FilledChecklist(items, fill.flags());
         List<VisitPhotoResponse> responses = photos.responses(visit.getId());
         var options = followUp.options(visit, checklist, fill);
         return new VisitChecklistResponse(ChecklistTemplateResponse.Summary.from(entity), checklist, fill.items(),

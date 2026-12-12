@@ -416,6 +416,27 @@ class DeterministicVerifierTest {
     }
 
     @Test
+    void pitch13WithholdsAnApparentAngleWithoutChangingAnInstallerMeasurement() {
+        var pitch = new ChecklistItem("pitch", "Freetext", "Roof pitch", "", false, null, 1, true,
+                null, null, List.of(), null, null, null, null, null);
+        var roof = new ChecklistSegment("Roof", null, null, null, List.of(pitch));
+        var template = new Checklist("PV", "h360Request",
+                List.of(new ChecklistBlock("PV", null, null, null, List.of(roof))));
+        var draft = new FilledChecklist(Map.of("pitch", new FilledItem("2", FillStatus.FILLED,
+                .8, List.of(Evidence.photo(PHOTO.filename())), null)), List.of());
+        var unverified = verifier.verify(draft, context(template, Map.of(), false),
+                List.of(PHOTO), synthesizer, trace).checklist().items().get("pitch");
+        assertThat(unverified.status()).isEqualTo(FillStatus.NEEDS_HUMAN);
+        assertThat(unverified.value()).isNull();
+        assertThat(unverified.note()).contains("Check on site");
+        assertThat(unverified.evidence()).containsExactly(Evidence.photo(PHOTO.filename()));
+        var manual = filled("2°");
+        var locked = context(template, Map.of("pitch", manual), false);
+        assertThat(verifier.verify(draft, locked, List.of(PHOTO), synthesizer, trace)
+                .checklist().items().get("pitch")).isEqualTo(manual);
+    }
+
+    @Test
     void cabinetNumberNeedsACabinetSpecificCitation() {
         var source = new FilledItem("1EMH123456", FillStatus.FILLED, .99, List.of(
                 Evidence.transcript(0, "Meter number is 1EMH123456"), Evidence.photo("meter.jpg")), null);

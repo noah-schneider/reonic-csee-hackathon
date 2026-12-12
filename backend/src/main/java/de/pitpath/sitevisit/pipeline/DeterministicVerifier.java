@@ -189,9 +189,9 @@ public class DeterministicVerifier {
             if (prior.status() != FillStatus.FILLED || prior.evidence().isEmpty()
                     || prior.evidence().stream().anyMatch(context::superseded)
                     || (disputed.value() == null && prior.evidence().stream().noneMatch(e -> "transcript".equals(e.type())))
-                    || !errors(context, id, prior).isEmpty()
-                    || checkSource(item, prior, context, validation).status() != FillStatus.FILLED) return;
-            alternatives.put(id, prior);
+                    || !errors(context, id, prior).isEmpty()) return;
+            var checked = checkSource(item, prior, context, validation);
+            if (checked.status() == FillStatus.FILLED) alternatives.put(id, checked);
         });
         return Map.copyOf(alternatives);
     }
@@ -212,6 +212,14 @@ public class DeterministicVerifier {
         if (!claimsValue(answer)) return answer;
         if (orEmpty(answer.evidence()).isEmpty()) {
             return reject(item.id(), answer, "No verifiable source for this answer.", audit);
+        }
+        if (RoofPitch.matches(item)) {
+            var checked = RoofPitch.review(answer, citation -> !context.superseded(citation));
+            if (checked.value() == null) {
+                audit.downgraded++;
+                audit.notes.add(item.id() + ": Withheld an unsupported roof pitch.");
+            }
+            return checked;
         }
         if ("Freetext".equals(item.type()) && CabinetIdentifier.isCabinetField(item.title())
                 && !CabinetIdentifier.supported(answer, context.imageResult().observations())) {

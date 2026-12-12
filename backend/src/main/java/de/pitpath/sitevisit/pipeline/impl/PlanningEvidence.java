@@ -64,6 +64,11 @@ final class PlanningEvidence {
                 planned location. Preserve every dimension with its subject, unit, range and qualifiers.
                 Return exact identifiers alone and cite the words assigning them to the object.
                 """);
+        if (fields.stream().anyMatch(de.pitpath.sitevisit.pipeline.RoofPitch::matches)) rules.append("""
+                Roof pitch needs a quoted angle with units for the correct surface. Preserve "about" and
+                ranges. Percent slope is not degrees. Never infer an angle from perspective, parallel
+                seams, camera tilt or a roof that appears flat. Leave it open for a site measurement.
+                """);
         if (types.contains("Image")) rules.append("""
                 Image uses image_slots with exact part_id and files. Respect attachment limits. Select the
                 smallest useful set per slot, excluding duplicates and distractors. Reuse a view only if
